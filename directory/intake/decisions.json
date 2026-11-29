@@ -167,6 +167,12 @@
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-11-19"
  },
+ "fabriciocarraro/lfm3-1.7b-br": {
+  "decision": "skip",
+  "radar_date": "2026-11-29",
+  "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
+  "seen": "2026-11-29"
+ },
  "facebook/sam-3d-body-dinov3": {
   "decision": "skip",
   "radar_date": "2026-11-24",
@@ -388,6 +394,12 @@
   "radar_date": "2026-11-25",
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-11-26"
+ },
+ "nokeepai/inkling-2-mini-prime": {
+  "decision": "add",
+  "radar_date": "2026-11-29",
+  "reason": "derived",
+  "seen": "2026-11-29"
  },
  "numind/nuextract3": {
   "decision": "add",

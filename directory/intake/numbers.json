@@ -1,4 +1,10 @@
 {
+ "01e49292fee238ac": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/swarogan/status/2126694778662215927",
+  "why": "hardware 'Radeon AI PRO R9700' matches no directory hardware class"
+ },
  "056b78ff565f72bf": {
   "date": "2026-11-25",
   "done": false,
@@ -32,6 +38,12 @@
   "date": "2026-11-25",
   "done": true,
   "setup": "qwen3-8-27b-unspecified-llama-cpp-gpu-24gb-chuck-wolfe"
+ },
+ "0a6e34a99e1565ca": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/redStapler_twit/status/2126534555473756304",
+  "why": "engine 'PolyStrata' is not one the directory lists"
  },
  "0fa519e87ee13d6b": {
   "date": "2026-11-28",
@@ -159,6 +171,12 @@
   "done": true,
   "setup": "inkling-2-mini-iq3-xxs-llama-cpp-gpu-8gb-redstapler-twit"
  },
+ "27f02d4443fb4e63": {
+  "date": "2026-11-29",
+  "done": true,
+  "src": "https://x.com/niklaslenz_ai/status/2126776895987425392",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "2a1c4dbe5adb85c4": {
   "date": "2026-11-28",
   "done": true,
@@ -215,6 +233,11 @@
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-dgx-spark-niklaslenz-ai"
  },
+ "3a101beaad3a1300": {
+  "date": "2026-11-29",
+  "done": true,
+  "setup": "qwen3-8-27b-4-bit-not-stated-mlx-lm-mac-64gb-cerebralcoding"
+ },
  "3c13c71fdd2750c2": {
   "date": "2026-11-26",
   "done": false,
@@ -232,6 +255,12 @@
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "engine 'Magnitude' is not one the directory lists"
+ },
+ "46d1405233e5b19a": {
+  "date": "2026-11-29",
+  "done": true,
+  "src": "https://x.com/CK2084/status/2126432207564665333",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "472cd17a630bbd09": {
   "date": "2026-11-25",
@@ -327,6 +356,12 @@
   "done": false,
   "src": "https://x.com/swarogan/status/2126320172617109737",
   "why": "hardware 'Xeon, 8 vCPUs, 8 GB RAM, no GPU' matches no directory hardware class"
+ },
+ "5e3995ce302f64eb": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/pratikg/status/2126746038480535572",
+  "why": "engine 'mlx-serve' is not one the directory lists"
  },
  "5f6ef774a2747094": {
   "date": "2026-11-27",
@@ -458,6 +493,12 @@
   "src": "https://x.com/wei_wang/status/2125065880698495103",
   "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
+ "8bd329782499acfc": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2126726287779926183",
+  "why": "engine 'Maya' is not one the directory lists"
+ },
  "8c3d8c90704760e3": {
   "date": "2026-11-25",
   "done": false,
@@ -588,6 +629,12 @@
   "src": "https://x.com/uctive/status/2125181271936524665",
   "why": "engine 'STRATA' is not one the directory lists"
  },
+ "a37891c349e7985d": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2126726287779926183",
+  "why": "engine 'Maya' is not one the directory lists"
+ },
  "a4118949c31ef1be": {
   "date": "2026-11-28",
   "done": false,
@@ -599,6 +646,12 @@
   "done": false,
   "src": "https://x.com/net_termina/status/2124923558744727666",
   "why": "engine 'Ingine (named in replies; repo not verified)' is not one the directory lists"
+ },
+ "a7e642a1b4acb79e": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2126726287779926183",
+  "why": "engine 'Maya' is not one the directory lists"
  },
  "a864938600bd9da7": {
   "date": "2026-11-24",
@@ -644,6 +697,12 @@
   "done": false,
   "src": "https://x.com/atomic_chat_hq/status/2124953436055564594",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "b5faf7ddbcbdda76": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/swarogan/status/2126694778662215927",
+  "why": "hardware 'Radeon AI PRO R9700' matches no directory hardware class"
  },
  "b69c538819ad89b9": {
   "date": "2026-11-25",
@@ -798,6 +857,12 @@
   "done": true,
   "setup": "inkling-2-mini-not-stated-vllm-dgx-spark-runtimenotes-com-anand-d-n"
  },
+ "dda290dbe41e1e14": {
+  "date": "2026-11-29",
+  "done": true,
+  "src": "https://x.com/niklaslenz_ai/status/2126776895987425392",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "e00155e171b75c7a": {
   "date": "2026-11-26",
   "done": true,
@@ -838,6 +903,12 @@
   "done": true,
   "setup": "inkling-2-mini-nvfp4-sglang-dgx-spark-niklaslenz-ai"
  },
+ "e690177e421ce8e8": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/pratikg/status/2126746038480535572",
+  "why": "engine 'mlx-serve' is not one the directory lists"
+ },
  "e8df187238ddf348": {
   "date": "2026-11-25",
   "done": true,
@@ -861,6 +932,12 @@
   "done": false,
   "src": "https://x.com/MiaAI_lab/status/2125175069693407565",
   "why": "engine 'TensorFold' is not one the directory lists"
+ },
+ "f0549a3b24262cf2": {
+  "date": "2026-11-29",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2126593935338344826",
+  "why": "engine 'mlx-serve' is not one the directory lists"
  },
  "f1a9fb20603cfde7": {
   "date": "2026-11-27",

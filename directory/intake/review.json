@@ -21,6 +21,20 @@
    ],
    "first_seen": "2026-11-25"
   },
+  "Maya": {
+   "count": 3,
+   "examples": [
+    "https://x.com/ItsmeAjayKV/status/2126726287779926183"
+   ],
+   "first_seen": "2026-11-29"
+  },
+  "PolyStrata": {
+   "count": 1,
+   "examples": [
+    "https://x.com/redStapler_twit/status/2126534555473756304"
+   ],
+   "first_seen": "2026-11-29"
+  },
   "Project Maya": {
    "count": 1,
    "examples": [
@@ -76,10 +90,11 @@
    "first_seen": "2026-11-25"
   },
   "mlx-serve": {
-   "count": 2,
+   "count": 5,
    "examples": [
-    "https://x.com/CerebralCoding_/status/2125877745158607113",
-    "https://x.com/niklaslenz_ai/status/2125975365013422118"
+    "https://x.com/pratikg/status/2126746038480535572",
+    "https://x.com/CerebralCoding_/status/2126593935338344826",
+    "https://x.com/CerebralCoding_/status/2125877745158607113"
    ],
    "first_seen": "2026-11-27"
   },
@@ -243,6 +258,13 @@
    ],
    "first_seen": "2026-11-24"
   },
+  "Radeon AI PRO R9700": {
+   "count": 2,
+   "examples": [
+    "https://x.com/swarogan/status/2126694778662215927"
+   ],
+   "first_seen": "2026-11-29"
+  },
   "Tesla T4 16GB": {
    "count": 2,
    "examples": [
@@ -372,5 +394,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
