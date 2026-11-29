@@ -1,0 +1,108 @@
+{
+  "id": "qwen3-8-27b-4-bit-not-stated-mlx-lm-mac-64gb-cerebralcoding",
+  "title": "Qwen3.8-27B 4-BIT (NOT STATED) on mlx-lm, Apple Silicon Mac, 32-64 GB unified (reported by @CerebralCoding_)",
+  "slug_note": "Numbers @CerebralCoding_ posted for this file on this hardware; we have not run it.",
+  "model": "qwen3-8-27b",
+  "status": "reported",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 5595700,
+    "checkpoint": "Qwen/Qwen3.8-27B",
+    "publisher": "qwen",
+    "quant": "bf16",
+    "quant_detail": "4-BIT (NOT STATED), 55.56 GB",
+    "format": "safetensors",
+    "size_gb": 55.56,
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+  },
+  "engine": {
+    "id": "mlx-lm",
+    "config": "as described in the post (mlx version not stated)",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "mac-64gb"
+  ],
+  "requirements": {
+    "memory_gb": 63,
+    "disk_gb": 55.56,
+    "min_vram_gb": null,
+    "notes": "Estimate from the file size; the post did not give memory use."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "command": null,
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install mlx-lm (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "do",
+        "text": "The post gives no full run command; see the source post for the author's setup."
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_agg",
+      "value": 17.6,
+      "unit": "tok/s",
+      "concurrency": 8,
+      "provenance": "vendor",
+      "date": "2026-11-28",
+      "source": "https://x.com/CerebralCoding_/status/2126593935338344826",
+      "context": "64 GB M5 Pro, mlx, 4-bit (not stated), code edits, plain MLX vs mlx-serve comparison",
+      "conditions": {
+        "context_label": "code edits, plain MLX vs mlx-serve comparison",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "cerebralcoding-935338344826",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    }
+  ],
+  "provenance_tier": "vendor",
+  "caveats": [
+    "Community-reported: @CerebralCoding_ posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-29)."
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "kind": "model",
+      "note": "model files"
+    },
+    {
+      "url": "https://x.com/CerebralCoding_/status/2126593935338344826",
+      "kind": "post",
+      "note": "@CerebralCoding_'s post with the numbers",
+      "lineage_id": "cerebralcoding-935338344826",
+      "quote": "4-bit: 121 vs 17.6 tok/s"
+    }
+  ],
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "cerebralcoding-935338344826",
+        "actor": "@CerebralCoding_",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/CerebralCoding_/status/2126593935338344826"
+        ],
+        "locator": "post 2126593935338344826, Radar 2026-11-29",
+        "note": "Verbatim: \"4-bit: 121 vs 17.6 tok/s\" (checked against the Radar's saved sources)."
+      }
+    ]
+  },
+  "updated": "2026-11-29",
+  "schema_version": 2
+}

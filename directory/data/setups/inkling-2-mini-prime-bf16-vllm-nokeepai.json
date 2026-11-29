@@ -1,0 +1,68 @@
+{
+  "id": "inkling-2-mini-prime-bf16-vllm-nokeepai",
+  "title": "Inkling-2-Mini-Prime BF16 on llama.cpp (nokeepai)",
+  "slug_note": "20.16 GB safetensors from nokeepai/Inkling-2-Mini-Prime; untested.",
+  "model": "inkling-2-mini-prime",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 112,
+    "checkpoint": "nokeepai/Inkling-2-Mini-Prime",
+    "publisher": "nokeepai",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 20.16 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 20.16,
+    "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime",
+    "revision": "108e31f3f52b8558af3681a6a6e6fb49ff44dec3",
+    "revision_note": "HF main at intake (2026-11-29)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-64gb",
+    "rtx-5090"
+  ],
+  "requirements": {
+    "memory_gb": 24,
+    "disk_gb": 20.16,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime",
+    "command": "llama-server -m models/Inkling-2-Mini-Prime-Q4_K_M.gguf --mmproj models/mmproj-Inkling-2-Mini-Q8_0.gguf --jinja -c 32768 -ngl 99 --temp 0.6 --top-p 1.0",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m models/Inkling-2-Mini-Prime-Q4_K_M.gguf --mmproj models/mmproj-Inkling-2-Mini-Q8_0.gguf --jinja -c 32768 -ngl 99 --temp 0.6 --top-p 1.0"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-11-29, Model scout section). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-11-29",
+  "schema_version": 2
+}
