@@ -26,11 +26,11 @@
     "MTP on this checkpoint is unverified; set SPEC_ENABLE=0 if boot rejects it."
   ],
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured stable 4-bit-or-better run is currently recorded.",
-    "reviewed": "2026-09-12"
+    "status": "selected",
+    "setup": "qwen35-27b-fp8-sglang",
+    "rationale": "Box-measured on our own DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-12-01 in the public container lmsysorg/sglang:latest: single-stream decode 7.85 tok/s n=3 (2026-12-01), 7.78 tok/s n=3 (2026-12-01) (ctx/engine: sglang serve --model-path Qwen/Qwen3.5-27B-FP8 --host 0.0.0.0 --port 30130 --mem-fraction-static 0.85 --max-running-r...). Quant fp8 meets the 4-bit-or-better baseline rule; this is the first stable 4-bit-or-better run recorded for qwen3-5-27b on this box. The setup carries 1 known_failure record(s), so 'practical' here means 'verified to run with the deviations named on the setup row', not 'the card command works unmodified' (wl190/wl199 rule). Note: 7.85 tok/s is below the 10 tok/s comfort bar we use for the capacity matrix - booked as the first verified 4-bit-or-better lane, not as a recommended speed. A faster or as-written lane may supersede it; replacement is a reviewed decision.",
+    "reviewed": "2026-12-01"
   },
-  "updated": "2026-09-12",
+  "updated": "2026-12-01",
   "released_note": "Month of the Hugging Face repo's creation date (retrieved 2026-10-13); the publisher's exact launch day is not recorded here."
 }
