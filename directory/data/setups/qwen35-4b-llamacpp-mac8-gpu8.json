@@ -1,9 +1,10 @@
 {
   "id": "qwen35-4b-llamacpp-mac8-gpu8",
+  "schema_version": 2,
   "title": "Qwen3.5-4B Q4_K_M — llama.cpp on 8 GB Macs and 8 GB laptop GPUs",
   "slug_note": "The card's own llama-server command at 2.71 GB: fits the 5.3 GB Metal budget of an 8 GB Mac and 7.5 GB of VRAM on an RTX 4060.",
   "model": "qwen3-5-4b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "checkpoint": "AtomicChat/Qwen3.5-4B-GGUF",
     "publisher": "atomicchat",
@@ -25,7 +26,8 @@
     "flags": [
       "--jinja",
       "-c 8192"
-    ]
+    ],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
   },
   "hardware": [
     "mac-8gb",
@@ -35,7 +37,7 @@
     "memory_gb": 3.5,
     "disk_gb": 2.71,
     "min_vram_gb": 3.5,
-    "notes": "Estimate: 2.71 GB Q4_K_M file + 8192-token KV ≈ 3.5 GB — fits the 5.3 GB default Metal budget of an 8 GB Mac and the 7.5 GB usable VRAM of an 8 GB laptop GPU. The 8 GB tier's own notes state a 4-bit 4B fits and a 9B does not."
+    "notes": "Estimate 3.5 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-11-30: MemAvailable 114 GiB while serving at -c 8192."
   },
   "capabilities": {
     "vision": false,
@@ -63,14 +65,105 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-11-30-wl189q354b-01",
+      "metric": "decode_per_stream",
+      "value": 68.43,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf AtomicChat/Qwen3.5-4B-GGUF:Q4_K_M --jinja -c 8192 --port 9974. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (634-token prompt)",
+      "range": [
+        68.32,
+        68.58
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189q354b-02",
+      "metric": "decode_per_stream",
+      "value": 65.71,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf AtomicChat/Qwen3.5-4B-GGUF:Q4_K_M --jinja -c 8192 --port 9974. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4663-token prompt)",
+      "range": [
+        65.43,
+        65.75
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189q354b-03",
+      "metric": "decode_code",
+      "value": 68.25,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf AtomicChat/Qwen3.5-4B-GGUF:Q4_K_M --jinja -c 8192 --port 9974. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        68.06,
+        68.32
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189q354b-04",
+      "metric": "decode_essay",
+      "value": 67.95,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf AtomicChat/Qwen3.5-4B-GGUF:Q4_K_M --jinja -c 8192 --port 9974. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        67.95,
+        68.06
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189q354b-05",
+      "metric": "ttft_ms",
+      "value": 958,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf AtomicChat/Qwen3.5-4B-GGUF:Q4_K_M --jinja -c 8192 --port 9974. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4663-token prompt"
+    },
+    {
+      "id": "box-2026-11-30-wl189q354b-06",
+      "metric": "ttft_ms",
+      "value": 186,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf AtomicChat/Qwen3.5-4B-GGUF:Q4_K_M --jinja -c 8192 --port 9974. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 634-token prompt"
+    }
+  ],
   "caveats": [
     "No laptop measurement recorded: status untested. The exact command ran as written on our DGX Spark on 2026-11-16; that box's speeds do not carry over to 8 GB laptops.",
     "On an 8 GB Mac the browser and the model share the same pool — close other apps first (see the mac-8gb tier notes).",
     "The repo ships text-only quants — it carries no vision projector, so this lane has no image input even though the base model is multimodal.",
-    "The card insists on --jinja: without the chat template the model can emit malformed turns."
+    "The card insists on --jinja: without the chat template the model can emit malformed turns.",
+    "Measured on our DGX Spark on 2026-11-30. Card CLI command as written returned rc=skipped (['']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-q354b.json",
+    "Startup (cold -hf fetch + load + health) took 10 s; MemAvailable at ready 114 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~185 GB/s read, above what the 20 Arm cores reach from memory alone."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/AtomicChat/Qwen3.5-4B-GGUF",
@@ -78,5 +171,5 @@
       "note": "card's Get started section states the llama-server command verbatim; quant sizes from the repo tree"
     }
   ],
-  "updated": "2026-11-17"
+  "updated": "2026-11-30"
 }

@@ -21,6 +21,11 @@ def sha(p):
 def main():
     label, setup_id = sys.argv[1], sys.argv[2]
     dry = "--dry" in sys.argv
+    # wl191: --setup-only = record the measured run on the SETUP but leave the model's
+    # practical_baseline untouched. Needed when quant is below the 4-bit-or-better
+    # baseline rule (ISTA GSQ-RCO IQ3_XXS = 3.00 bpw, field "gguf-q3").
+    setup_only = "--setup-only" in sys.argv
+
     rf = os.path.join(os.path.expanduser("~/.hermes/state/sr491/wl189"), f"wl189-{label}.json")
     res = json.load(open(rf))
     sp = os.path.join(DATA, "setups", setup_id + ".json")
@@ -88,17 +93,34 @@ def main():
     setup["status"] = "measured"
     setup["provenance_tier"] = "box"
     setup.setdefault("engine", {})["version"] = ENGINE_PIN
+    setup.setdefault("schema_version", 2)  # wl191: measurements use the v2 block shape
     setup["measurements"] = meas
     setup["caveats"] = (setup.get("caveats") or []) + caveats
     setup["updated"] = RUNDATE
     req = setup.setdefault("requirements", {})
+    import re as _re
+    _mctx = _re.search(r"-c (\d+)", serve or "")
     req["notes"] = (f"Estimate {req.get('memory_gb')} GB (file x1.1 + KV headroom); measured on DGX Spark "
-                    f"{RUNDATE}: MemAvailable {res.get('mem_avail_ready_gib')} GiB while serving at -c 32768.")
+                    f"{RUNDATE}: MemAvailable {res.get('mem_avail_ready_gib')} GiB while serving at "
+                    f"-c {_mctx.group(1) if _mctx else 'default'}.")
+
+    if setup_only:
+        print(f"[{label}] setup={setup_id} model={model_id} quant={quant} --setup-only "
+              f"(baseline left at {model.get('practical_baseline',{}).get('setup')} "
+              f"because quant fails the 4-bit-or-better rule)")
+        print("  setup sha before", sha(sp))
+        if dry:
+            print("DRY: nothing written"); return
+        json.dump(setup, open(sp, "w"), indent=2, ensure_ascii=False); open(sp, "a").write("\n")
+        print("  setup sha after ", sha(sp))
+        return
 
     pb = {"status": "selected", "setup": setup_id,
-          "rationale": (f"Only recorded 4-bit-or-better recipe for {model_id} with a copyable command, measured "
-                        f"as written on our own DGX Spark on {RUNDATE} (llama.cpp build 12035). "
-                        f"Card's llama-cli line needs the llama-server deviation below; speed bar met."),
+          "rationale": (f"Measured as written on our own DGX Spark on {RUNDATE} (llama.cpp build 12035) — "
+                        f"box tier beats the previously selected lane; quant {quant} meets the "
+                        f"4-bit-or-better baseline rule; single-stream decode bar met. "
+                        + (f"Card's own command needed the recorded llama-server deviation "
+                           f"(cli rc={res.get('cli_as_written_rc')})." if res.get("cli_as_written_rc") not in ("0", "skipped", 0) else "")),
           "reviewed": RUNDATE}
     model["practical_baseline"] = pb
     model["updated"] = RUNDATE

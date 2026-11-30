@@ -3,7 +3,7 @@
   "title": "Qwen3.8-27B GSQ-RCO IQ3_XXS (10.1 GB) on stock llama.cpp",
   "slug_note": "ISTA DASLab's mixed-precision 3-bit GGUF: matches BF16 on AIME25 at 10.1 GB; the 12 GB card pick of one tester.",
   "model": "qwen3-8-27b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Apache-2.0",
     "downloads": null,
@@ -24,7 +24,8 @@
     "spec_decode": "none",
     "flags": [
       "-ngl 99"
-    ]
+    ],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
   },
   "hardware": [
     "gpu-12gb",
@@ -34,7 +35,7 @@
     "memory_gb": 12,
     "disk_gb": 10.1,
     "min_vram_gb": null,
-    "notes": "Estimate: 10.1 GB file plus KV headroom. Tight on a 12 GB card; use IQ2_S (9.3 GB) or IQ2_XS (8.4 GB) for longer context."
+    "notes": "Estimate 12 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-11-30: MemAvailable 106 GiB while serving at -c 16384."
   },
   "capabilities": {
     "vision": true,
@@ -66,13 +67,104 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-11-30-wl189ista27b-01",
+      "metric": "decode_per_stream",
+      "value": 18.17,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: llama-server -m Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf -ngl 99 --jinja -c 16384 --port 9972. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (677-token prompt)",
+      "range": [
+        18.15,
+        18.3
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189ista27b-02",
+      "metric": "decode_per_stream",
+      "value": 17.83,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: llama-server -m Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf -ngl 99 --jinja -c 16384 --port 9972. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4706-token prompt)",
+      "range": [
+        17.82,
+        17.84
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189ista27b-03",
+      "metric": "decode_code",
+      "value": 18.35,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: llama-server -m Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf -ngl 99 --jinja -c 16384 --port 9972. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        18.22,
+        18.57
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189ista27b-04",
+      "metric": "decode_essay",
+      "value": 18.54,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: llama-server -m Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf -ngl 99 --jinja -c 16384 --port 9972. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        18.27,
+        18.57
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189ista27b-05",
+      "metric": "ttft_ms",
+      "value": 5583,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: llama-server -m Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf -ngl 99 --jinja -c 16384 --port 9972. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4706-token prompt"
+    },
+    {
+      "id": "box-2026-11-30-wl189ista27b-06",
+      "metric": "ttft_ms",
+      "value": 1046,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: llama-server -m Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf -ngl 99 --jinja -c 16384 --port 9972. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 677-token prompt"
+    }
+  ],
   "caveats": [
     "Card accuracy (vs BF16): IQ3_XXS 100.00 AIME25 / 88.89 GPQA-Diamond / 84.57 LiveCodeBench v6, against 100.00 / 89.90 / 85.71. IQ3_S (11.8 GB) is the card's 'task-lossless' pick.",
     "A 12 GB tester scored 'Qwen3.8-27B GSQ-RCO' 16/20 on a 20-task agentic coding test (PatchEval), best of the 27B quants he tried, but did not say which file (https://x.com/DogukanUrker/status/2109207879571927068).",
-    "No speed numbers recorded yet."
+    "No speed numbers recorded yet.",
+    "Measured on our DGX Spark on 2026-11-30. Card CLI command as written returned rc=0 (['card command is llama-cli/offline; benched through llama-server on 127.0.0.1:9972']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-ista27b.json",
+    "Startup (cold -hf fetch + load + health) took 10 s; MemAvailable at ready 106 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~183 GB/s read, above what the 20 Arm cores reach from memory alone."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -86,7 +178,7 @@
       "note": "12 GB agentic-coding comparison naming GSQ-RCO as the pick"
     }
   ],
-  "updated": "2026-10-13",
+  "updated": "2026-11-30",
   "schema_version": 2,
   "evidence": {
     "rubric_version": "1.0",
