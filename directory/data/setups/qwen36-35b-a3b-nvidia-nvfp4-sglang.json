@@ -3,7 +3,7 @@
   "title": "Qwen3.6-35B-A3B — nvidia NVFP4 on SGLang (our default card)",
   "slug_note": "Our default recipe card for the MoE challenger. Needs SGLang >=0.5.10 with both the qwen3 and qwen3_coder parsers.",
   "model": "qwen3-6-35b-a3b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "checkpoint": "nvidia/Qwen3.6-35B-A3B-NVFP4",
     "publisher": "nvidia",
@@ -17,16 +17,18 @@
   },
   "engine": {
     "id": "sglang",
-    "config": "SGLang from our recipe card. EAGLE 3/1/4 speculative decoding.",
-    "image": "lmsysorg/sglang:qwen38-27b",
+    "config": "sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144",
+    "image": "lmsysorg/sglang:v0.5.15-cu130",
     "requires_fork": false,
     "draft_model": null,
-    "spec_decode": "eagle",
+    "spec_decode": "none",
     "flags": [
       "--mem-fraction-static 0.85",
       "--max-running-requests 10",
       "--context-length 262144"
-    ]
+    ],
+    "version": "lmsysorg/sglang@sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988",
+    "image_digest": "lmsysorg/sglang@sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988"
   },
   "hardware": [
     "dgx-spark"
@@ -35,7 +37,7 @@
     "memory_gb": 29,
     "disk_gb": 23,
     "min_vram_gb": null,
-    "notes": "mem-fraction 0.85, concurrency 10, context 262144."
+    "notes": "Estimate 29 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-01 in-container at ctx default: MemAvailable 15 GiB while serving, weights 23.4 GB."
   },
   "capabilities": {
     "vision": false,
@@ -57,14 +59,106 @@
     ],
     "auto_bootable": false
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-12-01-wl192q3635v15-01",
+      "metric": "decode_per_stream",
+      "value": 68.56,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image lmsysorg/sglang:v0.5.15-cu130 (docker run --gpus all --network host). Served: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"d, and that word must be \\\"OK\\\".\\n3.  **Formulate Response:); cold start to ready 300 s, MemAvailable at ready 15 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, short prompt (634-token prefill)",
+      "range": [
+        68.56,
+        68.73
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3635v15-02",
+      "metric": "decode_per_stream",
+      "value": 67.49,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image lmsysorg/sglang:v0.5.15-cu130 (docker run --gpus all --network host). Served: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"d, and that word must be \\\"OK\\\".\\n3.  **Formulate Response:); cold start to ready 300 s, MemAvailable at ready 15 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, long prompt (4664-token prefill)",
+      "range": [
+        67.48,
+        67.55
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3635v15-03",
+      "metric": "decode_code",
+      "value": 68.56,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image lmsysorg/sglang:v0.5.15-cu130 (docker run --gpus all --network host). Served: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"d, and that word must be \\\"OK\\\".\\n3.  **Formulate Response:); cold start to ready 300 s, MemAvailable at ready 15 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; code prompt",
+      "range": [
+        64.71,
+        69.18
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3635v15-04",
+      "metric": "decode_essay",
+      "value": 68.89,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image lmsysorg/sglang:v0.5.15-cu130 (docker run --gpus all --network host). Served: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"d, and that word must be \\\"OK\\\".\\n3.  **Formulate Response:); cold start to ready 300 s, MemAvailable at ready 15 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; essay prompt",
+      "range": [
+        68.45,
+        68.91
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3635v15-05",
+      "metric": "ttft_ms",
+      "value": 739,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image lmsysorg/sglang:v0.5.15-cu130 (docker run --gpus all --network host). Served: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"d, and that word must be \\\"OK\\\".\\n3.  **Formulate Response:); cold start to ready 300 s, MemAvailable at ready 15 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 4664-token prefill"
+    },
+    {
+      "id": "box-2026-12-01-wl192q3635v15-06",
+      "metric": "ttft_ms",
+      "value": 133,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image lmsysorg/sglang:v0.5.15-cu130 (docker run --gpus all --network host). Served: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --port 30050 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"d, and that word must be \\\"OK\\\".\\n3.  **Formulate Response:); cold start to ready 300 s, MemAvailable at ready 15 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 634-token prefill"
+    }
+  ],
   "caveats": [
     "If boot rejects the qwen3_5_moe arch, set IMAGE=lmsysorg/sglang:v0.5.15-cu130 — the first release with native ModelOpt mixed-precision load, no patch needed.",
     "mem-fraction 0.80-0.85 for this family, versus 0.95 on 3.8/MTP.",
-    "Recipe card validates and the container reaches 'Starting container', but no benchmark has been run. There are no numbers for this entry yet.",
-    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen3.6-35b-a3b.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured."
+    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen3.6-35b-a3b.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured.",
+    "Card command BROKEN AS WRITTEN: 'PROFILE=profiles/qwen3.6-35b-a3b.env ./start-model.sh' cannot run (see runner note and known_failures). The numbers on this row come from the substituted serve command with the card's own engine flags kept verbatim. wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command, so works_as_written is recorded false even though the result file's flag says true (that flag certifies only the substituted run).",
+    "Measured on our DGX Spark on 2026-12-01 in the public container lmsysorg/sglang:v0.5.15-cu130 at digest af911a303a12516a. The card's own context/request settings were overridden by the box's memory pins (none), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
+    "GPU attribution: decode x weight size = 68.56 tok/s x 23.4 GB = ~1604.3 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: /usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you).",
+    "engine.spec_decode corrected 'eagle' -> 'none': the measured serve command carries no --speculative/--draft flag, so every number on this row is a NO-SPEC baseline. The card's speculative-decoding claim is untested here (wl192 runs resolve no draft path; SR-75 class note)."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
@@ -77,5 +171,34 @@
       "note": "weights"
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01",
+  "known_failures": [
+    {
+      "id": "qwen36-35b-a3b-nvidia-nvfp4-sglang-aswritten-missing-2026-12-01",
+      "stage": "other",
+      "trigger": "card run.command 'PROFILE=profiles/qwen3.6-35b-a3b.env ./start-model.sh' from https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+      "effect": "wl202 card-recommended fallback-image run: wl192-q3635bnv4 crashed on sglang:latest in the ModelOpt NVFP4 path (AttributeError FusedMoE g1_scale_c, modelopt_quant.py:3260, sidecar). Card caveat names lmsysorg/sglang:v0.5.15-cu130 as the first release with native ModelOpt mixed-precision support. Everything else identical (flags verbatim from setup engine.flags 0.85/10/262144, port 30050, public im",
+      "quote": "wl202 card-recommended fallback-image run: wl192-q3635bnv4 crashed on sglang:latest in the ModelOpt NVFP4 path (AttributeError FusedMoE g1_scale_c, modelopt_quant.py:3260, sidecar). Card caveat names lmsysorg/sglang:v0.5.15-cu130 as the first release with native ModelOpt mixed-precision support. Everything else identical (flags verbatim from setup engine.flags 0.85/10/262144, port 30050, public image). | BROKEN AS WRITTEN (wl205 audit, gh api 2026-12-01 03:16): the card's run.command 'PROFILE=profiles/qwen3.6-35b-a3b.env ./start-model.sh' cannot run - the cited repo MiaAI-Lab/Qwen3.8-27B-SGLan",
+      "status": "open",
+      "observed_date": "2026-12-01",
+      "date": "2026-12-01",
+      "source": "spark:~/lab/queue/results/wl192-q3635v15.json",
+      "locator": "spark:~/lab/wl192-jobs/q3635v15/cmd_as_written.txt",
+      "note": "command proven absent from the repo by GitHub tree API (wl199, 30 Nov)"
+    },
+    {
+      "id": "qwen36-35b-a3b-nvidia-nvfp4-sglang-image-crash-2026-12-01",
+      "stage": "load",
+      "trigger": "lmsysorg/sglang:latest -> AttributeError 'FusedMoE' object has no attribute 'g1_scale_c' (modelopt_quant.py:3260), wl192-q3635bnv4.json 2026-12-01 01:14",
+      "effect": "Server dies during weight load on that image; the row was measured on the card-cited fallback image instead, so the primary image is not usable here.",
+      "quote": "lmsysorg/sglang:latest -> AttributeError 'FusedMoE' object has no attribute 'g1_scale_c' (modelopt_quant.py:3260), wl192-q3635bnv4.json 2026-12-01 01:14",
+      "status": "workaround",
+      "observed_date": "2026-12-01",
+      "date": "2026-12-01",
+      "source": "spark:~/lab/queue/results/wl192-q3635v15.json",
+      "locator": "spark:~/lab/queue/results/wl192-q3635v15.json",
+      "note": "Workaround: use the image named on this row (engine.image / image_digest)."
+    }
+  ],
+  "schema_version": 2
 }

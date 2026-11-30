@@ -321,7 +321,40 @@ eng["version"] = DIGEST
 eng["image_digest"] = DIGEST
 eng["image"] = IMAGE
 eng["config"] = SERVED
+# wl205 (1 Dec): engine.spec_decode must describe the boot we MEASURED, not the card's claim.
+# The wl192 deviation runs drop the draft/EAGLE flag (no draft path was ever resolved), so a row
+# that inherited spec_decode="eagle" while its served command has no --speculative flag silently
+# mis-books a no-spec baseline as a spec-decode result (q3535bf8, q3635v15 - same class as wl197's
+# enum mis-book). Only correct when the served command provably carries no spec flag at all.
+_served_l = SERVED.lower()
+if "--speculative" not in _served_l and "--draft" not in _served_l:
+    if eng.get("spec_decode") not in (None, "none"):
+        caveats.append(
+            f"engine.spec_decode corrected '{eng.get('spec_decode')}' -> 'none': the measured serve "
+            f"command carries no --speculative/--draft flag, so every number on this row is a "
+            f"NO-SPEC baseline. The card's speculative-decoding claim is untested here (wl192 runs "
+            f"resolve no draft path; SR-75 class note).")
+        eng["spec_decode"] = "none"
 eng["flags"] = (eng.get("flags") or []) + [f for f in PINS if f not in (eng.get("flags") or [])]
+# wl205: an engine-image failure we hit BEFORE the working boot is its own known_failure, not a
+# sentence inside the as-written KF (the two facts have different stages and different fixes).
+_crash = norm(RES.get("latest_image_crash"))
+if _crash:
+    setup.setdefault("known_failures", [])
+    setup["known_failures"] = (setup["known_failures"] or []) + [{
+        "id": f"{SETUP_ID}-image-crash-{RUNDATE}",
+        "stage": "load",
+        "trigger": _crash[:200],
+        "effect": "Server dies during weight load on that image; the row was measured on the "
+                  "card-cited fallback image instead, so the primary image is not usable here.",
+        "quote": _crash[:600],
+        "status": "workaround",  # validate.py enum: fixed|intermittent|open|workaround
+        "observed_date": RUNDATE,
+        "date": RUNDATE,
+        "source": f"spark:~/lab/queue/results/wl192-{LABEL}.json",
+        "locator": f"spark:~/lab/queue/results/wl192-{LABEL.replace('_v15', 'bnv4')}.json",
+        "note": "Workaround: use the image named on this row (engine.image / image_digest).",
+    }]
 setup.setdefault("schema_version", 2)
 setup["measurements"] = meas
 setup["caveats"] = (setup.get("caveats") or []) + caveats

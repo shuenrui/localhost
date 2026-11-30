@@ -21,7 +21,7 @@
     "image": "lmsysorg/sglang:latest",
     "requires_fork": false,
     "draft_model": null,
-    "spec_decode": "eagle",
+    "spec_decode": "none",
     "flags": [
       "--mem-fraction-static 0.85",
       "--max-running-requests 10",
@@ -154,7 +154,8 @@
     "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen3.5-35b-a3b-fp8.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured.",
     "Card command BROKEN AS WRITTEN: 'PROFILE=profiles/qwen3.5-35b-a3b-fp8.env ./start-model.sh' cannot run (see runner note and known_failures). The numbers on this row come from the substituted serve command with the card's own engine flags kept verbatim. wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command, so works_as_written is recorded false even though the result file's flag says true (that flag certifies only the substituted run).",
     "Measured on our DGX Spark on 2026-12-01 in the public container lmsysorg/sglang:latest at digest f832b5c39559c9ca. The card's own context/request settings were overridden by the box's memory pins (none), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
-    "GPU attribution: decode x weight size = 53.75 tok/s x 37.5 GB = ~2015.6 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.1+cu130 cuda True NVIDIA GB10)."
+    "GPU attribution: decode x weight size = 53.75 tok/s x 37.5 GB = ~2015.6 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.1+cu130 cuda True NVIDIA GB10).",
+    "engine.spec_decode corrected 'eagle' -> 'none': the measured serve command carries no --speculative/--draft flag, so every number on this row is a NO-SPEC baseline. The card's speculative-decoding claim is untested here (wl192 runs resolve no draft path; SR-75 class note)."
   ],
   "provenance_tier": "box",
   "sources": [
