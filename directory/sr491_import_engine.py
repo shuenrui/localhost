@@ -304,6 +304,15 @@ eng["flags"] = (eng.get("flags") or []) + [f for f in PINS if f not in (eng.get(
 setup.setdefault("schema_version", 2)
 setup["measurements"] = meas
 setup["caveats"] = (setup.get("caveats") or []) + caveats
+if MODE in ("measured", "deviation"):
+    # wl203 (1 Dec): the untested row's pre-measurement caveat "no benchmark has been run.
+    # There are no numbers for this entry yet." must NOT survive onto a row that now HAS
+    # box measurements - it read as a self-contradiction on the site. Measured rows only;
+    # negative rows legitimately keep "no numbers".
+    _stale = [c for c in setup["caveats"] if "no benchmark has been run" in c]
+    if _stale:
+        setup["caveats"] = [c for c in setup["caveats"] if c not in _stale]
+        print(f"  dropped {len(_stale)} stale pre-measurement caveat(s)")
 setup["updated"] = RUNDATE
 req = setup.setdefault("requirements", {})
 req["notes"] = (f"Estimate {req.get('memory_gb')} GB (file x1.1 + KV headroom); measured on DGX Spark "
