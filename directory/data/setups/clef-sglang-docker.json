@@ -3,7 +3,7 @@
   "title": "Cloudflare Clef 27B on SGLang (Docker, full BF16)",
   "slug_note": "The card's own serving path: SGLang's clef image on a big GPU.",
   "model": "clef",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": null,
@@ -63,7 +63,8 @@
   "measurements": [],
   "caveats": [
     "Decision model: it answers typed questions with probabilities on /v1/systemone; it does not chat, so OpenCode and chat UIs cannot use it.",
-    "The image tag is a dev build (dev-clef); pin a digest for anything you depend on."
+    "The image tag is a dev build (dev-clef); pin a digest for anything you depend on.",
+    "Box run 2026-11-30 (wl192 clef27bfix, public sglang:latest): boots in 435 s on the Spark, then refuses chat - it answers schema decisions on /v1/systemone. Row moved untested -> broken on 2026-12-01 (wl202); the /v1/systemone interface itself was NOT benchmarked."
   ],
   "provenance_tier": null,
   "sources": [
@@ -74,5 +75,20 @@
     }
   ],
   "updated": "2026-10-13",
-  "schema_version": 2
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "clef-sglang-docker-chat-refused-2026-12-01",
+      "stage": "serve",
+      "trigger": "deviation run (label clef27bfix, 2026-11-30 23:30): inner 'sglang serve --model-path Cloudflare/clef' inside the PUBLIC lmsysorg/sglang:latest (port 30010, mem-fraction-static 0.65, context 16384). The card's own docker command pins the unpinned dev-clef dev tag, so it was not run verbatim; the boot result is transferable because the failure comes from the CHECKPOINT, not the image.",
+      "effect": "the server itself boots on the Spark (ready 435 s, torch cu130, NVIDIA GB10, MemAvailable 39 GiB, /v1/models lists Cloudflare/clef max_model_len 16384) but /v1/chat/completions answers HTTP 400: this checkpoint is a schema-DECISION model, its interface is POST /v1/systemone, not chat. A chat UI (OpenWebUI/OpenCode) cannot use it, and our openai_bench harness cannot score it. No chat numbers exist for this recipe on the Spark - by the model's design, not a boot failure.",
+      "quote": "{\"object\":\"error\",\"message\":\"This checkpoint answers schema decisions, send them to /v1/systemone\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}",
+      "source": "spark:~/lab/queue/results/wl192-clef27bfix.json",
+      "locator": "spark:~/lab/logs/recipes.log line '2026-11-30 23:37:32 WL192 clef27bfix FAIL smoke http=400'",
+      "date": "2026-12-01",
+      "observed_date": "2026-12-01",
+      "note": "same family as the vllm-sr / pplx decision fine-tunes: decision heads, not chat. Do not re-queue a clef chat bench.",
+      "status": "open"
+    }
+  ]
 }

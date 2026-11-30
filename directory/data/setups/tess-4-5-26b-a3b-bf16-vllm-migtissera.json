@@ -54,7 +54,8 @@
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-28, Model scout section). Nothing on this page is measured yet.",
     "Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-11-30: it did not serve as written. Stage serve-boot (sglang argparse exit before model load, ~30 s), rc=1. Cause: card applies Inkling-family parsers to a non-Inkling model: '--tool-call-parser inkling2' is not a valid choice in lmsysorg/sglang:latest (public image, 30 Nov); the accepted set includes inkling but NOT inkling2. '--reasoning-parser inkling' passed argparse but is semantically wrong for Tess-4.5.",
-    "Raw run: spark:~/lab/queue/results/wl192-tess26b.json; boot log spark:~/lab/wl192-jobs/tess26b/boot.log; recipes.log line '2026-11-30 WL192 tess26b FAIL'."
+    "Raw run: spark:~/lab/queue/results/wl192-tess26b.json; boot log spark:~/lab/wl192-jobs/tess26b/boot.log; recipes.log line '2026-11-30 WL192 tess26b FAIL'.",
+    "Box runs 2026-11-30 (labels tess26b + tess26bfix): as written the card dies on its own parser flag; after dropping that flag it dies on an unrecognized architecture. No speed numbers exist for this model on the Spark."
   ],
   "provenance_tier": null,
   "sources": [
@@ -79,6 +80,19 @@
       "source": "spark:~/lab/queue/results/wl192-tess26b.json",
       "locator": "spark:~/lab/wl192-jobs/tess26b/boot.log",
       "note": "drop the two parser flags (= a deviation, no longer the card as written); retest queued as label tess26bfix"
+    },
+    {
+      "id": "tess-4-5-26b-a3b-bf16-vllm-migtissera-fixrun-arch-2026-12-01",
+      "stage": "load",
+      "trigger": "deviation retry (label tess26bfix, 2026-11-30 23:20): the two inkling2 parser flags dropped from the card command, everything else verbatim, public lmsysorg/sglang:latest on our DGX Spark (GB10, 128 GB unified)",
+      "effect": "container exited ~30 s after SERVE: the checkpoint's model type `inkling2_loop` is not recognized by the Transformers release inside the current public sglang image. So the real blocker runs deeper than the card's invalid --tool-call-parser value (KF#1): as of 2026-12-01 this checkpoint cannot be served by llama.cpp (build 12035 unknown arch, see the Inkling-2-Mini-Prime row) NOR by sglang:latest. NOT a quality verdict - it never booted.",
+      "quote": "ValueError: The checkpoint you are trying to load has model type `inkling2_loop` but Transformers does not recognize this architecture.",
+      "source": "spark:~/lab/queue/results/wl192-tess26bfix.json",
+      "locator": "spark:~/lab/wl192-jobs/tess26bfix/boot.log",
+      "date": "2026-12-01",
+      "observed_date": "2026-12-01",
+      "note": "resolves the retest promised in KF#1 (note field). Worth re-testing when an engine ships inkling2_loop support.",
+      "status": "open"
     }
   ]
 }
