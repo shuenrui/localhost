@@ -1,0 +1,235 @@
+[
+  {
+    "kind": "setup",
+    "id": "kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha",
+    "was_removed": "R3-does-not-run",
+    "restored": "2026-11-30",
+    "restored_as": "negative result (status=broken)",
+    "record": {
+      "id": "kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha",
+      "title": "Kolibri-1.1 Q4_K_M on llama.cpp (Aleph-Alpha)",
+      "slug_note": "45.51 GB GGUF from Aleph-Alpha/Kolibri-1.1-GGUF; untested.",
+      "model": "kolibri-1-1",
+      "status": "broken",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 34469,
+        "checkpoint": "Aleph-Alpha/Kolibri-1.1-GGUF",
+        "publisher": "aleph-alpha",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 45.51 GB (also published: IQ1_M, IQ2_XS, IQ2_XXS, IQ4_XS, Q3_K_M, Q4_0)",
+        "format": "gguf",
+        "size_gb": 45.51,
+        "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+        "revision": "90116812a1669494a894b729e677ed75d6068320",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": [],
+        "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-64gb",
+        "rtx-pro-6000"
+      ],
+      "requirements": {
+        "memory_gb": 52,
+        "disk_gb": 45.51,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+        "command": "llama-server --temp 1.0 --top-p 0.99 --top-k 128 -hf Aleph-Alpha/Kolibri-1.1-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server --temp 1.0 --top-p 0.99 --top-k 128 -hf Aleph-Alpha/Kolibri-1.1-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-25, story \"Kolibri 1.1 (Aleph Alpha): 75B/3.44B MoE, Apache 2.0, official GGUFs down to 16.6 GB\"). Nothing on this page is measured yet.",
+        "Ran as written on our DGX Spark on 2026-11-27: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ffn_gate_inp.weight' not found). Raw: spark:~/lab/queue/results/kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha-spark.json",
+        "KEPT AS A NEGATIVE RESULT (site law 3): we ran the card command on our DGX Spark on 2026-11-27 and it did not load (build 12035, commit 4e910a86e). Do not read this page as a working recipe."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32891",
+          "kind": "other",
+          "note": "llama.cpp PR 'model : add Kolibri-1.1 support' — the retest gate; verified open (merged=false) on 2026-11-30"
+        }
+      ],
+      "updated": "2026-11-30",
+      "schema_version": 2,
+      "known_failures": [
+        {
+          "id": "kolibri-does-not-load-build-12035",
+          "stage": "load",
+          "trigger": "card command as written (`llama-server --temp 1.0 --top-p 0.99 --top-k 128 -hf Aleph-Alpha/Kolibri-1.1-GGUF:Q4_K_M`) on llama.cpp build 12035, DGX Spark, 118.4 GiB available before the run",
+          "effect": "model never loads: `failed to load model ... Kolibri-1.1-Q4_K_M.gguf` then `exiting due to model loading error` (startup DIED). This is an engine gap, not a bad model: the Kolibri-1.1 arch is unsupported until ggml-org/llama.cpp#32891 merges.",
+          "status": "open",
+          "observed_date": "2026-11-27",
+          "date": "2026-11-27",
+          "source": "spark:~/lab/queue/results/kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha-spark.json",
+          "locator": "spark:~/lab/logs/recipes.log line 2026-11-27 22:20:26 Q FAIL",
+          "note": "retest when the Spark's llama.cpp build changes; PR #32891 verified open on 2026-11-30"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "daisyrose-27b-q4-k-m-llama-cpp-bartowski",
+    "was_removed": "R3-does-not-run",
+    "restored": "2026-11-30",
+    "restored_as": "negative result (status=broken)",
+    "record": {
+      "id": "daisyrose-27b-q4-k-m-llama-cpp-bartowski",
+      "title": "DaisyRose-27B Q4_K_M on llama.cpp (bartowski)",
+      "slug_note": "17.33 GB GGUF from bartowski/RadixArk_DaisyRose-27B-GGUF; untested.",
+      "model": "daisyrose-27b",
+      "status": "broken",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 2140,
+        "checkpoint": "bartowski/RadixArk_DaisyRose-27B-GGUF",
+        "publisher": "bartowski",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 17.33 GB (also published: BF16, IQ2_M, IQ2_S, IQ2_XS, IQ2_XXS, IQ3_M)",
+        "format": "gguf",
+        "size_gb": 17.33,
+        "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+        "revision": "4514fec3c6573951bce8acc7f850d9eb496301c7",
+        "revision_note": "HF main at intake (2026-11-20)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": [],
+        "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 21,
+        "disk_gb": 17.33,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+        "command": "llama-server -hf bartowski/RadixArk_DaisyRose-27B-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf bartowski/RadixArk_DaisyRose-27B-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-20, story \"DaisyRose-27B: RL-only agent post-train of Qwen3.8-27B\"). Nothing on this page is measured yet.",
+        "Ran as written on our DGX Spark on 2026-11-20: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found). Raw: spark:~/lab/queue/results/daisyrose-27b-q4-k-m-llama-cpp-bartowski-spark.json",
+        "KEPT AS A NEGATIVE RESULT (site law 3): we ran the card command on our DGX Spark on 2026-11-20 and it did not load (build 12035, commit 4e910a86e). Do not read this page as a working recipe."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-30",
+      "schema_version": 2,
+      "known_failures": [
+        {
+          "id": "daisyrose-does-not-load-build-12035",
+          "stage": "load",
+          "trigger": "card command as written (`llama-server -hf bartowski/RadixArk_DaisyRose-27B-GGUF:Q4_K_M`) on llama.cpp build 12035, DGX Spark, 118.8 GiB available before the run",
+          "effect": "model never loads: `error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found` then `exiting due to model loading error` (startup DIED). The SSM/hybrid tensors are not in this build's arch support, so the card's command does not run as written.",
+          "status": "open",
+          "observed_date": "2026-11-20",
+          "date": "2026-11-20",
+          "source": "spark:~/lab/queue/results/daisyrose-27b-q4-k-m-llama-cpp-bartowski-spark.json",
+          "locator": "spark:~/lab/logs (surviving server log, line 0.01.444.036 error loading model: check_tensor_dims)",
+          "note": "retest when the Spark's llama.cpp build changes"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "model",
+    "id": "daisyrose-27b",
+    "was_removed": "R4-no-recipe-left",
+    "restored": "2026-11-30",
+    "restored_as": "model page for the negative recipe",
+    "record": {
+      "id": "daisyrose-27b",
+      "name": "DaisyRose-27B",
+      "family": "DaisyRose-27B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "radixark",
+      "released": "2026-11-18",
+      "released_note": "HF repo created 2026-11-18 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 27.78,
+        "params_active_b": 27.78
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+      "summary": "RadixArk's DaisyRose-27B: about 27.78B parameters, licence Apache-2.0. About 18.3 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-20; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no working run on our hardware. We ran the card's llama.cpp command on our DGX Spark on 2026-11-20 and the model did not load (check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found, build 12035) — kept as a negative result, not a speed number.",
+        "reviewed": "2026-11-30"
+      },
+      "updated": "2026-11-30",
+      "based_on": {
+        "model": "qwen3-8-27b",
+        "note": "RadixArk tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  }
+]
