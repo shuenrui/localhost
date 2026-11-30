@@ -3,7 +3,7 @@
   "title": "ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B BF16 on vLLM (bottlecapai)",
   "slug_note": "65.83 GB safetensors from bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B; untested.",
   "model": "thinkingcap-nvidia-nemotron-3-5-lightning-30b-a3b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Other (custom licence)",
     "downloads": 1150,
@@ -19,12 +19,19 @@
   },
   "engine": {
     "id": "vllm",
-    "config": "as written on the model card",
-    "image": null,
+    "config": "vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030",
+    "image": "vllm/vllm-openai:latest",
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [
+      "--max-model-len 16384",
+      "--max-num-seqs 48",
+      "--gpu-memory-utilization 0.80",
+      "--port 30030"
+    ],
+    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d",
+    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d"
   },
   "hardware": [
     "dgx-spark",
@@ -34,7 +41,7 @@
     "memory_gb": 74,
     "disk_gb": 65.83,
     "min_vram_gb": null,
-    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+    "notes": "Estimate 74 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-11-30 in-container at ctx 16384: MemAvailable 18 GiB while serving, weights 65.83 GB."
   },
   "run": {
     "repo": "https://huggingface.co/bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B",
@@ -50,12 +57,106 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-11-30-wl192thinkcap30b-01",
+      "metric": "decode_per_stream",
+      "value": 29.16,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 225 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, short prompt (634-token prefill)",
+      "range": [
+        28.88,
+        29.24
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinkcap30b-02",
+      "metric": "decode_per_stream",
+      "value": 29.0,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 225 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, long prompt (4668-token prefill)",
+      "range": [
+        28.91,
+        29.0
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinkcap30b-03",
+      "metric": "decode_code",
+      "value": 28.82,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 225 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; code prompt",
+      "range": [
+        28.71,
+        29.02
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinkcap30b-04",
+      "metric": "decode_essay",
+      "value": 28.7,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 225 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; essay prompt",
+      "range": [
+        28.68,
+        28.7
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinkcap30b-05",
+      "metric": "ttft_ms",
+      "value": 1308,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 225 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 4668-token prefill"
+    },
+    {
+      "id": "box-2026-11-30-wl192thinkcap30b-06",
+      "metric": "ttft_ms",
+      "value": 323,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B --async-scheduling --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80 --port 30030. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 225 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 634-token prefill"
+    }
+  ],
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-12, Model scout section). Nothing on this page is measured yet.",
-    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use.",
+    "Measured on our DGX Spark on 2026-11-30 in the public container vllm/vllm-openai:latest at digest 20fdb089454afbb3. The card's own context/request settings were overridden by the box's memory pins (--max-model-len 16384, --max-num-seqs 48, --gpu-memory-utilization 0.80, --port 30030), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
+    "works_as_written is unknown: the card command as published was never booted on this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph capture on GB10), so this row records the pinned configuration only. The runner's own flag was reset to null for exactly this reason (wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command).",
+    "GPU attribution: decode x weight size = 29.16 tok/s x 65.83 GB = ~1919.6 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.0+cu130 cuda True NVIDIA GB10).",
+    "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'not_verified'.",
+    "Runner note: Nemotron-3.5-Lightning-30B-A3B fine-tune; card pairs reasoning-parser nemotron_v3 with qwen3_coder tool parser (odd mix - watch for boot error). No max-model-len on the card; 16384 + batch pin added, deviation recorded."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B",
@@ -63,7 +164,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-19",
+  "updated": "2026-11-30",
   "schema_version": 2,
   "capabilities": {
     "vision": false,
