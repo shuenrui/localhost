@@ -22,7 +22,7 @@
     "text",
     "image"
   ],
-  "url": "https://huggingface.co/autotrust/JEV-27B-VL",
+  "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
   "summary": "AutoTrust's 27B vision decision model; ranked first of 20 on the community Decision Index 0.3 vision board (69.82). Needs one 80 GB+ GPU. Decision model: it answers typed questions (yes/no, choice, score) with probabilities through a Jev-compatible /v1/systemone endpoint. It does not chat or write text.",
   "practical_baseline": {
     "status": "not_verified",
@@ -30,6 +30,7 @@
     "reason": "Decision models are not ranked by the chat-model baseline policy; pick by hardware and API.",
     "reviewed": "2026-10-13"
   },
-  "updated": "2026-10-13",
-  "released": "2026-09-30"
+  "updated": "2026-11-30",
+  "released": "2026-09-30",
+  "rename_note": "Hugging Face repo renamed from autotrust/JEV-27B-VL to autotrust/AutoTrust-Decider-Pro-Vision-27B (seen 2026-11-30)."
 }

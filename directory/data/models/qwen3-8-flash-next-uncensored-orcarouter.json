@@ -31,10 +31,10 @@
   "practical_baseline": {
     "status": "not_verified",
     "setup": null,
-    "reason": "One recipe on record; not reviewed as a practical baseline yet.",
-    "reviewed": "2026-10-13"
+    "reason": "1 recipe(s) here have reported or measured numbers, but none is a stable 4-bit-or-better run with a copyable command (no copyable command).",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13",
+  "updated": "2026-11-30",
   "released": "2026-08",
   "released_note": "Month of the Hugging Face repo's creation date (retrieved 2026-10-13); the publisher's exact launch day is not recorded here."
 }

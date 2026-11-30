@@ -26,10 +26,10 @@
   "url": "https://huggingface.co/lightonai/colgrep-agent-2B",
   "summary": "A 2B code-search agent from LightOn. It runs locally inside the colgrep tool, searches your repo and hands back file paths, line ranges and code, so Claude Code, Codex or OpenCode spend fewer turns searching. LightOn's test (52 questions, Claude Code with Sonnet 5.5): 34.3% fewer API tokens than grep, accuracy 80.8% vs 83.3%, and 21.6 s vs 13.0 s per question. It is not a chat model.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Single-job tool model: it only runs inside colgrep, so the chat-model baseline policy does not apply.",
-    "reviewed": "2026-10-14"
+    "status": "selected",
+    "setup": "colgrep-agent-2b-q8-colgrep-mac",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (64 GB Mac, a sourced community report); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-14"
+  "updated": "2026-11-30"
 }

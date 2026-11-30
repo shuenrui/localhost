@@ -28,10 +28,10 @@
   "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
   "summary": "First hybrid-attention Next MoE: 80B total, 3B active, 256K native context. FP8 (82.1GB) fits one 128GB unified-memory box.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured stable 4-bit-or-better run is currently recorded.",
-    "reviewed": "2026-09-12"
+    "status": "selected",
+    "setup": "qwen3-0-next-80b-a3b-fp8-vllm-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (DGX Spark / thinkstation-pgx, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-09-12"
+  "updated": "2026-11-30"
 }

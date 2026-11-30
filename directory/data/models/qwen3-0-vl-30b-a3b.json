@@ -29,10 +29,10 @@
   "url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
   "summary": "MoE vision-language model: 30B total, 3B active, image and video in, 256K native context.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured stable 4-bit-or-better run is currently recorded.",
-    "reviewed": "2026-09-12"
+    "status": "selected",
+    "setup": "qwen3-0-vl-30b-a3b-fp8-vllm-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (DGX Spark / thinkstation-pgx / gpu-multigpu-72gb, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-09-12"
+  "updated": "2026-11-30"
 }

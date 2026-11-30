@@ -27,10 +27,10 @@
   "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
   "summary": "Aleph Alpha's German/English reasoning MoE: 78B total, 3.46B active, 262K native context (1M by extrapolation), Apache-2.0. Official weights are FP8 (~78 GB); bartowski's Q4_K_M GGUF is 49.8 GB, so it fits 64 GB+ machines. Few active parameters make it fast for its size.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured run recorded yet.",
-    "reviewed": "2026-10-24"
+    "status": "selected",
+    "setup": "kolibri-1-q4km-llamacpp",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (DGX Spark / 128 GB Mac / strix-halo / rtx-pro-6000, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-24"
+  "updated": "2026-11-30"
 }

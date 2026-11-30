@@ -21,12 +21,12 @@
     "image"
   ],
   "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
-  "summary": "Qwen's Qwen3.6-35B-A3B: about 35.95B parameters (mixture of experts), licence Apache-2.0. About 23.7 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-26; nothing measured on our hardware yet.",
+  "summary": "Qwen's Qwen3.6-35B-A3B: about 35.95B parameters (mixture of experts), licence Apache-2.0. About 23.7 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-26; since measured on our DGX Spark (see its Spark recipe).",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Added from the Radar; no reported or measured run recorded yet.",
-    "reviewed": "2026-11-26"
+    "status": "selected",
+    "setup": "qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-11-26"
+  "updated": "2026-11-30"
 }

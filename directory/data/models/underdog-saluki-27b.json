@@ -34,13 +34,14 @@
     "image"
   ],
   "kv_bytes_per_token": 32768,
-  "url": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+  "url": "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0",
   "summary": "Underdog's tool-calling-tuned 2-bit Qwen3.8-27B: one 7.9 GB GGUF for stock llama.cpp, aimed at 12 GB GPUs.",
   "practical_baseline": {
     "status": "not_verified",
     "setup": null,
-    "reason": "Only sub-4-bit builds exist for this model, so the directory's 4-bit-or-better baseline policy cannot select one. Pick by your hardware.",
-    "reviewed": "2026-10-13"
+    "reason": "1 recipe(s) here have reported or measured numbers, but none is a stable 4-bit-or-better run with a copyable command (below 4-bit).",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13"
+  "updated": "2026-11-30",
+  "rename_note": "Hugging Face repo renamed from ConwayResearch/Underdog-Saluki-27B-1.0 to LoyalAI/Underdog-Saluki-27B-1.0 (seen 2026-11-30)."
 }

@@ -7,13 +7,13 @@
   "variation": {
     "license": "Apache-2.0",
     "downloads": null,
-    "checkpoint": "ConwayResearch/Underdog-Saluki-27B-1.0",
+    "checkpoint": "LoyalAI/Underdog-Saluki-27B-1.0",
     "publisher": "underdog",
     "quant": "gguf-q2",
     "quant_detail": "IQ2-mix GGUF, 7.9 GB; built from ISTA-DASLab's GSQ-RCO GGUF and tuned for tool calling",
     "format": "gguf",
     "size_gb": 7.9,
-    "url": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0"
+    "url": "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0"
   },
   "engine": {
     "id": "llama-cpp",
@@ -47,7 +47,7 @@
     "max_context": 262144
   },
   "run": {
-    "repo": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+    "repo": "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0",
     "command": "llama-server -m Underdog-Saluki-27B-1.0-IQ2-mix.gguf --jinja -ngl 99 -fa on -c 32768",
     "steps": [
       {
@@ -120,12 +120,13 @@
   "caveats": [
     "Speeds are one builder's RTX 3060 12 GB report, with a 170K window, q4_0 KV cache and medium reasoning effort.",
     "Same builder's agentic coding test (PatchEval, Pi agent, 20 tasks): Saluki 11/20, ahead of other 2-bit builds he tried, but Qwen3.8-27B GSQ-RCO scored 16/20; he kept GSQ-RCO as his 12 GB pick.",
-    "Underdog's tool-calling numbers (88 vs 84 for the full model) are their own benchmark."
+    "Underdog's tool-calling numbers (88 vs 84 for the full model) are their own benchmark.",
+    "The Hugging Face repo was renamed from ConwayResearch/Underdog-Saluki-27B-1.0 to LoyalAI/Underdog-Saluki-27B-1.0 (seen 2026-11-30); the old id redirects, so the card's command still works as written."
   ],
   "provenance_tier": "forum",
   "sources": [
     {
-      "url": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+      "url": "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0",
       "kind": "model",
       "note": "model card: file, sizes and llama-server commands",
       "lineage_id": "underdog-saluki-card"
@@ -143,7 +144,7 @@
       "lineage_id": "dogukanurker-saluki-3060"
     }
   ],
-  "updated": "2026-10-13",
+  "updated": "2026-11-30",
   "schema_version": 2,
   "evidence": {
     "rubric_version": "1.0",
@@ -154,7 +155,7 @@
         "publisher": "underdog",
         "kind": "vendor_card",
         "sources": [
-          "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0"
+          "https://huggingface.co/LoyalAI/Underdog-Saluki-27B-1.0"
         ],
         "locator": "model card: IQ2-mix file, llama-server commands, tool-calling numbers",
         "note": "Vendor-published card; tool-calling numbers are vendor-run."

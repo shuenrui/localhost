@@ -27,10 +27,10 @@
   "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
   "summary": "Coder-tuned 80B-A3B hybrid-attention MoE with 256K native context; an official GGUF export exists alongside BF16.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured stable 4-bit-or-better run is currently recorded.",
-    "reviewed": "2026-09-12"
+    "status": "selected",
+    "setup": "qwen3-0-coder-next-q4km-gguf-llamacpp-mac64",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (64 GB Mac / DGX Spark, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-09-12"
+  "updated": "2026-11-30"
 }

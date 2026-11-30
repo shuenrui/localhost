@@ -26,11 +26,11 @@
     "Small models in this family carry no MTP head, so speculative decoding is off."
   ],
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured stable 4-bit-or-better run is currently recorded.",
-    "reviewed": "2026-09-12"
+    "status": "selected",
+    "setup": "qwen35-9b-atomicchat-q4km-llamacpp-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-09-12",
+  "updated": "2026-11-30",
   "released_note": "Month of the Hugging Face repo's creation date (retrieved 2026-10-13); the publisher's exact launch day is not recorded here."
 }

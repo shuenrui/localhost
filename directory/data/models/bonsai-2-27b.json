@@ -39,8 +39,8 @@
   "practical_baseline": {
     "status": "not_verified",
     "setup": null,
-    "reason": "Only sub-4-bit builds exist for this model, so the directory's 4-bit-or-better baseline policy cannot select one. Pick by your hardware.",
-    "reviewed": "2026-10-13"
+    "reason": "1 recipe(s) here have reported or measured numbers, but none is a stable 4-bit-or-better run with a copyable command (below 4-bit).",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13"
+  "updated": "2026-11-30"
 }

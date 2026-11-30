@@ -27,10 +27,10 @@
   "url": "https://huggingface.co/google/gemma-4-12B-it",
   "summary": "Mid-size dense model, 256K context, text + image + audio in. About 7-8 GB at 4-bit, so it fits a 12 GB card with room for context.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured run is recorded yet. The Ollama default tag is the simplest recorded path.",
-    "reviewed": "2026-10-13"
+    "status": "selected",
+    "setup": "gemma4-12b-unsloth-gguf-llamacpp",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (12 GB GPU / 64 GB Mac / DGX Spark, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13"
+  "updated": "2026-11-30"
 }

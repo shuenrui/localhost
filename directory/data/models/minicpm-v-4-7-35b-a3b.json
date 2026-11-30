@@ -28,10 +28,10 @@
   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
   "summary": "A vision-first MoE from OpenBMB on the Qwen3.6-35B-A3B backbone. OpenBMB reports it ahead of Qwen3.6-35B-A3B on 5 of 8 text benchmarks and most vision ones; not independently checked.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured run is recorded yet, and the card gives no literal llama.cpp command.",
-    "reviewed": "2026-10-13"
+    "status": "selected",
+    "setup": "minicpm-v-47-q4gguf-llamacpp-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13"
+  "updated": "2026-11-30"
 }

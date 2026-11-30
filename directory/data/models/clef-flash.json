@@ -25,11 +25,11 @@
   "url": "https://huggingface.co/Cloudflare/clef-flash",
   "summary": "The smaller, faster Clef (9B) for latency-critical decisions; also reads images. Decision model: it answers typed questions (yes/no, choice, score) with probabilities through a Jev-compatible /v1/systemone endpoint. It does not chat or write text.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Decision models are not ranked by the chat-model baseline policy; pick by hardware and API.",
-    "reviewed": "2026-10-13"
+    "status": "selected",
+    "setup": "clef-flash-ollama",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (12 GB GPU / 64 GB Mac / DGX Spark, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13",
+  "updated": "2026-11-30",
   "released": "2026-09-30"
 }

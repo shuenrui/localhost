@@ -230,10 +230,10 @@
       "url": "https://huggingface.co/prism-ml"
     },
     "underdog": {
-      "name": "Underdog AI (ConwayResearch)",
+      "name": "Underdog AI (LoyalAI, formerly ConwayResearch)",
       "kind": "lab",
       "role": "Saluki: a 2-bit Qwen3.8-27B GGUF tuned to keep tool calling, for stock llama.cpp.",
-      "url": "https://huggingface.co/ConwayResearch"
+      "url": "https://huggingface.co/LoyalAI"
     },
     "ista-daslab": {
       "name": "IST Austria DASLab",

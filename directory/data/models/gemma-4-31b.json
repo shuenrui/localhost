@@ -26,10 +26,10 @@
   "url": "https://huggingface.co/google/gemma-4-31B-it",
   "summary": "Largest Gemma 4: dense 30.7B, 256K context. About 19-20 GB at 4-bit, which fills a 24 GB card; every weight is read per token, so it is slower than the 26B-A4B.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured run is recorded yet. The Ollama default tag is the simplest recorded path.",
-    "reviewed": "2026-10-13"
+    "status": "selected",
+    "setup": "gemma4-31b-ollama",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (24 GB GPU / 64 GB Mac / DGX Spark, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13"
+  "updated": "2026-11-30"
 }

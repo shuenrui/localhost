@@ -21,14 +21,14 @@
     "text"
   ],
   "url": "https://huggingface.co/NousResearch/Arete-27B",
-  "summary": "NousResearch's Arete-27B: about 27.36B parameters, licence Apache-2.0. About 18.1 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-10; nothing measured on our hardware yet.",
+  "summary": "NousResearch's Arete-27B: about 27.36B parameters, licence Apache-2.0. About 18.1 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-10; since measured on our DGX Spark (see its Spark recipe).",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Added from the Radar; no reported or measured run recorded yet.",
-    "reviewed": "2026-11-19"
+    "status": "selected",
+    "setup": "arete-27b-q4-k-m-llama-cpp-bartowski-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-11-19",
+  "updated": "2026-11-30",
   "based_on": {
     "model": "qwen3-8-27b",
     "note": "NousResearch tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."

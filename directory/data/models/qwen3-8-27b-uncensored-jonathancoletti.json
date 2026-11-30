@@ -38,11 +38,11 @@
   "url": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
   "summary": "Qwen3.8-27B with its refusals removed, published by JonathanColetti as GGUF files. It behaves differently from the official model, so it has its own page.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "One recipe on record; not reviewed as a practical baseline yet.",
-    "reviewed": "2026-10-13"
+    "status": "selected",
+    "setup": "qwen38-27b-jonathancoletti-uncensored-q4k-llamacpp-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-13",
+  "updated": "2026-11-30",
   "kv_bytes_per_token": 32768
 }

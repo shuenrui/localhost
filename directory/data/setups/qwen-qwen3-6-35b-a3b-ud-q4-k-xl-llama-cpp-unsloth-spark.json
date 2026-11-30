@@ -1,0 +1,155 @@
+{
+  "id": "qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark",
+  "title": "Qwen3.6-35B-A3B UD-Q4_K_XL on llama.cpp (unsloth) — measured on DGX Spark",
+  "slug_note": "Our DGX Spark run of the same command (2026-11-29).",
+  "model": "qwen-qwen3-6-35b-a3b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 3049815,
+    "checkpoint": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+    "publisher": "unsloth",
+    "quant": "gguf-q4",
+    "quant_detail": "UD-Q4_K_XL, 22.85 GB (also published: BF16, MXFP4_MOE, Q8_0, UD-IQ1_M, UD-IQ2_M, UD-IQ2_XXS)",
+    "format": "gguf",
+    "size_gb": 22.85,
+    "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+    "revision": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+    "revision_note": "HF main at intake (2026-11-26)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 25.8,
+    "disk_gb": 22.85,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (2026-11-29)."
+  },
+  "run": {
+    "repo": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+    "command": "./llama.cpp/llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "./llama.cpp/llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 102.39,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-29",
+      "id": "box-2026-11-29-r01",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command as written except the llama-server path, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, short prompt (632-token prompt)",
+      "range": [
+        84.64,
+        102.42
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 84.05,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-29",
+      "id": "box-2026-11-29-r02",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command as written except the llama-server path, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, long prompt (4664-token prompt)",
+      "range": [
+        78.54,
+        94.56
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "metric": "decode_code",
+      "value": 91.02,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-29",
+      "id": "box-2026-11-29-r03",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command as written except the llama-server path, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write an LRU cache module with tests (37-token prompt)",
+      "range": [
+        89.63,
+        92.37
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 85.43,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-29",
+      "id": "box-2026-11-29-r04",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command as written except the llama-server path, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write a 400-word essay (31-token prompt)",
+      "range": [
+        85.34,
+        85.65
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 1567,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-29",
+      "id": "box-2026-11-29-r05",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command as written except the llama-server path, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; time to first streamed token on the cold long prompt"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 25.8,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-11-29",
+      "id": "box-2026-11-29-r06",
+      "n": 1,
+      "method": "drop in MemAvailable from before start to server ready"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-11-29. One deviation: the card's command calls ./llama.cpp/llama-server (a build inside the current folder); we ran the same flags with our own llama.cpp build. MTP draft acceptance in the server log: 295 of 432 drafted tokens (0.68) on the last request. Raw run: spark:~/lab/queue/results/qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark.json"
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-11-30",
+  "schema_version": 2
+}

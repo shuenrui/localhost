@@ -1,0 +1,4604 @@
+[
+  {
+    "kind": "setup",
+    "id": "nuextract3-bf16-vllm-numind",
+    "model": "nuextract3",
+    "removed": "2026-11-30",
+    "rule": "replaced",
+    "why": "placeholder with no run command; replaced by nuextract3-q4-k-m-llama-cpp-spark (our scout's recorded commands + result)",
+    "checkpoint": "numind/NuExtract3",
+    "retest": null,
+    "record": {
+      "id": "nuextract3-bf16-vllm-numind",
+      "title": "NuExtract3 BF16 on vLLM (numind)",
+      "slug_note": "9.32 GB safetensors from numind/NuExtract3; untested.",
+      "model": "nuextract3",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 38674,
+        "checkpoint": "numind/NuExtract3",
+        "publisher": "numind",
+        "quant": "bf16",
+        "quant_detail": "weights as published, 9.32 GB of safetensors",
+        "format": "safetensors",
+        "size_gb": 9.32,
+        "url": "https://huggingface.co/numind/NuExtract3",
+        "revision": "c99dc8f5641b866aa0192b6ea78f84bf9f3535f1",
+        "revision_note": "HF main at intake (2026-11-23)"
+      },
+      "engine": {
+        "id": "vllm",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 12,
+        "disk_gb": 9.32,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/numind/NuExtract3",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install vLLM (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from our model scout list (2026-11-23). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Our DGX Spark scout test, job \"structured extraction: text/doc + JSON template -> filled JSON\": TRY: 6/6 rule-checked JSON extractions (invoice, booking, null-on-missing, Malay receipt, choice fields, 4-item list), ~1 s/answer, 65.7 tok/s Q4_K_M; easy text-only smoke test, no images/long docs yet Evidence: spark:~/lab/scout/nuextract3."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/numind/NuExtract3",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-23",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen3-5-4b-glb-3d-coder-q4-k-m-llama-cpp-ccore",
+    "model": "qwen3-5-4b-glb-3d-coder",
+    "removed": "2026-11-30",
+    "rule": "replaced",
+    "why": "placeholder with no run command; replaced by qwen3-5-4b-glb-3d-coder-q4-k-m-llama-cpp-spark (our scout's recorded commands + result)",
+    "checkpoint": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "retest": null,
+    "record": {
+      "id": "qwen3-5-4b-glb-3d-coder-q4-k-m-llama-cpp-ccore",
+      "title": "Qwen3.5-4B-GLB-3D-Coder Q4_K_M on llama.cpp (ccore)",
+      "slug_note": "2.71 GB GGUF from ccore/Qwen3.5-4B-GLB-3D-Coder; untested.",
+      "model": "qwen3-5-4b-glb-3d-coder",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 69666,
+        "checkpoint": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+        "publisher": "ccore",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 2.71 GB (also published: Q8_0)",
+        "format": "gguf",
+        "size_gb": 2.71,
+        "url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
+        "revision": "8f32a199f8b22fe3157b9c5c8b42b052a0750dd3",
+        "revision_note": "HF main at intake (2026-11-23)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-8gb",
+        "mac-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 5,
+        "disk_gb": 2.71,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-07, story \"ccore's 3D coder now exports GLB — but our test of its sibling failed 1/6\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Our DGX Spark scout test, job \"text prompt -> Three.js page with Export GLB (game assets)\": TRY: 9/12 valid GLB first try (Q4 5/6, Q8 4/6); fails = 1 JS bug each; Q4 61 tok/s, ~3.6 min/asset Evidence: spark:~/lab/glbtest/eval."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-23",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen3-5-4b-3d-coder-q4-k-m-llama-cpp-ccore",
+    "model": "qwen3-5-4b-3d-coder",
+    "removed": "2026-11-30",
+    "rule": "replaced",
+    "why": "placeholder with no run command; replaced by qwen3-5-4b-3d-coder-q4-k-m-llama-cpp-spark (our scout's recorded commands + result)",
+    "checkpoint": "ccore/Qwen3.5-4B-3D-Coder",
+    "retest": null,
+    "record": {
+      "id": "qwen3-5-4b-3d-coder-q4-k-m-llama-cpp-ccore",
+      "title": "Qwen3.5-4B-3D-Coder Q4_K_M on llama.cpp (ccore)",
+      "slug_note": "2.71 GB GGUF from ccore/Qwen3.5-4B-3D-Coder; untested.",
+      "model": "qwen3-5-4b-3d-coder",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 492283,
+        "checkpoint": "ccore/Qwen3.5-4B-3D-Coder",
+        "publisher": "ccore",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 2.71 GB (also published: Q8_0)",
+        "format": "gguf",
+        "size_gb": 2.71,
+        "url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+        "revision": "4b9f05f3a0382725b679c5e32a338b88acaf0064",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-8gb",
+        "mac-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 5,
+        "disk_gb": 2.71,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-05, HF trending (local-relevant only) section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Our DGX Spark scout test, job \"text prompt -> self-contained Three.js HTML 3D scene\": SKIP: auto-checked 1/4 pass; 5/6 answers burned the full 16K cap in the thinking block (reasoning up to 59K chars, content EMPTY on 2 = runaway loop); the 2 pages with html rendered 0 canvas (no 3D scene) on SwiftShader; ~269s/answer at 59.5 tok/s Evidence: spark:~/lab/scout/qwen3dcoder + orangepi:~/.hermes/cache/scratch/scout-qwen3dcoder/*.png."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-23",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "ccore-web-coder-4b-q8-0-llama-cpp-ccore",
+    "model": "ccore-web-coder-4b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "ccore/CCORE-Web-Coder-4B",
+    "retest": null,
+    "record": {
+      "id": "ccore-web-coder-4b-q8-0-llama-cpp-ccore",
+      "title": "CCORE-Web-Coder-4B Q8_0 on llama.cpp (ccore)",
+      "slug_note": "4.48 GB GGUF from ccore/CCORE-Web-Coder-4B; untested.",
+      "model": "ccore-web-coder-4b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 0,
+        "checkpoint": "ccore/CCORE-Web-Coder-4B",
+        "publisher": "ccore",
+        "quant": "gguf-q8",
+        "quant_detail": "Q8_0, 4.48 GB",
+        "format": "gguf",
+        "size_gb": 4.48,
+        "url": "https://huggingface.co/ccore/CCORE-Web-Coder-4B",
+        "revision": "f08147a23aac4a671bc1d3bf47a3a0d498ab0c32",
+        "revision_note": "HF main at intake (2026-11-21)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-8gb",
+        "mac-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 7,
+        "disk_gb": 4.48,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ccore/CCORE-Web-Coder-4B",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-21, Model scout section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ccore/CCORE-Web-Coder-4B",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-21",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "clairic-flash-bf16-vllm-cloudflare",
+    "model": "clairic-flash",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "Cloudflare/clairic-flash",
+    "retest": null,
+    "record": {
+      "id": "clairic-flash-bf16-vllm-cloudflare",
+      "title": "clairic-flash BF16 on vLLM (Cloudflare)",
+      "slug_note": "19.57 GB safetensors from Cloudflare/clairic-flash; untested.",
+      "model": "clairic-flash",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 39,
+        "checkpoint": "Cloudflare/clairic-flash",
+        "publisher": "cloudflare",
+        "quant": "bf16",
+        "quant_detail": "weights as published, 19.57 GB of safetensors",
+        "format": "safetensors",
+        "size_gb": 19.57,
+        "url": "https://huggingface.co/Cloudflare/clairic-flash",
+        "revision": "36ad68b999560f56b57ef16a22180f8cb83c6d77",
+        "revision_note": "HF main at intake (2026-11-20)"
+      },
+      "engine": {
+        "id": "vllm",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "rtx-5090"
+      ],
+      "requirements": {
+        "memory_gb": 24,
+        "disk_gb": 19.57,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/Cloudflare/clairic-flash",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install vLLM (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-20, Model scout section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/Cloudflare/clairic-flash",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-20",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": true,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "deskforge-gemma4-e4b-q4-k-m-llama-cpp-mradermacher",
+    "model": "deskforge-gemma4-e4b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "mradermacher/DeskForge-Gemma4-E4B-GGUF",
+    "retest": null,
+    "record": {
+      "id": "deskforge-gemma4-e4b-q4-k-m-llama-cpp-mradermacher",
+      "title": "DeskForge-Gemma4-E4B Q4_K_M on llama.cpp (mradermacher)",
+      "slug_note": "5.3 GB GGUF from mradermacher/DeskForge-Gemma4-E4B-GGUF; untested.",
+      "model": "deskforge-gemma4-e4b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 1257,
+        "checkpoint": "mradermacher/DeskForge-Gemma4-E4B-GGUF",
+        "publisher": "mradermacher",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 5.3 GB (also published: F16, IQ4_XS, Q2_K, Q3_K_L, Q3_K_M, Q3_K_S)",
+        "format": "gguf",
+        "size_gb": 5.3,
+        "url": "https://huggingface.co/mradermacher/DeskForge-Gemma4-E4B-GGUF",
+        "revision": "9c6f02814703522696becfb2268804e974c9b373",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 8,
+        "disk_gb": 5.3,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/mradermacher/DeskForge-Gemma4-E4B-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-13, Model scout section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/mradermacher/DeskForge-Gemma4-E4B-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "ernie-5-5-flash-preview-iq1-s-llama-cpp-peasantsmith",
+    "model": "ernie-5-5-flash-preview",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "peasantsmith/ERNIE-5.5-Flash-Preview-Maya-GGUF",
+    "retest": null,
+    "record": {
+      "id": "ernie-5-5-flash-preview-iq1-s-llama-cpp-peasantsmith",
+      "title": "ERNIE-5.5-Flash-Preview IQ1_S on llama.cpp (peasantsmith)",
+      "slug_note": "65.32 GB GGUF from peasantsmith/ERNIE-5.5-Flash-Preview-Maya-GGUF; untested.",
+      "model": "ernie-5-5-flash-preview",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 18,
+        "checkpoint": "peasantsmith/ERNIE-5.5-Flash-Preview-Maya-GGUF",
+        "publisher": "peasantsmith",
+        "quant": "other",
+        "quant_detail": "IQ1_S, 65.32 GB (also published: IQ2_XXS, IQ3_S)",
+        "format": "gguf",
+        "size_gb": 65.32,
+        "url": "https://huggingface.co/peasantsmith/ERNIE-5.5-Flash-Preview-Maya-GGUF",
+        "revision": "c05016541c874146dddb9870b022df0dbe6ed54e",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-128gb",
+        "rtx-pro-6000"
+      ],
+      "requirements": {
+        "memory_gb": 74,
+        "disk_gb": 65.32,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/peasantsmith/ERNIE-5.5-Flash-Preview-Maya-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-25, story \"ERNIE 5.5 Flash Preview: 280B/14B MoE weights Apache 2.0, too big for one Spark\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/peasantsmith/ERNIE-5.5-Flash-Preview-Maya-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "glm-5-3-flash-ud-q4-k-xl-llama-cpp-unsloth",
+    "model": "glm-5-3-flash",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "unsloth/GLM-5.3-Flash-GGUF",
+    "retest": null,
+    "record": {
+      "id": "glm-5-3-flash-ud-q4-k-xl-llama-cpp-unsloth",
+      "title": "GLM-5.3-Flash UD-Q4_K_XL on llama.cpp (unsloth)",
+      "slug_note": "199.71 GB GGUF from unsloth/GLM-5.3-Flash-GGUF; untested.",
+      "model": "glm-5-3-flash",
+      "status": "untested",
+      "variation": {
+        "license": "MIT",
+        "downloads": 738989,
+        "checkpoint": "unsloth/GLM-5.3-Flash-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q4",
+        "quant_detail": "UD-Q4_K_XL, 199.71 GB (also published: BF16, Q8_0, UD-IQ1_M, UD-IQ1_S, UD-IQ2_XXS, UD-IQ3_XXS)",
+        "format": "gguf",
+        "size_gb": 199.71,
+        "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+        "revision": "a38483c8cd5df544f53d70fb281afe97369d5ab6",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "mac-256gb"
+      ],
+      "requirements": {
+        "memory_gb": 222,
+        "disk_gb": 199.71,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-25, story \"Magnitude: open-source engine that spills MoE experts down to SSD\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "hy4-flash-iq2-xxs-llama-cpp-atomicchat",
+    "model": "hy4-flash",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "AtomicChat/Hy4-flash-GGUF",
+    "retest": null,
+    "record": {
+      "id": "hy4-flash-iq2-xxs-llama-cpp-atomicchat",
+      "title": "Hy4-flash IQ2_XXS on llama.cpp (AtomicChat)",
+      "slug_note": "84.7 GB GGUF from AtomicChat/Hy4-flash-GGUF; untested.",
+      "model": "hy4-flash",
+      "status": "untested",
+      "variation": {
+        "license": "Other (custom licence)",
+        "downloads": 0,
+        "checkpoint": "AtomicChat/Hy4-flash-GGUF",
+        "publisher": "atomicchat",
+        "quant": "gguf-q2",
+        "quant_detail": "IQ2_XXS, 84.7 GB",
+        "format": "gguf",
+        "size_gb": 84.7,
+        "url": "https://huggingface.co/AtomicChat/Hy4-flash-GGUF",
+        "revision": "dc1525fe06bd84009c5c321b690348489f7be35e",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-128gb",
+        "rtx-pro-6000"
+      ],
+      "requirements": {
+        "memory_gb": 95,
+        "disk_gb": 84.7,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/AtomicChat/Hy4-flash-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-19, story \"Tencent Hy4 Flash: 220B MoE open-weights, and a measured Mac-vs-Spark decode gap\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/AtomicChat/Hy4-flash-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "hy4-flash-q4-k-m-llama-cpp-angelslim",
+    "model": "hy4-flash",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "AngelSlim/Hy4-flash-GGUF",
+    "retest": null,
+    "record": {
+      "id": "hy4-flash-q4-k-m-llama-cpp-angelslim",
+      "title": "Hy4-flash Q4_K_M on llama.cpp (AngelSlim)",
+      "slug_note": "168.35 GB GGUF from AngelSlim/Hy4-flash-GGUF; untested.",
+      "model": "hy4-flash",
+      "status": "untested",
+      "variation": {
+        "license": "unknown",
+        "downloads": 744,
+        "checkpoint": "AngelSlim/Hy4-flash-GGUF",
+        "publisher": "angelslim",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 168.35 GB (also published: IQ2_AH, Q3_K)",
+        "format": "gguf",
+        "size_gb": 168.35,
+        "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+        "revision": "ecd803c859a36bdf9f3614dbd7c548165df74c30",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "mac-256gb"
+      ],
+      "requirements": {
+        "memory_gb": 187,
+        "disk_gb": 168.35,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-19, story \"Tencent Hy4 Flash: 220B MoE open-weights, and a measured Mac-vs-Spark decode gap\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-iq3-xxs-llama-cpp-gpu-8gb-redstapler-twit",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-iq3-xxs-llama-cpp-gpu-8gb-redstapler-twit",
+      "title": "Inkling-2-Mini IQ3_XXS on llama.cpp, 8 GB laptop or desktop GPU (reported by @redStapler_twit)",
+      "slug_note": "Numbers @redStapler_twit posted for this file on this hardware; we have not run it.",
+      "model": "inkling-2-mini",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 2445633,
+        "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q3",
+        "quant_detail": "IQ3_XXS, 11.66 GB",
+        "format": "gguf",
+        "size_gb": 11.66,
+        "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as described in the post (llama.cpp b12649)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "gpu-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 15,
+        "disk_gb": 11.66,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 32.6,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-25",
+          "source": "https://x.com/redStapler_twit/status/2125619861149954245",
+          "context": "RTX 4060 8GB + CPU, llama.cpp b12649, IQ3_XXS, 100k context, Q4 KV cache",
+          "conditions": {
+            "context_label": "100k context, Q4 KV cache",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "redstapler-twit-861149954245",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 24.3,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-25",
+          "source": "https://x.com/redStapler_twit/status/2125619861149954245",
+          "context": "RTX 4060 8GB + CPU, llama.cpp b12649, Q4_K_M, 100k context, Q4 KV cache",
+          "conditions": {
+            "context_label": "100k context, Q4 KV cache",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "redstapler-twit-861149954245",
+            "quality_status": "unchecked"
+          },
+          "id": "r002"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 27.2,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-25",
+          "source": "https://x.com/redStapler_twit/status/2125619861149954245",
+          "context": "RTX 4060 8GB + CPU, llama.cpp b12649, Q3_K_XL, 100k context, Q4 KV cache",
+          "conditions": {
+            "context_label": "100k context, Q4 KV cache",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "redstapler-twit-861149954245",
+            "quality_status": "unchecked"
+          },
+          "id": "r003"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 22.0,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-23",
+          "source": "https://x.com/analogalok/status/2124937493258932336",
+          "context": "RTX 4060 8GB + 16GB RAM, llama.cpp b12651, UD-Q3_K_XL, ctx-size 18000; short prompt and 10,823-token prompt both 22.0 tok/s",
+          "conditions": {
+            "context_label": "ctx-size 18000; short prompt and 10,823-token prompt both 22",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "analogalok-493258932336",
+            "quality_status": "unchecked"
+          },
+          "id": "r004"
+        },
+        {
+          "metric": "prefill_tok_s",
+          "value": 88.0,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-23",
+          "source": "https://x.com/analogalok/status/2124937493258932336",
+          "context": "RTX 4060 8GB + 16GB RAM, llama.cpp b12651, UD-Q3_K_XL, 10,823-token prompt",
+          "conditions": {
+            "context_label": "10,823-token prompt",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "analogalok-493258932336",
+            "quality_status": "unchecked"
+          },
+          "id": "r005"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @redStapler_twit posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-26)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/redStapler_twit/status/2125619861149954245",
+          "kind": "post",
+          "note": "@redStapler_twit's post with the numbers",
+          "lineage_id": "redstapler-twit-861149954245",
+          "quote": "32.60 tok/s on 8 GB VRAM. Inkling 2 Mini really did it!"
+        },
+        {
+          "url": "https://x.com/analogalok/status/2124937493258932336",
+          "kind": "post",
+          "note": "@analogalok's post with the numbers",
+          "lineage_id": "analogalok-493258932336",
+          "quote": "pushed Inkling 2 Mini (26.4B looped MoE) from 17.1 -> 22.0 tok/s on my 8GB RTX 4060 (+29% faster, zero quality loss)"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "redstapler-twit-861149954245",
+            "actor": "@redStapler_twit",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/redStapler_twit/status/2125619861149954245"
+            ],
+            "locator": "post 2125619861149954245, Radar 2026-11-26",
+            "note": "Verbatim: \"32.60 tok/s on 8 GB VRAM. Inkling 2 Mini really did it!\" (checked against the Radar's saved sources)."
+          },
+          {
+            "id": "analogalok-493258932336",
+            "actor": "@analogalok",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/analogalok/status/2124937493258932336"
+            ],
+            "locator": "post 2124937493258932336, Radar 2026-11-24",
+            "note": "Verbatim: \"pushed Inkling 2 Mini (26.4B looped MoE) from 17.1 -> 22.0 tok/s on my 8GB RTX 4060 (+29% faster, zero quality loss)\" (checked against the Radar's saved sources)."
+          }
+        ],
+        "open_questions": [
+          {
+            "id": "fit-not-stated",
+            "type": "other",
+            "question": "The source reports running this 11.66 GB file on 8 GB laptop or desktop GPU (RTX 4060 / 4060 Laptop / 4070 Laptop class) (7.5 GB usable); how it fits (CPU offload, partial layers, mmap) is not stated.",
+            "blocks": [
+              "fit_claim"
+            ],
+            "owner": "radar-intake",
+            "status": "open",
+            "source": "https://x.com/redStapler_twit/status/2125619861149954245",
+            "locator": "post 2125619861149954245, Radar 2026-11-26"
+          }
+        ]
+      },
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-iq3-xxs-llama-cpp-ista-daslab",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-iq3-xxs-llama-cpp-ista-daslab",
+      "title": "Inkling-2-Mini IQ3_XXS on llama.cpp (ISTA-DASLab)",
+      "slug_note": "10.61 GB GGUF from ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF; untested.",
+      "model": "inkling-2-mini",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 0,
+        "checkpoint": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+        "publisher": "ista-daslab",
+        "quant": "gguf-q3",
+        "quant_detail": "IQ3_XXS, 10.61 GB (also published: BF16, IQ2_S, IQ3_S, Q2_K_XL, Q8_0)",
+        "format": "gguf",
+        "size_gb": 10.61,
+        "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+        "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+        "revision_note": "HF main at intake (2026-11-27)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 14,
+        "disk_gb": 10.61,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-27, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-27",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-iq4-nl-llama-cpp-lucebox",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "Lucebox/Inkling-2-Mini-Fast-GGUF",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-iq4-nl-llama-cpp-lucebox",
+      "title": "Inkling-2-Mini IQ4_NL on llama.cpp (Lucebox)",
+      "slug_note": "17.63 GB GGUF from Lucebox/Inkling-2-Mini-Fast-GGUF; untested.",
+      "model": "inkling-2-mini",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 539,
+        "checkpoint": "Lucebox/Inkling-2-Mini-Fast-GGUF",
+        "publisher": "lucebox",
+        "quant": "gguf-q4",
+        "quant_detail": "IQ4_NL, 17.63 GB (also published: UD-Q8_K_XL)",
+        "format": "gguf",
+        "size_gb": 17.63,
+        "url": "https://huggingface.co/Lucebox/Inkling-2-Mini-Fast-GGUF",
+        "revision": "4586108e19a48add16e8a622d3e9e7a84da3aea3",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 21,
+        "disk_gb": 17.63,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/Lucebox/Inkling-2-Mini-Fast-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-26, story \"Inkling 2 Mini is the town square — and it now runs on an 8GB card\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/Lucebox/Inkling-2-Mini-Fast-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-not-stated-vllm-dgx-spark-runtimenotes-com-anand-d-n",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "thinkingmachines/Inkling-2-Mini",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-not-stated-vllm-dgx-spark-runtimenotes-com-anand-d-n",
+      "title": "Inkling-2-Mini NOT STATED on vLLM, NVIDIA DGX Spark (reported by @runtimenotes.com (Anand D N))",
+      "slug_note": "Numbers @runtimenotes.com (Anand D N) posted for this file on this hardware; we have not run it.",
+      "model": "inkling-2-mini",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 155741,
+        "checkpoint": "thinkingmachines/Inkling-2-Mini",
+        "publisher": "thinkingmachines",
+        "quant": "bf16",
+        "quant_detail": "NOT STATED, 20.16 GB",
+        "format": "safetensors",
+        "size_gb": 20.16,
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      },
+      "engine": {
+        "id": "vllm",
+        "config": "as described in the post (vllm version not stated)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark"
+      ],
+      "requirements": {
+        "memory_gb": 24,
+        "disk_gb": 20.16,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install vLLM (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 101.0,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-27",
+          "source": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+          "context": "NVIDIA GB10, vllm, not stated, single request, 131,072-token ctx kept",
+          "conditions": {
+            "context_label": "single request, 131,072-token ctx kept",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "runtimenotes-com-anand-d-n",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        },
+        {
+          "metric": "decode_agg",
+          "value": 195.7,
+          "unit": "tok/s",
+          "concurrency": 4,
+          "provenance": "forum",
+          "date": "2026-11-27",
+          "source": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+          "context": "NVIDIA GB10, vllm, not stated, aggregate, four concurrent requests",
+          "conditions": {
+            "context_label": "aggregate, four concurrent requests",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "runtimenotes-com-anand-d-n",
+            "quality_status": "unchecked"
+          },
+          "id": "r002"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @runtimenotes.com (Anand D N) posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-28)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+          "kind": "post",
+          "note": "@runtimenotes.com (Anand D N)'s post with the numbers",
+          "lineage_id": "runtimenotes-com-anand-d-n",
+          "quote": "101 tok/s for a single request."
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "runtimenotes-com-anand-d-n",
+            "actor": "@runtimenotes.com (Anand D N)",
+            "kind": "builder_reply",
+            "sources": [
+              "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/"
+            ],
+            "locator": "post , Radar 2026-11-28",
+            "note": "Verbatim: \"101 tok/s for a single request.\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-28",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-nvfp4-sglang-dgx-spark-niklaslenz-ai",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "thinkingmachines/Inkling-2-Mini",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-nvfp4-sglang-dgx-spark-niklaslenz-ai",
+      "title": "Inkling-2-Mini NVFP4 on SGLang, NVIDIA DGX Spark (reported by @niklaslenz_ai)",
+      "slug_note": "Numbers @niklaslenz_ai posted for this file on this hardware; we have not run it.",
+      "model": "inkling-2-mini",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 96527,
+        "checkpoint": "thinkingmachines/Inkling-2-Mini",
+        "publisher": "thinkingmachines",
+        "quant": "nvfp4",
+        "quant_detail": "NVFP4, 20.16 GB",
+        "format": "safetensors",
+        "size_gb": 20.16,
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      },
+      "engine": {
+        "id": "sglang",
+        "config": "as described in the post (SGLang version not stated)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark"
+      ],
+      "requirements": {
+        "memory_gb": 24,
+        "disk_gb": 20.16,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install SGLang (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 61.2,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-24",
+          "source": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "context": "DGX Spark, SGLang, NVFP4, draft model on; lab's NVFP4 checkpoint; TTFT after 32K drops 142 s to 10 s",
+          "conditions": {
+            "context_label": "draft model on; lab's NVFP4 checkpoint; TTFT after 32K drops",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-622346310086",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 83.0,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-27",
+          "source": "https://x.com/latentone_/status/2126322922742759656",
+          "context": "DGX Spark, sglang, not stated, greedy, 1k context, bundled draft model",
+          "conditions": {
+            "context_label": "greedy, 1k context, bundled draft model",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "latentone-922742759656",
+            "quality_status": "unchecked"
+          },
+          "id": "r002"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @niklaslenz_ai posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-25)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-622346310086",
+          "quote": "One DGX Spark: 61.2 tok/s on SGLang, the lab's NVFP4 checkpoint, draft model on"
+        },
+        {
+          "url": "https://x.com/latentone_/status/2126322922742759656",
+          "kind": "post",
+          "note": "@latentone_'s post with the numbers",
+          "lineage_id": "latentone-922742759656",
+          "quote": "the bundled draft model took greedy decode from 37 to 83 tok/s at 1k context"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "niklaslenz-ai-622346310086",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125255622346310086"
+            ],
+            "locator": "post 2125255622346310086, Radar 2026-11-25",
+            "note": "Verbatim: \"One DGX Spark: 61.2 tok/s on SGLang, the lab's NVFP4 checkpoint, draft model on\" (checked against the Radar's saved sources)."
+          },
+          {
+            "id": "latentone-922742759656",
+            "actor": "@latentone_",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/latentone_/status/2126322922742759656"
+            ],
+            "locator": "post 2126322922742759656, Radar 2026-11-28",
+            "note": "Verbatim: \"the bundled draft model took greedy decode from 37 to 83 tok/s at 1k context\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-28",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-nvfp4-vllm-rtx-5090-niklaslenz-ai",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "thinkingmachines/Inkling-2-Mini",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-nvfp4-vllm-rtx-5090-niklaslenz-ai",
+      "title": "Inkling-2-Mini NVFP4 on vLLM, NVIDIA GeForce RTX 5090 (reported by @niklaslenz_ai)",
+      "slug_note": "Numbers @niklaslenz_ai posted for this file on this hardware; we have not run it.",
+      "model": "inkling-2-mini",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 96527,
+        "checkpoint": "thinkingmachines/Inkling-2-Mini",
+        "publisher": "thinkingmachines",
+        "quant": "nvfp4",
+        "quant_detail": "NVFP4, 20.16 GB",
+        "format": "safetensors",
+        "size_gb": 20.16,
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      },
+      "engine": {
+        "id": "vllm",
+        "config": "as described in the post (vLLM version not stated)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "rtx-5090"
+      ],
+      "requirements": {
+        "memory_gb": 24,
+        "disk_gb": 20.16,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install vLLM (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 290.1,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-24",
+          "source": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "context": "RTX 5090 32GB, vLLM, NVFP4, draft model on; lab's NVFP4 checkpoint",
+          "conditions": {
+            "context_label": "draft model on; lab's NVFP4 checkpoint",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-622346310086",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @niklaslenz_ai posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-25)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-622346310086",
+          "quote": "RTX 5090: 290.1 tok/s on vLLM, the lab's NVFP4 checkpoint, draft model on"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "niklaslenz-ai-622346310086",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125255622346310086"
+            ],
+            "locator": "post 2125255622346310086, Radar 2026-11-25",
+            "note": "Verbatim: \"RTX 5090: 290.1 tok/s on vLLM, the lab's NVFP4 checkpoint, draft model on\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-ud-q4-k-xl-llama-cpp-dgx-spark-niklaslenz-ai",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-ud-q4-k-xl-llama-cpp-dgx-spark-niklaslenz-ai",
+      "title": "Inkling-2-Mini UD-Q4_K_XL on llama.cpp, NVIDIA DGX Spark (reported by @niklaslenz_ai)",
+      "slug_note": "Numbers @niklaslenz_ai posted for this file on this hardware; we have not run it.",
+      "model": "inkling-2-mini",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 2445633,
+        "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q4",
+        "quant_detail": "UD-Q4_K_XL, 17.63 GB",
+        "format": "gguf",
+        "size_gb": 17.63,
+        "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as described in the post (llama.cpp b12631)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark"
+      ],
+      "requirements": {
+        "memory_gb": 21,
+        "disk_gb": 17.63,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 34.8,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-24",
+          "source": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "context": "DGX Spark, llama.cpp b12631, UD-Q4_K_XL, one chat, 512 output tokens, median of 2",
+          "conditions": {
+            "context_label": "one chat, 512 output tokens, median of 2",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-622346310086",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        },
+        {
+          "metric": "decode_agg",
+          "value": 41.9,
+          "unit": "tok/s",
+          "concurrency": 4,
+          "provenance": "forum",
+          "date": "2026-11-24",
+          "source": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "context": "DGX Spark, llama.cpp b12631, UD-Q4_K_XL, Four requests at once, total",
+          "conditions": {
+            "context_label": "Four requests at once, total",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-622346310086",
+            "quality_status": "unchecked"
+          },
+          "id": "r002"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 31.8,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-23",
+          "source": "https://x.com/jifarthing/status/2125007766544617833",
+          "context": "DGX Spark, llama.cpp, UD-Q8 (22.87 GB), same file: llama.cpp 31.8 t/s vs ik_llama 25.8 t/s; KLD 0.0089 vs 0.0024",
+          "conditions": {
+            "context_label": "same file: llama.cpp 31.8 t/s vs ik_llama 25.8 t/s; KLD 0.00",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "jifarthing-766544617833",
+            "quality_status": "unchecked"
+          },
+          "id": "r003"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @niklaslenz_ai posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-25)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-622346310086",
+          "quote": "Inkling 2 Mini writes 86.5 tok/s on an RTX 5090, 34.8 on a DGX Spark and 22.5 on two RTX 5060 Ti. One file, one engine."
+        },
+        {
+          "url": "https://x.com/jifarthing/status/2125007766544617833",
+          "kind": "post",
+          "note": "@jifarthing's post with the numbers",
+          "lineage_id": "jifarthing-766544617833",
+          "quote": "llama.cpp still generates faster on that file, 31.8 against 25.8 t/s"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "niklaslenz-ai-622346310086",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125255622346310086"
+            ],
+            "locator": "post 2125255622346310086, Radar 2026-11-25",
+            "note": "Verbatim: \"Inkling 2 Mini writes 86.5 tok/s on an RTX 5090, 34.8 on a DGX Spark and 22.5 on two RTX 5060 Ti. One file, one engine.\" (checked against the Radar's saved sources)."
+          },
+          {
+            "id": "jifarthing-766544617833",
+            "actor": "@jifarthing",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/jifarthing/status/2125007766544617833"
+            ],
+            "locator": "post 2125007766544617833, Radar 2026-11-24",
+            "note": "Verbatim: \"llama.cpp still generates faster on that file, 31.8 against 25.8 t/s\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-ud-q4-k-xl-llama-cpp-rtx-5090-niklaslenz-ai",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-ud-q4-k-xl-llama-cpp-rtx-5090-niklaslenz-ai",
+      "title": "Inkling-2-Mini UD-Q4_K_XL on llama.cpp, NVIDIA GeForce RTX 5090 (reported by @niklaslenz_ai)",
+      "slug_note": "Numbers @niklaslenz_ai posted for this file on this hardware; we have not run it.",
+      "model": "inkling-2-mini",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 805993,
+        "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q4",
+        "quant_detail": "UD-Q4_K_XL, 17.63 GB",
+        "format": "gguf",
+        "size_gb": 17.63,
+        "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as described in the post (llama.cpp b12631)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "rtx-5090"
+      ],
+      "requirements": {
+        "memory_gb": 21,
+        "disk_gb": 17.63,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 86.7,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-22",
+          "source": "https://x.com/niklaslenz_ai/status/2124490414337999359",
+          "context": "RTX 5090, llama.cpp b12631, UD-Q4_K_XL, 512 tokens out, temp 1.0, no draft model",
+          "conditions": {
+            "context_label": "512 tokens out, temp 1.0, no draft model",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-414337999359",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 86.5,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-24",
+          "source": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "context": "RTX 5090 32GB, llama.cpp b12631, UD-Q4_K_XL, one chat, 512 output tokens, median of 2",
+          "conditions": {
+            "context_label": "one chat, 512 output tokens, median of 2",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-622346310086",
+            "quality_status": "unchecked"
+          },
+          "id": "r002"
+        },
+        {
+          "metric": "decode_agg",
+          "value": 125.9,
+          "unit": "tok/s",
+          "concurrency": 4,
+          "provenance": "forum",
+          "date": "2026-11-24",
+          "source": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "context": "RTX 5090 32GB, llama.cpp b12631, UD-Q4_K_XL, Four requests at once, total",
+          "conditions": {
+            "context_label": "Four requests at once, total",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-622346310086",
+            "quality_status": "unchecked"
+          },
+          "id": "r003"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 86.4,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-23",
+          "source": "https://x.com/niklaslenz_ai/status/2124983831178387772",
+          "context": "RTX 5090 32GB, llama.cpp b12631, UD-Q4_K_XL, after a short prompt; 70.3 tok/s after a 64K prompt",
+          "conditions": {
+            "context_label": "after a short prompt; 70.3 tok/s after a 64K prompt",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-831178387772",
+            "quality_status": "unchecked"
+          },
+          "id": "r004"
+        },
+        {
+          "metric": "decode_per_stream",
+          "value": 86.62,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-26",
+          "source": "https://x.com/niklaslenz_ai/status/2125975365013422118",
+          "context": "RTX 5090 32GB, llama.cpp b12631, UD-Q4_K_XL",
+          "conditions": {
+            "context_label": "as posted",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-365013422118",
+            "quality_status": "unchecked"
+          },
+          "id": "r005"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @niklaslenz_ai posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-23)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2124490414337999359",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-414337999359",
+          "quote": "llama.cpp b12631, Unsloth UD-Q4_K_XL, no draft model: 86.7 and 86.7 tok/s"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125255622346310086",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-622346310086",
+          "quote": "Inkling 2 Mini writes 86.5 tok/s on an RTX 5090, 34.8 on a DGX Spark and 22.5 on two RTX 5060 Ti. One file, one engine."
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2124983831178387772",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-831178387772",
+          "quote": "Inkling goes from 86.4 to 70.3 after 64K"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125975365013422118",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-365013422118",
+          "quote": " Mini, llama.cpp b12631, UD-Q4_K_XL: 86.35 code, 86.62 prose tok/s"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "niklaslenz-ai-414337999359",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2124490414337999359"
+            ],
+            "locator": "post 2124490414337999359, Radar 2026-11-23",
+            "note": "Verbatim: \"llama.cpp b12631, Unsloth UD-Q4_K_XL, no draft model: 86.7 and 86.7 tok/s\" (checked against the Radar's saved sources)."
+          },
+          {
+            "id": "niklaslenz-ai-622346310086",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125255622346310086"
+            ],
+            "locator": "post 2125255622346310086, Radar 2026-11-25",
+            "note": "Verbatim: \"Inkling 2 Mini writes 86.5 tok/s on an RTX 5090, 34.8 on a DGX Spark and 22.5 on two RTX 5060 Ti. One file, one engine.\" (checked against the Radar's saved sources)."
+          },
+          {
+            "id": "niklaslenz-ai-831178387772",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2124983831178387772"
+            ],
+            "locator": "post 2124983831178387772, Radar 2026-11-24",
+            "note": "Verbatim: \"Inkling goes from 86.4 to 70.3 after 64K\" (checked against the Radar's saved sources)."
+          },
+          {
+            "id": "niklaslenz-ai-365013422118",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125975365013422118"
+            ],
+            "locator": "post 2125975365013422118, Radar 2026-11-27",
+            "note": "Verbatim: \" Mini, llama.cpp b12631, UD-Q4_K_XL: 86.35 code, 86.62 prose tok/s\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-27",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "inkling-2-mini-ud-q4-k-xl-llama-cpp-unsloth",
+    "model": "inkling-2-mini",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+    "retest": null,
+    "record": {
+      "id": "inkling-2-mini-ud-q4-k-xl-llama-cpp-unsloth",
+      "title": "Inkling-2-Mini UD-Q4_K_XL on llama.cpp (unsloth)",
+      "slug_note": "17.63 GB GGUF from unsloth/Inkling-2-Mini-GGUF; untested.",
+      "model": "inkling-2-mini",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 0,
+        "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q4",
+        "quant_detail": "UD-Q4_K_XL, 17.63 GB (also published: BF16, Q8_0, UD-IQ1_M, UD-IQ1_S, UD-IQ2_XXS, UD-IQ3_XXS)",
+        "format": "gguf",
+        "size_gb": 17.63,
+        "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+        "revision": "ea0c79b2ecd73669e774c8519b79bfabfddbc027",
+        "revision_note": "HF main at intake (2026-11-21)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 21,
+        "disk_gb": 17.63,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-21, story \"Thinking Machines ships Inkling 2 Mini — the laptop model everyone is actually running\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-21",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "maxwell-v1-flash-iq4-xs-llama-cpp-atomicchat",
+    "model": "maxwell-v1-flash",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "AtomicChat/Maxwell-V1-Flash-GGUF",
+    "retest": null,
+    "record": {
+      "id": "maxwell-v1-flash-iq4-xs-llama-cpp-atomicchat",
+      "title": "Maxwell-V1-Flash IQ4_XS on llama.cpp (AtomicChat)",
+      "slug_note": "20.79 GB GGUF from AtomicChat/Maxwell-V1-Flash-GGUF; untested.",
+      "model": "maxwell-v1-flash",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 4437,
+        "checkpoint": "AtomicChat/Maxwell-V1-Flash-GGUF",
+        "publisher": "atomicchat",
+        "quant": "gguf-q4",
+        "quant_detail": "IQ4_XS, 20.79 GB (also published: BF16, Q4_K, Q5_K, Q6_K, Q8_0)",
+        "format": "gguf",
+        "size_gb": 20.79,
+        "url": "https://huggingface.co/AtomicChat/Maxwell-V1-Flash-GGUF",
+        "revision": "0e2d02c0139150c6c0f2f99cd4b6142eafa76c09",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-64gb",
+        "rtx-5090"
+      ],
+      "requirements": {
+        "memory_gb": 25,
+        "disk_gb": 20.79,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/AtomicChat/Maxwell-V1-Flash-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-17, story \"Maxwell V1 Flash: a new 35B/A3B MoE that claims it wasn't distilled from Qwen\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/AtomicChat/Maxwell-V1-Flash-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "minicpm-v-4-7-35b-a3b-gguf",
+    "model": "minicpm-v-4-7-35b-a3b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "retest": null,
+    "record": {
+      "id": "minicpm-v-4-7-35b-a3b-gguf",
+      "title": "MiniCPM-V 4.7 35B-A3B GGUF (lead: no literal command yet)",
+      "slug_note": "OpenBMB's vision model on the Qwen3.6-35B-A3B language backbone; Q4_K_M is 21.2 GB. A lead, not a full recipe yet.",
+      "model": "minicpm-v-4-7-35b-a3b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": null,
+        "checkpoint": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+        "publisher": "openbmb",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M 21.17 GB + vision projector 1.12 GB (mmproj-model-f16.gguf). Other files from 15.5 GB (mix_q3) to 69.4 GB (F16).",
+        "format": "gguf",
+        "size_gb": 21.17,
+        "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "llama.cpp with the vision projector; OpenBMB's on-device speed numbers use their llama.cpp-omni fork",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "gpu-24gb",
+        "mac-64gb"
+      ],
+      "requirements": {
+        "memory_gb": 24,
+        "disk_gb": 22.3,
+        "min_vram_gb": null,
+        "notes": "Estimate: 21.17 GB Q4_K_M + 1.12 GB projector + KV. Tight on a 24 GB card."
+      },
+      "capabilities": {
+        "vision": true,
+        "video": true,
+        "tools": true,
+        "thinking": true,
+        "long_context": null,
+        "max_context": null
+      },
+      "run": {
+        "repo": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Download MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf and mmproj-model-f16.gguf from openbmb/MiniCPM-V-4.7-35B-A3B-gguf."
+          },
+          {
+            "kind": "do",
+            "text": "Serve them with llama.cpp's server, passing the projector with --mmproj. The model card gives no literal llama.cpp command, so none is copied here."
+          },
+          {
+            "kind": "do",
+            "text": "Ollama: only a 1B tag (openbmb/minicpm-v4.7:1b) exists as of 2026-10-13; there is no 35B Ollama build yet."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Built on Qwen3.6-35B-A3B: the card credits 'Qwen3.6 for providing the language backbone'. Listed here as a vision-focused variant of that family.",
+        "OpenBMB's own table: ahead of Qwen3.6-35B-A3B on 5 of 8 text benchmarks (e.g. IFBench 47.67 vs 35.33) and behind on 3 (MMLU-Pro 83.45 vs 84.11, SuperGPQA 61.23 vs 63.37, BFCL 60.06 vs 60.20). Not independently reproduced.",
+        "No literal run command on the card and no speed numbers yet: a lead, not a recipe."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+          "kind": "model",
+          "note": "GGUF files and sizes",
+          "lineage_id": "openbmb-minicpm-v47-card"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+          "kind": "model",
+          "note": "full model card and benchmark charts",
+          "lineage_id": "openbmb-minicpm-v47-card"
+        },
+        {
+          "url": "https://ollama.com/openbmb/minicpm-v4.7",
+          "kind": "docs",
+          "note": "Ollama page (1B tag only)",
+          "lineage_id": "openbmb-minicpm-v47-card"
+        }
+      ],
+      "updated": "2026-10-13",
+      "schema_version": 2,
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "openbmb-minicpm-v47-card",
+            "actor": "OpenBMB",
+            "publisher": "openbmb",
+            "kind": "vendor_card",
+            "sources": [
+              "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+              "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf"
+            ],
+            "locator": "model card and GGUF card: files, benchmark charts, llama.cpp guidance",
+            "note": "Vendor-published card with benchmark charts vs Qwen3.6-35B-A3B."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "nvidia-nemotron-3-5-bolt-e4b-4gb-q4-k-m-llama-cpp-nvidia",
+    "model": "nvidia-nemotron-3-5-bolt-e4b-4gb",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+    "retest": null,
+    "record": {
+      "id": "nvidia-nemotron-3-5-bolt-e4b-4gb-q4-k-m-llama-cpp-nvidia",
+      "title": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Q4_K_M on llama.cpp (nvidia)",
+      "slug_note": "6.18 GB GGUF from nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB; untested.",
+      "model": "nvidia-nemotron-3-5-bolt-e4b-4gb",
+      "status": "untested",
+      "variation": {
+        "license": "Other (custom licence)",
+        "downloads": 172088,
+        "checkpoint": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+        "publisher": "nvidia",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 6.18 GB",
+        "format": "gguf",
+        "size_gb": 6.18,
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+        "revision": "1db54d5b12533ff1bcaa8e42cf4c667988a1f1be",
+        "revision_note": "HF main at intake (2026-11-20)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 9,
+        "disk_gb": 6.18,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-20, story \"NVIDIA Nemotron-3.5-Bolt-E4B-4GB: official Q4 GGUF, commercial use OK\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-20",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "ocria-1-q4-k-m-llama-cpp-mradermacher",
+    "model": "ocria-1",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "mradermacher/OCRia-1-GGUF",
+    "retest": null,
+    "record": {
+      "id": "ocria-1-q4-k-m-llama-cpp-mradermacher",
+      "title": "OCRia-1 Q4_K_M on llama.cpp (mradermacher)",
+      "slug_note": "3.1 GB GGUF from mradermacher/OCRia-1-GGUF; untested.",
+      "model": "ocria-1",
+      "status": "untested",
+      "variation": {
+        "license": "Other (custom licence)",
+        "downloads": 281,
+        "checkpoint": "mradermacher/OCRia-1-GGUF",
+        "publisher": "mradermacher",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 3.1 GB (also published: F16, IQ4_XS, Q2_K, Q3_K_L, Q3_K_M, Q3_K_S)",
+        "format": "gguf",
+        "size_gb": 3.1,
+        "url": "https://huggingface.co/mradermacher/OCRia-1-GGUF",
+        "revision": "c1fdd4e2d2a8db88e519bc7060592a688a5de9eb",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-8gb",
+        "mac-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 5,
+        "disk_gb": 3.1,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/mradermacher/OCRia-1-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-25, story \"LlamaIndex opens OCRia-1: 4B document parser you can run locally\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/mradermacher/OCRia-1-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen-concept-27b-q4-k-m-llama-cpp-conceptcountry",
+    "model": "qwen-concept-27b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "ConceptCountry/qwen-concept-27b",
+    "retest": null,
+    "record": {
+      "id": "qwen-concept-27b-q4-k-m-llama-cpp-conceptcountry",
+      "title": "qwen-concept-27b Q4_K_M on llama.cpp (ConceptCountry)",
+      "slug_note": "16.81 GB GGUF from ConceptCountry/qwen-concept-27b; untested.",
+      "model": "qwen-concept-27b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 65769,
+        "checkpoint": "ConceptCountry/qwen-concept-27b",
+        "publisher": "conceptcountry",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 16.81 GB (also published: Q8_0)",
+        "format": "gguf",
+        "size_gb": 16.81,
+        "url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+        "revision": "4c96373036dd26a8023ffe4149ad941d85f4a36d",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 20,
+        "disk_gb": 16.81,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-10, story \"\"Weight-space programming\": editing 9 matrices in Qwen3.8-27B, no training\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen3-8-27b-4-bit-not-stated-mlx-lm-mac-64gb-cerebralcoding",
+    "model": "qwen3-8-27b",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "Qwen/Qwen3.8-27B",
+    "retest": null,
+    "record": {
+      "id": "qwen3-8-27b-4-bit-not-stated-mlx-lm-mac-64gb-cerebralcoding",
+      "title": "Qwen3.8-27B 4-BIT (NOT STATED) on mlx-lm, Apple Silicon Mac, 32-64 GB unified (reported by @CerebralCoding_)",
+      "slug_note": "Numbers @CerebralCoding_ posted for this file on this hardware; we have not run it.",
+      "model": "qwen3-8-27b",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 5595700,
+        "checkpoint": "Qwen/Qwen3.8-27B",
+        "publisher": "qwen",
+        "quant": "bf16",
+        "quant_detail": "4-BIT (NOT STATED), 55.56 GB",
+        "format": "safetensors",
+        "size_gb": 55.56,
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+      },
+      "engine": {
+        "id": "mlx-lm",
+        "config": "as described in the post (mlx version not stated)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "mac-64gb"
+      ],
+      "requirements": {
+        "memory_gb": 63,
+        "disk_gb": 55.56,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/Qwen/Qwen3.8-27B",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install mlx-lm (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_agg",
+          "value": 17.6,
+          "unit": "tok/s",
+          "concurrency": 8,
+          "provenance": "vendor",
+          "date": "2026-11-28",
+          "source": "https://x.com/CerebralCoding_/status/2126593935338344826",
+          "context": "64 GB M5 Pro, mlx, 4-bit (not stated), code edits, plain MLX vs mlx-serve comparison",
+          "conditions": {
+            "context_label": "code edits, plain MLX vs mlx-serve comparison",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "cerebralcoding-935338344826",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        }
+      ],
+      "provenance_tier": "vendor",
+      "caveats": [
+        "Community-reported: @CerebralCoding_ posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-29)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/CerebralCoding_/status/2126593935338344826",
+          "kind": "post",
+          "note": "@CerebralCoding_'s post with the numbers",
+          "lineage_id": "cerebralcoding-935338344826",
+          "quote": "4-bit: 121 vs 17.6 tok/s"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "cerebralcoding-935338344826",
+            "actor": "@CerebralCoding_",
+            "kind": "vendor_card",
+            "sources": [
+              "https://x.com/CerebralCoding_/status/2126593935338344826"
+            ],
+            "locator": "post 2126593935338344826, Radar 2026-11-29",
+            "note": "Verbatim: \"4-bit: 121 vs 17.6 tok/s\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-29",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen3-8-27b-ud-iq4-xs-llama-cpp-mac-256gb-niklaslenz-ai",
+    "model": "qwen3-8-27b",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "unsloth/Qwen3.8-27B-GGUF",
+    "retest": null,
+    "record": {
+      "id": "qwen3-8-27b-ud-iq4-xs-llama-cpp-mac-256gb-niklaslenz-ai",
+      "title": "Qwen3.8-27B UD-IQ4_XS on llama.cpp, Apple Silicon Mac, 256 GB unified (reported by @niklaslenz_ai)",
+      "slug_note": "Numbers @niklaslenz_ai posted for this file on this hardware; we have not run it.",
+      "model": "qwen3-8-27b",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 8181570,
+        "checkpoint": "unsloth/Qwen3.8-27B-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q4",
+        "quant_detail": "UD-IQ4_XS, 14.35 GB",
+        "format": "gguf",
+        "size_gb": 14.35,
+        "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as described in the post (llama.cpp b12675)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "mac-256gb"
+      ],
+      "requirements": {
+        "memory_gb": 18,
+        "disk_gb": 14.35,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 48.12,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-26",
+          "source": "https://x.com/niklaslenz_ai/status/2125975365013422118",
+          "context": "Mac Studio M5 Ultra 256GB, llama.cpp b12675, UD-IQ4_XS",
+          "conditions": {
+            "context_label": "as posted",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-365013422118",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @niklaslenz_ai posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-27)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125975365013422118",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-365013422118",
+          "quote": "\nQwen3.8-27B, llama.cpp b12675 (Metal): 48.12 code, 48.11 prose tok/s"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "niklaslenz-ai-365013422118",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125975365013422118"
+            ],
+            "locator": "post 2125975365013422118, Radar 2026-11-27",
+            "note": "Verbatim: \"\nQwen3.8-27B, llama.cpp b12675 (Metal): 48.12 code, 48.11 prose tok/s\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-27",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen3-8-27b-ud-iq4-xs-llama-cpp-rtx-5090-niklaslenz-ai",
+    "model": "qwen3-8-27b",
+    "removed": "2026-11-30",
+    "rule": "R2-post-number-no-command",
+    "why": "numbers taken from a social post that gives no run command (SCHEMA social ladder rung 3: no number, and nothing to run)",
+    "checkpoint": "unsloth/Qwen3.8-27B-GGUF",
+    "retest": null,
+    "record": {
+      "id": "qwen3-8-27b-ud-iq4-xs-llama-cpp-rtx-5090-niklaslenz-ai",
+      "title": "Qwen3.8-27B UD-IQ4_XS on llama.cpp, NVIDIA GeForce RTX 5090 (reported by @niklaslenz_ai)",
+      "slug_note": "Numbers @niklaslenz_ai posted for this file on this hardware; we have not run it.",
+      "model": "qwen3-8-27b",
+      "status": "reported",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 8181570,
+        "checkpoint": "unsloth/Qwen3.8-27B-GGUF",
+        "publisher": "unsloth",
+        "quant": "gguf-q4",
+        "quant_detail": "UD-IQ4_XS, 14.35 GB",
+        "format": "gguf",
+        "size_gb": 14.35,
+        "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as described in the post (llama.cpp b12675)",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "rtx-5090"
+      ],
+      "requirements": {
+        "memory_gb": 18,
+        "disk_gb": 14.35,
+        "min_vram_gb": null,
+        "notes": "Estimate from the file size; the post did not give memory use."
+      },
+      "run": {
+        "repo": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The post gives no full run command; see the source post for the author's setup."
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric": "decode_per_stream",
+          "value": 85.23,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-11-26",
+          "source": "https://x.com/niklaslenz_ai/status/2125975365013422118",
+          "context": "RTX 5090 32GB, llama.cpp b12675, UD-IQ4_XS",
+          "conditions": {
+            "context_label": "as posted",
+            "hardware_count": 1
+          },
+          "evidence": {
+            "level": "c2_observation",
+            "method_grade": "author_report",
+            "lineage_id": "niklaslenz-ai-365013422118",
+            "quality_status": "unchecked"
+          },
+          "id": "r001"
+        }
+      ],
+      "provenance_tier": "forum",
+      "caveats": [
+        "Community-reported: @niklaslenz_ai posted these numbers; we have not run this recipe. Picked up by the Local Hosting Radar (2026-11-27)."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+          "kind": "model",
+          "note": "model files"
+        },
+        {
+          "url": "https://x.com/niklaslenz_ai/status/2125975365013422118",
+          "kind": "post",
+          "note": "@niklaslenz_ai's post with the numbers",
+          "lineage_id": "niklaslenz-ai-365013422118",
+          "quote": "llama.cpp b12675: 84.76 code, 85.23 prose tok/s"
+        }
+      ],
+      "evidence": {
+        "rubric_version": "1.0",
+        "lineages": [
+          {
+            "id": "niklaslenz-ai-365013422118",
+            "actor": "@niklaslenz_ai",
+            "kind": "builder_reply",
+            "sources": [
+              "https://x.com/niklaslenz_ai/status/2125975365013422118"
+            ],
+            "locator": "post 2125975365013422118, Radar 2026-11-27",
+            "note": "Verbatim: \"llama.cpp b12675: 84.76 code, 85.23 prose tok/s\" (checked against the Radar's saved sources)."
+          }
+        ]
+      },
+      "updated": "2026-11-27",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen35-122b-a10b-qwen-gptq-int4-vllm",
+    "model": "qwen3-5-122b-a10b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
+    "retest": null,
+    "record": {
+      "id": "qwen35-122b-a10b-qwen-gptq-int4-vllm",
+      "title": "Qwen3.5-122B-A10B official GPTQ-Int4 on vLLM (Spark)",
+      "slug_note": "Qwen's own GPTQ-Int4 export of the 122B MoE: fits one Spark, no third-party quant.",
+      "model": "qwen3-5-122b-a10b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": null,
+        "checkpoint": "Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
+        "publisher": "qwen",
+        "quant": "gptq",
+        "quant_detail": "Official GPTQ Int4 export",
+        "format": "gptq",
+        "size_gb": 78.9,
+        "url": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-GPTQ-Int4"
+      },
+      "engine": {
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": [],
+        "id": "vllm",
+        "config": "vLLM with the GPTQ checkpoint on a DGX Spark"
+      },
+      "hardware": [
+        "dgx-spark"
+      ],
+      "requirements": {
+        "memory_gb": 66,
+        "disk_gb": 64,
+        "min_vram_gb": null,
+        "notes": "Resident estimate from the quant size plus KV headroom."
+      },
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": true,
+        "thinking": true,
+        "long_context": 262144,
+        "max_context": 262144
+      },
+      "run": {
+        "repo": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Download Qwen/Qwen3.5-122B-A10B-GPTQ-Int4"
+          },
+          {
+            "kind": "do",
+            "text": "vLLM with the GPTQ checkpoint on a DGX Spark"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "No numbers yet; compare against the Intel AutoRound and Albond lanes before choosing."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
+          "kind": "model",
+          "note": "weights / quant card"
+        }
+      ],
+      "updated": "2026-09-05"
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen36-27b-nvidia-nvfp4-sglang",
+    "model": "qwen3-6-27b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "nvidia/Qwen3.6-27B-NVFP4",
+    "retest": null,
+    "record": {
+      "id": "qwen36-27b-nvidia-nvfp4-sglang",
+      "title": "Qwen3.6-27B nvidia NVFP4 on SGLang (Spark)",
+      "slug_note": "NVIDIA's own NVFP4 export of the dense 3.6 27B, the SM121-native quant.",
+      "model": "qwen3-6-27b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": null,
+        "checkpoint": "nvidia/Qwen3.6-27B-NVFP4",
+        "publisher": "nvidia",
+        "quant": "nvfp4",
+        "quant_detail": "NVIDIA NVFP4 export",
+        "format": "safetensors",
+        "size_gb": 21.9,
+        "url": "https://huggingface.co/nvidia/Qwen3.6-27B-NVFP4"
+      },
+      "engine": {
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": [],
+        "id": "sglang",
+        "config": "SGLang with the NVFP4 checkpoint on a DGX Spark"
+      },
+      "hardware": [
+        "dgx-spark"
+      ],
+      "requirements": {
+        "memory_gb": 17,
+        "disk_gb": 16,
+        "min_vram_gb": null,
+        "notes": "Resident estimate from the quant size plus KV headroom."
+      },
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": true,
+        "thinking": true,
+        "long_context": 262144,
+        "max_context": 262144
+      },
+      "run": {
+        "repo": "https://huggingface.co/nvidia/Qwen3.6-27B-NVFP4",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Download nvidia/Qwen3.6-27B-NVFP4"
+          },
+          {
+            "kind": "do",
+            "text": "SGLang with the NVFP4 checkpoint on a DGX Spark"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "No numbers yet; note the 122B NVFP4 row elsewhere in this directory: FP4 kernels on SM121 have been the slow path before, measure before trusting."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/nvidia/Qwen3.6-27B-NVFP4",
+          "kind": "model",
+          "note": "weights / quant card"
+        }
+      ],
+      "updated": "2026-09-05"
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen36-35b-a3b-quanttrio-awq-vllm",
+    "model": "qwen3-6-35b-a3b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "QuantTrio/Qwen3.6-35B-A3B-AWQ",
+    "retest": null,
+    "record": {
+      "id": "qwen36-35b-a3b-quanttrio-awq-vllm",
+      "title": "Qwen3.6-35B-A3B QuantTrio AWQ on vLLM (24 GB card)",
+      "slug_note": "The AWQ lane for the 3.6 MoE: small enough for a single 24 GB card in vLLM.",
+      "model": "qwen3-6-35b-a3b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": null,
+        "checkpoint": "QuantTrio/Qwen3.6-35B-A3B-AWQ",
+        "publisher": "quanttrio",
+        "quant": "awq",
+        "quant_detail": "AWQ quant aimed at vLLM serving",
+        "format": "awq",
+        "size_gb": 25.5,
+        "url": "https://huggingface.co/QuantTrio/Qwen3.6-35B-A3B-AWQ"
+      },
+      "engine": {
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": [],
+        "id": "vllm",
+        "config": "vLLM with the AWQ checkpoint on a 24 GB card"
+      },
+      "hardware": [
+        "gpu-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 19,
+        "disk_gb": 19,
+        "min_vram_gb": null,
+        "notes": "Resident estimate from the quant size plus KV headroom."
+      },
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": true,
+        "thinking": true,
+        "long_context": 262144,
+        "max_context": 262144
+      },
+      "run": {
+        "repo": "https://huggingface.co/QuantTrio/Qwen3.6-35B-A3B-AWQ",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Download QuantTrio/Qwen3.6-35B-A3B-AWQ"
+          },
+          {
+            "kind": "do",
+            "text": "vLLM with the AWQ checkpoint on a 24 GB card"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "No numbers yet; AWQ on SM89 is well supported, SM121 less proven."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/QuantTrio/Qwen3.6-35B-A3B-AWQ",
+          "kind": "model",
+          "note": "weights / quant card"
+        }
+      ],
+      "updated": "2026-09-05"
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "ripple-65b-preview-q4-k-m-llama-cpp-atomicchat",
+    "model": "ripple-65b-preview",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "AtomicChat/Ripple-65B-Preview-GGUF",
+    "retest": null,
+    "record": {
+      "id": "ripple-65b-preview-q4-k-m-llama-cpp-atomicchat",
+      "title": "Ripple-65B-Preview Q4_K_M on llama.cpp (AtomicChat)",
+      "slug_note": "38.8 GB GGUF from AtomicChat/Ripple-65B-Preview-GGUF; untested.",
+      "model": "ripple-65b-preview",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 114725,
+        "checkpoint": "AtomicChat/Ripple-65B-Preview-GGUF",
+        "publisher": "atomicchat",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 38.8 GB (also published: BF16, IQ1_M, IQ2_S, IQ2_XS, IQ2_XXS, IQ3_S)",
+        "format": "gguf",
+        "size_gb": 38.8,
+        "url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF",
+        "revision": "df550a7178a87bbfb6ee2bdbd37603c553d536ee",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-64gb",
+        "rtx-pro-6000"
+      ],
+      "requirements": {
+        "memory_gb": 45,
+        "disk_gb": 38.8,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-05, story \"Ripple-65B Preview: a US lab bets dense 65B fits on your Spark\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/AtomicChat/Ripple-65B-Preview-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "ternary-bonsai-2-5-27b-q1-0-llama-cpp-prism-ml",
+    "model": "ternary-bonsai-2-5-27b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "retest": null,
+    "record": {
+      "id": "ternary-bonsai-2-5-27b-q1-0-llama-cpp-prism-ml",
+      "title": "Ternary-Bonsai-2.5-27B Q1_0 on llama.cpp (prism-ml)",
+      "slug_note": "5.99 GB GGUF from prism-ml/Ternary-Bonsai-2.5-27B-GGUF; untested.",
+      "model": "ternary-bonsai-2-5-27b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 59366,
+        "checkpoint": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "publisher": "prismml",
+        "quant": "other",
+        "quant_detail": "Q1_0, 5.99 GB (also published: Q2_0)",
+        "format": "gguf",
+        "size_gb": 5.99,
+        "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 9,
+        "disk_gb": 5.99,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-25, story \"Ternary Bonsai 2.5 27B: a 27B agentic model in a 6 GB file\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-26",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "ternary-bonsai-2-5-27b-qsa-q1-0-llama-cpp-sahenjp",
+    "model": "ternary-bonsai-2-5-27b-qsa",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF",
+    "retest": null,
+    "record": {
+      "id": "ternary-bonsai-2-5-27b-qsa-q1-0-llama-cpp-sahenjp",
+      "title": "Ternary-Bonsai-2.5-27B-QSA Q1_0 on llama.cpp (sahenjp)",
+      "slug_note": "6.2 GB GGUF from sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF; untested.",
+      "model": "ternary-bonsai-2-5-27b-qsa",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 0,
+        "checkpoint": "sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF",
+        "publisher": "sahenjp",
+        "quant": "other",
+        "quant_detail": "Q1_0, 6.2 GB (also published: Q2_0)",
+        "format": "gguf",
+        "size_gb": 6.2,
+        "url": "https://huggingface.co/sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF",
+        "revision": "9c2690fcfd5dc0b1b7aec70da6f2f7cf2f29d247",
+        "revision_note": "HF main at intake (2026-11-27)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 9,
+        "disk_gb": 6.2,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-27, story \"27B in 5.8 GB, and a student made it hold 256K on a 16GB card\"). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-27",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "thinkingcap-nvidia-nemotron-3-5-lightning-30b-a3b-q4-k-m-llama-cpp-mradermacher",
+    "model": "thinkingcap-nvidia-nemotron-3-5-lightning-30b-a3b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "mradermacher/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-i1-GGUF",
+    "retest": null,
+    "record": {
+      "id": "thinkingcap-nvidia-nemotron-3-5-lightning-30b-a3b-q4-k-m-llama-cpp-mradermacher",
+      "title": "ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B Q4_K_M on llama.cpp (mradermacher)",
+      "slug_note": "25.43 GB GGUF from mradermacher/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-i1-GGUF; untested.",
+      "model": "thinkingcap-nvidia-nemotron-3-5-lightning-30b-a3b",
+      "status": "untested",
+      "variation": {
+        "license": "Other (custom licence)",
+        "downloads": 1735,
+        "checkpoint": "mradermacher/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-i1-GGUF",
+        "publisher": "mradermacher",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 25.43 GB (also published: IQ3_M, IQ3_S, IQ4_XS, Q2_K, Q3_K_L, Q3_K_M)",
+        "format": "gguf",
+        "size_gb": 25.43,
+        "url": "https://huggingface.co/mradermacher/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-i1-GGUF",
+        "revision": "76e34da1646a20d8118f12824b71cf242b89301c",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-64gb",
+        "rtx-5090"
+      ],
+      "requirements": {
+        "memory_gb": 30,
+        "disk_gb": 25.43,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/mradermacher/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-i1-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-12, Model scout section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/mradermacher/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-i1-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "thinklite-27b-q4-k-m-llama-cpp-mradermacher",
+    "model": "thinklite-27b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "mradermacher/thinklite-27B-i1-GGUF",
+    "retest": null,
+    "record": {
+      "id": "thinklite-27b-q4-k-m-llama-cpp-mradermacher",
+      "title": "Thinklite-27B Q4_K_M on llama.cpp (mradermacher)",
+      "slug_note": "16.81 GB GGUF from mradermacher/thinklite-27B-i1-GGUF; untested.",
+      "model": "thinklite-27b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 1333,
+        "checkpoint": "mradermacher/thinklite-27B-i1-GGUF",
+        "publisher": "mradermacher",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 16.81 GB (also published: IQ3_M, IQ3_S, IQ4_XS, Q2_K, Q3_K_L, Q3_K_M)",
+        "format": "gguf",
+        "size_gb": 16.81,
+        "url": "https://huggingface.co/mradermacher/thinklite-27B-i1-GGUF",
+        "revision": "cffff8c91349593ba82ffe37761ef715ba874c32",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 20,
+        "disk_gb": 16.81,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/mradermacher/thinklite-27B-i1-GGUF",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-11, Model scout section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up)."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/mradermacher/thinklite-27B-i1-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "zwz2-9b-bf16-vllm-inclusionai",
+    "model": "zwz2-9b",
+    "removed": "2026-11-30",
+    "rule": "R1-placeholder",
+    "why": "untested and no run command: nothing on the page a visitor can run, and nothing measured",
+    "checkpoint": "inclusionAI/ZwZ2-9B",
+    "retest": null,
+    "record": {
+      "id": "zwz2-9b-bf16-vllm-inclusionai",
+      "title": "ZwZ2-9B BF16 on vLLM (inclusionAI)",
+      "slug_note": "18.82 GB safetensors from inclusionAI/ZwZ2-9B; untested.",
+      "model": "zwz2-9b",
+      "status": "untested",
+      "variation": {
+        "license": "unknown",
+        "downloads": 1313,
+        "checkpoint": "inclusionAI/ZwZ2-9B",
+        "publisher": "inclusionai",
+        "quant": "bf16",
+        "quant_detail": "weights as published, 18.82 GB of safetensors",
+        "format": "safetensors",
+        "size_gb": 18.82,
+        "url": "https://huggingface.co/inclusionAI/ZwZ2-9B",
+        "revision": "de52e7291860cf8f4e09c829c5f6d1337674926d",
+        "revision_note": "HF main at intake (2026-11-19)"
+      },
+      "engine": {
+        "id": "vllm",
+        "config": "not stated on the card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 23,
+        "disk_gb": 18.82,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/inclusionAI/ZwZ2-9B",
+        "command": null,
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install vLLM (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "do",
+            "text": "The model card records no run command; follow the card's own instructions."
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-12, Model scout section). Nothing on this page is measured yet.",
+        "No run command on the model card, so none is shown here (the directory never makes one up).",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/ZwZ2-9B",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-19",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": true,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha",
+    "model": "kolibri-1-1",
+    "removed": "2026-11-30",
+    "rule": "R3-does-not-run",
+    "why": "card command fails on stock llama.cpp (tensor 'blk.0.ffn_gate_inp.weight' not found, 27 Nov); the card says it needs llama.cpp PR #32891, still open on 30 Nov",
+    "checkpoint": "Aleph-Alpha/Kolibri-1.1-GGUF",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha",
+      "title": "Kolibri-1.1 Q4_K_M on llama.cpp (Aleph-Alpha)",
+      "slug_note": "45.51 GB GGUF from Aleph-Alpha/Kolibri-1.1-GGUF; untested.",
+      "model": "kolibri-1-1",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 34469,
+        "checkpoint": "Aleph-Alpha/Kolibri-1.1-GGUF",
+        "publisher": "aleph-alpha",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 45.51 GB (also published: IQ1_M, IQ2_XS, IQ2_XXS, IQ4_XS, Q3_K_M, Q4_0)",
+        "format": "gguf",
+        "size_gb": 45.51,
+        "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+        "revision": "90116812a1669494a894b729e677ed75d6068320",
+        "revision_note": "HF main at intake (2026-11-26)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "mac-64gb",
+        "rtx-pro-6000"
+      ],
+      "requirements": {
+        "memory_gb": 52,
+        "disk_gb": 45.51,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+        "command": "llama-server --temp 1.0 --top-p 0.99 --top-k 128 -hf Aleph-Alpha/Kolibri-1.1-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server --temp 1.0 --top-p 0.99 --top-k 128 -hf Aleph-Alpha/Kolibri-1.1-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-25, story \"Kolibri 1.1 (Aleph Alpha): 75B/3.44B MoE, Apache 2.0, official GGUFs down to 16.6 GB\"). Nothing on this page is measured yet.",
+        "Ran as written on our DGX Spark on 2026-11-27: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ffn_gate_inp.weight' not found). Raw: spark:~/lab/queue/results/kolibri-1-1-q4-k-m-llama-cpp-aleph-alpha-spark.json"
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-28",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "daisyrose-27b-q4-k-m-llama-cpp-bartowski",
+    "model": "daisyrose-27b",
+    "removed": "2026-11-30",
+    "rule": "R3-does-not-run",
+    "why": "card command fails on our llama.cpp build 12035 (tensor 'blk.0.ssm_beta.weight' not found, 20 Nov)",
+    "checkpoint": "bartowski/RadixArk_DaisyRose-27B-GGUF",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "daisyrose-27b-q4-k-m-llama-cpp-bartowski",
+      "title": "DaisyRose-27B Q4_K_M on llama.cpp (bartowski)",
+      "slug_note": "17.33 GB GGUF from bartowski/RadixArk_DaisyRose-27B-GGUF; untested.",
+      "model": "daisyrose-27b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 2140,
+        "checkpoint": "bartowski/RadixArk_DaisyRose-27B-GGUF",
+        "publisher": "bartowski",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 17.33 GB (also published: BF16, IQ2_M, IQ2_S, IQ2_XS, IQ2_XXS, IQ3_M)",
+        "format": "gguf",
+        "size_gb": 17.33,
+        "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+        "revision": "4514fec3c6573951bce8acc7f850d9eb496301c7",
+        "revision_note": "HF main at intake (2026-11-20)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 21,
+        "disk_gb": 17.33,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+        "command": "llama-server -hf bartowski/RadixArk_DaisyRose-27B-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf bartowski/RadixArk_DaisyRose-27B-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-11-20, story \"DaisyRose-27B: RL-only agent post-train of Qwen3.8-27B\"). Nothing on this page is measured yet.",
+        "Ran as written on our DGX Spark on 2026-11-20: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found). Raw: spark:~/lab/queue/results/daisyrose-27b-q4-k-m-llama-cpp-bartowski-spark.json"
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/bartowski/RadixArk_DaisyRose-27B-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-11-23",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "setup",
+    "id": "qwen38-flash-next-mia-vllm-spark",
+    "model": "qwen3-8-flash-next",
+    "removed": "2026-11-30",
+    "rule": "R3-weights-gone",
+    "why": "download.sh fetches Mia-AiLab/Qwen3.8-Flash-Next-NVFP4 by default, and that repo no longer resolves on Hugging Face (API 401 on 30 Nov), so the recipe cannot be run as written",
+    "checkpoint": "Mia-AiLab/Qwen3.8-Flash-Next-NVFP4",
+    "retest": null,
+    "record": {
+      "id": "qwen38-flash-next-mia-vllm-spark",
+      "title": "Qwen3.8-Flash-Next 180B — Mia's single-Spark vLLM build",
+      "slug_note": "The reference single-box 180B recipe. 99GB resident plus a 27GB embedding lookup table memory-mapped from disk, vision verified on, and a 400K-context stress test passed.",
+      "model": "qwen3-8-flash-next",
+      "status": "reported",
+      "variation": {
+        "checkpoint": "Mia-AiLab/Qwen3.8-Flash-Next-NVFP4",
+        "publisher": "mia-ai-lab",
+        "quant": "nvfp4",
+        "quant_detail": "99GB re-zip of the model with the 51GB PLE lookup table split out to a 27GB disk-resident file, mmap'd with MADV_RANDOM and fetched line by line. FP8 KV cache notes on by default.",
+        "format": "safetensors",
+        "size_gb": 126,
+        "url": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+        "license": "Apache-2.0",
+        "downloads": null
+      },
+      "engine": {
+        "id": "vllm",
+        "config": "vLLM tensor-parallel 1, FP8 KV notes default, MTP-3 speculative decoding, 262144 native context with YARN=1 reaching 524288. Host-side memory budget: 26GB reserve plus a watchdog.",
+        "image": "vllm/vllm-openai:qwen38-flash-next",
+        "requires_fork": true,
+        "draft_model": "in-checkpoint MTP head (4B)",
+        "spec_decode": "mtp",
+        "flags": [
+          "--tensor-parallel-size 1",
+          "--max-model-len 262144"
+        ]
+      },
+      "hardware": [
+        "dgx-spark"
+      ],
+      "requirements": {
+        "memory_gb": 99,
+        "disk_gb": 126,
+        "min_vram_gb": null,
+        "notes": "99GB resident + 27GB table on disk + 26GB host reserve. About 15GB of headroom left on a 128GB box — mem-fraction pinned to 0.78 and concurrency capped at 4."
+      },
+      "capabilities": {
+        "vision": true,
+        "video": true,
+        "tools": true,
+        "thinking": true,
+        "long_context": 262144,
+        "max_context": 524288
+      },
+      "run": {
+        "command": "cp .env.sample .env && ./download.sh && ./start.sh",
+        "repo": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+        "profile": "profiles/qwen3.8-flash-next-mia.env",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "git clone the repo"
+          },
+          {
+            "kind": "cmd",
+            "text": "cp .env.sample .env"
+          },
+          {
+            "kind": "cmd",
+            "text": "./download.sh"
+          },
+          {
+            "kind": "cmd",
+            "text": "./start.sh"
+          }
+        ],
+        "auto_bootable": false
+      },
+      "measurements": [
+        {
+          "id": "m001",
+          "metric": "decode_per_stream",
+          "value": 37,
+          "unit": "tok/s",
+          "concurrency": 1,
+          "provenance": "forum",
+          "date": "2026-09-04",
+          "n": null,
+          "method": null,
+          "note": "Single stream. Builder-reported.",
+          "source": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark"
+        },
+        {
+          "id": "m002",
+          "metric": "decode_agg",
+          "value": 86,
+          "unit": "tok/s",
+          "concurrency": 4,
+          "provenance": "forum",
+          "date": "2026-09-04",
+          "n": null,
+          "method": null,
+          "note": "Aggregate at 4 concurrent streams.",
+          "source": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark"
+        }
+      ],
+      "caveats": [
+        "Manual-only lane: our start-model.sh refuses to auto-boot ENGINE=vllm cards. Bring the server up from the builder's repo, then point the profile's PORT at it with auto=false to benchmark it.",
+        "Prefill reads 1500-2000 tok/s per the builder. Reading is cheap here; writing is the bottleneck.",
+        "The repo scripts are AGPL, which is a different license from the Apache-2.0 weights. Check both before shipping anything.",
+        "At 99GB resident with a 26GB host reserve, this build has roughly 15GB of slack. Context length and concurrency both have to stay tuned down.",
+        "Mia's serving scripts are AGPL-3.0 while the weights are apache-2.0; the license field records the weights."
+      ],
+      "provenance_tier": "forum",
+      "sources": [
+        {
+          "url": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+          "kind": "repo",
+          "note": "the build"
+        },
+        {
+          "url": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+          "kind": "repo",
+          "note": "our profile card + teardown notes"
+        }
+      ],
+      "updated": "2026-09-05",
+      "builder": "mia-ai-lab"
+    }
+  },
+  {
+    "kind": "model",
+    "id": "ccore-web-coder-4b",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "ccore-web-coder-4b",
+      "name": "CCORE-Web-Coder-4B",
+      "family": "CCORE-Web-Coder-4B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "ccore",
+      "released": "2026-11-20",
+      "released_note": "HF repo created 2026-11-20 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 4.0,
+        "params_active_b": 4.0
+      },
+      "context": {
+        "native": null,
+        "max": null
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/ccore/CCORE-Web-Coder-4B",
+      "summary": "ccore's CCORE-Web-Coder-4B: about 4.0B parameters, licence Apache-2.0. About 4.48 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-21; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-21"
+      },
+      "updated": "2026-11-21",
+      "based_on": {
+        "model": "Qwen3.5-4B-Base",
+        "note": "ccore tuned Qwen/Qwen3.5-4B-Base and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "clairic-flash",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "clairic-flash",
+      "name": "clairic-flash",
+      "family": "clairic-flash",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "cloudflare",
+      "released": "2026-11-12",
+      "released_note": "HF repo created 2026-11-12 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 9.65,
+        "params_active_b": 9.65
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/Cloudflare/clairic-flash",
+      "summary": "Cloudflare's clairic-flash: about 9.65B parameters, licence Apache-2.0. About 6.4 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-20; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-20"
+      },
+      "updated": "2026-11-20",
+      "based_on": {
+        "model": "qwen3-5-9b",
+        "note": "Cloudflare tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "daisyrose-27b",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "daisyrose-27b",
+      "name": "DaisyRose-27B",
+      "family": "DaisyRose-27B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "radixark",
+      "released": "2026-11-18",
+      "released_note": "HF repo created 2026-11-18 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 27.78,
+        "params_active_b": 27.78
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+      "summary": "RadixArk's DaisyRose-27B: about 27.78B parameters, licence Apache-2.0. About 18.3 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-20; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-20"
+      },
+      "updated": "2026-11-20",
+      "based_on": {
+        "model": "qwen3-8-27b",
+        "note": "RadixArk tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "deskforge-gemma4-e4b",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "deskforge-gemma4-e4b",
+      "name": "DeskForge-Gemma4-E4B",
+      "family": "DeskForge-Gemma4-E4B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "docling-project",
+      "released": "2026-10-05",
+      "released_note": "HF repo created 2026-10-05 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 7.94,
+        "params_active_b": 7.94
+      },
+      "context": {
+        "native": 131072,
+        "max": 131072
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/docling-project/DeskForge-Gemma4-E4B",
+      "summary": "docling-project's DeskForge-Gemma4-E4B: about 7.94B parameters, licence Apache-2.0. About 5.2 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-13; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-19"
+      },
+      "updated": "2026-11-19",
+      "based_on": {
+        "model": "gemma-4-e4b",
+        "note": "docling-project tuned google/gemma-4-E4B-it and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "ernie-5-5-flash-preview",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE-5.5-Flash-Preview",
+      "family": "ERNIE-5.5-Flash-Preview",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "baidu",
+      "released": "2026-11-23",
+      "released_note": "HF repo created 2026-11-23 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "moe",
+        "params_total_b": 299.56
+      },
+      "context": {
+        "native": 1048576,
+        "max": 1048576
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+      "summary": "baidu's ERNIE-5.5-Flash-Preview: about 299.56B parameters (mixture of experts), licence Apache-2.0. About 197.7 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-25; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-26"
+      },
+      "updated": "2026-11-26",
+      "based_on": {
+        "model": "ERNIE-5.5-Flash-Base",
+        "note": "baidu tuned baidu/ERNIE-5.5-Flash-Base and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "glm-5-3-flash",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "family": "GLM",
+      "generation": "glm",
+      "line": "GLM",
+      "publisher": "zai-org",
+      "released": "2026-08-25",
+      "released_note": "HF repo created 2026-08-25 (API createdAt).",
+      "license": "MIT",
+      "architecture": {
+        "kind": "moe",
+        "params_total_b": 321.32
+      },
+      "context": {
+        "native": 1048576,
+        "max": 1048576
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "summary": "zai-org's GLM-5.3-Flash: about 321.32B parameters (mixture of experts), licence MIT. About 212.1 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-25; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-26"
+      },
+      "updated": "2026-11-26"
+    }
+  },
+  {
+    "kind": "model",
+    "id": "hy4-flash",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "hy4-flash",
+      "name": "Hy4-flash",
+      "family": "Hy4",
+      "generation": "hy4",
+      "line": "Hy4",
+      "publisher": "tencent",
+      "released": "2026-11-17",
+      "released_note": "HF repo created 2026-11-17 (API createdAt).",
+      "license": "Other (custom licence)",
+      "architecture": {
+        "kind": "moe",
+        "params_total_b": 220.25
+      },
+      "context": {
+        "native": 1048576,
+        "max": 1048576
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/tencent/Hy4-flash",
+      "summary": "tencent's Hy4-flash: about 220.25B parameters (mixture of experts), licence Other (custom licence). About 145.4 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-19; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-19"
+      },
+      "updated": "2026-11-19"
+    }
+  },
+  {
+    "kind": "model",
+    "id": "maxwell-v1-flash",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "maxwell-v1-flash",
+      "name": "Maxwell-V1-Flash",
+      "family": "Maxwell",
+      "generation": "maxwell",
+      "line": "Maxwell",
+      "publisher": "maxwell-model",
+      "released": "2026-10-13",
+      "released_note": "HF repo created 2026-10-13 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "moe",
+        "params_total_b": 36.81
+      },
+      "context": {
+        "native": 524288,
+        "max": 524288
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "summary": "maxwell-model's Maxwell-V1-Flash: about 36.81B parameters (mixture of experts), licence Apache-2.0. About 24.3 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-17; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-19"
+      },
+      "updated": "2026-11-19"
+    }
+  },
+  {
+    "kind": "model",
+    "id": "nvidia-nemotron-3-5-bolt-e4b-4gb",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "nvidia-nemotron-3-5-bolt-e4b-4gb",
+      "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "family": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "nvidia",
+      "released": "2026-10-05",
+      "released_note": "HF repo created 2026-10-05 (API createdAt).",
+      "license": "Other (custom licence)",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 4.0,
+        "params_active_b": 4.0
+      },
+      "context": {
+        "native": null,
+        "max": null
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "summary": "nvidia's NVIDIA-Nemotron-3.5-Bolt-E4B-4GB: about 4.0B parameters, licence Other (custom licence). About 6.18 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-20; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-20"
+      },
+      "updated": "2026-11-20",
+      "based_on": {
+        "model": "nemotron-3-5-bolt-e4b",
+        "note": "nvidia tuned nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "ocria-1",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "ocria-1",
+      "name": "OCRia-1",
+      "family": "OCRia-1",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "llamaindex",
+      "released": "2026-11-13",
+      "released_note": "HF repo created 2026-11-13 (API createdAt).",
+      "license": "Other (custom licence)",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 5.17,
+        "params_active_b": 5.17
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/llamaindex/OCRia-1",
+      "summary": "llamaindex's OCRia-1: about 5.17B parameters, licence Other (custom licence). About 3.4 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-25; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-26"
+      },
+      "updated": "2026-11-26",
+      "based_on": {
+        "model": "qwen3-5-4b",
+        "note": "llamaindex tuned Qwen/Qwen3.5-4B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "qwen-concept-27b",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "qwen-concept-27b",
+      "name": "qwen-concept-27b",
+      "family": "qwen-concept-27b",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "conceptcountry",
+      "released": "2026-11-08",
+      "released_note": "HF repo created 2026-11-08 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 27.0,
+        "params_active_b": 27.0
+      },
+      "context": {
+        "native": null,
+        "max": null
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+      "summary": "ConceptCountry's qwen-concept-27b: about 27.0B parameters, licence Apache-2.0. About 16.81 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-10; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-19"
+      },
+      "updated": "2026-11-19",
+      "based_on": {
+        "model": "qwen3-8-27b",
+        "note": "ConceptCountry tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "ripple-65b-preview",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "ripple-65b-preview",
+      "name": "Ripple-65B-Preview",
+      "family": "Ripple",
+      "generation": "ripple",
+      "line": "Ripple",
+      "publisher": "ricursiveai",
+      "released": "2026-11-04",
+      "released_note": "HF repo created 2026-11-04 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 64.78,
+        "params_active_b": 64.78
+      },
+      "context": {
+        "native": 2097152,
+        "max": 2097152
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+      "summary": "ricursiveAI's Ripple-65B-Preview: about 64.78B parameters, licence Apache-2.0. About 42.8 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-10; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-19"
+      },
+      "updated": "2026-11-19"
+    }
+  },
+  {
+    "kind": "model",
+    "id": "ternary-bonsai-2-5-27b",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "ternary-bonsai-2-5-27b",
+      "name": "Ternary-Bonsai-2.5-27B",
+      "family": "Ternary-Bonsai-2.5-27B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "prismml",
+      "released": "2026-11-24",
+      "released_note": "HF repo created 2026-11-24 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 27.0,
+        "params_active_b": 27.0
+      },
+      "context": {
+        "native": null,
+        "max": null
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "summary": "prism-ml's Ternary-Bonsai-2.5-27B: about 27.0B parameters, licence Apache-2.0. About 5.99 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-25; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-26"
+      },
+      "updated": "2026-11-26",
+      "based_on": {
+        "model": "qwen3-8-27b",
+        "note": "prism-ml tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "ternary-bonsai-2-5-27b-qsa",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "ternary-bonsai-2-5-27b-qsa",
+      "name": "Ternary-Bonsai-2.5-27B-QSA",
+      "family": "Ternary-Bonsai-2.5-27B-QSA",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "sahenjp",
+      "released": "2026-11-26",
+      "released_note": "HF repo created 2026-11-26 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 27.0,
+        "params_active_b": 27.0
+      },
+      "context": {
+        "native": null,
+        "max": null
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/sahenjp/Ternary-Bonsai-2.5-27B-QSA-GGUF",
+      "summary": "sahenjp's Ternary-Bonsai-2.5-27B-QSA: about 27.0B parameters, licence Apache-2.0. About 6.2 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-27; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-27"
+      },
+      "updated": "2026-11-27",
+      "based_on": {
+        "model": "qwen3-8-27b",
+        "note": "sahenjp tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "zwz2-9b",
+    "removed": "2026-11-30",
+    "rule": "R4-no-recipe-left",
+    "why": "every recipe on this model page was removed in this pass; a model page with no recipe is not shown",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "zwz2-9b",
+      "name": "ZwZ2-9B",
+      "family": "ZwZ2-9B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "inclusionai",
+      "released": "2026-10-16",
+      "released_note": "HF repo created 2026-10-16 (API createdAt).",
+      "license": "unknown",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 9.41,
+        "params_active_b": 9.41
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/inclusionAI/ZwZ2-9B",
+      "summary": "inclusionAI's ZwZ2-9B: about 9.41B parameters, licence unknown. About 6.2 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-12; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-11-19"
+      },
+      "updated": "2026-11-19",
+      "based_on": {
+        "model": "qwen3-5-9b",
+        "note": "inclusionAI tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
+      }
+    }
+  }
+]

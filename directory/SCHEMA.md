@@ -421,6 +421,14 @@ through this ladder — the higher the rung, the more of the number survives:
 3. **Vaguer than that.** No number is recorded. The setup may still enter as
    `reported`/`untested` with the post as a discovery source, or not at all.
 
+- **Entry hygiene (owner ask, SR-491, 2026-11-30)** — `validate.py` rejects two
+  kinds of entry: (a) a placeholder: `untested`, no `cmd` step or `run.command`,
+  and nothing measured; (b) a number taken from a social post (`x.com`, Reddit,
+  YouTube, or any source of kind `post`/`video`) on a recipe that has no run
+  command and fewer than two concrete steps — that is rung 3 above. GUI apps
+  (engine `kind: app`) are exempt from both: their steps are clicks. Entries
+  taken off the site are kept, with the rule and the full record, in
+  `intake/removed.json`.
 - **`sources[].mirror_url`** — required for any `reddit.com` URL (law 10):
   reddit hard-403s this environment, so the pullpush/arctic-shift mirror JSON
   is the verifiable evidence. `check_links.py` fetches the mirror and reports

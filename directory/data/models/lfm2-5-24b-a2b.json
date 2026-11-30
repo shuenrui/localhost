@@ -27,10 +27,10 @@
   "url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
   "summary": "Liquid AI's agent model: 24B total, 2.45B active per token, 131K context, always reasons before answering. Liquid trained it with RL inside OpenClaw, Hermes Agent, Pi and OpenCode. On Liquid's chart it beats Qwen3.6-35B-A3B on agent and tool-use tests (LiveClaw 48.09 vs 38.19) but trails it on coding (SWE-Bench Verified 51.0 vs 66.2). About 14-15 GB at 4-bit.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Released 2026-10-13: one builder report and Liquid's own speed table so far, no measured run.",
-    "reviewed": "2026-10-14"
+    "status": "selected",
+    "setup": "lfm25-24b-a2b-q4km-llamacpp-m5max",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (64 GB Mac, a sourced community report); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-14"
+  "updated": "2026-11-30"
 }

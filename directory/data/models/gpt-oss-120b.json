@@ -24,10 +24,10 @@
   "url": "https://huggingface.co/openai/gpt-oss-120b",
   "summary": "OpenAI's open-weight reasoning MoE: 116.8B total, 5.1B active, 128K context, Apache-2.0. Shipped already quantised (MXFP4 experts), so the official file is the one people run: about 63 GB; OpenAI says one 80 GB GPU. Reasoning effort is set low/medium/high in the prompt.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured run recorded in this directory yet.",
-    "reviewed": "2026-10-24"
+    "status": "selected",
+    "setup": "gpt-oss-120b-mxfp4-llamacpp",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (DGX Spark / 128 GB Mac / strix-halo / rtx-pro-6000, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-10-24"
+  "updated": "2026-11-30"
 }

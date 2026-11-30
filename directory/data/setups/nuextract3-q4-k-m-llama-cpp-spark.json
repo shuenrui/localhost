@@ -1,0 +1,111 @@
+{
+  "id": "nuextract3-q4-k-m-llama-cpp-spark",
+  "title": "NuExtract3 Q4_K_M on llama.cpp — run on our DGX Spark",
+  "slug_note": "Our model-scout run on a DGX Spark (2026-11-04): 6/6 on its own task.",
+  "model": "nuextract3",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 38674,
+    "checkpoint": "numind/NuExtract3-GGUF",
+    "publisher": "numind",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 2.78 GB",
+    "format": "gguf",
+    "size_gb": 2.78,
+    "url": "https://huggingface.co/numind/NuExtract3-GGUF",
+    "revision": "28a1aae6288c5d50bdf999ca2e572240966d669b",
+    "revision_note": "pinned by our scout run (2026-11-04)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "our scout harness: -ngl 99 -fa on -c 32768 -np 1 --jinja",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja"
+    ],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 5,
+    "disk_gb": 2.78,
+    "min_vram_gb": null,
+    "notes": "Estimate from the file size; the scout run did not record memory use."
+  },
+  "run": {
+    "repo": "https://huggingface.co/numind/NuExtract3-GGUF",
+    "command": "llama-server -m models/NuExtract3-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9962",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start) and the Hugging Face CLI (pip install -U huggingface_hub)."
+      },
+      {
+        "kind": "cmd",
+        "text": "hf download numind/NuExtract3-GGUF NuExtract3-Q4_K_M.gguf --revision 28a1aae6288c5d50bdf999ca2e572240966d669b --local-dir models"
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m models/NuExtract3-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9962"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "box-2026-11-04-r01",
+      "metric": "bench_other",
+      "value": 100,
+      "unit": "%",
+      "n": 6,
+      "provenance": "box",
+      "date": "2026-11-04",
+      "context": "6 of 6 scout tasks passed (structured extraction: text/doc + JSON template -> filled JSON)",
+      "method": "model-scout harness on our DGX Spark: frozen prompt set (sha logged before the run), llama-server with the commands shown, rule checks only (no AI judge)"
+    },
+    {
+      "id": "box-2026-11-04-r02",
+      "metric": "decode_per_stream",
+      "value": 65.7,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 6,
+      "provenance": "box",
+      "date": "2026-11-04",
+      "method": "llama-server reported generation speed, median over the scout answers; single stream; short task prompts, not the openai_bench summarise set"
+    }
+  ],
+  "caveats": [
+    "Run on our DGX Spark on 2026-11-04 by our model scout (structured extraction: text/doc + JSON template -> filled JSON): 6 of 6 rule-checked JSON extractions (invoice, booking, null-on-missing, Malay receipt, choice fields, 4-item list), about 1 s per answer. Raw: spark:~/lab/scout/nuextract3/ (summary.json, run.log).",
+    "These are the scout's exact commands; only the model folder path was shortened. The card itself records no run command.",
+    "The speed is the server's own generation rate on short task prompts, single stream; it is not comparable with the summarise/code/essay bench on other Spark recipes."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/numind/NuExtract3-GGUF",
+      "kind": "model",
+      "note": "model files (revision pinned above)"
+    }
+  ],
+  "updated": "2026-11-30",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

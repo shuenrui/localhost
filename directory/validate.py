@@ -2043,6 +2043,29 @@ def main(data_dir: str | None = None, strict: bool | None = None,
         if s.get("status") not in STATUS:
             rep.err(w, f"status {s.get('status')!r} not in {sorted(STATUS)}")
 
+        # Entry hygiene (owner ask, SR-491, 2026-11-30): no fake or ineffective entries.
+        # A recipe must give a visitor something to run. GUI apps (engine kind "app") are
+        # exempt because their steps are clicks, not commands.
+        _run = s.get("run") or {}
+        _has_cmd = bool(_run.get("command")) or any(
+            isinstance(x, dict) and x.get("kind") == "cmd" for x in _run.get("steps") or [])
+        _eng_kind = (engines.get((s.get("engine") or {}).get("id")) or {}).get("kind")
+        if not _has_cmd and _eng_kind != "app":
+            if s.get("status") == "untested" and not s.get("measurements"):
+                rep.err(w, "placeholder recipe: untested, no run command and nothing measured "
+                           "(SR-491 hygiene rule; add a recorded command or a measurement, or leave it out)")
+            _concrete = [x for x in _run.get("steps") or [] if isinstance(x, dict) and not (
+                x.get("kind") == "do" and re.search(
+                    r"^Install .*\(see Step 0|follow the card|see the source post|gives no full run command|"
+                    r"records no run command", x.get("text") or "", re.I))]
+            _social = re.compile(r"x\.com/|twitter\.com/|reddit\.com/|youtube\.com/|youtu\.be/|threads\.net/|bsky\.app/")
+            _post_urls = {str(x.get("url")) for x in s.get("sources") or []
+                          if isinstance(x, dict) and x.get("kind") in ("post", "video")}
+            if len(_concrete) < 2 and any(_social.search(str(m.get("source") or "")) or str(m.get("source")) in _post_urls
+                                          for m in s.get("measurements") or [] if isinstance(m, dict)):
+                rep.err(w, "number from a social post on a recipe with no run command "
+                           "(SCHEMA social ladder rung 3 records no number; SR-491 hygiene rule)")
+
         # A near-duplicate setup is almost always a copy/paste mistake. The
         # hardware reference includes the unit count, so 1x and 2x of a class
         # are different identity.

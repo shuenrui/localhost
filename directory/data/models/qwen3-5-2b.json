@@ -27,11 +27,11 @@
   "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
   "summary": "Qwen3.5's small dense model with a vision encoder and 262,144-token native context; the card states the intended use cases are prototyping, task-specific fine-tuning and research. At 4.55 GB BF16 (2.7 GB as Q8_0) it is the size that fits 8 GB laptops.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "No reported or measured stable 4-bit-or-better run is currently recorded.",
-    "reviewed": "2026-11-17"
+    "status": "selected",
+    "setup": "qwen35-2b-ollama-dgx-spark",
+    "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-11-17",
+  "updated": "2026-11-30",
   "released_note": "Month of the Hugging Face repo's creation date 2026-02-28 (retrieved 2026-11-17); the publisher's exact launch day is not recorded here."
 }
