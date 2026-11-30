@@ -3,7 +3,7 @@
   "title": "Qwen3.6-35B-A3B UD-Q4_K_XL on llama.cpp (unsloth)",
   "slug_note": "22.85 GB GGUF from unsloth/Qwen3.6-35B-A3B-MTP-GGUF; untested.",
   "model": "qwen-qwen3-6-35b-a3b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 3049815,
@@ -24,7 +24,8 @@
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
   },
   "hardware": [
     "dgx-spark",
@@ -35,7 +36,7 @@
     "memory_gb": 27,
     "disk_gb": 22.85,
     "min_vram_gb": null,
-    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+    "notes": "Estimate 27 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-11-30: MemAvailable 94 GiB while serving at -c 8192."
   },
   "run": {
     "repo": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
@@ -51,12 +52,103 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-11-30-wl189unsloth35m-01",
+      "metric": "decode_per_stream",
+      "value": 88.54,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2 --port 9978. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (631-token prompt)",
+      "range": [
+        88.13,
+        92.75
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189unsloth35m-02",
+      "metric": "decode_per_stream",
+      "value": 83.34,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2 --port 9978. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4660-token prompt)",
+      "range": [
+        82.42,
+        91.74
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189unsloth35m-03",
+      "metric": "decode_code",
+      "value": 84.78,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2 --port 9978. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        84.52,
+        85.34
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189unsloth35m-04",
+      "metric": "decode_essay",
+      "value": 81.4,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2 --port 9978. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        81.14,
+        82.3
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189unsloth35m-05",
+      "metric": "ttft_ms",
+      "value": 1571,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2 --port 9978. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4660-token prompt"
+    },
+    {
+      "id": "box-2026-11-30-wl189unsloth35m-06",
+      "metric": "ttft_ms",
+      "value": 363,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL -ngl 99 -c 8192 -fa on -np 1 --spec-type draft-mtp --spec-draft-n-max 2 --port 9978. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 631-token prompt"
+    }
+  ],
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-26, story \"Magnitude makes the SSD a memory tier — read the replies before the demo\"). Nothing on this page is measured yet.",
-    "Same command ran on our DGX Spark on 2026-11-29 (only the llama-server path differed: ours, not ./llama.cpp/); the measured numbers are on recipe qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark. An earlier 27 Nov 'did not work' note was our harness failing on that path, not the recipe."
+    "Same command ran on our DGX Spark on 2026-11-29 (only the llama-server path differed: ours, not ./llama.cpp/); the measured numbers are on recipe qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark. An earlier 27 Nov 'did not work' note was our harness failing on that path, not the recipe.",
+    "Measured on our DGX Spark on 2026-11-30. Card CLI command as written returned rc=skipped (['']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-unsloth35m.json",
+    "Startup (cold -hf fetch + load + health) took 30 s; MemAvailable at ready 94 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~2023 GB/s read, above what the 20 Arm cores reach from memory alone."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
