@@ -23,12 +23,12 @@
   "url": "https://huggingface.co/webAI-Official/TwIL-8B",
   "summary": "webAI-Official's TwIL-8B: about 8.79B parameters, licence Other (custom licence). About 5.35 GB at 4-bit. Added from the Local Hosting Radar of 2026-11-11; nothing measured on our hardware yet.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Added from the Radar; no reported or measured run recorded yet.",
-    "reviewed": "2026-11-19"
+    "status": "selected",
+    "setup": "twil-8b-q4-k-m-llama-cpp-webai-official",
+    "rationale": "Only recorded 4-bit-or-better recipe for twil-8b with a copyable command, measured as written on our own DGX Spark on 2026-11-30 (llama.cpp build 12035). Card's llama-cli line needs the llama-server deviation below; speed bar met.",
+    "reviewed": "2026-11-30"
   },
-  "updated": "2026-11-19",
+  "updated": "2026-11-30",
   "based_on": {
     "model": "granite-4.2-8b",
     "note": "webAI-Official tuned ibm-granite/granite-4.2-8b and publishes it under its own name (HF base_model tag)."
