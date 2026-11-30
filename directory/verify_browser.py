@@ -832,86 +832,103 @@ def main():
         page.wait_for_timeout(250)
 
         # ------------------------------------------------ expand / keyboard
+        # wl196 rewrite for 12805d3 "Open recipe rows as full pages": the
+        # recipes list keeps NO inline expander ([data-exp]/#d- are gone); each
+        # row ends with a real anchor .exp-btn -> #/recipes/<id>. Same promises
+        # as the old inline tests, re-aimed at the current design: one opener
+        # per row, correct href, keyboard-operable, compare checkbox inert,
+        # and the full section set + sources live on the recipe PAGE.
         target = SET[0]["id"]
-        st = page.evaluate("""id => {
-          var b = document.querySelector('[data-exp="'+id+'"]');
-          return { aria: b.getAttribute('aria-expanded'), det: !!document.getElementById('d-'+id) };
-        }""", target)
-        check("rows start collapsed", st["aria"] == "false" and not st["det"], str(st))
-        page.click(f'[data-exp="{target}"]')
-        page.wait_for_timeout(250)
-        st = page.evaluate("""id => {
-          var b = document.querySelector('[data-exp="'+id+'"]'), d = document.getElementById('d-'+id);
-          return { aria: b.getAttribute('aria-expanded'), h: d ? d.offsetHeight : 0,
-                   secs: d ? d.querySelectorAll('.sec > h2, .sec > h3').length : 0,
-                   srcs: d ? d.querySelectorAll('.srcs a').length : 0,
-                   page: d ? !!d.querySelector('a[href^="#/recipes/"]') : false };
-        }""", target)
-        check("click expands the row in place", st["h"] > 0 and st["aria"] == "true", str(st["h"]))
-        check("expanded panel carries the full section set", st["secs"] >= 6, str(st["secs"]))
-        check("expanded panel lists sources", st["srcs"] > 0, str(st["srcs"]))
-        check("expanded panel links to the permanent recipe page", st["page"])
-        page.click(f'[data-exp="{target}"]')
-        page.wait_for_timeout(200)
-        check("second click collapses",
-              page.evaluate("id => !document.getElementById('d-'+id)", target))
-
-        page.focus(f'[data-exp="{target}"]')
+        exp = page.evaluate("""() => {
+          var rows = document.querySelectorAll('tr[data-row]');
+          var btns = Array.from(document.querySelectorAll('tr[data-row] .exp-btn'));
+          var bad = btns.filter(function(b){
+            var r = b.closest('tr');
+            return b.getAttribute('href') !== '#/recipes/' + r.getAttribute('data-row');
+          }).length;
+          return { rows: rows.length, btns: btns.length, bad: bad,
+                   inline: document.querySelectorAll('[data-exp], [id^="d-"]').length };
+        }""")
+        check("every recipe row offers exactly one full-page opener",
+              exp["btns"] == exp["rows"] and exp["bad"] == 0,
+              f"{exp['btns']} of {exp['rows']} rows, {exp['bad']} mismatched hrefs")
+        check("the recipes list keeps no inline expander", exp["inline"] == 0, str(exp["inline"]))
+        page.click(f'tr[data-row="{target}"] .exp-btn')
+        page.wait_for_function("location.hash === '#/recipes/" + target + "'", timeout=8000)
+        page.wait_for_timeout(300)
+        rp = page.evaluate("""() => ({
+          secs: document.querySelectorAll('.sec').length,
+          srcs: document.querySelectorAll('.srcs a').length,
+          back: !!document.querySelector('.crumb a[href="#/recipes"]')
+        })""")
+        check("the recipe page carries the full section set", rp["secs"] >= 6, str(rp["secs"]))
+        check("the recipe page lists sources", rp["srcs"] > 0, str(rp["srcs"]))
+        check("the recipe page carries a crumb back to the list", rp["back"])
+        goto(page, "#/recipes")
+        page.wait_for_selector("tr[data-row] .exp-btn", timeout=8000)
+        page.focus(f'tr[data-row="{target}"] .exp-btn')
         page.keyboard.press("Enter")
-        page.wait_for_timeout(250)
-        check("Enter expands (keyboard operable)",
-              page.evaluate("id => !!document.getElementById('d-'+id)", target))
-        page.focus(f'[data-exp="{target}"]')
-        page.keyboard.press(" ")
-        page.wait_for_timeout(250)
-        check("Space collapses (keyboard operable)",
-              page.evaluate("id => !document.getElementById('d-'+id)", target))
-
-        # Clicking the row itself (e.g. the artifact title) must expand it too;
-        # the compare checkbox must not.
-        page.click(f'tr[data-row="{target}"] td .l1.mono')
-        page.wait_for_timeout(250)
-        check("clicking the title cell expands the row",
-              page.evaluate("id => !!document.getElementById('d-'+id)", target))
-        page.click(f'tr[data-row="{target}"] td .l1.mono')
-        page.wait_for_timeout(250)
-        check("clicking the title cell again collapses the row",
-              page.evaluate("id => !document.getElementById('d-'+id)", target))
+        try:
+            page.wait_for_function("location.hash === '#/recipes/" + target + "'", timeout=6000)
+            kb = True
+        except Exception:
+            kb = False
+        check("Enter on the opener navigates (keyboard operable)", kb)
+        goto(page, "#/recipes")
+        page.wait_for_selector("tr[data-row] input.cbx", timeout=8000)
         page.click(f'tr[data-row="{target}"] input.cbx')
         page.wait_for_timeout(250)
         cb = page.evaluate("""id => ({
-          det: !!document.getElementById('d-'+id),
-          checked: document.querySelector('input.cbx[data-cmp="'+id+'"]').checked })""", target)
-        check("the compare checkbox does not expand the row",
-              not cb["det"] and cb["checked"], str(cb))
+          hash: location.hash,
+          checked: document.querySelector('input.cbx[data-cmp="'+id+'"]').checked
+        })""", target)
+        check("the compare checkbox toggles without navigating",
+              cb["hash"].startswith("#/recipes") and len(cb["hash"]) == len("#/recipes") and cb["checked"],
+              str(cb))
         page.click(f'tr[data-row="{target}"] input.cbx')
         page.wait_for_timeout(200)
 
         ring = page.evaluate("""() => {
-          var b = document.querySelector('[data-exp]'); b.focus();
-          var s = getComputedStyle(b, ':focus-visible');
+          var b = document.querySelector('.exp-btn'); b.focus();
           return getComputedStyle(document.documentElement).getPropertyValue('--sel').trim();
         }""")
         check("a selection colour token is defined for the focus ring", bool(ring), ring)
 
         # ------------------------------------------------------------- copy
+        # command blocks live on the recipe page itself (quickStartBody ->
+        # stepsHtml -> cmdBlock/copyBtn). The old version read them from an
+        # inline #d- panel that 12805d3 removed.
+        # wl196: the page-wide ".steps" selector ALSO hits the collapsed
+        # <details class="qs-install"> Step-0 blocks (install methods carry
+        # .steps too), so every copy assertion is scoped to the Quick start
+        # sec of the recipe page and uses nth locators (strict mode).
         cmd_case = next((s for s in SET if s["run"].get("command")), None)
-        page.click(f'[data-exp="{cmd_case["id"]}"]')
-        page.wait_for_timeout(260)
-        cp = page.evaluate("""id => {
-          var d = document.getElementById('d-'+id);
-          var b = d.querySelector('.cmd .copy');
-          return { attr: b.getAttribute('data-copy'),
-                   visible: b.previousElementSibling.textContent,
-                   doCopies: d.querySelectorAll('.steps .do .copy').length };
-        }""", cmd_case["id"])
+        goto(page, "#/recipes/" + cmd_case["id"])
+        open_details(page)
+        qs = page.locator(".sec", has=page.locator("h2", has_text="Quick start")).first
+        qs.wait_for(state="visible", timeout=8000)
+        pick = qs.evaluate("""(sec, cmd) => {
+          var cs = Array.from(sec.querySelectorAll('.steps .cmd'));
+          var i = cs.findIndex(function(c){
+            return c.querySelector('code').textContent.trim() === cmd.trim(); });
+          return i;
+        }""", cmd_case["run"]["command"])
+        if pick < 0:
+            pick = 0
+            note(f"run.command not among the step cmds of {cmd_case['id']}, using first block")
+        blk = qs.locator(".steps .cmd").nth(pick)
+        blk.locator(".copy").wait_for(state="visible", timeout=8000)
+        cp = blk.evaluate("""el => ({
+          attr: el.querySelector('.copy').getAttribute('data-copy'),
+          visible: el.querySelector('code').textContent })""")
+        do_copies = qs.evaluate("sec => sec.querySelectorAll('.steps .do .copy').length")
         check("copy button carries exactly the visible command",
               cp["attr"].strip() == cp["visible"].strip(), cp["attr"][:60])
-        check("prose steps carry no copy affordance", cp["doCopies"] == 0, str(cp["doCopies"]))
+        check("prose steps carry no copy affordance", do_copies == 0, str(do_copies))
         ctx.grant_permissions(["clipboard-read", "clipboard-write"])
-        page.click(f'#d-{cmd_case["id"]} .cmd .copy')
+        blk.locator(".copy").click()
         page.wait_for_timeout(400)
-        label = page.evaluate("id => document.querySelector('#d-'+id+' .cmd .copy').textContent", cmd_case["id"])
+        label = blk.evaluate("el => el.querySelector('.copy').textContent")
         check("copy gives feedback", label == "copied", repr(label))
         try:
             clip = page.evaluate("navigator.clipboard.readText()")
@@ -924,9 +941,11 @@ def main():
                            if any(x.get("kind") == "do" for x in s["run"].get("steps", []))), None)
         if prose_case:
             goto(page, f"#/recipes/{prose_case['id']}")
-            k = page.evaluate("""() => ({
-              cmds: document.querySelectorAll('.steps .cmd code').length,
-              dos: document.querySelectorAll('.steps .do').length })""")
+            open_details(page)
+            qs2 = page.locator(".sec", has=page.locator("h2", has_text="Quick start")).first
+            k = qs2.evaluate("""sec => ({
+              cmds: sec.querySelectorAll('.steps .cmd code').length,
+              dos: sec.querySelectorAll('.steps .do').length })""")
             expected_do = len([x for x in prose_case["run"]["steps"] if x["kind"] == "do"])
             check("prose steps render as prose, commands as commands",
                   k["dos"] == expected_do, f"{k} expected {expected_do} prose")
