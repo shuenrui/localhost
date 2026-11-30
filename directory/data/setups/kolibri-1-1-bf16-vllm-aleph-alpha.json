@@ -54,7 +54,8 @@
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-25, story \"Kolibri 1.1 (Aleph Alpha): 75B/3.44B MoE, Apache 2.0, official GGUFs down to 16.6 GB\"). Nothing on this page is measured yet.",
     "Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-11-30: it did not serve as written. Stage serve-boot (vllm argparse/KeyError before any weight load, 16 s), rc=1. Cause: the card names '--tool-call-parser kolibri1', which this vllm image does not register: KeyError 'invalid tool call parser: kolibri1' listing the accepted set (apertus..qwen3_coder..zaya_xml). '--reasoning-parser kolibri1' is likewise absent from the image's 44-entry reasoning registry (beam..nemotron_v3..zaya), verified by registry introspection in the same image 2026-11-30 21:0x. NOT an arch-support answer: the 72.23 GB of safetensors (31 shards) downloaded fine and the engine died before it ever read them, so whether vllm can LOAD Kolibri-1.1 is still untested on this box.",
-    "Raw run: spark:~/lab/queue/results/wl192-kolibri11b.json; boot log spark:~/lab/wl192-jobs/kolibri11b/boot.log; recipes.log line '2026-11-30 WL192 kolibri11b FAIL'."
+    "Raw run: spark:~/lab/queue/results/wl192-kolibri11b.json; boot log spark:~/lab/wl192-jobs/kolibri11b/boot.log; recipes.log line '2026-11-30 WL192 kolibri11b FAIL'.",
+    "Retested WITHOUT the invalid parsers on 2026-11-30: vLLM still cannot serve Kolibri-1.1 - transformers 5.22.2 does not know model type `kolibri1_1`. So as of this date the model is unservable on our DGX Spark in BOTH engines: llama.cpp build 12035 fails check_tensor_dims while PR ggml-org/llama.cpp#32891 is open, and vLLM fails the transformers arch registry. Not a weights problem."
   ],
   "provenance_tier": null,
   "sources": [
@@ -87,6 +88,19 @@
       "source": "spark:~/lab/queue/results/wl192-kolibri11b.json",
       "locator": "spark:~/lab/wl192-jobs/kolibri11b/boot.log",
       "note": "drop the two kolibri1 parser flags (and --enable-auto-tool-choice, which requires a tool parser); retest queued as label kolibri11bfix - weights already cached, so the second PREP is cheap"
+    },
+    {
+      "id": "kolibri-1-1-vllm-transformers-unknown-model-type",
+      "stage": "load",
+      "trigger": "deviation retest, 2026-11-30: the card's '--reasoning-parser kolibri1 --tool-call-parser kolibri1 --enable-auto-tool-choice' dropped (that was the as-written failure), keeping only the box memory pins: vllm serve Aleph-Alpha/Kolibri-1.1 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80",
+      "effect": "The checkpoint you are trying to load has model type `kolibri1_1` but Transformers does not recognize this architecture. You can update Transformers with the command `pip install --upgrade transformers` ... (or install from source).",
+      "quote": "n of Transformers is out of date. You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git` [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs] For further information visit https://errors.pydantic.dev/2.14/v/value_error ",
+      "status": "open",
+      "observed_date": "2026-11-30",
+      "date": "2026-11-30",
+      "source": "spark:~/lab/queue/results/wl192-kolibri11bfix.json",
+      "locator": "spark:~/lab/wl192-jobs/kolibri11bfix/boot.log",
+      "note": "vllm/vllm-openai:latest ships transformers 5.22.2, which has no `kolibri1_1` model type, so ModelConfig validation aborts 15 s after SERVE, before any tensor is read. Retest is cheap: the 72.23 GB checkpoint (31 shards) is already on disk and verified."
     }
   ]
 }
