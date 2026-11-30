@@ -99,7 +99,9 @@ def widest(page):
 
 def main():
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        _exe = os.environ.get("PLAYWRIGHT_CHROMIUM") or None
+        _args = ["--no-sandbox", "--disable-dev-shm-usage"] if os.environ.get("CHROME_FLAGS") else []
+        browser = pw.chromium.launch(executable_path=_exe, args=_args)
         ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = ctx.new_page()
         page.on("pageerror", lambda e: page_errors.append(str(e)))
