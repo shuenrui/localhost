@@ -146,7 +146,8 @@ if MODE == "negative":
         "stage": map_stage(RES["fail_stage"]),
         "trigger": (f"card command run verbatim in {norm(RES.get('engine_image') or RES.get('engine'))} "
                     f"on our DGX Spark, {RUNDATE} (runner stage label: {norm(RES['fail_stage'])})"),
-        "effect": norm(RES.get("error_tail")) or norm(RES.get("cause")),
+        "effect": norm(RES.get("fail_message")) or norm(RES.get("error_tail")),
+        "quote": norm(RES.get("error_tail"))[:600],
         "status": "open",
         "observed_date": RUNDATE,
         "date": RUNDATE,

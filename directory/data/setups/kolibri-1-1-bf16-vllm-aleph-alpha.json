@@ -3,7 +3,7 @@
   "title": "Kolibri-1.1 BF16 on vLLM (Aleph-Alpha)",
   "slug_note": "77.54 GB safetensors from Aleph-Alpha/Kolibri-1.1; untested.",
   "model": "kolibri-1-1",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 837,
@@ -52,7 +52,9 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-11-25, story \"Kolibri 1.1 (Aleph Alpha): 75B/3.44B MoE, Apache 2.0, official GGUFs down to 16.6 GB\"). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-11-25, story \"Kolibri 1.1 (Aleph Alpha): 75B/3.44B MoE, Apache 2.0, official GGUFs down to 16.6 GB\"). Nothing on this page is measured yet.",
+    "Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-11-30: it did not serve as written. Stage serve-boot (vllm argparse/KeyError before any weight load, 16 s), rc=1. Cause: the card names '--tool-call-parser kolibri1', which this vllm image does not register: KeyError 'invalid tool call parser: kolibri1' listing the accepted set (apertus..qwen3_coder..zaya_xml). '--reasoning-parser kolibri1' is likewise absent from the image's 44-entry reasoning registry (beam..nemotron_v3..zaya), verified by registry introspection in the same image 2026-11-30 21:0x. NOT an arch-support answer: the 72.23 GB of safetensors (31 shards) downloaded fine and the engine died before it ever read them, so whether vllm can LOAD Kolibri-1.1 is still untested on this box.",
+    "Raw run: spark:~/lab/queue/results/wl192-kolibri11b.json; boot log spark:~/lab/wl192-jobs/kolibri11b/boot.log; recipes.log line '2026-11-30 WL192 kolibri11b FAIL'."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,7 +64,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "schema_version": 2,
   "capabilities": {
     "vision": false,
@@ -71,5 +73,20 @@
     "thinking": false,
     "long_context": 262144,
     "max_context": 262144
-  }
+  },
+  "known_failures": [
+    {
+      "id": "kolibri-1-1-bf16-vllm-aleph-alpha-as-written-2026-11-30",
+      "stage": "serve",
+      "trigger": "card command run verbatim in vllm/vllm-openai:latest on our DGX Spark, 2026-11-30 (runner stage label: serve-boot (vllm argparse/KeyError before any weight load, 16 s))",
+      "effect": "KeyError: 'invalid tool call parser: kolibri1 (chose from { apertus,beam,cohere_command3,cohere_command4,deepseek_v3,deepseek_v31,deepseek_v32,deepseek_v4,deepseek_v41,dots,ernie45,functiongemma,gemma4,gigachat3,glm45,glm47,granite,granite-20b-fc,granite4,granite_toolcall_parser,hermes,hf,hunyuan_a13b,hy_v3,hy_v4,inkling,internlm,jamba,k2_horizon,kimi_k2,kimi_k3,lfm2,ling3,llama3_json,llama4_json,llama4_pythonic,longcat,mimo,minicpm5,minimax_m2,minimax_m3,mistral,muse,muse_glimmer,musespark,olmo3,openai,phi4_mini_json,plamo3,poolside_v1,pythonic,qwen3_coder,qwen3_json,qwen3_xml,ripple,seed_oss,step3,step3p5,step5,xlam,zaya,zaya_xml }",
+      "quote": "-packages/vllm/entrypoints/launchers/launcher.py\", line 371, in setup_server validate_api_server_args(args) File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/common/cli_args.py\", line 629, in validate_api_server_args raise KeyError( KeyError: 'invalid tool call parser: kolibri1 (chose from { apertus,beam,cohere_command3,cohere_command4,deepseek_v3,deepseek_v31,deepseek_v32,deepseek_v4,deepseek_v41,dots,ernie45,functiongemma,gemma4,gigachat3,glm45,glm47,granite,granite-20b-fc,granite4,granite_toolcall_parser,hermes,hf,hunyuan_a13b,hy_v3,hy_v4,inkling,internlm,jamba,k2_horizon,kimi_",
+      "status": "open",
+      "observed_date": "2026-11-30",
+      "date": "2026-11-30",
+      "source": "spark:~/lab/queue/results/wl192-kolibri11b.json",
+      "locator": "spark:~/lab/wl192-jobs/kolibri11b/boot.log",
+      "note": "drop the two kolibri1 parser flags (and --enable-auto-tool-choice, which requires a tool parser); retest queued as label kolibri11bfix - weights already cached, so the second PREP is cheap"
+    }
+  ]
 }

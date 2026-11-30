@@ -72,6 +72,7 @@
       "stage": "serve",
       "trigger": "card command run verbatim in lmsysorg/sglang:latest on our DGX Spark, 2026-11-30 (runner stage label: serve-boot (sglang argparse exit before model load, ~30 s))",
       "effect": "sglang serve: error: argument --tool-call-parser: invalid choice: 'inkling2' (choose from auto, apertus2509, beam, cohere_command4, deepseekv3, deepseekv31, deepseekv32, deepseekv4, deepseekv41, dots, glm, glm45, glm47, gpt-oss, k2_horizon, kimi_k2, kimi_k3, lfm2, ling3, llama3, mimo, minicpm5, mistral, muse, poolside_v1, pythonic, qwen, qwen25, qwen3_coder, spark25, step3, step3p5, minimax-m2, minimax-m3, nanbeige, trinity, interns1, hermes, hunyuan, gigachat3, gigachat35, gemma4, inkling, iquest_q1, response_template)",
+      "quote": "sglang serve: error: argument --tool-call-parser: invalid choice: 'inkling2' (choose from auto, apertus2509, beam, cohere_command4, deepseekv3, deepseekv31, deepseekv32, deepseekv4, deepseekv41, dots, glm, glm45, glm47, gpt-oss, k2_horizon, kimi_k2, kimi_k3, lfm2, ling3, llama3, mimo, minicpm5, mistral, muse, poolside_v1, pythonic, qwen, qwen25, qwen3_coder, spark25, step3, step3p5, minimax-m2, minimax-m3, nanbeige, trinity, interns1, hermes, hunyuan, gigachat3, gigachat35, gemma4, inkling, iquest_q1, response_template)",
       "status": "open",
       "observed_date": "2026-11-30",
       "date": "2026-11-30",
