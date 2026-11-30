@@ -63,8 +63,7 @@
     "Recipe card validates and the container reaches 'Starting container', but no benchmark has been run. There are no numbers for this entry yet.",
     "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen3.0-30b-a3b-fp8.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured.",
     "Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-12-01: it did not serve as written. Stage not-ready(container-exited). Cause: memavail=118GiB; boot tail: th)   File \"/sgl-workspace/sglang/python/sglang/srt/configs/model_config.py\", line 1314, in _derive_context_length     raise ValueError( ValueError: Warning: User-specified context_length (131072) is greater than the derived context_length (40960). This may lead to incorrect model outputs or CUDA errors. Note that the derived context_length may differ from max_position_embeddings in the model's config. To allow overriding this maximum, set the env var SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 ",
-    "Raw run: spark:~/lab/queue/results/wl192-q3030bf8.json; boot log spark:~/lab/wl192-jobs/q3030bf8/boot.log; recipes.log line '2026-12-01 WL192 q3030bf8 FAIL'.",
-    "The card's context-length flag (131072) exceeds this checkpoint's derived context (40960): sglang refuses to boot. Not an image problem - the flag and the repo disagree."
+    "Raw run: spark:~/lab/queue/results/wl192-q3030bf8.json; boot log spark:~/lab/wl192-jobs/q3030bf8/boot.log; recipes.log line '2026-12-01 WL192 q3030bf8 FAIL'."
   ],
   "provenance_tier": null,
   "sources": [
@@ -80,6 +79,7 @@
     }
   ],
   "updated": "2026-12-01",
+  "schema_version": 2,
   "known_failures": [
     {
       "id": "qwen30-30b-a3b-fp8-sglang-as-written-2026-12-01",
@@ -92,8 +92,7 @@
       "date": "2026-12-01",
       "source": "spark:~/lab/queue/results/wl192-q3030bf8.json",
       "locator": "spark:~/lab/wl192-jobs/q3030bf8/boot.log",
-      "note": "Root cause: the checkpoint Qwen/Qwen3-30B-A3B-FP8 derives context_length 40960 (base Qwen3-30B-A3B window) while the card's engine.flags request --context-length 131072, so sglang raises at config derive and the container exits ~15 s after SERVE - memory was never the issue (memavail 118 GiB at fail). A boot at this ctx is only possible with SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 (YaRN-style extrapolation, quality unverified), or the flags fit the sibling Qwen/Qwen3-30B-A3B-Instruct-2507-FP8 (262K native, existence verified via HF API 2026-12-01) - the card row points at the original, so the flags look copied from the wrong variant. Fix path if you want this exact checkpoint: ctx 40960."
+      "note": ""
     }
-  ],
-  "schema_version": 2
+  ]
 }
