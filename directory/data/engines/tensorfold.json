@@ -1,0 +1,26 @@
+{
+  "id": "tensorfold",
+  "name": "TensorFold (tensorfold-native)",
+  "kind": "server",
+  "url": "https://github.com/jschmied/TensorFold",
+  "api": [
+    "openai"
+  ],
+  "spec_decode": [
+    "dflash2"
+  ],
+  "features": [
+    "fp8-kv",
+    "fp8-attn-projections",
+    "fp4-mxfp8-prefill",
+    "cuda-graphs",
+    "vision",
+    "mtp-drafts"
+  ],
+  "gotchas": [
+    "SIZES WEIGHT BUDGET FROM cudaMemGetInfo FREE, not total. On a DGX Spark whose host driver under-reports container-side free memory (ours: 17.6-19.3 GiB of 121.7 GiB while the host has 117 GiB MemAvailable, kernel 580.178.04 + NGC forward-compat userland 610.43.02, 2026-11-30), an 18.2 GiB checkpoint never boots. TENSORFOLD_CUDA_MEMORY_LIMIT_GB CAPS the budget, it cannot raise it; TENSORFOLD_MEMORY_RESERVE_GIB must be >= 2.",
+    "The three default lossy flags (TF_INKLING2_ATTN_FP8, TF_PREFILL_TC, TF_ATTN_FP8_TC) plus fp8 KV are NOT exact per the recipe README; 'zero quality loss' in the marketing refers to the patch series adding no new loss."
+  ],
+  "arm64": true,
+  "updated": "2026-11-30"
+}

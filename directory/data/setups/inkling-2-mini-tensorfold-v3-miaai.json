@@ -1,0 +1,101 @@
+{
+  "id": "inkling-2-mini-tensorfold-v3-miaai",
+  "title": "Inkling-2-Mini via MiaAI TensorFold recipe v3 (DGX Spark, Docker)",
+  "slug_note": "Radar story 1 (30 Nov): recipe claims 'ZERO QUALITY LOSE'. BROKEN as written on OUR Spark: the engine sizes its memory budget from container-reported CUDA free, which on this box never exceeds ~19.3 GiB of 121.7 while the host sits at 117 GiB available.",
+  "model": "inkling-2-mini",
+  "status": "broken",
+  "variation": {
+    "license": "other",
+    "downloads": null,
+    "checkpoint": "thinkingmachines/Inkling-2-Mini",
+    "publisher": "mia-ai-lab",
+    "quant": "bf16",
+    "quant_detail": "recipe default upstream checkpoint (18.2 GiB target weights per the loader's own error)",
+    "format": "safetensors",
+    "size_gb": 18.2,
+    "url": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
+    "revision": "df1a5abc8a58aaab749863baf3e8b9f501d58936",
+    "revision_note": "recipe v3 (patches 0001-0049) pinned at intake; engine jschmied/TensorFold @ dc2ca8a1, image built locally (36.8 GB)"
+  },
+  "engine": {
+    "id": "tensorfold",
+    "config": "recipe start.sh defaults as written: CONTEXT 262144, PARALLEL 8, fp8 KV, DFlash2 drafts, TF_INKLING2_ATTN_FP8=1, PREFILL_TC=1, ATTN_FP8_TC=1",
+    "image": "tensorfold-inkling2:c4-dc2ca8a (built by recipe prepare.sh)",
+    "requires_fork": true,
+    "fork_revision": {
+      "repo": "https://github.com/jschmied/TensorFold",
+      "branch": "main",
+      "commits": [
+        "dc2ca8a1"
+      ],
+      "resolution": "page_retrieval",
+      "anchor_date": "2026-11-30",
+      "source": "spark:~/lab/inkling_tf/PLAN.md",
+      "retrieved": "2026-11-30",
+      "note": "pinned via the recipe build (image tensorfold-inkling2:c4-dc2ca8a)"
+    },
+    "draft_model": null,
+    "spec_decode": "dflash2",
+    "flags": [],
+    "version": "recipe df1a5abc + engine dc2ca8a1"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 60,
+    "disk_gb": 61,
+    "min_vram_gb": null,
+    "notes": "README's own Spark budget: ~19.9 GiB weights + 36.7 GiB active KV + prompt-cache pool; ~40 GB image + ~20 GB checkpoint on disk. Our runs had 117+ GiB host memory free and still failed."
+  },
+  "run": {
+    "repo": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
+    "repo_commit": "df1a5abc8a58aaab749863baf3e8b9f501d58936",
+    "command": "HOST=127.0.0.1 ./start.sh restart",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Clone the recipe repo at v3 (df1a5abc) and run ./prepare.sh once (builds the image, fetches the checkpoint; took our box 1904 s)."
+      },
+      {
+        "kind": "cmd",
+        "text": "HOST=127.0.0.1 ./start.sh restart"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "No performance or quality data: the server never boots on our Spark, so the 'ZERO QUALITY LOSE' A/B could not be run (2026-11-30).",
+    "Not a model defect and not our flags: the failure is the engine's free-memory gate reading container-reported cudaMemGetInfo free (10-19 GiB) on a box whose host has 117 GiB available; identical mis-report proven in three unrelated images at the same instant.",
+    "KEPT AS A NEGATIVE RESULT (site law 3): retest after the Spark's DGX OS / NVIDIA driver update, or on a Spark whose container CUDA reports honest free memory."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
+      "kind": "repo",
+      "note": "recipe v3 + README Spark memory math"
+    },
+    {
+      "url": "https://github.com/jschmied/TensorFold",
+      "kind": "repo",
+      "note": "engine repo (dc2ca8a1)"
+    }
+  ],
+  "updated": "2026-11-30",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "tensorfold-free-budget-never-met-on-spark-580",
+      "stage": "load",
+      "trigger": "recipe start.sh defaults as written on our DGX Spark (kernel driver 580.178.04, nvidia-container-toolkit 1.20.1), 2026-11-30 17:16, host MemAvailable 117+ GiB, no other GPU users",
+      "effect": "server exits within seconds: `tensorfold: the checkpoint's 18.2 GiB of weights do not fit the 10.3 GiB the CUDA memory budget grants (19.3 GiB free less a 9.0 GiB reserve)`; `TENSORFOLD_MEMORY_RESERVE_GIB=0` is rejected (valid range 2..size), `=2` still fails (`10.7 GiB free`), `TENSORFOLD_CUDA_MEMORY_LIMIT_GB=100` LOWERS the reported free (`11.9 GiB free, under TENSORFOLD_CUDA_MEMORY_LIMIT_GB`) -> no knob combination boots. Container-reported CUDA free is 17.6-19.3 GiB of a correct 121.7 GiB total across three unrelated images while the host holds 117.8 GiB available at the same instant: the engine trusts that number, sglang/vllm (which size from total) do not.",
+      "status": "open",
+      "observed_date": "2026-11-30",
+      "date": "2026-11-30",
+      "source": "spark:~/lab/inkling_tf/boot-A262.log + ~/lab/inkling_tf/knob-c{3-lim100,4-res2}.log",
+      "locator": "spark:~/lab/logs/recipes.log lines `2026-11-30 17:16:51 INKTF FAIL boot-A262` and `INKTF3 PROBE c3-lim100/c4-res2`",
+      "note": "quality A/B arms (lossy-default vs exact) remain unmeasured on this box; retest after a host driver/DGX OS update"
+    }
+  ]
+}

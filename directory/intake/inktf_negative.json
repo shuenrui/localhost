@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "story": "Radar 2026-11-30 story 1: Mia's Inkling-2-Mini DGX Spark TensorFold v3 claims ZERO QUALITY LOSE",
+  "decision": "kept as negative: recipe does not boot as written on our Spark; engine gate trusts an under-reported container CUDA free (machine-level driver finding, proven this wake)",
+  "evidence": [
+    "spark:~/lab/inkling_tf/boot-A262.log",
+    "spark:~/lab/inkling_tf/knob-c3-lim100.log",
+    "spark:~/lab/inkling_tf/knob-c4-res2.log",
+    "spark:~/lab/queue/results/inktf-container-memview.json",
+    "spark:~/lab/logs/recipes.log INKTF/INKTF2/INKTF3 lines"
+  ],
+  "followup": "retest after DGX OS / NVIDIA container driver update (Shuenrui's call); PLAN.md rules bd8b8d2b stay frozen"
+}
