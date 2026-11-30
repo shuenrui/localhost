@@ -105,9 +105,17 @@ ckpt, mrepo = norm(setup["variation"]["checkpoint"]), norm(RES.get("model_repo")
 if ckpt != mrepo:
     fail(f"G2 {SETUP_ID}: checkpoint {ckpt!r} != result model_repo {mrepo!r}")
 cardcmd, asw = norm(setup.get("run", {}).get("command")), norm(RES.get("command_as_written"))
-if cardcmd != asw and MODE != "deviation":
+# wl204: negative mode on the fabricated-command family (start-model.sh, wl199) has a DIFFERENT
+# command_as_written by construction - the substitution is the experiment. Allow it exactly like
+# deviation mode: only with the BROKEN AS WRITTEN proof in the result note (DEVNEG below).
+if cardcmd != asw and MODE not in ("deviation", "negative"):
     fail(f"G3 {SETUP_ID}: card run.command and the command we actually ran as written differ:\n"
          f"    card:   {cardcmd}\n    as-writ:{asw}")
+DEVNEG = MODE == "negative" and cardcmd != asw
+if DEVNEG:
+    if "BROKEN AS WRITTEN" not in str(RES.get("note") or ""):
+        fail("negative refused: card command differs from the command we ran and the result note "
+             "carries no 'BROKEN AS WRITTEN' proof (wl204 rule)")
 if MODE == "deviation":
     # wl201: deviation rows exist precisely because the card command is broken (wl199 fabricated
     # start-model.sh family). Refuse the mode when it is NOT needed, and require the result note to
@@ -127,7 +135,12 @@ SIZE = (setup.get("variation") or {}).get("size_gb")
 DOWNGRADE = QUANT and not BASELINE_OK_QUANT.match(QUANT)
 
 # ---------------------------------------------------------------- negative mode
-STAGE_MAP = (("download", "download"), ("oom", "oom"), ("memory", "oom"),
+# wl204: "not-ready(mem-low-6GiB)" (host-starved during graph capture) is an OOM-family fail and
+# "not-ready(container-exited)" (sglang raised at config derive / boot) is serve-stage. Neither
+# matched the old needles and both would have booked stage=other (wl197 enum family). Order:
+# mem-low BEFORE container-exited - the mem-low label contains neither word otherwise.
+STAGE_MAP = (("mem-low", "oom"), ("container-exited", "serve"),
+             ("download", "download"), ("oom", "oom"), ("memory", "oom"),
              ("prefill", "prefill"), ("decode", "decode"),
              ("argparse", "serve"), ("serve", "serve"), ("boot", "serve"),
              ("load", "load"), ("crash", "crash"))
@@ -149,9 +162,13 @@ if MODE == "negative":
         fail("G6 negative import needs fail_stage + cause in the result file")
     if RES.get("summary"):
         fail("G6 negative import refused: the result file has bench numbers, treat it as measured")
+    # wl204: the runner's fail sidecars carry the boot tail inside `cause` ("...; boot tail: <err>")
+    # and leave fail_message/error_tail/fix_option empty for container-exited deaths.
+    boot_tail = re.sub(r"^.*?boot tail: ", "", str(RES.get("cause") or ""), count=1)
+    rc_txt = f", rc={RES['fail_rc']}" if RES.get("fail_rc") is not None else ""
     caveat = (
         f"Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on {RUNDATE}: it did not "
-        f"serve as written. Stage {RES['fail_stage']}, rc={RES.get('fail_rc')}. Cause: {RES['cause']}",
+        f"serve as written. Stage {RES['fail_stage']}{rc_txt}. Cause: {RES['cause']}",
         f"Raw run: spark:~/lab/queue/results/wl192-{LABEL}.json; boot log "
         f"spark:~/lab/wl192-jobs/{LABEL}/boot.log; recipes.log line "
         f"'{RES['date'][:10]} WL192 {LABEL} FAIL'.",
@@ -159,10 +176,12 @@ if MODE == "negative":
     known = [{
         "id": f"{SETUP_ID}-as-written-{RUNDATE}",
         "stage": map_stage(RES["fail_stage"]),
-        "trigger": (f"card command run verbatim in {norm(RES.get('engine_image') or RES.get('engine'))} "
-                    f"on our DGX Spark, {RUNDATE} (runner stage label: {norm(RES['fail_stage'])})"),
-        "effect": norm(RES.get("fail_message")) or norm(RES.get("error_tail")),
-        "quote": norm(RES.get("error_tail"))[:600],
+        "trigger": ((f"card engine flags run as a direct serve in " if DEVNEG else f"card command run verbatim in ")
+                    + f"{norm(RES.get('engine_image') or RES.get('engine'))} "
+                    + f"on our DGX Spark, {RUNDATE} (runner stage label: {norm(RES['fail_stage'])})"
+                    + ("; the card's own run.command does not exist in the cited repo (wl199 audit)" if DEVNEG else "")),
+        "effect": norm(RES.get("fail_message")) or norm(RES.get("error_tail")) or boot_tail[:300],
+        "quote": (norm(RES.get("error_tail")) or boot_tail)[:600],
         "status": "open",
         "observed_date": RUNDATE,
         "date": RUNDATE,
@@ -171,6 +190,8 @@ if MODE == "negative":
         "note": norm(RES.get("fix_option")) or "",
     }]
     setup["status"] = "broken"
+    setup["schema_version"] = 2  # wl204: known_failures is a v2 block; the negative branch exits
+    # before the measured path's setdefault, so a negative row written without it fails validate.py
     setup["provenance_tier"] = None
     setup["measurements"] = []
     setup["known_failures"] = (setup.get("known_failures") or []) + known
