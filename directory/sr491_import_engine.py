@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """SR-491/wl197: import one wl192 CONTAINER-engine run (sglang / vLLM) into the directory.
 
-Usage: python3 sr491_import_engine.py <label> <setup-id> [--mode measured|negative] [--dry]
+Usage: python3 sr491_import_engine.py <label> <setup-id> [--mode measured|negative|deviation] [--dry]
+--mode deviation (wl201, 1 Dec): for the start-model.sh / fabricated-card-command family (wl199).
+  The measured numbers are booked like --mode measured, but the card command's ABSENCE is booked as
+  a known_failure and works_as_written is forced false: the result-file flag certifies only the
+  substituted serve command (wl190 rule - a bench that succeeds after a deviation cannot certify the
+  un-deviated command).
 Reads  ~/.hermes/state/sr491/wl192/wl192-<label>.json
        (rsync'd from spark:~/lab/queue/results/, runner = ~/lab/wl192_engine.sh)
 Writes data/setups/<setup>.json only. It NEVER edits a model's practical_baseline.
@@ -28,7 +33,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 SRC_DIR = os.path.expanduser("~/.hermes/state/sr491/wl192")
-RUNDATE = "2026-11-30"
+RUNDATE = ""  # derived from the result file's date once RES is loaded (wl201: rows land on 1 Dec+)
 BASELINE_OK_QUANT = re.compile(r"^(gguf-q|fp8|nvfp4|int8|q8)")
 
 
@@ -76,7 +81,7 @@ MODE = "measured"
 for a in sys.argv:
     if a.startswith("--mode="):
         MODE = a.split("=", 1)[1]
-if MODE not in ("measured", "negative"):
+if MODE not in ("measured", "negative", "deviation"):
     fail(f"unknown --mode {MODE!r}")
 
 rf = os.path.join(SRC_DIR, f"wl192-{LABEL}.json")
@@ -84,6 +89,7 @@ if not os.path.isfile(rf):
     fail(f"result file missing: {rf}")
 RES = json.load(open(rf))
 assert norm(RES["recipe"]) == f"wl192-{LABEL}", f"recipe field {RES['recipe']!r} != wl192-{LABEL}"
+RUNDATE = str(RES.get("date") or "")[:10] or "2026-11-30"  # per-result run date (wl201)
 
 SP = os.path.join(DATA, "setups", SETUP_ID + ".json")
 if not os.path.isfile(SP):
@@ -99,9 +105,18 @@ ckpt, mrepo = norm(setup["variation"]["checkpoint"]), norm(RES.get("model_repo")
 if ckpt != mrepo:
     fail(f"G2 {SETUP_ID}: checkpoint {ckpt!r} != result model_repo {mrepo!r}")
 cardcmd, asw = norm(setup.get("run", {}).get("command")), norm(RES.get("command_as_written"))
-if cardcmd != asw:
+if cardcmd != asw and MODE != "deviation":
     fail(f"G3 {SETUP_ID}: card run.command and the command we actually ran as written differ:\n"
          f"    card:   {cardcmd}\n    as-writ:{asw}")
+if MODE == "deviation":
+    # wl201: deviation rows exist precisely because the card command is broken (wl199 fabricated
+    # start-model.sh family). Refuse the mode when it is NOT needed, and require the result note to
+    # carry the defect proof, so a mismatched pair can never be quietly booked.
+    if cardcmd == asw:
+        fail(f"deviation refused: card command IS what we ran as written - use --mode measured")
+    if "BROKEN AS WRITTEN" not in str(RES.get("note") or ""):
+        fail("deviation refused: result note must contain 'BROKEN AS WRITTEN' with the proof "
+             "(wl199 family), so the card-command defect travels with the row")
 
 QUANT = norm((setup.get("variation") or {}).get("quant")).lower()
 MODEL_ID = setup["model"]
@@ -200,8 +215,10 @@ PINS = flag_list(SERVED)
 ENGINE_KIND = "vllm" if "vllm" in IMAGE.lower() else "sglang"
 bandwidth = round(D1 * float(SIZE), 1) if SIZE else None
 
+RUNWHAT = ("Card command run verbatim" if MODE == "measured"
+           else "DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran")
 method = (f"wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). "
-          f"Card command run verbatim inside the public container image {IMAGE} "
+          f"{RUNWHAT} inside the public container image {IMAGE} "
           f"(docker run --gpus all --network host). Served: {SERVED}. "
           f"Engine readiness = /health 200 + a 1-request chat smoke "
           f"(answer tail {json.dumps((RES.get('functional_check') or {}).get('answer_tail'))[:60]}); "
@@ -253,6 +270,28 @@ if DOWNGRADE:
                    f"practical_baseline stays '{BASELINE}'.")
     if RES.get("note"):
         caveats.append(f"Runner note: {norm(RES.get('note'))}")
+
+if MODE == "deviation":
+    caveats.insert(0, (
+        f"Card command BROKEN AS WRITTEN: '{cardcmd}' cannot run "
+        f"(see runner note and known_failures). The numbers on this row come from the substituted "
+        f"serve command with the card's own engine flags kept verbatim. wl190 rule: a bench that "
+        f"succeeds after a deviation cannot certify the un-deviated command, so works_as_written is "
+        f"recorded false even though the result file's flag says true (that flag certifies only the "
+        f"substituted run)."))
+    setup["known_failures"] = (setup.get("known_failures") or []) + [{
+        "id": f"{SETUP_ID}-aswritten-missing-{RUNDATE}",
+        "stage": "other",
+        "trigger": f"card run.command '{cardcmd}' from {norm((setup.get('run') or {}).get('repo'))}",
+        "effect": norm(RES.get("note"))[:400],
+        "quote": norm(RES.get("note"))[:600],
+        "status": "open",
+        "observed_date": RUNDATE,
+        "date": RUNDATE,
+        "source": f"spark:~/lab/queue/results/wl192-{LABEL}.json",
+        "locator": f"spark:~/lab/wl192-jobs/{LABEL}/cmd_as_written.txt",
+        "note": "command proven absent from the repo by GitHub tree API (wl199, 30 Nov)",
+    }]
 
 setup["status"] = "measured"
 setup["provenance_tier"] = "box"
