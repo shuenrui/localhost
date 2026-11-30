@@ -621,6 +621,12 @@ a.btn{text-decoration:none}
 .mi-intro{margin:0;color:var(--ink-2);font-size:13px;line-height:1.45}
 /* The column words are printed once, at the head of the table, the way a
    contents page names its columns -- they do not follow the reader down. */
+.mi-all{display:flex;gap:7px;margin-top:13px}
+.mi-btn{height:28px;padding:0 10px;background:transparent;color:var(--ink-2);border:1px solid var(--rule-2);
+  border-radius:0;font:560 11.5px/1 var(--font-ui);cursor:pointer}
+.mi-btn:hover{background:var(--sunk);border-color:var(--rule-3);color:var(--ink)}
+.mi-btn-g{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mi-btn-g:hover{background:var(--ink-2);color:var(--paper)}
 .mi-head{display:grid;grid-template-columns:var(--mi-rail) minmax(0,1fr);gap:0 16px;
   margin-top:14px;border-bottom:0;background:var(--paper)}
 .mi-full{display:block!important}.mi-full .mh-index{position:static;max-height:none;min-height:0;display:block}.mi-scrollx{overflow-x:auto;overflow-y:visible}.mi-table{min-width:900px}
@@ -708,7 +714,7 @@ a.btn{text-decoration:none}
 }
 @media (max-width:719px){
   .mi-table{min-width:0}
-  .mi-band{gap:4px 12px;padding:9px 0 12px}.mi-band-title{gap:8px}.mi-title{font-size:28px}.mi-intro{flex-basis:100%;font-size:11px;line-height:1.35}
+  .mi-band{gap:4px 12px;padding:9px 0 12px}.mi-band-title{gap:8px}.mi-title{font-size:28px}.mi-intro{flex-basis:100%;font-size:11px;line-height:1.35}.mi-all{margin-top:10px}
   .mi-head{display:none}.mi-rail{padding:11px 0 6px}.mi-row{grid-template-columns:24px 32px minmax(0,1fr);padding:9px 0}.mi-row>.toc-item{display:block;padding:3px 0}.mi-row>.toc-item .mi-type,.mi-row>.toc-item .mi-rel,.mi-row>.toc-item .mi-par,.mi-row>.toc-item .mi-ctx,.mi-row>.toc-item .toc-fig{display:none}.mi-nm{font-size:17px}.mi-mmeta{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:4px;font:450 9.5px/1.3 var(--font-mono);color:var(--ink-3)}.mm-t{color:var(--ink-2)}.mi-mmeta span:empty{display:none}
   .kept{margin-left:56px}.kept-head{display:none}.kept-row{grid-template-columns:1fr 1fr;gap:9px}.kept-who{grid-column:1/-1}.kept-tok{text-align:left}.kept-ctx,.kept-ver{text-align:left}.mi-reading{display:block}.mi-reading-k{margin-bottom:7px}.model-compare-bar{display:block;bottom:8px}.model-compare-actions{margin-top:8px}.model-compare-actions .btn{flex:1}
 }

@@ -1431,7 +1431,10 @@ function miBand() {
       esc(D.model_order.length + " model families · " + gens.length +
         " released series · " + SETUPS.length +
         " recipes. Select a family to preview featured builds.") +
-    "</p></section>";
+    '</p><div class="mi-all">' +
+      '<button type="button" class="mi-btn mi-btn-g" id="mi-open-all">' + esc("Open all") + "</button>" +
+      '<button type="button" class="mi-btn" id="mi-close-all">' + esc("Close all") + "</button>" +
+    "</div></section>";
 }
 function miHead() {
   return '<div class="mi-head"><span class="mi-head-sp" aria-hidden="true"></span>' +
@@ -2958,7 +2961,7 @@ document.addEventListener("change", function (e) {
   }
 });
 document.addEventListener("click", function (e) {
-  var t = e.target.closest ? e.target.closest("[data-hero-gen],[data-exp],[data-copy],[data-clear],[data-rail-f],[data-rail-clear],[data-jump],[data-cmp],[data-ev],[data-grp],[data-goal],[data-load],[data-model-select],[data-mode-jump],[data-mopen],[data-smore],[data-hwchip],[data-hwmemory],#model-clear,#clear-all,#adv-toggle,#cmp-clear,#theme,#mode-lite,#mode-pro,#hw-detect,#hw-save,#hw-clear,#hw-export,#hw-import,#mi-compare-clear,#mi-compare-go") : null;
+  var t = e.target.closest ? e.target.closest("[data-hero-gen],[data-exp],[data-copy],[data-clear],[data-rail-f],[data-rail-clear],[data-jump],[data-cmp],[data-ev],[data-grp],[data-goal],[data-load],[data-model-select],[data-mode-jump],[data-mopen],[data-smore],[data-hwchip],[data-hwmemory],#model-clear,#clear-all,#adv-toggle,#cmp-clear,#theme,#mode-lite,#mode-pro,#hw-detect,#hw-save,#hw-clear,#hw-export,#hw-import,#mi-open-all,#mi-close-all,#mi-compare-clear,#mi-compare-go") : null;
   if (!t) {
     hidePop();
     /* Clicking the non-interactive part of a recipe row opens its full page.
@@ -3007,6 +3010,20 @@ document.addEventListener("click", function (e) {
   var mopen = t.getAttribute("data-mopen");
   if (mopen) {
     state.mopen[mopen] = !state.mopen[mopen];
+    viewModelsHome();
+    return;
+  }
+  if (t.id === "mi-open-all") {
+    /* 7 Oct introduced a per-series LIMIT-3 fold (state.sopen): bulk open must
+       unfold every series first, or the strips below the fold never render. */
+    seriesOf(modelList()).forEach(function (sec) { state.sopen[sec.g] = true; });
+    modelList().forEach(function (m) { state.mopen[m.id] = true; });
+    viewModelsHome();
+    return;
+  }
+  if (t.id === "mi-close-all") {
+    state.mopen = {};
+    state.sopen = {};
     viewModelsHome();
     return;
   }
