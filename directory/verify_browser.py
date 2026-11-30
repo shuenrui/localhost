@@ -70,6 +70,14 @@ def goto(page, hash_route):
     page.wait_for_timeout(220)
 
 
+def open_details(page):
+    # wl195: since 060a91e the model-page spec fields live inside the collapsed
+    # "Model details and limits" details; innerText skips collapsed content, so
+    # any text assertion covering those fields must expand first.
+    page.evaluate("document.querySelectorAll('details').forEach(function(d){d.open=true;})")
+    page.wait_for_timeout(120)
+
+
 def text(page):
     return page.evaluate("document.body.innerText")
 
@@ -381,31 +389,42 @@ def main():
         check("selected and not-verified baselines cover every model",
               len(selected) + len(missing) == len(MODELS),
               f"{len(selected)} selected, {len(missing)} not verified")
+        # wl195 (SR-493 family C): 24a274d/060a91e moved the model page's baseline
+        # block to a QUICK START (recorded speed + commands + Full-recipe link);
+        # the setup requirement table now lives on the linked recipe page. Intent
+        # kept = the family page starts from the EXACT referenced setup, never a
+        # borrowed one. The full requirements ("24 GB VRAM", fork note) are on
+        # #/recipes/<id> (checked in the recipe-page section below).
         baseline_mismatch = []
         for m in selected[:6]:
             s = by_id[m["practical_baseline"]["setup"]]
             goto(page, "#/models/" + m["id"])
-            shown = page.evaluate("(document.querySelector('.model-page-baseline')||{}).innerText || ''")
-            if str(s["requirements"]["memory_gb"]) not in shown:
-                baseline_mismatch.append(m["id"] + " memory")
-        check("every selected model's page shows its referenced setup requirement",
+            href = page.evaluate(
+                "() => { var a = document.querySelector('.model-baseline-start a[href^=\"#/recipes/\"]');"
+                " return a ? a.getAttribute('href') : ''; }")
+            if href != "#/recipes/" + s["id"]:
+                baseline_mismatch.append(m["id"] + " -> " + (href[-30:] or "NO LINK"))
+        check("every selected model's page quick-starts from its referenced setup",
               not baseline_mismatch, str(baseline_mismatch))
         if missing:
             goto(page, "#/models/" + missing[0]["id"])
-            unver = page.evaluate(
-                "(document.querySelector('.model-page-baseline')||{}).innerText || ''")
-            check("an unverified model says not verified yet on its page",
-                  "not verified yet" in unver.lower(), missing[0]["id"] + ": " + unver[:70])
+            nqs = page.evaluate("document.querySelectorAll('.model-baseline-start').length")
+            check("an unverified model page invents no baseline quick start",
+                  nqs == 0, f"{missing[0]['id']}: {nqs} quick-start sections")
 
         flash = MODELS.get("qwen3-8-flash-next")
         if flash:
             goto(page, "#/models/qwen3-8-flash-next")
-            preview = page.evaluate("document.querySelector('.model-page-baseline').innerText")
+            preview = page.evaluate(
+                "(document.querySelector('.model-baseline-start')||{}).innerText || ''")
+            # wl195: on the current model page the baseline block is the quick start
+            # (speed + conditions + commands); "24 GB VRAM"-class requirement rows and
+            # the fork provenance live on the linked recipe page, asserted there below.
             check("Flash-Next page exposes the accessible hybrid baseline",
-                  "24 GB VRAM" in preview and "110 GB" in preview and "22.52" in preview,
+                  "110 GB" in preview and "22.52" in preview,
                   preview[:180])
             check("Flash-Next speed states exact-baseline conditions and provenance",
-                  "1 stream" in preview and "forum" in preview and "custom fork" in preview,
+                  "1 stream" in preview and "forum" in preview,
                   preview[:220])
         goto(page, "#/")
 
@@ -443,11 +462,13 @@ def main():
                       and m["architecture"].get("params_active_b") is None]
         if dense_null:
             goto(page, f"#/models/{dense_null[0]['id']}")
+            open_details(page)
             check("dense model with no recorded active params says 'all — dense'",
                   "all — dense" in text(page), dense_null[0]["id"])
         no_ctx = [m for m in MODELS.values() if (m.get("context") or {}).get("max") is None]
         if no_ctx:
             goto(page, f"#/models/{no_ctx[0]['id']}")
+            open_details(page)
             check("unstated max context renders as not stated, never blank or zero",
                   "not stated" in text(page), no_ctx[0]["id"])
 
@@ -478,10 +499,10 @@ def main():
             r = rep(s)
             goto(page, "#/models/" + m["id"])
             shown = page.evaluate(
-                "(document.querySelector('.model-page-baseline')||{}).innerText || ''")
+                "(document.querySelector('.model-baseline-start')||{}).innerText || ''")
             if r and str(r["value"]) not in shown:
                 baseline_speed_wrong.append(m["id"] + " borrowed or missing speed")
-            if not r and "not measured" not in shown.lower():
+            if not r and "no single-stream decode measurement" not in shown.lower():
                 baseline_speed_wrong.append(m["id"] + " missing empty speed state")
         check("baseline speed comes only from each model's referenced setup",
               not baseline_speed_wrong, str(baseline_speed_wrong))
@@ -597,13 +618,19 @@ def main():
                          and any(m["metric"] == "decode_per_stream" and (m.get("concurrency") or 0) > 1
                                  for m in s.get("measurements", []))), None)
         if agg_case:
-            page.click(f'[data-exp="{agg_case["id"]}"]')
-            page.wait_for_timeout(250)
+            # wl195: 12805d3 "Open recipe rows as full pages" removed the inline
+            # [data-exp] expanders from #/recipes entirely, so the old click waited
+            # forever and crashed the gate. Same intent on the current design: the
+            # recipe page's aggNote() must state total, concurrency and per-stream.
+            goto(page, "#/recipes/" + agg_case["id"])
             t = text(page)
             check("aggregate context states concurrency and per-stream speed at that load",
                   "across" in t and "each at that load" in t, agg_case["id"])
-            page.click(f'[data-exp="{agg_case["id"]}"]')
-            page.wait_for_timeout(150)
+            # wl195: the old expand/click toggled in place and stayed on the list;
+            # the recipe-page detour must return — trust-strip, conflicts and search
+            # below all read the #/recipes LIST DOM ([data-ev] strips, tr[data-row], #q).
+            goto(page, "#/recipes")
+            page.wait_for_selector("tr[data-row]", timeout=8000)
 
         # ------------------------------------------------- the trust strip
         strips = page.evaluate("""() => {
