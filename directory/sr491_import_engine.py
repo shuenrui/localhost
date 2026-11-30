@@ -17,8 +17,16 @@ is the only resolution=exact runtime pin for a container, validate.py ~1065), ca
 deviation the card never names, and its weights are often bf16 - which fails the directory's
 4-bit-or-better baseline rule, so such a row must stay setup-only.
 
+wl208 (1 Dec) RECOVERY: a row already booked BROKEN can be re-imported from a fix-path run
+without losing the as-written negative. --allow-status=broken + --mode=deviation + --proof=TEXT
+where TEXT contains "REMEDY BOOTS" (or "BROKEN AS WRITTEN"). Existing known_failures are
+PRESERVED (append-only), the proof travels into the row's caveats, and no second as-written KF
+is invented (the fabricated-command KF text is only true for the wl199 family). Default stays
+--allow-status=untested so G1 still refuses every double-import.
+
 Guards (each one proved to fire by the selftest, wl74/wl79 family rule):
-  G1 setup exists, setup.id matches the filename, status == "untested" (idempotent)
+  G1 setup exists, setup.id matches the filename, status == "untested" (or ALLOW_STATUS for a
+     wl208 broken-row recovery, which additionally needs --mode=deviation + --proof)
   G2 result model_repo == setup.variation.checkpoint after quote/whitespace normalisation
      (the runner env-file parser leaves literal single quotes on some fields - wl192 tess26b proved it)
   G3 result command_as_written == setup.run.command after the same normalisation, so a result can
@@ -74,15 +82,36 @@ def flag_list(cmd):
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 if len(args) != 2:
-    fail("usage: sr491_import_engine.py <label> <setup-id> [--mode measured|negative] [--dry]")
+    fail("usage: sr491_import_engine.py <label> <setup-id> [--mode measured|negative|deviation] "
+         "[--allow-status=broken] [--proof=TEXT] [--dry]  (flags use = not a space, wl207)")
 LABEL, SETUP_ID = args
 DRY = "--dry" in sys.argv
 MODE = "measured"
+ALLOW_STATUS = "untested"  # wl208
+PROOF = ""                 # wl208
 for a in sys.argv:
     if a.startswith("--mode="):
         MODE = a.split("=", 1)[1]
+    elif a.startswith("--allow-status="):
+        ALLOW_STATUS = a.split("=", 1)[1]
+    elif a.startswith("--proof="):
+        PROOF = a.split("=", 1)[1]
 if MODE not in ("measured", "negative", "deviation"):
     fail(f"unknown --mode {MODE!r}")
+RECOVER = False
+if ALLOW_STATUS != "untested":
+    # wl208: recovery is ONLY for a row booked broken by its own as-written run, re-imported from a
+    # fix-path measurement. Anything else must go through the normal status=untested path.
+    if ALLOW_STATUS != "broken":
+        fail(f"--allow-status={ALLOW_STATUS!r} refused; wl208 supports only 'broken' recovery")
+    if MODE != "deviation":
+        fail("recovery refused: wl208 requires --mode=deviation (the remedy IS the deviation)")
+    if not PROOF:
+        fail("recovery refused: --proof=TEXT required (wl208); it must contain 'REMEDY BOOTS' "
+             "(or 'BROKEN AS WRITTEN'), so the evidence travels with the row instead of a silent flip")
+    if "REMEDY BOOTS" not in PROOF and "BROKEN AS WRITTEN" not in PROOF:
+        fail("recovery refused: --proof must contain 'REMEDY BOOTS' (or 'BROKEN AS WRITTEN') (wl208)")
+    RECOVER = True
 
 rf = os.path.join(SRC_DIR, f"wl192-{LABEL}.json")
 if not os.path.isfile(rf):
@@ -97,8 +126,9 @@ if not os.path.isfile(SP):
 setup = json.load(open(SP))
 if setup.get("id") != SETUP_ID:
     fail(f"G1 setup id inside file is {setup.get('id')!r}, filename says {SETUP_ID!r}")
-if setup.get("status") != "untested":
-    fail(f"G1 {SETUP_ID}: status={setup.get('status')!r} (already imported?)")
+if setup.get("status") != ALLOW_STATUS:
+    fail(f"G1 {SETUP_ID}: status={setup.get('status')!r} != --allow-status={ALLOW_STATUS!r} "
+         f"(already imported? recovering a broken row needs --allow-status=broken, wl208)")
 
 # G2 / G3 - the result must be the run of THIS card
 ckpt, mrepo = norm(setup["variation"]["checkpoint"]), norm(RES.get("model_repo"))
@@ -122,9 +152,11 @@ if MODE == "deviation":
     # carry the defect proof, so a mismatched pair can never be quietly booked.
     if cardcmd == asw:
         fail(f"deviation refused: card command IS what we ran as written - use --mode measured")
-    if "BROKEN AS WRITTEN" not in str(RES.get("note") or ""):
-        fail("deviation refused: result note must contain 'BROKEN AS WRITTEN' with the proof "
-             "(wl199 family), so the card-command defect travels with the row")
+    _prv = f"{RES.get('note') or ''} {PROOF}"
+    if "BROKEN AS WRITTEN" not in _prv and "REMEDY BOOTS" not in _prv:
+        fail("deviation refused: the result note (or --proof=, wl208) must contain "
+             "'BROKEN AS WRITTEN' or 'REMEDY BOOTS' with the proof (wl199 family), so the "
+             "card-command defect travels with the row")
 
 QUANT = norm((setup.get("variation") or {}).get("quant")).lower()
 MODEL_ID = setup["model"]
@@ -300,19 +332,26 @@ if MODE == "deviation":
         f"succeeds after a deviation cannot certify the un-deviated command, so works_as_written is "
         f"recorded false even though the result file's flag says true (that flag certifies only the "
         f"substituted run)."))
-    setup["known_failures"] = (setup.get("known_failures") or []) + [{
-        "id": f"{SETUP_ID}-aswritten-missing-{RUNDATE}",
-        "stage": "other",
-        "trigger": f"card run.command '{cardcmd}' from {norm((setup.get('run') or {}).get('repo'))}",
-        "effect": norm(RES.get("note"))[:400],
-        "quote": norm(RES.get("note"))[:600],
-        "status": "open",
-        "observed_date": RUNDATE,
-        "date": RUNDATE,
-        "source": f"spark:~/lab/queue/results/wl192-{LABEL}.json",
-        "locator": f"spark:~/lab/wl192-jobs/{LABEL}/cmd_as_written.txt",
-        "note": "command proven absent from the repo by GitHub tree API (wl199, 30 Nov)",
-    }]
+    if RECOVER:
+        # wl208: the row already carries the as-written known_failure from the earlier negative
+        # import - PRESERVE it (never drop, never duplicate) and book the remedy evidence as a
+        # caveat instead of inventing a second KF with the fabricated-command text (wl199 wording
+        # would be FALSE for the ctx-refusal family: the command exists, it just refuses to boot).
+        caveats.append(f"wl208 RECOVERY PROOF (broken -> measured, as-written KF preserved): {norm(PROOF)}")
+    else:
+        setup["known_failures"] = (setup.get("known_failures") or []) + [{
+            "id": f"{SETUP_ID}-aswritten-missing-{RUNDATE}",
+            "stage": "other",
+            "trigger": f"card run.command '{cardcmd}' from {norm((setup.get('run') or {}).get('repo'))}",
+            "effect": norm(RES.get("note"))[:400],
+            "quote": norm(RES.get("note"))[:600],
+            "status": "open",
+            "observed_date": RUNDATE,
+            "date": RUNDATE,
+            "source": f"spark:~/lab/queue/results/wl192-{LABEL}.json",
+            "locator": f"spark:~/lab/wl192-jobs/{LABEL}/cmd_as_written.txt",
+            "note": "command proven absent from the repo by GitHub tree API (wl199, 30 Nov)",
+        }]
 
 setup["status"] = "measured"
 setup["provenance_tier"] = "box"
