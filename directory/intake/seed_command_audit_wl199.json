@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-30",
+  "kind": "seed_command_audit",
+  "task": "SR-491/wl199",
+  "family": "PROFILE=profiles/<x>.env ./start-model.sh",
+  "rows_found": 13,
+  "rows_corrected": 3,
+  "rows_flagged_unresolved": 10,
+  "cited_repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+  "evidence": "MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files",
+  "history_check": "commits?path=start-model.sh and ?path=profiles returned empty; start-dflash.sh history exists from 19379440 (2026-08-19) to 9fb18edf (2026-09-09)",
+  "seed_commit": "19821b1 (2026-09-06) 'Qwen Local-Run Directory: dataset of runnable setups'",
+  "rows": {
+    "qwen38-27b-nvfp4-bf16head-sglang-dflash2": {
+      "action": "corrected",
+      "command": "./start-dflash.sh"
+    },
+    "qwen38-27b-nvfp4-bf16head-sglang-dspark": {
+      "action": "corrected",
+      "command": "./start-dspark.sh"
+    },
+    "qwen38-27b-nvfp4-bf16head-sglang-mtp": {
+      "action": "corrected",
+      "command": "./start.sh"
+    },
+    "qwen30-30b-a3b-fp8-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.0-30b-a3b-fp8.env ./start-model.sh"
+    },
+    "qwen30-32b-fp8-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.0-32b-fp8.env ./start-model.sh"
+    },
+    "qwen35-27b-fp8-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.5-27b-fp8.env ./start-model.sh"
+    },
+    "qwen35-35b-a3b-fp8-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.5-35b-a3b-fp8.env ./start-model.sh"
+    },
+    "qwen35-9b-bf16-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.5-9b.env ./start-model.sh"
+    },
+    "qwen36-27b-fp8-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.6-27b-fp8.env ./start-model.sh"
+    },
+    "qwen36-35b-a3b-fp8-official": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen36-35b-a3b-fp8-official.env ./start-model.sh"
+    },
+    "qwen36-35b-a3b-nvidia-nvfp4-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.6-35b-a3b.env ./start-model.sh"
+    },
+    "qwen36-35b-a3b-unsloth-nvfp4-vllm": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen36-35b-a3b-unsloth-nvfp4-vllm.env ./start-model.sh"
+    },
+    "qwen38-27b-redhatai-nvfp4-sglang": {
+      "action": "flagged-unresolved",
+      "command": "PROFILE=profiles/qwen3.8-27b-redhat-nvfp4.env ./start-model.sh"
+    }
+  },
+  "recommendation": "intake must prove every script path in run.command exists in run.repo (trees API) before a row is created; add it to the intake cron",
+  "engine_provenance": {
+    "found": "2026-11-30 (wl199b) - the fabrication is not limited to run.command: the engine block of the same seed rows is also unverifiable, so a box run of their flags measures OUR reconstruction, not a vendor card.",
+    "examples": {
+      "qwen36-27b-fp8-sglang": "engine.spec_decode='eagle' and config says 'EAGLE 3/1/4 speculative decoding', but engine.flags carry no --speculative-* flag and draft_model=null - EAGLE cannot be active as written. Flags (mem 0.9 / max-running-requests 10 / context 262144) are the Qwen3.8-27B start.sh profile values re-attached to a different checkpoint.",
+      "qwen35-9b-bf16-sglang": "engine.image='lmsysorg/sglang:qwen38-27b' - a model-specific build of Qwen3.8-27B (and the operator's own image on this box) listed for Qwen3.5-9B."
+    },
+    "consequence": "The 30 Nov deviation runs q359bsgl / q3627bf8sgl (and any future one from this family) must be imported as a box-measured RECIPE WE RECONSTRUCTED, with works_as_written=null, engine.image = the public image actually used, spec_decode corrected to what really ran, and a caveat naming the seed provenance. Never as 'card as written', and never as a practical_baseline claim about the vendor.",
+    "rule": "intake must treat a row's engine.flags/image/spec_decode as equally unproven unless each one is quoted from a file that exists in the cited source (same trees-API proof as run.command)."
+  },
+  "rows_found_note": 13
+}

@@ -50,16 +50,19 @@
     "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
     "profile": null,
     "steps": [
-      {"kind": "do", "text": "PROFILE=profiles/<card>.env ./start-model.sh"}
+      {
+        "kind": "do",
+        "text": "PROFILE=profiles/<card>.env ./start-model.sh"
+      }
     ],
     "auto_bootable": false
   },
   "measurements": [],
   "caveats": [
     "The 83.8 tok/s and +6.7% figures are publisher claims, not measurements, and are recorded in the model notes rather than as measurements on this entry until we can source them to a specific page.",
-    "Manual-only lane: start-model.sh refuses ENGINE=vllm cards.",
     "Exact repo id needs re-verification against the publisher before download.",
-    "Recipe card validates and the container reaches 'Starting container', but no benchmark has been run. There are no numbers for this entry yet."
+    "Recipe card validates and the container reaches 'Starting container', but no benchmark has been run. There are no numbers for this entry yet.",
+    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen36-35b-a3b-unsloth-nvfp4-vllm.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured."
   ],
   "provenance_tier": null,
   "sources": [
@@ -74,5 +77,5 @@
       "note": "weights"
     }
   ],
-  "updated": "2026-09-05"
+  "updated": "2026-11-30"
 }

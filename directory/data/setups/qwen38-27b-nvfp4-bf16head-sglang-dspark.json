@@ -43,18 +43,25 @@
   },
   "run": {
     "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
-    "command": "PROFILE=profiles/qwen3.8-27b.env ./start-model.sh",
-    "profile": "profiles/qwen3.8-27b.env",
+    "command": "./start-dspark.sh",
+    "profile": null,
     "steps": [
-      {"kind": "cmd", "text": "PROFILE=profiles/qwen3.8-27b.env ./start-model.sh"},
-      {"kind": "cmd", "text": "curl http://127.0.0.1:8888/v1/models"}
+      {
+        "kind": "cmd",
+        "text": "./start-dspark.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:8888/v1/models"
+      }
     ],
     "auto_bootable": true
   },
   "measurements": [],
   "caveats": [
     "No numbers yet on this export; the README's DSpark row (51.5/18.3/23.2) is the packed-FP4-head export.",
-    "YaRN stays off: DSpark shares the draft-config leak above 262144 context."
+    "YaRN stays off: DSpark shares the draft-config leak above 262144 context.",
+    "Command corrected 2026-11-30: this row shipped 'PROFILE=profiles/qwen3.8-27b.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The repo's real entry point for this recipe is './start-dspark.sh' - start-dspark.sh is the repo's DSpark wrapper (EXTRA_ARGS -> start.sh). Status, measurements and provenance are unchanged; only the command text was fixed. start.sh hardcodes PORT=\"8888\" (line 238, not env-overridable) - on this Spark that is the operator's own SGLang port, so never boot these scripts here without editing the port."
   ],
   "provenance_tier": null,
   "sources": [
@@ -69,5 +76,5 @@
       "note": "weights"
     }
   ],
-  "updated": "2026-09-05"
+  "updated": "2026-11-30"
 }
