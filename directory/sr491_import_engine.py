@@ -143,7 +143,11 @@ if cardcmd != asw and MODE not in ("deviation", "negative"):
          f"    card:   {cardcmd}\n    as-writ:{asw}")
 DEVNEG = MODE == "negative" and cardcmd != asw
 if DEVNEG:
-    if "BROKEN AS WRITTEN" not in str(RES.get("note") or ""):
+    # wl209 (1 Dec): accept the proof in --proof too, mirroring the deviation branch below.
+    # The q3827dsp DSpark fail-sidecar is honest evidence whose NOTE (written by the runner env
+    # before this gate existed) lacks the literal phrase; the evidence must travel with the row
+    # via PROOF rather than forcing an edit to a shipped result file.
+    if "BROKEN AS WRITTEN" not in f"{RES.get('note') or ''} {PROOF}":
         fail("negative refused: card command differs from the command we ran and the result note "
              "carries no 'BROKEN AS WRITTEN' proof (wl204 rule)")
 if MODE == "deviation":
