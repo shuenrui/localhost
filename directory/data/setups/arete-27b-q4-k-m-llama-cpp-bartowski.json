@@ -3,7 +3,7 @@
   "title": "Arete-27B Q4_K_M on llama.cpp (bartowski)",
   "slug_note": "17.2 GB GGUF from bartowski/NousResearch_Arete-27B-GGUF; untested.",
   "model": "arete-27b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 91238,
@@ -24,7 +24,8 @@
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
   },
   "hardware": [
     "dgx-spark",
@@ -35,7 +36,7 @@
     "memory_gb": 21,
     "disk_gb": 17.2,
     "min_vram_gb": null,
-    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+    "notes": "Estimate 21 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-11-30: MemAvailable 83 GiB while serving at -c default."
   },
   "run": {
     "repo": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF",
@@ -51,12 +52,103 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-11-30-wl189arete27b-01",
+      "metric": "decode_per_stream",
+      "value": 12.04,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf bartowski/NousResearch_Arete-27B-GGUF:Q4_K_M --port 9976. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (676-token prompt)",
+      "range": [
+        12.03,
+        12.06
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189arete27b-02",
+      "metric": "decode_per_stream",
+      "value": 11.88,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf bartowski/NousResearch_Arete-27B-GGUF:Q4_K_M --port 9976. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4705-token prompt)",
+      "range": [
+        11.87,
+        11.88
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189arete27b-03",
+      "metric": "decode_code",
+      "value": 12.05,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf bartowski/NousResearch_Arete-27B-GGUF:Q4_K_M --port 9976. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        12.05,
+        12.06
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189arete27b-04",
+      "metric": "decode_essay",
+      "value": 12.05,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf bartowski/NousResearch_Arete-27B-GGUF:Q4_K_M --port 9976. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        12.04,
+        12.06
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl189arete27b-05",
+      "metric": "ttft_ms",
+      "value": 5342,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf bartowski/NousResearch_Arete-27B-GGUF:Q4_K_M --port 9976. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4705-token prompt"
+    },
+    {
+      "id": "box-2026-11-30-wl189arete27b-06",
+      "metric": "ttft_ms",
+      "value": 1054,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=skipped. Served: llama-server -hf bartowski/NousResearch_Arete-27B-GGUF:Q4_K_M --port 9976. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 676-token prompt"
+    }
+  ],
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-12, story \"Nous Research ships Arete-27B: post-training a Chinese base model \"to reinforce western va\"). Nothing on this page is measured yet.",
-    "Same command ran as written on our DGX Spark on 2026-11-20; the measured numbers are on recipe arete-27b-q4-k-m-llama-cpp-bartowski-spark."
+    "Same command ran as written on our DGX Spark on 2026-11-20; the measured numbers are on recipe arete-27b-q4-k-m-llama-cpp-bartowski-spark.",
+    "Measured on our DGX Spark on 2026-11-30. Card CLI command as written returned rc=skipped (['']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-arete27b.json",
+    "Startup (cold -hf fetch + load + health) took 30 s; MemAvailable at ready 83 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~207 GB/s read, above what the 20 Arm cores reach from memory alone."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF",
@@ -64,6 +156,6 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "schema_version": 2
 }

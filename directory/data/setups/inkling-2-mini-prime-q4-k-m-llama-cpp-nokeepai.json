@@ -1,0 +1,89 @@
+{
+  "id": "inkling-2-mini-prime-q4-k-m-llama-cpp-nokeepai",
+  "title": "Inkling-2-Mini-Prime Q4_K_M on llama.cpp (nokeepai)",
+  "slug_note": "16.6 GiB GGUF from nokeepai/Inkling-2-Mini-Prime-GGUF (v1.1 filename; the card points at the safetensors repo, which has no .gguf files). BROKEN on llama.cpp build 12035 - unknown architecture inkling2_loop.",
+  "model": "inkling-2-mini-prime",
+  "status": "broken",
+  "variation": {
+    "license": "other",
+    "downloads": null,
+    "checkpoint": "nokeepai/Inkling-2-Mini-Prime-GGUF",
+    "publisher": "nokeepai",
+    "quant": "gguf-q4",
+    "quant_detail": "Inkling-2-Mini-Prime-v1.1-Q4_K_M.gguf (17,782,517,280 bytes on disk)",
+    "format": "gguf",
+    "size_gb": 17.78,
+    "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime-GGUF",
+    "revision": null,
+    "revision_note": "resolved 2026-11-30 via hf download; card's repo has no GGUFs"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "--jinja"
+    ],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 21,
+    "disk_gb": 17.78,
+    "min_vram_gb": null,
+    "notes": "Weights fetched fine (34 MB/s with HF_XET_HIGH_PERFORMANCE=1); the failure is at model load."
+  },
+  "run": {
+    "repo": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime",
+    "command": "llama-server -m models/Inkling-2-Mini-Prime-Q4_K_M.gguf --mmproj models/mmproj-Inkling-2-Mini-Q8_0.gguf --jinja -c 32768 -ngl 99 --temp 0.6",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Download Inkling-2-Mini-Prime-v1.1-Q4_K_M.gguf + mmproj-Inkling-2-Mini-Q8_0.gguf from nokeepai/Inkling-2-Mini-Prime-GGUF (the card's repo path has no .gguf files)."
+      },
+      {
+        "kind": "do",
+        "text": "Symlink/copy them to the card's model names and run the serve command."
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "No performance data: the server dies at load, so no tok/s could be measured on our DGX Spark.",
+    "The mmproj (vision) load also fails (`Failed to load CLIP model`), so the image-input path is unsupported too on this build."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime",
+      "kind": "model",
+      "note": "card command + file names"
+    },
+    {
+      "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Prime-GGUF",
+      "kind": "model",
+      "note": "repo actually holding the GGUFs"
+    }
+  ],
+  "updated": "2026-11-30",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "inkling2-loop-unknown-arch-build-12035",
+      "stage": "load",
+      "trigger": "card serve command as written on llama.cpp build 12035 (commit 4e910a86e), DGX Spark, 2026-11-30 15:37, ~83 GiB available",
+      "effect": "model never loads: `llama_model_load: error loading model: unknown model architecture: 'inkling2_loop'` plus `mtmd_get_memory_usage: error: Failed to load CLIP model from models/mmproj-Inkling-2-Mini-Q8_0.gguf`, then `exiting due to model loading error` (rc-seen-at-1). Not a model defect and not our flags: the arch is newer than this build.",
+      "status": "open",
+      "observed_date": "2026-11-30",
+      "date": "2026-11-30",
+      "source": "spark:~/lab/wl189-jobs/inklingprime/serve.log",
+      "locator": "spark:~/lab/logs/recipes.log line `2026-11-30 15:37:04 WL189 inklingprime FAIL server-died rc-seen-at-1`",
+      "note": "retest when the Spark's llama.cpp build updates; also fix the card path - weights live in the -GGUF repo as ...-v1.1-Q4_K_M.gguf"
+    }
+  ]
+}

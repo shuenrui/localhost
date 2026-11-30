@@ -1,0 +1,9 @@
+[
+  {
+    "kind": "setup-negative",
+    "id": "inkling-2-mini-prime-q4-k-m-llama-cpp-nokeepai",
+    "date": "2026-11-30",
+    "evidence": "spark:~/lab/wl189-jobs/inklingprime/serve.log",
+    "summary": "Inkling-2-Mini-Prime llama.cpp card recorded as BROKEN (engine gap: inkling2_loop unknown to build 12035), kept visible per AGENTS law 3"
+  }
+]
