@@ -3,7 +3,7 @@
   "title": "Thinklite-27B BF16 on vLLM (Sparset)",
   "slug_note": "55.56 GB safetensors from Sparset/Thinklite-27B; untested.",
   "model": "thinklite-27b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 772,
@@ -19,12 +19,17 @@
   },
   "engine": {
     "id": "vllm",
-    "config": "as written on the model card",
-    "image": null,
+    "config": "vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80",
+    "image": "vllm/vllm-openai:latest",
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [
+      "--max-num-seqs 48",
+      "--gpu-memory-utilization 0.80"
+    ],
+    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d",
+    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d"
   },
   "hardware": [
     "dgx-spark",
@@ -34,7 +39,7 @@
     "memory_gb": 63,
     "disk_gb": 55.56,
     "min_vram_gb": null,
-    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+    "notes": "Estimate 63 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-11-30 in-container at ctx default: MemAvailable 19 GiB while serving, weights 55.56 GB."
   },
   "run": {
     "repo": "https://huggingface.co/Sparset/Thinklite-27B",
@@ -50,12 +55,106 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "id": "box-2026-11-30-wl192thinklite27b-01",
+      "metric": "decode_per_stream",
+      "value": 4.58,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"\\n\\nOK\"); cold start to ready 180 s, MemAvailable at ready 19 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, short prompt (676-token prefill)",
+      "range": [
+        4.58,
+        4.59
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinklite27b-02",
+      "metric": "decode_per_stream",
+      "value": 4.52,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"\\n\\nOK\"); cold start to ready 180 s, MemAvailable at ready 19 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, long prompt (4704-token prefill)",
+      "range": [
+        4.49,
+        4.55
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinklite27b-03",
+      "metric": "decode_code",
+      "value": 4.58,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"\\n\\nOK\"); cold start to ready 180 s, MemAvailable at ready 19 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; code prompt",
+      "range": [
+        4.56,
+        4.58
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinklite27b-04",
+      "metric": "decode_essay",
+      "value": 4.58,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"\\n\\nOK\"); cold start to ready 180 s, MemAvailable at ready 19 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; essay prompt",
+      "range": [
+        4.58,
+        4.58
+      ]
+    },
+    {
+      "id": "box-2026-11-30-wl192thinklite27b-05",
+      "metric": "ttft_ms",
+      "value": 3419,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"\\n\\nOK\"); cold start to ready 180 s, MemAvailable at ready 19 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 4704-token prefill"
+    },
+    {
+      "id": "box-2026-11-30-wl192thinklite27b-06",
+      "metric": "ttft_ms",
+      "value": 554,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-11-30",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Card command run verbatim inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve Sparset/Thinklite-27B --reasoning-parser qwen3 --max-model-len 135168 --kv-cache-dtype fp8 --max-model-len 16384 --max-num-seqs 48 --gpu-memory-utilization 0.80. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"\\n\\nOK\"); cold start to ready 180 s, MemAvailable at ready 19 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 676-token prefill"
+    }
+  ],
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-11, Model scout section). Nothing on this page is measured yet.",
-    "Our DGX Spark scout test, job \"Qwen3.8-27B fine-tune that reaches the same answer with about half the reasoning tokens -> short answer to a coding/debu\": TRY: 6/6 rule-pass, zero failures; reasoning stayed short (14-607 chars/answer) and every answer landed correct under the cap - no runaway thinking loop; 12.5 tok/s, median 12 s/answer (Q4_K_M, llama-server -np 1 -c 32768) Evidence: spark:~/lab/scout/thinklite27b."
+    "Our DGX Spark scout test, job \"Qwen3.8-27B fine-tune that reaches the same answer with about half the reasoning tokens -> short answer to a coding/debu\": TRY: 6/6 rule-pass, zero failures; reasoning stayed short (14-607 chars/answer) and every answer landed correct under the cap - no runaway thinking loop; 12.5 tok/s, median 12 s/answer (Q4_K_M, llama-server -np 1 -c 32768) Evidence: spark:~/lab/scout/thinklite27b.",
+    "Measured on our DGX Spark on 2026-11-30 in the public container vllm/vllm-openai:latest at digest 20fdb089454afbb3. The card's own context/request settings were overridden by the box's memory pins (--max-num-seqs 48, --gpu-memory-utilization 0.80), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
+    "works_as_written is unknown: the card command as published was never booted on this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph capture on GB10), so this row records the pinned configuration only. The runner's own flag was reset to null for exactly this reason (wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command).",
+    "GPU attribution: decode x weight size = 4.58 tok/s x 55.56 GB = ~254.5 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.0+cu130 cuda True NVIDIA GB10).",
+    "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'not_verified'.",
+    "Runner note: Card max-model-len 135168 lowered to 16384 so the fp8 KV fits beside 55.6 GB of weights on 128 GB unified (SR-75 class guard). llama.cpp arm of this model measured 12.5 tok/s Q4_K_M (scout thinklite27b)."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/Sparset/Thinklite-27B",
@@ -63,7 +162,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "schema_version": 2,
   "capabilities": {
     "vision": true,

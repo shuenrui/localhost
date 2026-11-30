@@ -3,7 +3,7 @@
   "title": "Tess-4.5-26B-A3B BF16 on SGLang (migtissera)",
   "slug_note": "20.16 GB safetensors from migtissera/Tess-4.5-26B-A3B; untested.",
   "model": "tess-4-5-26b-a3b",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 0,
@@ -52,7 +52,9 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-11-28, Model scout section). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-11-28, Model scout section). Nothing on this page is measured yet.",
+    "Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-11-30: it did not serve as written. Stage serve-boot (sglang argparse exit before model load, ~30 s), rc=1. Cause: card applies Inkling-family parsers to a non-Inkling model: '--tool-call-parser inkling2' is not a valid choice in lmsysorg/sglang:latest (public image, 30 Nov); the accepted set includes inkling but NOT inkling2. '--reasoning-parser inkling' passed argparse but is semantically wrong for Tess-4.5.",
+    "Raw run: spark:~/lab/queue/results/wl192-tess26b.json; boot log spark:~/lab/wl192-jobs/tess26b/boot.log; recipes.log line '2026-11-30 WL192 tess26b FAIL'."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,6 +64,20 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-28",
-  "schema_version": 2
+  "updated": "2026-11-30",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "tess-4-5-26b-a3b-bf16-vllm-migtissera-as-written-2026-11-30",
+      "stage": "serve",
+      "trigger": "card command run verbatim in lmsysorg/sglang:latest on our DGX Spark, 2026-11-30 (runner stage label: serve-boot (sglang argparse exit before model load, ~30 s))",
+      "effect": "sglang serve: error: argument --tool-call-parser: invalid choice: 'inkling2' (choose from auto, apertus2509, beam, cohere_command4, deepseekv3, deepseekv31, deepseekv32, deepseekv4, deepseekv41, dots, glm, glm45, glm47, gpt-oss, k2_horizon, kimi_k2, kimi_k3, lfm2, ling3, llama3, mimo, minicpm5, mistral, muse, poolside_v1, pythonic, qwen, qwen25, qwen3_coder, spark25, step3, step3p5, minimax-m2, minimax-m3, nanbeige, trinity, interns1, hermes, hunyuan, gigachat3, gigachat35, gemma4, inkling, iquest_q1, response_template)",
+      "status": "open",
+      "observed_date": "2026-11-30",
+      "date": "2026-11-30",
+      "source": "spark:~/lab/queue/results/wl192-tess26b.json",
+      "locator": "spark:~/lab/wl192-jobs/tess26b/boot.log",
+      "note": "drop the two parser flags (= a deviation, no longer the card as written); retest queued as label tess26bfix"
+    }
+  ]
 }

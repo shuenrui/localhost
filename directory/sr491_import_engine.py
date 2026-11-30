@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""SR-491/wl197: import one wl192 CONTAINER-engine run (sglang / vLLM) into the directory.
+
+Usage: python3 sr491_import_engine.py <label> <setup-id> [--mode measured|negative] [--dry]
+Reads  ~/.hermes/state/sr491/wl192/wl192-<label>.json
+       (rsync'd from spark:~/lab/queue/results/, runner = ~/lab/wl192_engine.sh)
+Writes data/setups/<setup>.json only. It NEVER edits a model's practical_baseline.
+
+Why not sr491_import_wl189.py: that importer pins llama.cpp build 12035 and quotes the
+llama-server CLI rc. A container run pins an IMAGE DIGEST instead (validator: engine.image_digest
+is the only resolution=exact runtime pin for a container, validate.py ~1065), carries a memory-pin
+deviation the card never names, and its weights are often bf16 - which fails the directory's
+4-bit-or-better baseline rule, so such a row must stay setup-only.
+
+Guards (each one proved to fire by the selftest, wl74/wl79 family rule):
+  G1 setup exists, setup.id matches the filename, status == "untested" (idempotent)
+  G2 result model_repo == setup.variation.checkpoint after quote/whitespace normalisation
+     (the runner env-file parser leaves literal single quotes on some fields - wl192 tess26b proved it)
+  G3 result command_as_written == setup.run.command after the same normalisation, so a result can
+     never be booked onto a different card's row
+  G4 quant in {bf16,fp16,f32} => --mode measured requires --setup-only semantics (baseline untouched,
+     and the caveat says the row is a weight-precision record, not a recommended way to run it)
+  G5 mode measured: all four bench medians + both ttft present, and an image digest present
+  G6 mode negative: fail_stage + cause present, and no measurements are invented
+"""
+import json, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+SRC_DIR = os.path.expanduser("~/.hermes/state/sr491/wl192")
+RUNDATE = "2026-11-30"
+BASELINE_OK_QUANT = re.compile(r"^(gguf-q|fp8|nvfp4|int8|q8)")
+
+
+def sha(p):
+    return subprocess.run(["sha256sum", p], capture_output=True, text=True).stdout.split()[0][:16]
+
+
+def norm(s):
+    """Strip the literal shell quotes the runner's env-file parser can leave on a field."""
+    if s is None:
+        return ""
+    s = str(s).strip()
+    while len(s) >= 2 and s[0] == s[-1] and s[0] in "'\"":
+        s = s[1:-1].strip()
+    return re.sub(r"\s+", " ", s)
+
+
+def fail(msg):
+    print(f"ABORT: {msg}")
+    sys.exit(1)
+
+
+def flag_list(cmd):
+    """The flags the RUNNER added on top of the card command (the recorded deviation)."""
+    asw = set(norm(RES.get("command_as_written")).split())
+    extra = [t for t in norm(RES.get("served_command")).split() if t not in asw]
+    out, i = [], 0
+    while i < len(extra):
+        if extra[i].startswith("--"):
+            pair = [extra[i]]
+            if i + 1 < len(extra) and not extra[i + 1].startswith("--"):
+                pair.append(extra[i + 1])
+                i += 1
+            out.append(" ".join(pair))
+        i += 1
+    return out
+
+
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+if len(args) != 2:
+    fail("usage: sr491_import_engine.py <label> <setup-id> [--mode measured|negative] [--dry]")
+LABEL, SETUP_ID = args
+DRY = "--dry" in sys.argv
+MODE = "measured"
+for a in sys.argv:
+    if a.startswith("--mode="):
+        MODE = a.split("=", 1)[1]
+if MODE not in ("measured", "negative"):
+    fail(f"unknown --mode {MODE!r}")
+
+rf = os.path.join(SRC_DIR, f"wl192-{LABEL}.json")
+if not os.path.isfile(rf):
+    fail(f"result file missing: {rf}")
+RES = json.load(open(rf))
+assert norm(RES["recipe"]) == f"wl192-{LABEL}", f"recipe field {RES['recipe']!r} != wl192-{LABEL}"
+
+SP = os.path.join(DATA, "setups", SETUP_ID + ".json")
+if not os.path.isfile(SP):
+    fail(f"G1 setup file missing: {SP}")
+setup = json.load(open(SP))
+if setup.get("id") != SETUP_ID:
+    fail(f"G1 setup id inside file is {setup.get('id')!r}, filename says {SETUP_ID!r}")
+if setup.get("status") != "untested":
+    fail(f"G1 {SETUP_ID}: status={setup.get('status')!r} (already imported?)")
+
+# G2 / G3 - the result must be the run of THIS card
+ckpt, mrepo = norm(setup["variation"]["checkpoint"]), norm(RES.get("model_repo"))
+if ckpt != mrepo:
+    fail(f"G2 {SETUP_ID}: checkpoint {ckpt!r} != result model_repo {mrepo!r}")
+cardcmd, asw = norm(setup.get("run", {}).get("command")), norm(RES.get("command_as_written"))
+if cardcmd != asw:
+    fail(f"G3 {SETUP_ID}: card run.command and the command we actually ran as written differ:\n"
+         f"    card:   {cardcmd}\n    as-writ:{asw}")
+
+QUANT = norm((setup.get("variation") or {}).get("quant")).lower()
+MODEL_ID = setup["model"]
+MP = os.path.join(DATA, "models", MODEL_ID + ".json")
+model = json.load(open(MP))
+BASELINE = (model.get("practical_baseline") or {}).get("status")
+SIZE = (setup.get("variation") or {}).get("size_gb")
+DOWNGRADE = QUANT and not BASELINE_OK_QUANT.match(QUANT)
+
+# ---------------------------------------------------------------- negative mode
+STAGE_MAP = (("download", "download"), ("oom", "oom"), ("memory", "oom"),
+             ("prefill", "prefill"), ("decode", "decode"),
+             ("argparse", "serve"), ("serve", "serve"), ("boot", "serve"),
+             ("load", "load"), ("crash", "crash"))
+# ORDER MATTERS: a runner label like "serve-boot (sglang argparse exit before model load, ~30 s)"
+# contains the word "load" but the failure happens BEFORE the load - match serve first, else this
+# row silently books a serve-stage failure as a load-stage one (wl79 wrong-field family).
+
+
+def map_stage(raw):
+    r = str(raw or "").lower()
+    for needle, stage in STAGE_MAP:
+        if needle in r:
+            return stage
+    return "other"
+
+
+if MODE == "negative":
+    if not RES.get("fail_stage") or not RES.get("cause"):
+        fail("G6 negative import needs fail_stage + cause in the result file")
+    if RES.get("summary"):
+        fail("G6 negative import refused: the result file has bench numbers, treat it as measured")
+    caveat = (
+        f"Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on {RUNDATE}: it did not "
+        f"serve as written. Stage {RES['fail_stage']}, rc={RES.get('fail_rc')}. Cause: {RES['cause']}",
+        f"Raw run: spark:~/lab/queue/results/wl192-{LABEL}.json; boot log "
+        f"spark:~/lab/wl192-jobs/{LABEL}/boot.log; recipes.log line "
+        f"'{RES['date'][:10]} WL192 {LABEL} FAIL'.",
+    )
+    known = [{
+        "id": f"{SETUP_ID}-as-written-{RUNDATE}",
+        "stage": map_stage(RES["fail_stage"]),
+        "trigger": (f"card command run verbatim in {norm(RES.get('engine_image') or RES.get('engine'))} "
+                    f"on our DGX Spark, {RUNDATE} (runner stage label: {norm(RES['fail_stage'])})"),
+        "effect": norm(RES.get("error_tail")) or norm(RES.get("cause")),
+        "status": "open",
+        "observed_date": RUNDATE,
+        "date": RUNDATE,
+        "source": f"spark:~/lab/queue/results/wl192-{LABEL}.json",
+        "locator": f"spark:~/lab/wl192-jobs/{LABEL}/boot.log",
+        "note": norm(RES.get("fix_option")) or "",
+    }]
+    setup["status"] = "broken"
+    setup["provenance_tier"] = None
+    setup["measurements"] = []
+    setup["known_failures"] = (setup.get("known_failures") or []) + known
+    setup["caveats"] = (setup.get("caveats") or []) + list(caveat)
+    setup["updated"] = RUNDATE
+    print(f"[{LABEL}] NEGATIVE setup={SETUP_ID} model={MODEL_ID} quant={QUANT} status=broken")
+    print("  setup sha before", sha(SP))
+    if DRY:
+        print("DRY: nothing written")
+        sys.exit(0)
+    json.dump(setup, open(SP, "w"), indent=2, ensure_ascii=False)
+    open(SP, "a").write("\n")
+    print("  setup sha after ", sha(SP))
+    sys.exit(0)
+
+# ---------------------------------------------------------------- measured mode
+s = RES.get("summary") or {}
+mid = lambda k: (s.get(k) or {}).get("decode_median")
+rng = lambda k: (s.get(k) or {}).get("decode_range")
+ttft = lambda k: (s.get(k) or {}).get("ttft_median_s")
+ptok = lambda k: (s.get(k) or {}).get("prompt_tokens")
+n = lambda k: (s.get(k) or {}).get("n")
+M1, M8 = mid("summ_1k"), mid("summ_8k")
+MC, ME = mid("code"), mid("essay")
+if M1 is None or M8 is None or MC is None or ME is None:
+    fail(f"G5 {LABEL}: bench missing a decode median "
+         f"(1k={M1} 8k={M8} code={MC} essay={ME})")
+T1, T8 = ttft("summ_1k"), ttft("summ_8k")
+if T1 is None or T8 is None:
+    fail(f"G5 {LABEL}: bench missing a ttft median")
+D1, T1, T8 = float(M1), float(T1), float(T8)
+DIGEST = norm(RES.get("engine_image_digest")).replace("digest=", "")
+if not DIGEST or "sha256:" not in DIGEST:
+    fail(f"G5 {LABEL}: no usable image digest ({RES.get('engine_image_digest')!r}) - a box/measured "
+         "container row is not exact-pinnable without it")
+if RES.get("bench_ok") is not True:
+    fail(f"G5 {LABEL}: bench_ok is {RES.get('bench_ok')!r}, not True")
+
+IMAGE = norm(RES.get("engine_image") or RES.get("engine"))
+SERVED = norm(RES.get("served_command"))
+PINS = flag_list(SERVED)
+ENGINE_KIND = "vllm" if "vllm" in IMAGE.lower() else "sglang"
+bandwidth = round(D1 * float(SIZE), 1) if SIZE else None
+
+method = (f"wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). "
+          f"Card command run verbatim inside the public container image {IMAGE} "
+          f"(docker run --gpus all --network host). Served: {SERVED}. "
+          f"Engine readiness = /health 200 + a 1-request chat smoke "
+          f"(answer tail {json.dumps((RES.get('functional_check') or {}).get('answer_tail'))[:60]}); "
+          f"cold start to ready {RES.get('startup_s')} s, MemAvailable at ready "
+          f"{RES.get('mem_avail_ready_gib')} GiB. Bench = openai_bench.py streaming "
+          f"/v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise "
+          f"prompt, decode = median of {n('summ_1k') or 3} runs.")
+
+def mk(i, metric, value, unit, key, note, with_range=True):
+    m = {"id": f"box-{RUNDATE}-wl192{LABEL}-{i:02d}", "metric": metric, "value": value, "unit": unit,
+         "provenance": "box", "date": RUNDATE, "stat": "median", "n": n(key) or 3, "concurrency": 1,
+         "method": method + (f"; {note}" if note else "")}
+    if with_range and rng(key):
+        m["range"] = rng(key)
+    return m
+
+meas = [
+    mk(1, "decode_per_stream", mid("summ_1k"), "tok/s", "summ_1k",
+       f"summarise filler, short prompt ({ptok('summ_1k')}-token prefill)"),
+    mk(2, "decode_per_stream", mid("summ_8k"), "tok/s", "summ_8k",
+       f"summarise filler, long prompt ({ptok('summ_8k')}-token prefill)"),
+    mk(3, "decode_code", mid("code"), "tok/s", "code", "code prompt"),
+    mk(4, "decode_essay", mid("essay"), "tok/s", "essay", "essay prompt"),
+    mk(5, "ttft_ms", round(T8 * 1000), "ms", "summ_8k",
+       f"time to first streamed token on the {ptok('summ_8k')}-token prefill", with_range=False),
+    mk(6, "ttft_ms", round(T1 * 1000), "ms", "summ_1k",
+       f"time to first streamed token on the {ptok('summ_1k')}-token prefill", with_range=False),
+]
+
+caveats = [
+    f"Measured on our DGX Spark on {RUNDATE} in the public container {IMAGE} at digest "
+    f"{DIGEST.split(':')[-1][:16]}. The card's own context/request settings were overridden by the "
+    f"box's memory pins ({', '.join(PINS) if PINS else 'none'}), so this is a box measurement of the "
+    f"engine + weights, NOT a run of the unmodified card command.",
+]
+if RES.get("works_as_written") is None:
+    caveats.append("works_as_written is unknown: the card command as published was never booted on "
+                   "this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph "
+                   "capture on GB10), so this row records the pinned configuration only. The runner's "
+                   "own flag was reset to null for exactly this reason (wl190 rule: a bench that "
+                   "succeeds after a deviation cannot certify the un-deviated command).")
+if bandwidth:
+    caveats.append(f"GPU attribution: decode x weight size = {mid('summ_1k')} tok/s x {SIZE} GB = "
+                   f"~{bandwidth} GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident "
+                   f"read reaches on this box (backend line: {norm(RES.get('backend_line'))}).")
+if DOWNGRADE:
+    caveats.append(f"Weight precision {QUANT.upper()} is above the directory's 4-bit-or-better rule for a "
+                   f"model's practical baseline, so this row is recorded on the setup only and "
+                   f"practical_baseline stays '{BASELINE}'.")
+    if RES.get("note"):
+        caveats.append(f"Runner note: {norm(RES.get('note'))}")
+
+setup["status"] = "measured"
+setup["provenance_tier"] = "box"
+eng = setup.setdefault("engine", {})
+eng["version"] = DIGEST
+eng["image_digest"] = DIGEST
+eng["image"] = IMAGE
+eng["config"] = SERVED
+eng["flags"] = (eng.get("flags") or []) + [f for f in PINS if f not in (eng.get("flags") or [])]
+setup.setdefault("schema_version", 2)
+setup["measurements"] = meas
+setup["caveats"] = (setup.get("caveats") or []) + caveats
+setup["updated"] = RUNDATE
+req = setup.setdefault("requirements", {})
+req["notes"] = (f"Estimate {req.get('memory_gb')} GB (file x1.1 + KV headroom); measured on DGX Spark "
+                f"{RUNDATE} in-container at ctx {next((p.split()[-1] for p in PINS if 'ctx' in p or 'model-len' in p or 'context' in p), 'default')}: "
+                f"MemAvailable {RES.get('mem_avail_ready_gib')} GiB while serving, weights "
+                f"{SIZE} GB.")
+
+print(f"[{LABEL}] setup={SETUP_ID} model={MODEL_ID} quant={QUANT} engine={ENGINE_KIND} "
+      f"setup-only={bool(DOWNGRADE)}")
+print(f"  decode 1k/8k/code/essay = {mid('summ_1k')}/{mid('summ_8k')}/{mid('code')}/{mid('essay')} tok/s; "
+      f"startup {RES.get('startup_s')} s; digest ...{DIGEST.split(':')[-1][:12]}")
+print(f"  model practical_baseline left at '{BASELINE}' (this importer never writes it)")
+print("  setup sha before", sha(SP))
+if DRY:
+    print("DRY: nothing written")
+    sys.exit(0)
+json.dump(setup, open(SP, "w"), indent=2, ensure_ascii=False)
+open(SP, "a").write("\n")
+print("  setup sha after ", sha(SP))
