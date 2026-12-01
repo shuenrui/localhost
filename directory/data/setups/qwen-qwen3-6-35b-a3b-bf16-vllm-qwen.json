@@ -3,7 +3,7 @@
   "title": "Qwen3.6-35B-A3B BF16 on SGLang (Qwen)",
   "slug_note": "71.9 GB safetensors from Qwen/Qwen3.6-35B-A3B; untested.",
   "model": "qwen-qwen3-6-35b-a3b",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 3207136,
@@ -52,7 +52,9 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-11-26, story \"Magnitude makes the SSD a memory tier — read the replies before the demo\"). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-11-26, story \"Magnitude makes the SSD a memory tier — read the replies before the demo\"). Nothing on this page is measured yet.",
+    "Box probe 2026-12-01 (wl210-tp8probe, sglang:latest, card flags verbatim on a proxy model): --tp-size 8 dies at CUDA device init on our single-GPU Spark, before the checkpoint loads. Row moved untested -> broken (wl212); this is an engine-topology negative, not a quality verdict.",
+    "The card's own docker-free command also assumes the full 71.9 GB BF16 safetensors are on disk; we never fetched them, so no measurement of THIS recipe exists on the Spark."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,7 +64,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-26",
+  "updated": "2026-12-01",
   "schema_version": 2,
   "capabilities": {
     "vision": true,
@@ -71,5 +73,20 @@
     "thinking": false,
     "long_context": 262144,
     "max_context": 262144
-  }
+  },
+  "known_failures": [
+    {
+      "id": "qwen-qwen3-6-35b-a3b-bf16-vllm-qwen-tp8-single-gpu-2026-12-01",
+      "stage": "serve",
+      "trigger": "card run.command engine flags (--tp-size 8) run verbatim inside lmsysorg/sglang:latest on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, ONE GPU), 2026-12-01 08:35. Flag-probe label wl210-tp8probe: because the death is at init_parallel_runtime BEFORE weights matter, the flags were run against a cached proxy checkpoint (Qwen/Qwen3.5-9B) instead of the 71.9 GB BF16 download - the flag defect is model-independent.",
+      "effect": "sglang spawns 8 tensor-parallel workers; rank 4 dies ~5 s after SERVE with 'CUDA error: invalid device ordinal' (the box reports GPUs 0..0), the parent takes sigquit and kill_process_tree. NOT RUNNABLE AS WRITTEN on a single DGX Spark: the card assumes an 8-GPU host. Single-GPU users must drop --tp-size, which is a deviation from this card, not the card working. Also the checkpoint itself (71.9 GB BF16) was disk-blocked on this box at probe time (~112 GB free). No speed numbers exist for this recipe and none are implied - the model never loaded.",
+      "quote": "torch.AcceleratorError: CUDA error: invalid device ordinal\\nGPU device may be out of range, do you have enough GPUs?\\nInvalid device number 4 provided, must be in the range of 0 to 0\\n[2026-12-01 00:35:25] Received sigquit from a child process. It usually means the child failed.",
+      "source": "spark:~/lab/queue/results/wl210-tp8probe.json",
+      "locator": "spark:~/lab/wl210-tp8/boot.log lines 18-30 (plus 2026-12-01 recipes.log WL210 probe lines)",
+      "date": "2026-12-01",
+      "observed_date": "2026-12-01",
+      "status": "open",
+      "note": "retest condition: none needed for the flag finding (structural, 1-GPU box). A deviated single-GPU run of this checkpoint would be a NEW setup row (deviation), only if the 71.9 GB weights are ever fetched and the disk gate passes."
+    }
+  ]
 }
