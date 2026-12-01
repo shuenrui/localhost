@@ -162,7 +162,8 @@
   "caveats": [
     "Works as written on a DGX Spark (2026-10-27): `llama-server -hf openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q4_K_M --ctx-size 8192 -ngl 99` — llama.cpp build 11866 (commit 3f03b1772); server ready 20 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 22.1 GiB (weights + KV at --ctx-size 8192).",
     "The existing MiniCPM-V 4.7 recipe is an untested lead with no literal command; this Spark recipe is the first runnable command for the model in this directory.",
-    "Vision checked on 2026-11-04: 4 of 4 basic image questions answered correctly (colours, a two-colour split, the letters \"AI\") with the repo's mmproj-model-f16-4x.gguf. A basic \"can it see\" check, not a vision benchmark."
+    "Vision checked on 2026-11-04: 4 of 4 basic image questions answered correctly (colours, a two-colour split, the letters \"AI\") with the repo's mmproj-model-f16-4x.gguf. A basic \"can it see\" check, not a vision benchmark.",
+    "Repo touched after measurement (wl224 audit, 2026-12-01): only README.md differ between the booked snapshot cf943fbe32 and the current head - the weight file we booted is byte-identical at head (same LFS sha256), so the recorded numbers still describe a downloadable file. Evidence: directory/intake/wl224-oidpass.json."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -177,5 +178,5 @@
       "note": "model card: license, Qwen3.6 language backbone"
     }
   ],
-  "updated": "2026-11-06"
+  "updated": "2026-12-01"
 }

@@ -180,7 +180,8 @@
     "Same box, same test script (2026-10-25): SLOWER than the Ollama nemotron-3.5-bolt tag (62.9 vs 71.2 tok/s short prompt; 66.1 vs 90.1 code), while reserving about 3x the memory. Faster only on long-prompt first token (2.6 s vs 4.2 s at 4.7K tokens). The recipe pins --max-num-seqs 1, so it is tuned for one user; this is its intended case.",
     "The unpinned `pip install b12x` pulled b12x 1.5.1, which logs that its FP6 plugin cannot register with this vLLM build. This checkpoint has no FP6 layers (Q8_0, IQ2_XXS, unquantised), so it did not matter here.",
     "Why slower (tested 2026-10-25, same script, one change at a time): the Ollama nemotron-3.5-bolt tag ships the same kind of setup (IQ2_XXS weights plus a 1 GB drafter, 7 draft tokens). With drafting switched off, vLLM decodes the same weights at 31.1 tok/s vs Ollama 40.2 (23% slower). Drafting helps vLLM more (2.0x, to 62.9) than Ollama (1.8x, to 71.2), so the drafter is not the problem: vLLM's base kernels for this 2-bit GGUF-packed checkpoint are slower on GB10 than llama.cpp's (which Ollama uses). Swapping FLASHINFER for FLASH_ATTN is not possible here: vLLM refuses FP8 KV cache with FlashAttention on SM121.",
-    "vLLM logged a mean draft acceptance length of about 3.4-3.7 tokens per step (7 drafted)."
+    "vLLM logged a mean draft acceptance length of about 3.4-3.7 tokens per step (7 drafted).",
+    "Repo touched after measurement (wl224 audit, 2026-12-01): only configuration_nemotron_h_puzzle.py differ between the booked snapshot cf2effc5c4 and the current head - the weight file we booted is byte-identical at head (same LFS sha256), so the recorded numbers still describe a downloadable file. Evidence: directory/intake/wl224-oidpass.json."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -190,6 +191,6 @@
       "note": "NVIDIA card: Quick Start vLLM command, 24GB packed model, supported hardware list"
     }
   ],
-  "updated": "2026-10-25",
+  "updated": "2026-12-01",
   "schema_version": 2
 }

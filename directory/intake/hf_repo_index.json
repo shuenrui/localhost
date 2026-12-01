@@ -1,0 +1,380 @@
+{
+ "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF": {
+  "family": null,
+  "lastModified": "2026-09-20T13:42:25.000Z",
+  "n_siblings": 182,
+  "ok": true,
+  "sha": "ab8d7bd81d03117501e4da60cccdff4c80f0eea0"
+ },
+ "AtomicChat/Qwen3.5-4B-GGUF": {
+  "family": null,
+  "lastModified": "2026-10-28T08:55:09.000Z",
+  "n_siblings": 20,
+  "ok": true,
+  "sha": "3462e78ead6c19e37bb60334624a37c55b442e33"
+ },
+ "AtomicChat/Qwen3.5-9B-GGUF": {
+  "family": null,
+  "lastModified": "2026-10-28T08:55:26.000Z",
+  "n_siblings": 12,
+  "ok": true,
+  "sha": "3635572b484af90311b3e44e2d2fecb6760b46ab"
+ },
+ "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
+  "family": null,
+  "lastModified": "2026-09-02T09:11:34.000Z",
+  "n_siblings": 26,
+  "ok": true,
+  "sha": "d562806dbafae37109975e970aae91b43e73b440"
+ },
+ "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
+  "family": null,
+  "lastModified": "2026-09-29T10:28:23.000Z",
+  "n_siblings": 21,
+  "ok": true,
+  "sha": "ed59f92082b1e93c0e96d60a8b11aab089b52f09"
+ },
+ "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF": {
+  "family": null,
+  "lastModified": "2026-08-29T04:18:18.000Z",
+  "n_siblings": 20,
+  "ok": true,
+  "sha": "45d0fc0ad6cfcf9eeee6008ddaea925536409b18"
+ },
+ "LiquidAI/LFM2.5-24B-A2B-GGUF": {
+  "family": null,
+  "lastModified": "2026-11-17T10:47:24.000Z",
+  "n_siblings": 12,
+  "ok": true,
+  "sha": "d790f111166905bfb36a81e12a403701ac23a1ca"
+ },
+ "LiquidAI/d1-3B-GGUF": {
+  "family": null,
+  "lastModified": "2026-10-07T19:30:08.000Z",
+  "n_siblings": 10,
+  "ok": true,
+  "sha": "bb1e436ea78eb96a3f1acb6da865f70c2fbeb563"
+ },
+ "Qwen/Qwen3-14B-FP8": {
+  "family": null,
+  "lastModified": "2025-07-26T03:46:09.000Z",
+  "n_siblings": 14,
+  "ok": true,
+  "sha": "9a283b4a5efbc09ce247e0ae5b02b744739e525a"
+ },
+ "Qwen/Qwen3-30B-A3B-FP8": {
+  "family": null,
+  "lastModified": "2025-07-26T03:46:17.000Z",
+  "n_siblings": 17,
+  "ok": true,
+  "sha": "d206ba732169f29bb77fbf80fc2c4b81d4d30782"
+ },
+ "Qwen/Qwen3-4B": {
+  "family": null,
+  "lastModified": "2025-07-26T03:46:39.000Z",
+  "n_siblings": 13,
+  "ok": true,
+  "sha": "1cfa9a7208912126459214e8b04321603b3df60c"
+ },
+ "Qwen/Qwen3-8B-FP8": {
+  "family": null,
+  "lastModified": "2025-07-26T03:46:05.000Z",
+  "n_siblings": 12,
+  "ok": true,
+  "sha": "220b46e3b2180893580a4454f21f22d3ebb187d3"
+ },
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8": {
+  "family": null,
+  "lastModified": "2025-12-03T08:20:23.000Z",
+  "n_siblings": 16,
+  "ok": true,
+  "sha": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0"
+ },
+ "Qwen/Qwen3-Coder-Next-GGUF": {
+  "family": null,
+  "lastModified": "2026-02-04T04:26:16.000Z",
+  "n_siblings": 26,
+  "ok": true,
+  "sha": "b82fb7382639d97b38fa7672e526c760c2fb358e"
+ },
+ "Qwen/Qwen3-Next-80B-A3B-Instruct-FP8": {
+  "family": null,
+  "lastModified": "2025-09-22T05:38:44.000Z",
+  "n_siblings": 18,
+  "ok": true,
+  "sha": "c5f5f263bdd5cc134092897864e8905d8fe7b928"
+ },
+ "Qwen/Qwen3-Omni-30B-A3B-Instruct": {
+  "family": null,
+  "lastModified": "2025-09-22T14:17:52.000Z",
+  "n_siblings": 25,
+  "ok": true,
+  "sha": "26291f793822fb6be9555850f06dfe95f2d7e695"
+ },
+ "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8": {
+  "family": null,
+  "lastModified": "2025-11-26T13:18:10.000Z",
+  "n_siblings": 16,
+  "ok": true,
+  "sha": "d9748a51ae66354c4dad665aab2c71f26cf2c8cd"
+ },
+ "Qwen/Qwen3-VL-8B-Instruct-FP8": {
+  "family": null,
+  "lastModified": "2025-11-26T13:18:16.000Z",
+  "n_siblings": 13,
+  "ok": true,
+  "sha": "9cdc6310a8cb770ce18efaf4e9935334512aee45"
+ },
+ "Qwen/Qwen3.5-27B-FP8": {
+  "family": null,
+  "lastModified": "2026-04-24T02:38:46.000Z",
+  "n_siblings": 25,
+  "ok": true,
+  "sha": "97f5941bf617e31c5e237364a8602ce3f03a551a"
+ },
+ "Qwen/Qwen3.5-35B-A3B-FP8": {
+  "family": null,
+  "lastModified": "2026-04-24T02:38:49.000Z",
+  "n_siblings": 28,
+  "ok": true,
+  "sha": "9d1823d2dee688a6b25e77009dc727688c44936e"
+ },
+ "Qwen/Qwen3.5-4B": {
+  "family": null,
+  "lastModified": "2026-03-02T00:52:52.000Z",
+  "n_siblings": 14,
+  "ok": true,
+  "sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+ },
+ "Qwen/Qwen3.5-9B": {
+  "family": null,
+  "lastModified": "2026-03-02T00:51:43.000Z",
+  "n_siblings": 16,
+  "ok": true,
+  "sha": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+ },
+ "Qwen/Qwen3.6-27B-FP8": {
+  "family": null,
+  "lastModified": "2026-11-07T04:41:28.000Z",
+  "n_siblings": 80,
+  "ok": true,
+  "sha": "a56219b8202864dc6d3e565be5ff1eea01f54cb4"
+ },
+ "Qwen/Qwen3.6-35B-A3B-FP8": {
+  "family": null,
+  "lastModified": "2026-11-07T04:42:00.000Z",
+  "n_siblings": 56,
+  "ok": true,
+  "sha": "c653bba46dfa06e9658dcc0b0dc87fe4685f14a2"
+ },
+ "Qwen/Qwen3.8-27B": {
+  "family": null,
+  "lastModified": "2026-11-07T04:42:17.000Z",
+  "n_siblings": 32,
+  "ok": true,
+  "sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+ },
+ "Qwen/Qwen3.8-27B-FP8": {
+  "family": null,
+  "lastModified": "2026-11-07T04:42:31.000Z",
+  "n_siblings": 81,
+  "ok": true,
+  "sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81"
+ },
+ "RadixArk/Qwen3.8-27B-NVFP4": {
+  "family": null,
+  "lastModified": "2026-08-22T07:38:11.000Z",
+  "n_siblings": 22,
+  "ok": true,
+  "sha": "319f741cce68d7914884900c138a1fbb70a42f30"
+ },
+ "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead": {
+  "family": null,
+  "lastModified": "2026-08-24T17:49:52.000Z",
+  "n_siblings": 22,
+  "ok": true,
+  "sha": "009632fef96dd349150baa780c984e62e70e91fe"
+ },
+ "Sparset/Thinklite-27B": {
+  "family": null,
+  "lastModified": "2026-11-04T01:37:53.000Z",
+  "n_siblings": 36,
+  "ok": true,
+  "sha": "2aa81615c583852cd561164946f1a458ed21b13f"
+ },
+ "bartowski/Kolibri-1-GGUF": {
+  "family": null,
+  "lastModified": "2026-10-18T03:32:00.000Z",
+  "n_siblings": 87,
+  "ok": true,
+  "sha": "ffd6001f205725f0c4af4ff93e33c04f0f8ad9f9"
+ },
+ "bartowski/NousResearch_Arete-27B-GGUF": {
+  "family": null,
+  "lastModified": "2026-11-06T22:22:09.000Z",
+  "n_siblings": 74,
+  "ok": true,
+  "sha": "9762c8502a79bd2b8634735d75f426b9febe092c"
+ },
+ "bartowski/Qwen_Qwen3.5-35B-A3B-GGUF": {
+  "family": null,
+  "lastModified": "2026-05-19T23:13:05.000Z",
+  "n_siblings": 61,
+  "ok": true,
+  "sha": "3d2a22d4eb631b9c8fd2be94599dc2fd84b4a595"
+ },
+ "bartowski/UserRepGen-4B-GGUF": {
+  "family": null,
+  "lastModified": "2026-10-14T23:56:12.000Z",
+  "n_siblings": 62,
+  "ok": true,
+  "sha": "1eb3605a1e16d85fbdde243b2bcbdfabde5fc3c8"
+ },
+ "bottlecapai/ThinkingCap-NVIDIA-Nemotron-3.5-Lightning-30B-A3B": {
+  "family": null,
+  "lastModified": "2026-10-21T14:13:46.000Z",
+  "n_siblings": 33,
+  "ok": true,
+  "sha": "f5cc436e3205ec3c79362f1d525e93f2a6e7dd38"
+ },
+ "ccore/Qwen3.5-4B-3D-Coder": {
+  "family": null,
+  "lastModified": "2026-11-06T01:12:46.000Z",
+  "n_siblings": 43,
+  "ok": true,
+  "sha": "4b9f05f3a0382725b679c5e32a338b88acaf0064"
+ },
+ "ccore/Qwen3.5-4B-GLB-3D-Coder": {
+  "family": null,
+  "lastModified": "2026-11-06T00:47:29.000Z",
+  "n_siblings": 36,
+  "ok": true,
+  "sha": "8f32a199f8b22fe3157b9c5c8b42b052a0750dd3"
+ },
+ "ggml-org/Qwen3.8-27B-GGUF": {
+  "family": null,
+  "lastModified": "2026-11-12T11:11:44.000Z",
+  "n_siblings": 15,
+  "ok": true,
+  "sha": "c1869413dece09109e55b7dcc2c77ef382b0d0bd"
+ },
+ "ggml-org/gpt-oss-120b-GGUF": {
+  "family": null,
+  "lastModified": "2026-11-12T09:57:35.000Z",
+  "n_siblings": 7,
+  "ok": true,
+  "sha": "f59990363fbbb67f01bce03e5e7bf0929e3e320b"
+ },
+ "ggml-org/gpt-oss-20b-GGUF": {
+  "family": null,
+  "lastModified": "2026-11-12T09:57:40.000Z",
+  "n_siblings": 7,
+  "ok": true,
+  "sha": "41e8a94d15d62070b36cf4553a0250717ecf46b8"
+ },
+ "mradermacher/gemma-4-26B-A4B-it-ultra-uncensored-heretic-i1-GGUF": {
+  "family": null,
+  "lastModified": "2026-04-19T09:08:02.000Z",
+  "n_siblings": 26,
+  "ok": true,
+  "sha": "9cada68ea11a8f361e4b16a7a97e53d99b0918c0"
+ },
+ "numind/NuExtract3-GGUF": {
+  "family": null,
+  "lastModified": "2026-08-25T18:42:35.000Z",
+  "n_siblings": 21,
+  "ok": true,
+  "sha": "28a1aae6288c5d50bdf999ca2e572240966d669b"
+ },
+ "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB": {
+  "family": null,
+  "lastModified": "2026-11-07T10:54:51.000Z",
+  "n_siblings": 118,
+  "ok": true,
+  "sha": "e0590ed2f3a564fd99725d9d891cb09deb7cc201"
+ },
+ "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4": {
+  "family": null,
+  "lastModified": "2026-11-16T18:34:42.000Z",
+  "n_siblings": 113,
+  "ok": true,
+  "sha": "ae1368329b1fc76b71534c5d04b87b35d9cc6e15"
+ },
+ "nvidia/Qwen3.6-35B-A3B-NVFP4": {
+  "family": null,
+  "lastModified": "2026-08-29T02:26:14.000Z",
+  "n_siblings": 17,
+  "ok": true,
+  "sha": "1355db6a052410cfd62085d94b58866fd0f2c3c5"
+ },
+ "openai/gpt-oss-20b": {
+  "family": null,
+  "lastModified": "2025-08-26T17:25:47.000Z",
+  "n_siblings": 18,
+  "ok": true,
+  "sha": "6cee5e81ee83917806bbde320786a8fb61efebee"
+ },
+ "openbmb/MiniCPM-V-4.7-35B-A3B-gguf": {
+  "family": null,
+  "lastModified": "2026-11-11T03:36:11.000Z",
+  "n_siblings": 38,
+  "ok": true,
+  "sha": "adc779c0f3c4936016d7124395ccf260ec696567"
+ },
+ "shennguyen/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-GGUF": {
+  "family": null,
+  "lastModified": "2026-04-27T19:54:29.000Z",
+  "n_siblings": 8,
+  "ok": true,
+  "sha": "976e97d2d74de5c9e76066e6c96f9d04bc838fca"
+ },
+ "unsloth/Qwen3-235B-A22B-GGUF": {
+  "family": null,
+  "lastModified": "2025-06-08T08:10:32.000Z",
+  "n_siblings": 78,
+  "ok": true,
+  "sha": "09e11417ffdc30c1c63d0296a40fd8fde0abb180"
+ },
+ "unsloth/Qwen3.6-27B-MTP-GGUF": {
+  "family": null,
+  "lastModified": "2026-05-26T08:45:52.000Z",
+  "n_siblings": 29,
+  "ok": true,
+  "sha": "5cb35eb3dcbf52dbce5f87dbc64df6aaffadcace"
+ },
+ "unsloth/Qwen3.6-35B-A3B-GGUF": {
+  "family": null,
+  "lastModified": "2026-04-20T12:42:25.000Z",
+  "n_siblings": 31,
+  "ok": true,
+  "sha": "a483e9e6cbd595906af30beda3187c2663a1118c"
+ },
+ "unsloth/Qwen3.6-35B-A3B-MTP-GGUF": {
+  "family": null,
+  "lastModified": "2026-05-20T08:48:17.000Z",
+  "n_siblings": 29,
+  "ok": true,
+  "sha": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d"
+ },
+ "unsloth/Qwen3.8-27B-GGUF": {
+  "family": null,
+  "lastModified": "2026-11-12T02:15:52.000Z",
+  "n_siblings": 34,
+  "ok": true,
+  "sha": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9"
+ },
+ "unsloth/gemma-4-12b-it-GGUF": {
+  "family": null,
+  "lastModified": "2026-07-17T12:52:56.000Z",
+  "n_siblings": 32,
+  "ok": true,
+  "sha": "fc034cfff751157913579611efad8462ac1be606"
+ },
+ "webAI-Official/TwIL-8B": {
+  "family": null,
+  "lastModified": "2026-11-08T09:57:35.000Z",
+  "n_siblings": 23,
+  "ok": true,
+  "sha": "9563ba7dfb70eeca4a26654b195011cbf818e7d9"
+ }
+}

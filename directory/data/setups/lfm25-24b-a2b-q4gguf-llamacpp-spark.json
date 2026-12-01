@@ -149,7 +149,8 @@
   ],
   "caveats": [
     "Works as written on a DGX Spark (2026-10-27): `llama-server -hf LiquidAI/LFM2.5-24B-A2B-GGUF:Q4_K_M --ctx-size 8192 -ngl 99` — llama.cpp build 11866 (commit 3f03b1772); server ready 20 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 14.7 GiB (weights + KV at --ctx-size 8192).",
-    "The two other LFM2.5-24B-A2B recipes in this directory carry vendor (M5 Max) and builder (RTX 3060) numbers; this one is the first box-tier row for the model."
+    "The two other LFM2.5-24B-A2B recipes in this directory carry vendor (M5 Max) and builder (RTX 3060) numbers; this one is the first box-tier row for the model.",
+    "Booked snapshot 0912d33141 cannot be resolved from the Hugging Face API any more (HTTP 404 during the wl224 audit, 2026-12-01) and the repo head moved after our run, so we cannot prove the weight file we measured is still available unchanged. Treat these numbers as pinned to a commit we can no longer fetch. Evidence: directory/intake/wl224-oidpass.json."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -164,5 +165,5 @@
       "note": "model card: license, context, architecture"
     }
   ],
-  "updated": "2026-11-02"
+  "updated": "2026-12-01"
 }

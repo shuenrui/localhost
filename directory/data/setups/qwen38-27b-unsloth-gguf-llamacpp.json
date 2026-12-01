@@ -157,7 +157,8 @@
     "No numbers yet; pick the quant by your VRAM, not by the benchmark tables.",
     "At IQ1_S the 27B fits almost anywhere but quality cost is real.",
     "CUDA build trap: llama.cpp @221f0f6 silently corrupts this model's output (loads fine, full speed, garbage completions); use ece963f41 (~b10450) or newer with Flash Attention on. Negative result documented in the tools/history pass-4 ledger ([9]).",
-    "Works as written on a DGX Spark (2026-10-27): `llama serve -hf unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M` — llama.cpp build 11866 (commit 3f03b1772); server ready 30 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 34.9 GiB (weights + KV at llama.cpp's default context (4 slots x 8192 tokens on this build))."
+    "Works as written on a DGX Spark (2026-10-27): `llama serve -hf unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M` — llama.cpp build 11866 (commit 3f03b1772); server ready 30 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 34.9 GiB (weights + KV at llama.cpp's default context (4 slots x 8192 tokens on this build)).",
+    "Re-published after measurement (wl224 audit, 2026-12-01): the Hugging Face repo moved after we booted it and the exact weight file changed underneath us - Qwen3.8-27B-UD-Q4_K_M.gguf sha256 322e194ff797 -> 1bce504dfecd (16,464,440,224 -> 16,564,259,744 bytes). The numbers here describe snapshot 4ca720788d, NOT what `unsloth/Qwen3.8-27B-GGUF` downloads today; `repo:QUANT` is not a stable identifier. The size shown in this entry (17.6 GB) was a representative Q4-class figure, not the booked file size; the booked file itself is 16.46 GB. No behaviour check run on this lineage yet. Evidence: directory/intake/wl224-oidpass.json."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -167,6 +168,6 @@
       "note": "weights / quant card"
     }
   ],
-  "updated": "2026-11-02",
+  "updated": "2026-12-01",
   "schema_version": 2
 }

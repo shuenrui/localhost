@@ -164,7 +164,8 @@
     "The card's command uses $MODEL / $DRAFT_MODEL shell variables; they are expanded to the repo ids here.",
     "Works as written on a DGX Spark (2026-10-25), in vllm/vllm-openai:v0.32.0 with the HF cache mounted. Server ready 11 min 21 s after start (weights from local disk, kernel autotune included).",
     "Same box, same test script (2026-10-25): about 22% faster per token than the Ollama nemotron-3.5-super tag (35.9 vs 29.5 tok/s short prompt; 41.4 vs 30.4 code) and about 4.7x faster to first token on a 4.7K-token prompt (1.6 s vs 7.6 s). The cost: 11 minutes to start instead of under 20 seconds, and the recipe pins --max-num-seqs 1 (one user at a time).",
-    "DFlash drafter: vLLM logged a mean acceptance length of about 3.4 tokens per step (7 drafted)."
+    "DFlash drafter: vLLM logged a mean acceptance length of about 3.4 tokens per step (7 drafted).",
+    "Repo touched after measurement (wl224 audit, 2026-12-01): only README.md differ between the booked snapshot da5b2650a8 and the current head - the weight file we booted is byte-identical at head (same LFS sha256), so the recorded numbers still describe a downloadable file. Evidence: directory/intake/wl224-oidpass.json."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -174,6 +175,6 @@
       "note": "NVIDIA card: Quick Start (DGX Spark only), deployment table, LiLiCorr drafter"
     }
   ],
-  "updated": "2026-10-25",
+  "updated": "2026-12-01",
   "schema_version": 2
 }

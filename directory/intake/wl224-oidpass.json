@@ -1,0 +1,218 @@
+{
+ "tool": "sr491_republish_oid.py",
+ "run": "2026-12-01T17:51:12+0800",
+ "tally": {
+  "other-files-changed": 5,
+  "tree-api-fail": 1,
+  "file-changed": 3
+ },
+ "results": [
+  {
+   "file": "gpt-oss-120b-mxfp4-llamacpp.json",
+   "repo": "ggml-org/gpt-oss-120b-GGUF",
+   "booked_rev": "7200b74bea",
+   "head": "f59990363f",
+   "quant_hint": "MXFP4",
+   "n_changed": 1,
+   "n_added": 0,
+   "n_removed": 0,
+   "changed_main": [],
+   "changed_other": [
+    "README.md"
+   ],
+   "safetensors_gb": [
+    0.0,
+    0.0
+   ],
+   "verdict": "other-files-changed"
+  },
+  {
+   "file": "gpt-oss-20b-mxfp4-llamacpp.json",
+   "repo": "ggml-org/gpt-oss-20b-GGUF",
+   "booked_rev": "15dcfc7e7c",
+   "head": "41e8a94d15",
+   "quant_hint": "MXFP4",
+   "n_changed": 1,
+   "n_added": 0,
+   "n_removed": 0,
+   "changed_main": [],
+   "changed_other": [
+    "README.md"
+   ],
+   "safetensors_gb": [
+    0.0,
+    0.0
+   ],
+   "verdict": "other-files-changed"
+  },
+  {
+   "file": "lfm25-24b-a2b-q4gguf-llamacpp-spark.json",
+   "repo": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+   "booked_rev": "0912d33141",
+   "head": "d790f11116",
+   "quant_hint": "Q4_K_M",
+   "verdict": "tree-api-fail"
+  },
+  {
+   "file": "minicpm-v-47-q4gguf-llamacpp-spark.json",
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "booked_rev": "cf943fbe32",
+   "head": "adc779c0f3",
+   "quant_hint": "Q4_K_M",
+   "n_changed": 1,
+   "n_added": 0,
+   "n_removed": 0,
+   "changed_main": [],
+   "changed_other": [
+    "README.md"
+   ],
+   "safetensors_gb": [
+    0.0,
+    0.0
+   ],
+   "verdict": "other-files-changed"
+  },
+  {
+   "file": "nemotron-3-5-bolt-74b-a9b-24gb-vllm.json",
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+   "booked_rev": "cf2effc5c4",
+   "head": "e0590ed2f3",
+   "quant_hint": "MIXED",
+   "n_changed": 1,
+   "n_added": 0,
+   "n_removed": 0,
+   "changed_main": [],
+   "changed_other": [
+    "configuration_nemotron_h_puzzle.py"
+   ],
+   "safetensors_gb": [
+    24.08,
+    24.08
+   ],
+   "verdict": "other-files-changed"
+  },
+  {
+   "file": "nemotron-3-5-super-vl-nvfp4-vllm-dgx-spark.json",
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+   "booked_rev": "da5b2650a8",
+   "head": "ae1368329b",
+   "quant_hint": "NVFP4",
+   "n_changed": 1,
+   "n_added": 0,
+   "n_removed": 0,
+   "changed_main": [],
+   "changed_other": [
+    "README.md"
+   ],
+   "safetensors_gb": [
+    75.01,
+    75.01
+   ],
+   "verdict": "other-files-changed"
+  },
+  {
+   "file": "qwen38-27b-ggmlorg-gguf-llamacpp-mtp-spark.json",
+   "repo": "ggml-org/Qwen3.8-27B-GGUF",
+   "booked_rev": "a316ea527f",
+   "head": "c1869413de",
+   "quant_hint": "Q4_K_M",
+   "n_changed": 12,
+   "n_added": 0,
+   "n_removed": 0,
+   "changed_main": [
+    "Qwen3.8-27B-Q4_K_M.gguf"
+   ],
+   "changed_other": [
+    ".src_sha",
+    "Qwen3.8-27B-BF16.gguf",
+    "Qwen3.8-27B-Q4_K_M.gguf",
+    "Qwen3.8-27B-Q8_0.gguf",
+    "README.md",
+    "convert.log",
+    "dflash-Qwen3.8-27B-BF16.gguf",
+    "dflash-Qwen3.8-27B-Q4_0.gguf"
+   ],
+   "safetensors_gb": [
+    0.0,
+    0.0
+   ],
+   "verdict": "file-changed",
+   "oid": [
+    "c600de0300ae",
+    "d15d4b6de55f"
+   ],
+   "size": [
+    18973870528,
+    19403684480
+   ]
+  },
+  {
+   "file": "qwen38-27b-unsloth-gguf-llamacpp.json",
+   "repo": "unsloth/Qwen3.8-27B-GGUF",
+   "booked_rev": "4ca720788d",
+   "head": "4af51b3542",
+   "quant_hint": "UD_Q4_K_M",
+   "n_changed": 15,
+   "n_added": 1,
+   "n_removed": 0,
+   "changed_main": [
+    "Qwen3.8-27B-UD-Q4_K_M.gguf"
+   ],
+   "changed_other": [
+    ".gitattributes",
+    "Qwen3.8-27B-UD-IQ2_S.gguf",
+    "Qwen3.8-27B-UD-IQ2_XXS.gguf",
+    "Qwen3.8-27B-UD-IQ4_XS.gguf",
+    "Qwen3.8-27B-UD-Q2_K_XL.gguf",
+    "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+    "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "Qwen3.8-27B-UD-Q4_K_XL.gguf"
+   ],
+   "safetensors_gb": [
+    0.0,
+    0.0
+   ],
+   "verdict": "file-changed",
+   "oid": [
+    "322e194ff797",
+    "1bce504dfecd"
+   ],
+   "size": [
+    16464440224,
+    16564259744
+   ]
+  },
+  {
+   "file": "qwen3-5-4b-glb-3d-coder-q4-k-m-llama-cpp-spark.json",
+   "repo": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+   "booked_rev": "38bfa74501",
+   "head": "8f32a199f8",
+   "quant_hint": "Q4_K_M",
+   "n_changed": 4,
+   "n_added": 13,
+   "n_removed": 0,
+   "changed_main": [
+    "Qwen3.5-4B-GLB-3D-Coder-Q4_K_M.gguf"
+   ],
+   "changed_other": [
+    ".gitattributes",
+    "Qwen3.5-4B-GLB-3D-Coder-Q4_K_M.gguf",
+    "Qwen3.5-4B-GLB-3D-Coder-Q8_0.gguf",
+    "README.md"
+   ],
+   "safetensors_gb": [
+    0.0,
+    17.49
+   ],
+   "verdict": "file-changed",
+   "oid": [
+    "91328e3f6d0a",
+    "3907128f3d98"
+   ],
+   "size": [
+    2708804128,
+    2708804128
+   ]
+  }
+ ]
+}
