@@ -1,7 +1,7 @@
 {
   "id": "gpt-oss-20b-mxfp4-vllm-spark",
   "title": "gpt-oss-20b MXFP4 on vLLM, DGX Spark",
-  "slug_note": "The official MXFP4 weights on vLLM 0.32.0 on the Spark: 47 tok/s on one stream, behind llama.cpp (81.6) on the same weights.",
+  "slug_note": "The official MXFP4 weights on vLLM 0.32.0 on the Spark: 47 tok/s on one stream, behind llama.cpp (81.6) on the same weights. Replicated 2026-12-02 at n=2 boots (worst per-task spread 1.18 pct); the four decode cells now read 46.95 / 45.84 / 46.5 / 46.37 tok/s.",
   "model": "gpt-oss-20b",
   "schema_version": 2,
   "status": "measured",
@@ -67,66 +67,66 @@
     {
       "id": "box-2026-11-04-01",
       "metric": "decode_per_stream",
-      "value": 47.2,
+      "value": 46.95,
       "unit": "tok/s",
       "concurrency": 1,
       "stat": "median",
       "provenance": "box",
-      "date": "2026-11-04",
-      "n": 3,
-      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise neutral filler (676-682-token prompt, 256-256 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise neutral filler (676-682-token prompt, 256-256 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown; REPLICATED 2026-12-02 by wl192-gpos20vllmn2 on the SAME image digest 2a99e6de5c5ffdf5cb7957c5b34 with only --port added: boot medians 47.2 (2026-11-04) / 46.69 (2026-12-02), spread 1.09 pct inside the 6.9 pct house bar, so the booked value is the median of the two boots, 'n' counts boots and 'range' their min/max (3 runs per boot, one warm-up discarded).",
       "range": [
-        47.15,
-        47.27
+        46.69,
+        47.2
       ]
     },
     {
       "id": "box-2026-11-04-02",
       "metric": "decode_per_stream",
-      "value": 46.11,
+      "value": 45.84,
       "unit": "tok/s",
       "concurrency": 1,
       "stat": "median",
       "provenance": "box",
-      "date": "2026-11-04",
-      "n": 3,
-      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise neutral filler, long prompt (4706-4708-token prompt, 256-256 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise neutral filler, long prompt (4706-4708-token prompt, 256-256 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown; REPLICATED 2026-12-02 by wl192-gpos20vllmn2 on the SAME image digest 2a99e6de5c5ffdf5cb7957c5b34 with only --port added: boot medians 46.11 (2026-11-04) / 45.57 (2026-12-02), spread 1.18 pct inside the 6.9 pct house bar, so the booked value is the median of the two boots, 'n' counts boots and 'range' their min/max (3 runs per boot, one warm-up discarded).",
       "range": [
-        46.1,
-        46.13
+        45.57,
+        46.11
       ],
       "note": "long-prompt run"
     },
     {
       "id": "box-2026-11-04-03",
       "metric": "decode_code",
-      "value": 46.67,
+      "value": 46.5,
       "unit": "tok/s",
       "concurrency": 1,
       "stat": "median",
       "provenance": "box",
-      "date": "2026-11-04",
-      "n": 3,
-      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write an LRU cache module with tests (94-token prompt, 512-512 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write an LRU cache module with tests (94-token prompt, 512-512 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown; REPLICATED 2026-12-02 by wl192-gpos20vllmn2 on the SAME image digest 2a99e6de5c5ffdf5cb7957c5b34 with only --port added: boot medians 46.67 (2026-11-04) / 46.32 (2026-12-02), spread 0.76 pct inside the 6.9 pct house bar, so the booked value is the median of the two boots, 'n' counts boots and 'range' their min/max (3 runs per boot, one warm-up discarded).",
       "range": [
-        46.67,
-        46.84
+        46.32,
+        46.67
       ]
     },
     {
       "id": "box-2026-11-04-04",
       "metric": "decode_essay",
-      "value": 46.61,
+      "value": 46.37,
       "unit": "tok/s",
       "concurrency": 1,
       "stat": "median",
       "provenance": "box",
-      "date": "2026-11-04",
-      "n": 3,
-      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write a 400-word essay (86-token prompt, 512-512 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "openai_bench.py: streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write a 400-word essay (86-token prompt, 512-512 output tokens); SR-98 four-engine comparison (same bench script, same prompts, context 16,384 on every engine); vLLM 0.32.0 in vllm/vllm-openai:v0.32.0 (sha256:befccf0e7e40), command as shown; REPLICATED 2026-12-02 by wl192-gpos20vllmn2 on the SAME image digest 2a99e6de5c5ffdf5cb7957c5b34 with only --port added: boot medians 46.61 (2026-11-04) / 46.13 (2026-12-02), spread 1.04 pct inside the 6.9 pct house bar, so the booked value is the median of the two boots, 'n' counts boots and 'range' their min/max (3 runs per boot, one warm-up discarded).",
       "range": [
-        46.6,
-        46.62
+        46.13,
+        46.61
       ]
     },
     {
@@ -145,7 +145,8 @@
   "caveats": [
     "Measured on a DGX Spark (2026-11-04) as the vLLM leg of the SR-98 four-engine run: the same official MXFP4 weights ran at 81.6 tok/s on llama.cpp, 58.48 on Ollama, 47.2 here and 40.85 on SGLang (short summarise prompt, median of 3).",
     "Run inside vllm/vllm-openai:v0.32.0 with the GPU, host networking and the Hugging Face cache mounted; weights were already in the cache, so the run was offline.",
-    "--gpu-memory-utilization 0.50 reserves half of the shared 128 GB pool up front; that is a reservation, not what the model needs."
+    "--gpu-memory-utilization 0.50 reserves half of the shared 128 GB pool up front; that is a reservation, not what the model needs.",
+    "n=2 REPLICATION 2026-12-02 (wl192-gpos20vllmn2, spark:~/lab/queue/results/wl192-gpos20vllmn2.json): same booked image digest 2a99e6de5c5ffdf5cb7957c5b34, same card command with only --port added, all four decode tasks reproduced inside the 6.9 pct house bar (worst per-task spread 1.18 pct): summ_1k 47.2->46.69, summ_8k 46.11->45.57, code 46.67->46.32, essay 46.61->46.13. The single 2026-11-04 boot is now a measured pair, so the cell ships as a POINT at n=2 boots. Visible-reply text was empty in 5 of 12 runs of this boot; per wl218c a fast number from an empty answer is a thinking artifact, so the code and essay medians are the quotable pair and both agree across boots."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -155,5 +156,5 @@
       "note": "official model card and MXFP4 safetensors"
     }
   ],
-  "updated": "2026-11-06"
+  "updated": "2026-12-02"
 }

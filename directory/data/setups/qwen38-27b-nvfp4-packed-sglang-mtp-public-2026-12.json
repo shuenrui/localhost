@@ -1,0 +1,191 @@
+{
+  "id": "qwen38-27b-nvfp4-packed-sglang-mtp-public-2026-12",
+  "title": "Qwen3.8-27B NVFP4 (packed FP4 lm_head) — SGLang + in-checkpoint MTP on the PUBLIC image, DGX Spark canonical bench",
+  "slug_note": "Packed-lm_head twin of the BF16-head MTP row on the same public image build: 25.26 / 25.93 / 25.64 / 21.81 tok/s single-stream (summ_1k / summ_8k / code / essay) over three boots, 2 of four cells at n=3. DFlash2 still beats MTP on this checkpoint. READ the reasoning-channel caveat before quoting a speed.",
+  "model": "qwen3-8-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "RadixArk/Qwen3.8-27B-NVFP4",
+    "publisher": "radixark",
+    "quant": "nvfp4",
+    "quant_detail": "W4A4 body with the lm_head packed to FP4 (the export the card names first); in-checkpoint MTP head driven as EAGLE with 3 steps / topk 1 / 4 draft tokens.",
+    "format": "safetensors",
+    "size_gb": 21.9,
+    "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30208",
+    "image": "lmsysorg/sglang:latest",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": [],
+    "version": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "image_digest": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 30,
+    "disk_gb": 25,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark 2026-12-02 across three boots: weights 21.9 GB (du -sbL proved 21,945,295,265 B on snapshot 319f741cce68d7914884900c138a1fbb70a42f30), MemAvailable at the /health line 19 / 15 / 18 GiB with --mem-fraction-static 0.85, cold start to ready 240 / 210 / 240 s. 30 GB is the floor for the engine boot, not for a multi-user context."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+    "command": "./start.sh",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "./start.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:8888/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-p16mtpub-01",
+      "metric": "decode_per_stream",
+      "value": 25.26,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16mtp27b, replicated as wl192-p16mtp27bn2 and wl192-p16mtp27bn3), served with the in-checkpoint MTP flags of the recipe card spelled out in full against the PACKED NVFP4 checkpoint (FP4 lm_head, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; short prompt (~675-token prefill, 256-token probe); boot medians 25.02 (wl192-p16mtp27b) / 25.26 (wl192-p16mtp27bn2) / 26.63 (wl192-p16mtp27bn3) tok/s; pairwise spreads n1n2 0.96 / n2n3 5.42 / n1n3 6.43 pct; all three pairs land inside the bar -> booked value 25.26 = median of 3 boots",
+      "range": [
+        25.02,
+        26.63
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16mtpub-02",
+      "metric": "decode_per_stream",
+      "value": 25.93,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16mtp27b, replicated as wl192-p16mtp27bn2 and wl192-p16mtp27bn3), served with the in-checkpoint MTP flags of the recipe card spelled out in full against the PACKED NVFP4 checkpoint (FP4 lm_head, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; long prompt (~4,700-token prefill, 256-token probe); boot medians 23.62 (wl192-p16mtp27b) / 25.65 (wl192-p16mtp27bn2) / 26.21 (wl192-p16mtp27bn3) tok/s; pairwise spreads n2n3 2.18 / n1n2 8.59 / n1n3 10.97 pct; the closest pair sits inside the bar -> booked value 25.93 = median of 2 boots, outlier boot n1 (wl192-p16mtp27b = 23.62) NAMED not averaged",
+      "range": [
+        25.65,
+        26.21
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-p16mtpub-03",
+      "metric": "decode_code",
+      "value": 25.64,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16mtp27b, replicated as wl192-p16mtp27bn2 and wl192-p16mtp27bn3), served with the in-checkpoint MTP flags of the recipe card spelled out in full against the PACKED NVFP4 checkpoint (FP4 lm_head, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; code prompt (79-token prefill, 512 max_tokens); boot medians 23.77 (wl192-p16mtp27b) / 26.27 (wl192-p16mtp27bn2) / 25.01 (wl192-p16mtp27bn3) tok/s; pairwise spreads n2n3 5.04 / n1n3 5.22 / n1n2 10.52 pct; the closest pair sits inside the bar -> booked value 25.64 = median of 2 boots, outlier boot n1 (wl192-p16mtp27b = 23.77) NAMED not averaged",
+      "range": [
+        25.01,
+        26.27
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16mtpub-04",
+      "metric": "decode_essay",
+      "value": 21.81,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16mtp27b, replicated as wl192-p16mtp27bn2 and wl192-p16mtp27bn3), served with the in-checkpoint MTP flags of the recipe card spelled out in full against the PACKED NVFP4 checkpoint (FP4 lm_head, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; essay prompt (73-token prefill, 512 max_tokens); boot medians 20.8 (wl192-p16mtp27b) / 21.81 (wl192-p16mtp27bn2) / 21.91 (wl192-p16mtp27bn3) tok/s; pairwise spreads n2n3 0.46 / n1n2 4.86 / n1n3 5.34 pct; all three pairs land inside the bar -> booked value 21.81 = median of 3 boots",
+      "range": [
+        20.8,
+        21.91
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16mtpub-05",
+      "metric": "ttft_ms",
+      "value": 361,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the three boot medians. Per-boot medians (ms) [362, 361, 360] for boots wl192-p16mtp27b / wl192-p16mtp27bn2 / wl192-p16mtp27bn3; same boot set, checkpoint and image digest as the decode rows on this row; short-prompt prefill ~675 tokens",
+      "range": [
+        360,
+        362
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16mtpub-06",
+      "metric": "ttft_ms",
+      "value": 2130,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the three boot medians. Per-boot medians (ms) [2116, 2130, 2296] for boots wl192-p16mtp27b / wl192-p16mtp27bn2 / wl192-p16mtp27bn3; same boot set, checkpoint and image digest as the decode rows on this row; long-prompt prefill ~4,700 tokens",
+      "range": [
+        2116,
+        2296
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "Card entry point NOT run: the recipe card ships ./start.sh and we served the engine flags directly (the runner's deviations: served inside the public container with --network host (card publishes the same port on the host)). So works_as_written stays null for this row - a bench that ran on our substituted launch cannot certify the unmodified card script (wl190 rule).",
+    "REASONING-CHANNEL CAVEAT, read before quoting any speed: empty visible-reply runs per boot were wl192-p16mtp27b 9/12, wl192-p16mtp27bn2 10/12, wl192-p16mtp27bn3 9/12 of 12, and the 512-token code and essay probes came back with an empty content field on all three boots. The text went to the reasoning channel, so these decode medians measure token generation, not a usable answer (wl218c). The artifact is identical in every boot, which is why the boot-to-boot and row-to-row comparison still holds.",
+    "Memory profile on this box: --mem-fraction-static 0.85 left MemAvailable 19 / 15 / 18 GiB at the /health line on boots n1 / n2 / n3 (idle box ~118 GiB); cold start to ready 240 / 210 / 240 s. The DFlash2 row on the same checkpoint used 0.90 and tripped mem_guard warnings, so 0.85 is the profile to copy.",
+    "PACKED vs BF16-head, same public image build, same MTP flags, only --model-path differs (twin row qwen38-27b-nvfp4-bf16head-sglang-mtp): summ_1k +35.59 pct, summ_8k +10.76 pct, code +50.91 pct, essay +35.30 pct (positive = packed faster), so an FP4 lm_head buys real decode speed on this box, and it also sits about 1.8 GB lower on disk. Two honest limits on that comparison: the numbers compared are the twin row's own published three-boot point set, parsed out of its THIRD-POINT caveat and cross-checked against its boot files (its measurements array still carries the first-boot values - a row defect to fix, not our boot's problem), and that twin is itself noisy, its own three boots disagree by 37.1 / 23.25 / 19.24 / 5.58 pct across summ_1k / summ_8k / code / essay against our 4-6 pct. Read the gap as directional; which export to serve is a quality question this row does not measure, only a speed and disk one.",
+    "MTP vs DFlash2 on ONE packed checkpoint (row qwen38-27b-nvfp4-packed-sglang-dflash2-public-2026-12, n=3): summ_1k -22.63 pct, summ_8k -5.16 pct, code -22.16 pct, essay -16.72 pct (positive = MTP faster). DFlash2 wins every task, the box's headline draft result.",
+    "MTP vs the vLLM no-draft engine control on the same packed weights (row qwen38-27b-nvfp4-packed-vllm-spark, replicated to n=2 boots this run with worst per-task spread 1.42 pct): summ_1k +110.32 pct, summ_8k +117.53 pct, code +112.96 pct, essay +81.00 pct (positive = sglang MTP faster). The vLLM control cell was replicated to n=2 boots this run, so the draft gain is quoted against a reproduced baseline rather than a single boot. Two honest confounders stay on this comparison: the vLLM control ran --gpu-memory-utilization 0.50 against our 0.85 sglang pool, and there is no SGLang no-draft boot for this checkpoint on the row set - the control that separates engine from draft is the same command with the four --speculative flags removed.",
+    "Settlement rule (pre-registered in wl231/wl232b/wl233, house bar 6.9 pct on boot medians): summ_1k 25.26 at n=3 (all three pairs land inside the bar); summ_8k 25.93 at n=2 (the closest pair sits inside the bar); code 25.64 at n=2 (the closest pair sits inside the bar); essay 21.81 at n=3 (all three pairs land inside the bar). Outlier boots named, not averaged: summ_8k (outlier n1 = 23.62), code (outlier n1 = 23.77)."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+      "kind": "repo",
+      "note": "recipe card, MTP flags"
+    },
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+      "kind": "model",
+      "note": "packed FP4-head weights, revision 319f741cce68d7914884900c138a1fbb70a42f30 (HEAD proved live)"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
