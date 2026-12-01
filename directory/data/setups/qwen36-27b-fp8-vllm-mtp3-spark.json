@@ -94,7 +94,7 @@
   "caveats": [
     "A deliberate negative result: keep it visible so 'just run the dense 27B' comes with its number attached.",
     "The thread's qualitative AgentBench note — dense BF16 Qwen3.6 beating MoE quants on agent tasks — is a quality signal, not recorded as a metric here.",
-    "OUR BOX REPRODUCES THE BASELINE CELLS OF THIS ROW. Row qwen36-27b-fp8-vllm-spark-2026-12 (box tier, 2026-12-02, vLLM vllm/vllm-openai:v0.32.0 digest 2a99e6de5c5ffdf5cb7957c5b34, n=2 boots, spread 0.65 pct worst) measures the bare no-draft speed this row quotes from a forum post: code 7.79 vs the reported 7.8 (-0.1 pct) and essay 7.79 vs the reported 7.8 (-0.1 pct). The MTP=3 cells (14.5 code / 15.8 essay) are still forum-only on this box: the forum command itself is not a canonical recipe, so no boot here certifies it. Read the two rows together: the baseline is solid, the doubling is not yet ours."
+    "OUR BOX MEASURED BOTH CELLS OF THIS ROW. Row qwen36-27b-fp8-vllm-spark-2026-12 (box tier, 2026-12-02, vLLM vllm/vllm-openai:v0.32.0 digest 2a99e6de5c5ffdf5cb7957c5b34, n=2 boots, spread 0.65 pct worst) measures the bare no-draft speed this row quotes from a forum post: code 7.79 vs the reported 7.8 and essay 7.79 vs the reported 7.8. Row qwen36-27b-fp8-vllm-mtp3-spark-2026-12 (box tier, same image digest, 3 boots) measures the MTP=3 cells this row quotes: code 16.16 vs the reported 14.5 (+11.4 pct) and essay 15.13 vs the reported 15.8 (-4.2 pct). Both forum cells reproduce. The doubling is ours now: read qwen36-27b-fp8-vllm-mtp3-spark-2026-12 for the numbers and this row for the claim history."
   ],
   "provenance_tier": "forum",
   "sources": [
