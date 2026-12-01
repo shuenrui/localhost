@@ -147,7 +147,8 @@
     "Custom or missing licence tag on the HF repo: read the card's terms before commercial use.",
     "Measured on our DGX Spark on 2026-11-30. Card CLI command as written returned rc=1 (error: invalid argument: -cnv); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-twil8b.json",
     "Startup (cold -hf fetch + load + health) took 190 s; MemAvailable at ready 107 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~207 GB/s read, above what the 20 Arm cores reach from memory alone.",
-    "Recipe deviation: llama.cpp build 12035 removed -cnv from llama-cli, so the card's own command no longer runs as written (rc=1); the llama-server line above is the working form."
+    "Recipe deviation: llama.cpp build 12035 removed -cnv from llama-cli, so the card's own command no longer runs as written (rc=1); the llama-server line above is the working form.",
+    "n=2 REPLICATION 2026-12-01 (spark:~/lab/queue/results/wl189-twil8bn2.json, same llama.cpp build 12035 commit 4e910a86e - binary mtime 2026-11-02 proven unchanged between the two boots; same served command after the runner's port change, only --port differed): single-stream decode summ_1k 38.77->38.23 (1.39%), summ_8k 34.42->34.37 (0.15%), code 39.24->38.43 (2.06%), essay 38.94->37.17 (4.55%) tok/s; max spread 4.55 pct, inside the 6.9 pct house bar (CAPACITY-2026-11-29), so the row reproduces across boots. Cold start to /health 10 s (weights cached), MemAvailable at ready 107 GiB."
   ],
   "provenance_tier": "box",
   "sources": [
