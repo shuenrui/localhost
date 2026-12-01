@@ -3,7 +3,7 @@
   "title": "Qwen3.8-27B BF16 — official reference weights",
   "slug_note": "The ceiling. Nothing quantized, nothing to argue about. Proves what the other checkpoints are losing, and it still fits in 128GB.",
   "model": "qwen3-8-27b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "checkpoint": "Qwen/Qwen3.8-27B",
     "publisher": "qwen",
@@ -17,12 +17,14 @@
   },
   "engine": {
     "id": "sglang",
-    "config": "QUANT=bf16 or DF_TARGET=bf16. Any engine that loads the arch.",
+    "config": "python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182",
     "image": "lmsysorg/sglang:qwen38-27b",
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "mtp",
-    "flags": []
+    "flags": [],
+    "image_digest": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "version": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
   },
   "hardware": [
     "dgx-spark"
@@ -46,15 +48,111 @@
     "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
     "profile": null,
     "steps": [
-      {"kind": "cmd", "text": "QUANT=bf16 ./start.sh"}
+      {
+        "kind": "cmd",
+        "text": "QUANT=bf16 ./start.sh"
+      }
     ],
     "auto_bootable": true
   },
-  "measurements": [],
-  "caveats": [
-    "Entirely unbenched on our box. It exists in the directory as the reference the quantized rows are compared against, not as a recommendation."
+  "measurements": [
+    {
+      "id": "box-2026-12-01-wl192q3827bf1685-01",
+      "metric": "decode_per_stream",
+      "value": 9.86,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl215b): the card QUANT=bf16 ./start.sh (MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark, script read fully 1 Dec, 17789 B; the QUANT case maps bf16 to MODEL_ID Qwen/Qwen3.8-27B) boots with --mem-fraction-static 0.95 and STARVED this box (see known_failures); the numbers below come from the ONE-KNOB retry at 0.85, every other flag identical to the script's docker block. Ran inside the PUBLIC container image lmsysorg/sglang:latest (digest lmsysorg/sglang@sha...) - the card's default image lmsysorg/sglang:qwen38-27b is the operator build on this box and was never touched. Ports 30181 (as-written) / 30182 (retry); the script hardcodes 8888, an operator service port, never bound. Served: python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 480 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, short prompt (673-token prefill)",
+      "range": [
+        9.06,
+        12.8
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3827bf1685-02",
+      "metric": "decode_per_stream",
+      "value": 8.92,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl215b): the card QUANT=bf16 ./start.sh (MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark, script read fully 1 Dec, 17789 B; the QUANT case maps bf16 to MODEL_ID Qwen/Qwen3.8-27B) boots with --mem-fraction-static 0.95 and STARVED this box (see known_failures); the numbers below come from the ONE-KNOB retry at 0.85, every other flag identical to the script's docker block. Ran inside the PUBLIC container image lmsysorg/sglang:latest (digest lmsysorg/sglang@sha...) - the card's default image lmsysorg/sglang:qwen38-27b is the operator build on this box and was never touched. Ports 30181 (as-written) / 30182 (retry); the script hardcodes 8888, an operator service port, never bound. Served: python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 480 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, long prompt (4704-token prefill)",
+      "range": [
+        8.76,
+        12.41
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3827bf1685-03",
+      "metric": "decode_code",
+      "value": 9.62,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl215b): the card QUANT=bf16 ./start.sh (MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark, script read fully 1 Dec, 17789 B; the QUANT case maps bf16 to MODEL_ID Qwen/Qwen3.8-27B) boots with --mem-fraction-static 0.95 and STARVED this box (see known_failures); the numbers below come from the ONE-KNOB retry at 0.85, every other flag identical to the script's docker block. Ran inside the PUBLIC container image lmsysorg/sglang:latest (digest lmsysorg/sglang@sha...) - the card's default image lmsysorg/sglang:qwen38-27b is the operator build on this box and was never touched. Ports 30181 (as-written) / 30182 (retry); the script hardcodes 8888, an operator service port, never bound. Served: python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 480 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; code task (79-token prefill)",
+      "range": [
+        8.99,
+        10.35
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3827bf1685-04",
+      "metric": "decode_essay",
+      "value": 8.17,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl215b): the card QUANT=bf16 ./start.sh (MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark, script read fully 1 Dec, 17789 B; the QUANT case maps bf16 to MODEL_ID Qwen/Qwen3.8-27B) boots with --mem-fraction-static 0.95 and STARVED this box (see known_failures); the numbers below come from the ONE-KNOB retry at 0.85, every other flag identical to the script's docker block. Ran inside the PUBLIC container image lmsysorg/sglang:latest (digest lmsysorg/sglang@sha...) - the card's default image lmsysorg/sglang:qwen38-27b is the operator build on this box and was never touched. Ports 30181 (as-written) / 30182 (retry); the script hardcodes 8888, an operator service port, never bound. Served: python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 480 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; essay task (73-token prefill)",
+      "range": [
+        7.87,
+        8.2
+      ]
+    },
+    {
+      "id": "box-2026-12-01-wl192q3827bf1685-05",
+      "metric": "ttft_ms",
+      "value": 3593,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl215b): the card QUANT=bf16 ./start.sh (MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark, script read fully 1 Dec, 17789 B; the QUANT case maps bf16 to MODEL_ID Qwen/Qwen3.8-27B) boots with --mem-fraction-static 0.95 and STARVED this box (see known_failures); the numbers below come from the ONE-KNOB retry at 0.85, every other flag identical to the script's docker block. Ran inside the PUBLIC container image lmsysorg/sglang:latest (digest lmsysorg/sglang@sha...) - the card's default image lmsysorg/sglang:qwen38-27b is the operator build on this box and was never touched. Ports 30181 (as-written) / 30182 (retry); the script hardcodes 8888, an operator service port, never bound. Served: python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 480 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 4704-token prefill"
+    },
+    {
+      "id": "box-2026-12-01-wl192q3827bf1685-06",
+      "metric": "ttft_ms",
+      "value": 833,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl215b): the card QUANT=bf16 ./start.sh (MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark, script read fully 1 Dec, 17789 B; the QUANT case maps bf16 to MODEL_ID Qwen/Qwen3.8-27B) boots with --mem-fraction-static 0.95 and STARVED this box (see known_failures); the numbers below come from the ONE-KNOB retry at 0.85, every other flag identical to the script's docker block. Ran inside the PUBLIC container image lmsysorg/sglang:latest (digest lmsysorg/sglang@sha...) - the card's default image lmsysorg/sglang:qwen38-27b is the operator build on this box and was never touched. Ports 30181 (as-written) / 30182 (retry); the script hardcodes 8888, an operator service port, never bound. Served: python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --trust-remote-code --mem-fraction-static 0.85 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30182. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 480 s, MemAvailable at ready 18 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 673-token prefill"
+    }
   ],
-  "provenance_tier": null,
+  "caveats": [
+    "Entirely unbenched on our box. It exists in the directory as the reference the quantized rows are compared against, not as a recommendation.",
+    "Card BROKEN AS WRITTEN on a 128 GB unified Spark at its own --mem-fraction-static 0.95: 55.6 GB of bf16 weights plus the static fraction reached CUDA graph capture with avail mem=7.79 GB and the runner aborted at its 7 GiB floor (1 Dec 12:04:36). Same failure shape as the fp8 lane at 0.95 (4 GiB, 09:21) - bf16 starves it earlier and with no bench at all. Every healthy wl192 sglang boot on this box used 0.85.",
+    "Measured on our DGX Spark on 2026-12-01 via the ONE-KNOB retry (0.95->0.85), public lmsysorg/sglang:latest at digest lmsysorg/sglang@sha..., port 30182, --served-model-name dropped (cosmetic alias; openai_bench queries the HF repo id), no --cpuset-cpus/--privileged (runner docker block). The card command does NOT work as written on this box (see known_failures): the measured numbers certify only the substituted 0.85 boot, not the un-deviated command (wl190 rule).",
+    "GPU attribution: 9.86 tok/s x 55.6 GB = ~548.2 GB/s of the ~273 GB/s shared LPDDR5 pool (MTP/EAGLE drafts inflate this ratio; backend line: torch 2.14.1+cu130 cuda True NVIDIA GB10)",
+    "Cross-check vs the fp8 official one-knob lane (booked n=1 15.43/14.99/16.06/12.81 tok/s; n=3 verdict 1 Dec 13:1x: summ_8k 15.00, essay 13.29, code 14.33 POINT quotes, summ_1k RANGE 14.08-20.49 - third boot 14.08, fast outlier 20.49): same card shape, same docker block, only the weights format different - bf16 is bandwidth-bound 2x heavier, so expect it at or below fp8 single-stream."
+  ],
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
@@ -67,5 +165,21 @@
       "note": "QUANT=bf16 path"
     }
   ],
-  "updated": "2026-09-05"
+  "updated": "2026-12-01",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "qwen38-27b-bf16-official-as-written-2026-12-01",
+      "stage": "oom",
+      "trigger": "card command 'QUANT=bf16 ./start.sh' run with its docker-block serve flags verbatim (--mem-fraction-static 0.95) in public lmsysorg/sglang:latest on our DGX Spark, 2026-12-01 (runner stage label: not-ready(mem-low-7GiB)); the script itself is real (read in-repo 1 Dec), so this is the card's memory fraction on 55.6 GB of bf16 weights, not the wl199 fabricated-command family",
+      "effect": ":34] Using hybrid linear attention backend for hybrid GDN models. [2026-12-01 04:04:34] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=True [2026-12-01 04:04:34] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend",
+      "quote": ":34] Using hybrid linear attention backend for hybrid GDN models. [2026-12-01 04:04:34] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=True [2026-12-01 04:04:34] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules). [2026-12-01 04:04:34] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=4, avail mem=7.79 GB ",
+      "status": "open",
+      "observed_date": "2026-12-01",
+      "date": "2026-12-01",
+      "source": "spark:~/lab/queue/results/wl192-q3827bf16o.json",
+      "locator": "spark:~/lab/wl192-jobs/q3827bf16o/boot.log",
+      "note": "fix path: same flags with --mem-fraction-static 0.85 booted and benched on this box (wl192-q3827bf1685.json) - the numbers on this row are that retry"
+    }
+  ]
 }

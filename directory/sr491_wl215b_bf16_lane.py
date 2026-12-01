@@ -184,9 +184,11 @@ CAVS = [
     (f"GPU attribution: {mid('summ_1k')} tok/s x {size_gb} GB = ~{attr} GB/s of the ~273 GB/s shared "
      f"LPDDR5 pool (MTP/EAGLE drafts inflate this ratio; backend line: {norm(B.get('backend_line'))})"
      if attr else "GPU attribution: n/a"),
-    f"Cross-check vs the fp8 official one-knob lane (15.43/14.99/16.06/12.81 tok/s n=1, summ_1k restated "
-    f"RANGE 15.43-20.49 pending n=3): same card shape, same docker block, only the weights format "
-    f"different - bf16 is bandwidth-bound 2x heavier, so expect it at or below fp8 single-stream.",
+    f"Cross-check vs the fp8 official one-knob lane (booked n=1 15.43/14.99/16.06/12.81 tok/s; n=3 "
+    f"verdict 1 Dec 13:1x: summ_8k 15.00, essay 13.29, code 14.33 POINT quotes, summ_1k RANGE "
+    f"14.08-20.49 - third boot 14.08, fast outlier 20.49): same card shape, same docker block, only "
+    f"the weights format different - bf16 is bandwidth-bound 2x heavier, so expect it at or below "
+    f"fp8 single-stream.",
 ]
 
 setup["status"] = "measured"
