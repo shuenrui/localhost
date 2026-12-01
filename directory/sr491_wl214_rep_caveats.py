@@ -37,6 +37,15 @@ JOBS = [
     ("qwen36-35b-a3b-fp8-official",     "wl192-q3635f8n2"),
     ("qwen35-35b-a3b-fp8-sglang",       "wl192-q3535bf8n2"),
     ("thinklite-27b-bf16-vllm-sparset", "wl192-thinklite27bn2"),
+    # wl215 (1 Dec): the pairs discover.py found for the remaining unstamped engine rows.
+    # q3635bnv4n2 (latest) is NOT the NVFP4 replication - the booked row ran on v0.5.15,
+    # whose own n=2 is q3635v15n2 (max spread 1.31 pct). q3627m85n2 not q3627bf8n2: the
+    # row's measured command is the mfs-0.85 boot (0.9 as-written never booted, 3 FAILs).
+    ("qwen30-30b-a3b-fp8-sglang",       "wl192-q3030bf8o2"),
+    ("qwen35-27b-fp8-sglang",           "wl192-q3527f8n2"),
+    ("qwen35-9b-bf16-sglang",           "wl192-q359bsgln2"),
+    ("qwen36-27b-fp8-sglang",           "wl192-q3627m85n2"),
+    ("qwen36-35b-a3b-nvidia-nvfp4-sglang", "wl192-q3635v15n2"),
 ]
 
 def booked(cavs, label):
