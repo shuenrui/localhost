@@ -1,0 +1,196 @@
+{
+  "id": "gpt-oss-20b-mxfp4-sglang-public-2026-12",
+  "title": "gpt-oss-20b MXFP4 on the SGLang PUBLIC image, DGX Spark",
+  "slug_note": "The official MXFP4 weights on a stock SGLang build on the Spark: summ_1k 40.78 / summ_8k 39.92 / code 40.67 / essay 40.67 tok/s single-stream over 2 boots (worst pair spread 0.22 pct). The owner's own fork-tag row gpt-oss-20b-mxfp4-sglang-spark says a stock release was never tried - these boots are that missing test, and the answer is that the fork adds nothing: -0.17 / -0.40 / +0.07 / -0.07 pct.",
+  "model": "gpt-oss-20b",
+  "schema_version": 2,
+  "status": "measured",
+  "variation": {
+    "checkpoint": "openai/gpt-oss-20b",
+    "publisher": "openai",
+    "quant": "mxfp4",
+    "quant_detail": "MXFP4, 13.76 GB (official safetensors; MoE experts in MXFP4 as OpenAI shipped them)",
+    "format": "safetensors",
+    "size_gb": 13.76,
+    "url": "https://huggingface.co/openai/gpt-oss-20b",
+    "license": "Apache-2.0",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "revision_note": "HF snapshot of openai/gpt-oss-20b served on the Spark during the 2026-11-04 test (offline from the local cache)"
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune",
+    "image": "lmsysorg/sglang:latest",
+    "image_digest": "sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "--context-length 16384",
+      "--max-running-requests 4",
+      "--mem-fraction-static 0.50",
+      "--disable-flashinfer-autotune"
+    ],
+    "version": "lmsysorg/sglang@70676855c42052102c537812f1f"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 16,
+    "disk_gb": 13.8,
+    "min_vram_gb": null,
+    "notes": "Not measured. The lab run reserved half of the 128 GB pool (0.50 memory fraction), which is a reservation, not the model's need. 16 GB is OpenAI's stated footprint for the 20B."
+  },
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": true,
+    "thinking": true,
+    "long_context": 131072,
+    "max_context": 131072
+  },
+  "run": {
+    "repo": "https://huggingface.co/openai/gpt-oss-20b",
+    "command": "docker run --gpus all --network host -v ~/.cache/huggingface:/root/.cache/huggingface -it lmsysorg/sglang:latest python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune --port 30000",
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune --port 30000"
+      },
+      {
+        "kind": "do",
+        "text": "Run it inside the public lmsysorg/sglang:latest container with --gpus all, host networking, --shm-size 16g and the Hugging Face cache mounted."
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-gspublic-01",
+      "metric": "decode_per_stream",
+      "value": 40.78,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-gpos20sglpub, wl192-gpos20sglpubn2), served with: python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune (the same line is in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; short prompt (~678-token prefill, 256-token probe); boot medians 40.78 (gpos20sglpub) / 40.78 (gpos20sglpubn2) tok/s; pair spread 0.0 pct; the two boots reproduce inside the bar -> booked value 40.78 = median of 2 boots",
+      "range": [
+        40.78,
+        40.78
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-gspublic-02",
+      "metric": "decode_per_stream",
+      "value": 39.92,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-gpos20sglpub, wl192-gpos20sglpubn2), served with: python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune (the same line is in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; long prompt (~4,708-token prefill, 256-token probe); boot medians 39.94 (gpos20sglpub) / 39.91 (gpos20sglpubn2) tok/s; pair spread 0.08 pct; the two boots reproduce inside the bar -> booked value 39.92 = median of 2 boots",
+      "range": [
+        39.91,
+        39.94
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-gspublic-03",
+      "metric": "decode_code",
+      "value": 40.67,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-gpos20sglpub, wl192-gpos20sglpubn2), served with: python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune (the same line is in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; code prompt (94-token prefill, 512 max_tokens); boot medians 40.63 (gpos20sglpub) / 40.72 (gpos20sglpubn2) tok/s; pair spread 0.22 pct; the two boots reproduce inside the bar -> booked value 40.67 = median of 2 boots",
+      "range": [
+        40.63,
+        40.72
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-gspublic-04",
+      "metric": "decode_essay",
+      "value": 40.67,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-gpos20sglpub, wl192-gpos20sglpubn2), served with: python3 -m sglang.launch_server --model-path openai/gpt-oss-20b --served-model-name gpt-oss-20b --context-length 16384 --max-running-requests 4 --mem-fraction-static 0.50 --host 127.0.0.1 --disable-flashinfer-autotune (the same line is in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; essay prompt (86-token prefill, 512 max_tokens); boot medians 40.63 (gpos20sglpub) / 40.7 (gpos20sglpubn2) tok/s; pair spread 0.17 pct; the two boots reproduce inside the bar -> booked value 40.67 = median of 2 boots",
+      "range": [
+        40.63,
+        40.7
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-gspublic-05",
+      "metric": "ttft_ms",
+      "value": 101,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [103, 100]; same boot set, checkpoint and image digest as the decode rows on this row; short-prompt prefill ~675 tokens",
+      "range": [
+        100,
+        103
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-gspublic-06",
+      "metric": "ttft_ms",
+      "value": 473,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [477, 469]; same boot set, checkpoint and image digest as the decode rows on this row; long-prompt prefill ~4,700 tokens",
+      "range": [
+        469,
+        477
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "THE POINT OF THIS ROW: the booked row gpt-oss-20b-mxfp4-sglang-spark measured the same weights on the owner's bespoke tag lmsysorg/sglang:qwen38-27b and its caveat stated plainly that a stock SGLang release was not tried. Guard N5 proves our command is that row's command modulo --port, so the only variable is the image. Result, per task (summ_1k / summ_8k / code / essay): public 40.78 / 39.92 / 40.67 / 40.67 vs fork 40.85 / 40.08 / 40.64 / 40.7 tok/s, i.e. -0.17 / -0.40 / +0.07 / -0.07 pct - the fork tag buys NO measurable speed on these weights, so the Nov-4 sglang figure is a public-build number and can be quoted as one.",
+    "REPLICATION: 2 boots (wl192-gpos20sglpub DONE 04:40:57, wl192-gpos20sglpubn2 DONE 04:55:41) on one image digest 70676855c42052102c537812f1f, commands byte-equal after --port is stripped (guard N4). Worst per-task boot-to-boot spread 0.22 pct (summ_1k 0.0, summ_8k 0.08, code 0.22, essay 0.17) - inside the 6.9 pct house bar with room to spare, so every task ships as a POINT at n=2 and no third boot is needed.",
+    "SPEED OF ANSWER, NOT SPEED OF GENERATION - this lane is CLEAN, proved from the raw run rows: empty visible-reply runs were gpos20sglpub 0/12 / gpos20sglpubn2 0/12 (0 of 12 on both boots) and the smallest gen_tokens in any run was 244 (guard N7). Unlike the Qwen3.8 spec-decode lane, nothing here is hidden in a reasoning channel, so these medians are usable as answer throughput.",
+    "SAME WEIGHTS, FOUR ENGINES ON THIS BOX, all single-stream and computed from the rows: llama.cpp (row gpt-oss-20b-mxfp4-llamacpp, GGUF export) 81.6 tok/s on the 4 Nov boot, Ollama (row gpt-oss-20b-ollama) 58.48, vLLM 0.32.0 (row gpt-oss-20b-mxfp4-vllm-spark, n=2 pair) 46.95 / 45.84 / 46.5 / 46.37, SGLang public (this row) 40.78 / 39.92 / 40.67 / 40.67 (summ_1k / summ_8k / code / essay). SGLang is the slowest of the four by 13.1 pct against vLLM on identical weights and context - and that gap survives the fork question, because the public build reproduces the fork number. The llama.cpp and Ollama figures are on DIFFERENT exports (a GGUF quant and the Ollama blob), so read them as an engine spread, not a strict A/B.",
+    "REPLY SHAPE: with no --reasoning-parser set, the streamed text carries the raw gpt-oss channel markup. Verbatim smoke tail from boot 1: \". So answer: OK.<|end|><|start|>assistant<|channel|>final<|message|>OK\". Chat UIs that do not parse the channels will show the analysis text (same artifact the Nov-4 fork row recorded).",
+    "--disable-flashinfer-autotune is REQUIRED, not cosmetic: without it the server dies at boot on the Spark (FlashInfer's MoE autotuner hits \"CUDA error: an illegal instruction was encountered\", recorded 2026-11-04 on the fork image and re-confirmed here by using the flag on both boots).",
+    "Deviation recorded by the runner: served inside the public container with --network host (the card publishes the same port on the host); --port changed to the lab's 30219/30220. Nothing else."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/openai/gpt-oss-20b",
+      "kind": "model",
+      "note": "official model card and MXFP4 safetensors, snapshot 6cee5e81ee83 (HEAD proved live, 41,301,465,516 B)"
+    },
+    {
+      "url": "https://hub.docker.com/r/lmsysorg/sglang",
+      "kind": "docs",
+      "note": "public SGLang image page; the booted build is pinned by digest 70676855c42052102c537812f1f"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": []
+}

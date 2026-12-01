@@ -147,7 +147,7 @@
     "Measured on a DGX Spark (2026-11-04) as the SGLang leg of the SR-98 four-engine run: the same official MXFP4 weights ran at 81.6 tok/s on llama.cpp, 58.48 on Ollama, 47.2 on vLLM and 40.85 here (short summarise prompt, median of 3).",
     "Without --disable-flashinfer-autotune the server crashed at boot on the Spark (2026-11-04): FlashInfer's MoE autotuner hit \"CUDA error: an illegal instruction was encountered\". With the flag it booted and all 12 bench runs completed.",
     "With this command the reply text carried the raw gpt-oss channel markup (for example `<|start|>assistant<|channel|>final<|message|>OK`): no reasoning parser was set, so chat UIs will show the analysis channel.",
-    "The image is the SGLang build tagged qwen38-27b (sglang 0.0.0.dev0+qwen38.27b.g561c8f3), the image the lab had on disk; a stock SGLang release was not tried."
+    "The image is the SGLang build tagged qwen38-27b (sglang 0.0.0.dev0+qwen38.27b.g561c8f3), the image the lab had on disk. RE-TESTED 2026-12-02: the same command on the PUBLIC lmsysorg/sglang:latest (digest 70676855c42052102c537812f1f, 2 boots) gives 40.78 / 39.92 / 40.67 / 40.67 tok/s, i.e. -0.17 / -0.40 / +0.07 / -0.07 pct from the four cells above, so the fork tag adds no measurable speed - see row gpt-oss-20b-mxfp4-sglang-public-2026-12."
   ],
   "provenance_tier": "box",
   "sources": [
