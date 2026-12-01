@@ -147,7 +147,8 @@
     "Measured on a DGX Spark (2026-11-04) as the vLLM leg of the SR-98 four-engine run. Same box, same script, short summarise prompt: 12.05 tok/s here vs 29.21 for this checkpoint on SGLang with DSpark drafting and 24.48 for the ggml-org Q4_K_M GGUF with MTP on llama.cpp.",
     "No speculative decoding on this lane; most of the gap to the SGLang row is the DSpark draft, which this command does not use.",
     "vLLM 0.32.0 could not load the Qwen3.8 GGUF (it parsed the .gguf as a config file), which is why this lane uses the NVFP4 safetensors.",
-    "--gpu-memory-utilization 0.50 reserves half of the shared 128 GB pool up front; that is a reservation, not what the model needs."
+    "--gpu-memory-utilization 0.50 reserves half of the shared 128 GB pool up front; that is a reservation, not what the model needs.",
+    "n=2 REPLICATION (2026-12-01, run wl192-q3827nv4v2): the same card command booted again on the same pinned image (sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34) after the 1 Dec wl217 runner fix (MODEL = the HF repo, new SERVED alias var). Per-task medians now summ_1k 12.05/12.09, summ_8k 11.96/12.0, code 12.11/12.05, essay 12.14/12.01 tok/s (4 Nov / 1 Dec); worst per-task spread 1.08 pct, inside the 6.9 pct house bar, so the published 4 Nov numbers stand. TTFT 1566 ms vs 1557 ms Provenance: spark:~/lab/queue/results/wl192-q3827nv4v2.json (sha16 da6fad99c27d09ce), self-gating wl192_engine.sh, one stream, fresh nonce per prompt."
   ],
   "sources": [
     {
@@ -161,5 +162,5 @@
       "note": "base model card"
     }
   ],
-  "updated": "2026-11-06"
+  "updated": "2026-12-01"
 }

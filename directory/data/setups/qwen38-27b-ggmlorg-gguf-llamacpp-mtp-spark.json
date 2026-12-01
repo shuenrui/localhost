@@ -1,6 +1,6 @@
 {
   "id": "qwen38-27b-ggmlorg-gguf-llamacpp-mtp-spark",
-  "title": "Qwen3.8-27B on DGX Spark — ggerganov's llama.cpp MTP recipe in the official container",
+  "title": "Qwen3.8-27B on DGX Spark \u2014 ggerganov's llama.cpp MTP recipe in the official container",
   "slug_note": "Q4_K_M main + Q4_0 MTP draft straight from ggml-org, run in ghcr.io/ggml-org/llama.cpp:full-cuda: 18.08 tok/s decode over a 22k-token generation, 488 tok/s prefill.",
   "model": "qwen3-8-27b",
   "status": "measured",
@@ -40,7 +40,7 @@
     "memory_gb": 32,
     "disk_gb": 21,
     "min_vram_gb": null,
-    "notes": "Measured on a DGX Spark (2026-10-26): 42.3 GiB dropped from MemAvailable with the recipe as written (llama-server build 11866 (commit 3f03b1772) at the build default context (4 slots x 8192 tokens)). Earlier estimate: Spark 128GB unified; ~19GB Q4_K_M + 1.7GB MTP draft + KV — 32GB is a generous floor. Runs inside the full-cuda container."
+    "notes": "Measured on a DGX Spark (2026-10-26): 42.3 GiB dropped from MemAvailable with the recipe as written (llama-server build 11866 (commit 3f03b1772) at the build default context (4 slots x 8192 tokens)). Earlier estimate: Spark 128GB unified; ~19GB Q4_K_M + 1.7GB MTP draft + KV \u2014 32GB is a generous floor. Runs inside the full-cuda container."
   },
   "capabilities": {
     "vision": false,
@@ -259,11 +259,12 @@
   "caveats": [
     "18.08 tok/s is the mean over a 22,373-token generation; the 3-second window rate ranged 14.02-21.77 tok/s.",
     "A 'small increase' over the thread OP's unsloth UD-Q4_K_XL config on the same box (~15 -> 18.08 tok/s).",
-    "ggerganov posted the identical command line on X (https://x.com/ggerganov/status/2088340681701925253) — cited as corroboration; rot-prone.",
+    "ggerganov posted the identical command line on X (https://x.com/ggerganov/status/2088340681701925253) \u2014 cited as corroboration; rot-prone.",
     "Full command lines and raw server logs are in the discussion thread.",
-    "Works as written on a DGX Spark (2026-10-26): `llama-server -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M -hfd ggml-org/Qwen3.8-27B-GGUF:Q4_0 --spec-default --spec-type draft-mtp --reasoning-preserve` — llama.cpp build 11866 (commit 3f03b1772); server ready 3820 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 42.3 GiB (weights + KV at llama.cpp's default context (4 slots x 8192 tokens on this build)).",
+    "Works as written on a DGX Spark (2026-10-26): `llama-server -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M -hfd ggml-org/Qwen3.8-27B-GGUF:Q4_0 --spec-default --spec-type draft-mtp --reasoning-preserve` \u2014 llama.cpp build 11866 (commit 3f03b1772); server ready 3820 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 42.3 GiB (weights + KV at llama.cpp's default context (4 slots x 8192 tokens on this build)).",
     "SR-98 four-engine run (2026-11-03/04, one stream, context 16,384, median of 3 on the short summarise prompt): this GGUF with the MTP draft ran at 24.48 tok/s on llama.cpp. The same Q4_K_M file loaded into Ollama 0.40.10 through a local Modelfile (no draft) ran at 11.1 tok/s (11.08 code, 11.0 essay). SGLang and vLLM could not load this GGUF (architecture qwen35 not supported), so their legs used RadixArk NVFP4 safetensors: 29.21 tok/s on SGLang with DSpark drafting, 12.05 on vLLM without drafting. Different quantization and drafting per engine: read it as \"what each engine can serve today\", not as an engine A/B.",
-    "The MTP draft makes run-to-run speed vary: the three short-prompt runs on 2026-11-03 were 22.8, 33.97 and 24.48 tok/s."
+    "The MTP draft makes run-to-run speed vary: the three short-prompt runs on 2026-11-03 were 22.8, 33.97 and 24.48 tok/s.",
+    "n=4 POINT-SET (2026-12-01, runs wl189-q3827ggufm2 + wl189-q3827ggufm3): two more box boots of this exact card command on the Spark, now four points per task - Oct 26 build 11866 (28.54, 24.17, 24.94, 21.73), Nov 3 build 11866 (24.48, 22.93, 23.16, 20.72), Dec 1 build 12035 (25.34, 24.02, 27.38, 20.56), Dec 1 build 12035 repeat (92.85, 21.62, 27.66, 20.39) - all tok/s in the order short summarise, long summarise, code, essay. Verdict per task on the 6.9 pct bar: summ_1k 24.91 tok/s (n=2 agree, outlier(s): 26 Oct b11866, 1 Dec b12035 repeat); summ_8k 23.71 tok/s (n=3 agree, outlier(s): 1 Dec b12035 repeat); code 27.52 tok/s (n=2 agree, outlier(s): 26 Oct b11866, 3 Nov b11866); essay 20.85 tok/s (n=4 agree, outlier(s): none). BUILD DRIFT SIGNAL: the two 1 Dec boots (llama.cpp build 12035, commit 4e910a86e, binary mtime unchanged since 2 Nov) agree with each other on the code task to 1.02 pct (27.38 / 27.66 tok/s) while both old points on build 11866 sit 10.9-19.4 pct lower (24.94 / 23.16); the essay task spans only 6.6 pct across all four boots (21.73, 20.72, 20.56, 20.39). So the code-task gain is an engine-build change, not model behaviour, and every llama.cpp box number taken before 2 Dec 2026 should be re-checked before it is compared with a current one. Mechanism for the short-prompt scatter (measured from the per-run rows): wl189-q3827ggufm2: short-prompt runs were 25.34 t/s at 52% draft accepted, content present; 23.73 t/s at 49% draft accepted, content present; 96.85 t/s at 81% draft accepted, content EMPTY. wl189-q3827ggufm3: short-prompt runs were 156.69 t/s at 81% draft accepted, content EMPTY; 25.32 t/s at 44% draft accepted, content present; 92.85 t/s at 78% draft accepted, content EMPTY. Quote instruction: use the POINT values above and treat the short summarise figure as unstable on an MTP-draft boot; use code/essay for spec-decode comparisons (standing bench rule). Provenance: spark:~/lab/queue/results/wl189-q3827ggufm2.json and .../wl189-q3827ggufm3.json (sha16 201f6514bcc52369 / 747abd7e7e8a8a9c)."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -283,6 +284,6 @@
       "note": "corroborating post of the same command line"
     }
   ],
-  "updated": "2026-11-06",
+  "updated": "2026-12-01",
   "schema_version": 2
 }
