@@ -158,7 +158,8 @@
     "The guide expects 15-25 tok/s on a 64GB Mac at 64K context, but that is a planning range, not a measurement; the row stays untested.",
     "The guide's ~45GB RAM figure is below the official Q4_K_M shard total of 48.4GB; budget ~52GB with KV headroom.",
     "If the box swaps, the guide's order is: reduce ctx to 16K, then GPU layers, then close apps.",
-    "Works as written on a DGX Spark (2026-10-27): `llama-server -hf Qwen/Qwen3-Coder-Next-GGUF:Q4_K_M --ctx-size 65536 --n-gpu-layers 99 --flash-attn on --jinja` — llama.cpp build 11866 (commit 3f03b1772); server ready 60 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 48.5 GiB (weights + KV at --ctx-size 65536)."
+    "Works as written on a DGX Spark (2026-10-27): `llama-server -hf Qwen/Qwen3-Coder-Next-GGUF:Q4_K_M --ctx-size 65536 --n-gpu-layers 99 --flash-attn on --jinja` \u2014 llama.cpp build 11866 (commit 3f03b1772); server ready 60 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 48.5 GiB (weights + KV at --ctx-size 65536).",
+    "n=2 POINT-SET (2026-12-01, run wl189-qcodernm1): a second boot of this exact card on the Spark, on llama.cpp build 12035 (commit 4e910a86e), against the 2026-10-27 11866 point(s). Per task (short summarise / long summarise / code / essay, tok/s): summ_1k 64.96 / 63.38, summ_8k 63.22 / 60.95, code 64.35 / 61.21, essay 64.62 / 61.61. Every task stays inside the 6.9 pct house bar (worst 5.13 pct on code; per-task summ_1k 2.49, summ_8k 3.72, code 5.13, essay 4.89), so the engine build change did NOT move this row - a llama.cpp row WITHOUT speculative decoding is stable across 11866 -> 12035. This is the second and third evidence line for the control that scopes the MTP drift note (first was gpt-oss-20b n=3, worst 5.55 pct). TTFT on the cold long prompt: 2474 ms (11866) vs 2332 ms (12035). Prompt shape proven the same: 628 and 4657 prompt tokens this boot vs 634 / 4660 booked. Memory re-check on the biggest cached GGUF here: 48.5 GiB booked, this boot 70 GiB MemAvailable at ready. Provenance: spark:~/lab/queue/results/wl189-qcodernm1.json (sha16 c8c7656d4eacf6b9)."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -178,6 +179,6 @@
       "note": "model card"
     }
   ],
-  "updated": "2026-11-02",
+  "updated": "2026-12-01",
   "schema_version": 2
 }

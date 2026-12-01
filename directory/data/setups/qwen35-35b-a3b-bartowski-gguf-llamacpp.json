@@ -155,7 +155,8 @@
   ],
   "caveats": [
     "No numbers yet; bartowski cards list per-quant quality samples, use them.",
-    "Works as written on a DGX Spark (2026-10-27): `llama-server -hf bartowski/Qwen_Qwen3.5-35B-A3B-GGUF:Q4_K_M` — llama.cpp build 11866 (commit 3f03b1772); server ready 30 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 27.9 GiB (weights + KV at llama.cpp's default context (4 slots x 8192 tokens on this build))."
+    "Works as written on a DGX Spark (2026-10-27): `llama-server -hf bartowski/Qwen_Qwen3.5-35B-A3B-GGUF:Q4_K_M` \u2014 llama.cpp build 11866 (commit 3f03b1772); server ready 30 s after start with the OS file cache dropped; the functional check passed; MemAvailable dropped 27.9 GiB (weights + KV at llama.cpp's default context (4 slots x 8192 tokens on this build)).",
+    "n=2 POINT-SET (2026-12-01, run wl189-q3535bm1): a second boot of this exact card on the Spark, on llama.cpp build 12035 (commit 4e910a86e), against the 2026-10-27 11866 point(s). Per task (short summarise / long summarise / code / essay, tok/s): summ_1k 72.19 / 71.5, summ_8k 68.18 / 71.64, code 70.43 / 73.74, essay 72.1 / 73.16. Every task stays inside the 6.9 pct house bar (worst 5.07 pct on summ_8k; per-task summ_1k 0.97, summ_8k 5.07, code 4.70, essay 1.47), so the engine build change did NOT move this row - a llama.cpp row WITHOUT speculative decoding is stable across 11866 -> 12035. This is the second and third evidence line for the control that scopes the MTP drift note (first was gpt-oss-20b n=3, worst 5.55 pct). TTFT on the cold long prompt: 1573 ms (11866) vs 1502 ms (12035). Prompt shape proven the same: 635 and 4662 prompt tokens this boot vs 634 / 4660 booked. Memory re-check: 27.9 GB booked, this boot 90 GiB MemAvailable at ready. Provenance: spark:~/lab/queue/results/wl189-q3535bm1.json (sha16 b7d8e2a8257d1d7a)."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -165,6 +166,6 @@
       "note": "weights / quant card"
     }
   ],
-  "updated": "2026-11-02",
+  "updated": "2026-12-01",
   "schema_version": 2
 }
