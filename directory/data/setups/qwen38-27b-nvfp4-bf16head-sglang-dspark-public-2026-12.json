@@ -1,0 +1,205 @@
+{
+  "id": "qwen38-27b-nvfp4-bf16head-sglang-dspark-public-2026-12",
+  "title": "Qwen3.8-27B NVFP4 (BF16 lm_head) - SGLang DSpark block-7 on the PUBLIC image, DGX Spark canonical bench",
+  "slug_note": "Three boots of the DSpark draft on the BF16-head checkpoint under the public lmsysorg/sglang image. Single-stream decode: summ_1k 4.12, summ_8k 3.88, code 4.24, essay 3.04 tok/s - about 5x slower than MTP and 7x slower than DFlash2 on the SAME checkpoint. READ THE REPLICATION AND REASONING-CHANNEL CAVEATS BEFORE QUOTING.",
+  "model": "qwen3-8-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+    "publisher": "radixark",
+    "quant": "nvfp4",
+    "quant_detail": "W4A4 body, dense BF16 lm_head; DSpark block-7 draft",
+    "format": "safetensors",
+    "size_gb": 23.7,
+    "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --trust-remote-code --mem-fraction-static 0.80 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm DSPARK --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark --speculative-dspark-block-size 7 --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 8 --enable-torch-compile --torch-compile-max-bs 4 --cuda-graph-max-bs-decode 4 --num-continuous-decode-steps 2 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --port 30201",
+    "image": "lmsysorg/sglang:latest",
+    "requires_fork": false,
+    "draft_model": "RadixArk/Qwen3.8-27B-DSpark@923ed3a8",
+    "spec_decode": "dspark",
+    "flags": [
+      "--mem-fraction-static 0.80",
+      "--context-length 262144",
+      "--max-running-requests 10",
+      "--speculative-dspark-block-size 7",
+      "--speculative-num-draft-tokens 8",
+      "--enable-torch-compile",
+      "--num-continuous-decode-steps 2"
+    ],
+    "version": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "image_digest": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 30,
+    "disk_gb": 27,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5): --mem-fraction-static 0.80 is MANDATORY here, not a tuning knob - the same command at 0.85 never reached /health (memavail 6 GiB, row qwen38-27b-nvfp4-bf16head-sglang-dspark) and the 0.90 attempt also failed. At 0.80 all three boots reached /health in 540-555 s with 17-18 GiB MemAvailable left, which is thin: the box mem_guard triggers at 12 GiB."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+    "command": "./start-dspark.sh",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "./start-dspark.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:8888/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-dsparkpub-01",
+      "metric": "decode_per_stream",
+      "value": 4.12,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). THREE container boots (2026-12-01 21:12, 2026-12-01 22:42, 2026-12-02 00:01) of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f, labels wl192-dspark27bm80 / wl192-dspark27bm80n2 / wl192-dspark27bm80n3, served with the DSpark block-7 flags of the MiaAI-Lab card spelled out in full against the BF16-lm_head checkpoint, with ONLY --port differing between boots (proved: the three served_command strings are byte-identical after --port is stripped). Each boot passed a 1-request functional check before the bench. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs per task per boot. Boot medians (summ_1k: 4.22/3.71/4.01 tok/s, summ_8k: 3.6/4.16/3.88 tok/s, code: 4.14/3.75/4.34 tok/s, essay: 3.04/2.95/3.07 tok/s). Settlement applied the pre-registered wl215c third-boot rule; per-task verdicts in the individual notes. Cold start to /health 540-555 s, MemAvailable at the ready line 17-18 GiB.; short prompt (~672-token prefill); per-boot medians 4.22/3.71/4.01 tok/s",
+      "range": [
+        4.01,
+        4.22
+      ],
+      "note": "SETTLEMENT PAIR: pair n1+n3 reproduces at 5.24 pct (inside the 6.9 pct bar) -> POINT 4.12 tok/s, and boot n2 (3.71) is the NAMED OUTLIER per the pre-registered third-boot rule."
+    },
+    {
+      "id": "box-2026-12-02-dsparkpub-02",
+      "metric": "decode_per_stream",
+      "value": 3.88,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). THREE container boots (2026-12-01 21:12, 2026-12-01 22:42, 2026-12-02 00:01) of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f, labels wl192-dspark27bm80 / wl192-dspark27bm80n2 / wl192-dspark27bm80n3, served with the DSpark block-7 flags of the MiaAI-Lab card spelled out in full against the BF16-lm_head checkpoint, with ONLY --port differing between boots (proved: the three served_command strings are byte-identical after --port is stripped). Each boot passed a 1-request functional check before the bench. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs per task per boot. Boot medians (summ_1k: 4.22/3.71/4.01 tok/s, summ_8k: 3.6/4.16/3.88 tok/s, code: 4.14/3.75/4.34 tok/s, essay: 3.04/2.95/3.07 tok/s). Settlement applied the pre-registered wl215c third-boot rule; per-task verdicts in the individual notes. Cold start to /health 540-555 s, MemAvailable at the ready line 17-18 GiB.; long prompt (~4,700-token prefill); per-boot medians 3.6/4.16/3.88 tok/s",
+      "range": [
+        3.6,
+        4.16
+      ],
+      "note": "SETTLEMENT RANGE: no pair of the three boots reproduces inside the 6.9 pct house bar (pairwise 15.56 / 7.22 / 7.78 pct), so this cell SHIPS AS A RANGE 3.6-4.16 tok/s over three boots; the quoted value is the median of the three (3.88)."
+    },
+    {
+      "id": "box-2026-12-02-dsparkpub-03",
+      "metric": "decode_code",
+      "value": 4.24,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). THREE container boots (2026-12-01 21:12, 2026-12-01 22:42, 2026-12-02 00:01) of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f, labels wl192-dspark27bm80 / wl192-dspark27bm80n2 / wl192-dspark27bm80n3, served with the DSpark block-7 flags of the MiaAI-Lab card spelled out in full against the BF16-lm_head checkpoint, with ONLY --port differing between boots (proved: the three served_command strings are byte-identical after --port is stripped). Each boot passed a 1-request functional check before the bench. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs per task per boot. Boot medians (summ_1k: 4.22/3.71/4.01 tok/s, summ_8k: 3.6/4.16/3.88 tok/s, code: 4.14/3.75/4.34 tok/s, essay: 3.04/2.95/3.07 tok/s). Settlement applied the pre-registered wl215c third-boot rule; per-task verdicts in the individual notes. Cold start to /health 540-555 s, MemAvailable at the ready line 17-18 GiB.; code prompt (79-token prefill, 512 max_tokens); per-boot medians 4.14/3.75/4.34 tok/s",
+      "range": [
+        4.14,
+        4.34
+      ],
+      "note": "SETTLEMENT PAIR: pair n1+n3 reproduces at 4.83 pct (inside the 6.9 pct bar) -> POINT 4.24 tok/s, and boot n2 (3.75) is the NAMED OUTLIER per the pre-registered third-boot rule."
+    },
+    {
+      "id": "box-2026-12-02-dsparkpub-04",
+      "metric": "decode_essay",
+      "value": 3.04,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). THREE container boots (2026-12-01 21:12, 2026-12-01 22:42, 2026-12-02 00:01) of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f, labels wl192-dspark27bm80 / wl192-dspark27bm80n2 / wl192-dspark27bm80n3, served with the DSpark block-7 flags of the MiaAI-Lab card spelled out in full against the BF16-lm_head checkpoint, with ONLY --port differing between boots (proved: the three served_command strings are byte-identical after --port is stripped). Each boot passed a 1-request functional check before the bench. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs per task per boot. Boot medians (summ_1k: 4.22/3.71/4.01 tok/s, summ_8k: 3.6/4.16/3.88 tok/s, code: 4.14/3.75/4.34 tok/s, essay: 3.04/2.95/3.07 tok/s). Settlement applied the pre-registered wl215c third-boot rule; per-task verdicts in the individual notes. Cold start to /health 540-555 s, MemAvailable at the ready line 17-18 GiB.; essay prompt (73-token prefill, 512 max_tokens); per-boot medians 3.04/2.95/3.07 tok/s",
+      "range": [
+        2.95,
+        3.07
+      ],
+      "note": "SETTLEMENT ALL3: all three boots agree inside the 6.9 pct bar (worst pairwise 4.07 pct) -> POINT = median of n=3 = 3.04 tok/s."
+    },
+    {
+      "id": "box-2026-12-02-dsparkpub-05",
+      "metric": "ttft_ms",
+      "value": 2893,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). THREE container boots (2026-12-01 21:12, 2026-12-01 22:42, 2026-12-02 00:01) of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f, labels wl192-dspark27bm80 / wl192-dspark27bm80n2 / wl192-dspark27bm80n3, served with the DSpark block-7 flags of the MiaAI-Lab card spelled out in full against the BF16-lm_head checkpoint, with ONLY --port differing between boots (proved: the three served_command strings are byte-identical after --port is stripped). Each boot passed a 1-request functional check before the bench. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs per task per boot. Boot medians (summ_1k: 4.22/3.71/4.01 tok/s, summ_8k: 3.6/4.16/3.88 tok/s, code: 4.14/3.75/4.34 tok/s, essay: 3.04/2.95/3.07 tok/s). Settlement applied the pre-registered wl215c third-boot rule; per-task verdicts in the individual notes. Cold start to /health 540-555 s, MemAvailable at the ready line 17-18 GiB.; time to first streamed token, long prompt; per-boot medians 2.884/2.893/2.918 s",
+      "note": "TTFT is stable across the three boots while the decode rate is not - the slow part is decode, not prefill."
+    },
+    {
+      "id": "box-2026-12-02-dsparkpub-06",
+      "metric": "ttft_ms",
+      "value": 1126,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). THREE container boots (2026-12-01 21:12, 2026-12-01 22:42, 2026-12-02 00:01) of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f, labels wl192-dspark27bm80 / wl192-dspark27bm80n2 / wl192-dspark27bm80n3, served with the DSpark block-7 flags of the MiaAI-Lab card spelled out in full against the BF16-lm_head checkpoint, with ONLY --port differing between boots (proved: the three served_command strings are byte-identical after --port is stripped). Each boot passed a 1-request functional check before the bench. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs per task per boot. Boot medians (summ_1k: 4.22/3.71/4.01 tok/s, summ_8k: 3.6/4.16/3.88 tok/s, code: 4.14/3.75/4.34 tok/s, essay: 3.04/2.95/3.07 tok/s). Settlement applied the pre-registered wl215c third-boot rule; per-task verdicts in the individual notes. Cold start to /health 540-555 s, MemAvailable at the ready line 17-18 GiB.; time to first streamed token, short prompt; per-boot medians 1.124/1.126/1.132 s"
+    }
+  ],
+  "caveats": [
+    "YaRN stays off: DSpark shares the draft-config leak above 262144 context.",
+    "DIFFERENT ENGINE IMAGE FROM THE SIBLING ROW. qwen38-27b-nvfp4-bf16head-sglang-dspark books lmsysorg/sglang:qwen38-27b (the repo fork tag, entered by ./start-dspark.sh) and carries our mfs-0.85 negative. Everything on THIS row was served from the PUBLIC lmsysorg/sglang:latest digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f with the DSpark flags written out by hand at --mem-fraction-static 0.80. This row certifies DSpark on the BF16-head checkpoint under the public image at that profile; it does NOT certify ./start-dspark.sh as written - that entry point was never run on this box, and the card publishes port 8888 which is the operator's own SGLang port here (wl190 rule, so works_as_written is not claimed).",
+    "THE TWO PROBES ARE NOT COMPARABLE. The 2026-08-18 DSpark figures on the packed sibling (code 51.5 / essay 18.3 / chat 23.2 tok/s) come from bench/ndec.py two-call net-decode with tokens read from completion_tokens; the numbers here come from openai_bench.py (summ_1k / summ_8k / code / essay, fresh-nonce cold prefill, streaming). Never publish one next to the other as if it were the same test.",
+    "REPLICATION: n=3 boots, per-task settlement COMPUTED above and stored in each measurement note. summ_1k PAIR 4.12 (n=2, worst pairwise 5.24 pct, outlier n2) || summ_8k RANGE 3.88 (n=3, worst pairwise 15.56 pct) || code PAIR 4.24 (n=2, worst pairwise 4.83 pct, outlier n2) || essay ALL3 3.04 (n=3, worst pairwise 4.07 pct). The cell is NOT uniformly reproducible: summ_8k has no pair inside the 6.9 pct bar and ships as a RANGE, which is the honest read for a decode path this slow on a shared-memory box.",
+    "SPEED OF GENERATION, NOT SPEED OF ANSWER - computed from the raw run rows, not assumed: summ_1k: n1 1/3 runs empty, n2 0/3 runs empty, n3 1/3 runs empty (reasoning_chars 836-1681); summ_8k: n1 2/3 runs empty, n2 2/3 runs empty, n3 1/3 runs empty (reasoning_chars 962-1728); code: n1 3/3 runs empty, n2 3/3 runs empty, n3 3/3 runs empty (reasoning_chars 1966-2299); essay: n1 3/3 runs empty, n2 3/3 runs empty, n3 3/3 runs empty (reasoning_chars 2432-2601). Overall 25 of 36 runs across the three boots returned no visible text, and the 512-token code/essay probes were empty 18 of 18. This checkpoint spends the whole token budget inside the thinking channel under --reasoning-parser qwen3, so these tok/s count content + reasoning tokens (the wl17 convention). The user-facing statement: the DSpark draft boots and decodes, but at this token budget the visible answer frequently never arrives.",
+    "THREE-WAY DRAFT COMPARISON ON ONE CHECKPOINT (RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead, same public image digest, same bench, all values read from the shipped rows - never typed): summ_1k: DSpark 4.12 vs DFlash2 28.2 (-85.39 pct) vs MTP 18.63 (-77.89 pct) tok/s; summ_8k: DSpark 3.88 vs DFlash2 26.07 (-85.12 pct) vs MTP 23.41 (-83.43 pct) tok/s; code: DSpark 4.24 vs DFlash2 28.06 (-84.89 pct) vs MTP 16.99 (-75.04 pct) tok/s; essay: DSpark 3.04 vs DFlash2 23.59 (-87.11 pct) vs MTP 16.12 (-81.14 pct) tok/s. DSpark is 4.01x to 6.03x slower than MTP and 6.62x to 7.76x slower than DFlash2 on this box (computed as twin/settled per task), which contradicts the vendor README's DSpark row being the code-peak engine (51.5 tok/s, a different probe on a different checkpoint export). DFlash2 is the fastest draft on this box; the DSpark draft model itself (RadixArk/Qwen3.8-27B-DSpark) is a real download plus ~10 GB of extra memory for no gain here.",
+    "MFP 0.80 IS A HARD REQUIREMENT, NOT A TUNING KNOB. At 0.85 the boot never reached /health (MemAvailable 6 GiB, booked as a known_failure on qwen38-27b-nvfp4-bf16head-sglang-dspark) and the 0.90 attempt failed the same way; at 0.80 all three boots were healthy with only 17-18 GiB MemAvailable left, so this profile cannot be run alongside anything else that touches the GPU on a 128 GB unified box.",
+    "Deviation recorded by the runner: served inside the public container with --network host (the card publishes the same port on the host)."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+      "kind": "repo",
+      "note": "recipe card in profiles/"
+    },
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+      "kind": "model",
+      "note": "weights"
+    }
+  ],
+  "updated": "2026-12-02",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "qwen38-27b-nvfp4-bf16head-sglang-dspark-as-written-2026-12-01",
+      "stage": "oom",
+      "trigger": "card engine flags run as a direct serve in lmsysorg/sglang:latest on our DGX Spark, 2026-12-01 (runner stage label: not-ready(mem-low-6GiB)); the card's own run.command does not exist in the cited repo (wl199 audit)",
+      "effect": "ped function at 'utils.py:871'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.  This call originates from:   File \"/opt/sglang/lib/python3.1",
+      "quote": "ped function at 'utils.py:871'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.  This call originates from:   File \"/opt/sglang/lib/python3.12/site-packages/flashinfer/utils.py\", line 871, in device_support_pdl     major, _ = get_compute_capability(device)                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^    torch._dynamo.utils.warn_once(msg) ",
+      "status": "open",
+      "observed_date": "2026-12-01",
+      "date": "2026-12-01",
+      "source": "spark:~/lab/queue/results/wl192-q3827dsp85.json",
+      "locator": "spark:~/lab/wl192-jobs/q3827dsp85/boot.log",
+      "note": ""
+    }
+  ]
+}
