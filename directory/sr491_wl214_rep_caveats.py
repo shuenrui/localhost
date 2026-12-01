@@ -17,6 +17,9 @@ GUARDS (each aborts rc!=0; idempotence is the negative control):
      range, which is a human call, not something a caveat should paper over)
   R6 append-only: measurements / known_failures byte-identical before and after; caveats +1
   R7 the n=1 median for each task is found by its method-text task tag, exactly one match
+  R1b a row whose caveat already names the replication run is re-validated then SKIPPED
+      (no double caveat), and a final loop proves every row in JOBS ends up booked - so a
+      re-run is a safe no-op, never a silent partial apply.
 """
 import json, os, re, subprocess, sys
 
@@ -31,15 +34,26 @@ TASKS = ("summ_1k", "summ_8k", "code", "essay")
 # it reported 2.66 pct where the true per-task delta was 0.33 pct).
 TAG = {"summ_1k": "short prompt", "summ_8k": "long prompt", "code": "code prompt", "essay": "essay prompt"}
 JOBS = [
-    ("qwen36-35b-a3b-fp8-official", "wl192-q3635f8n2"),
-    ("qwen35-35b-a3b-fp8-sglang",   "wl192-q3535bf8n2"),
+    ("qwen36-35b-a3b-fp8-official",     "wl192-q3635f8n2"),
+    ("qwen35-35b-a3b-fp8-sglang",       "wl192-q3535bf8n2"),
+    ("thinklite-27b-bf16-vllm-sparset", "wl192-thinklite27bn2"),
 ]
+
+def booked(cavs, label):
+    # a plain substring test on the label is NOT enough: the wl214 digest-repair caveat also
+    # names the proof record, and it silently satisfied the idempotence guard (caught by hand
+    # read - the replication caveat had not been written). Require our own marker too.
+    return any("n=2 REPLICATION" in c and label in c for c in cavs)
 
 def fail(m):
     print(f"ABORT: {m}"); sys.exit(1)
 
 def strip_port(cmd):
-    return re.sub(r"--port[= ]+\d+", "--port <P>", str(cmd or "")).strip()
+    # the port is a harness detail (wl199 rule: card port wins, else the runner appends one),
+    # and a vllm row's engine.config may carry none at all (thinklite27b). Drop the token on
+    # BOTH sides so R4 compares the recipe, not the port.
+    s = re.sub(r"--port[= ]+\d+", " ", str(cmd or ""))
+    return re.sub(r"\s+", " ", s).strip()
 
 def norm(s):
     s = re.sub(r"\s+", " ", str(s or "")).strip()
@@ -61,9 +75,8 @@ for row_id, label in JOBS:
     # R1
     if d.get("status") != "measured" or d.get("provenance_tier") != "box":
         fail(f"R1 {row_id}: status={d.get('status')} tier={d.get('provenance_tier')}")
-    if any(label in c for c in cavs):
-        fail(f"R1 {row_id}: caveat already books {label} (idempotence guard = negative control)")
     b = json.load(open(rp))
+    already = booked(cavs, label)   # R1b: validated no-op (see the final proof loop)
     # R2
     if not b.get("bench_ok") or not (b.get("functional_check") or {}).get("passed"):
         fail(f"R2 {row_id}: replication record not healthy")
@@ -103,6 +116,10 @@ for row_id, label in JOBS:
            f"row reproduces across boots. Cold start to /health {b.get('startup_s')} s, "
            f"MemAvailable at ready {b.get('mem_avail_ready_gib')} GiB.")
     d["caveats"] = cavs + [cav]
+    if already:
+        print(f"ALREADY {row_id}: {label} booked (all guards re-passed, file untouched) sha {sha(sp)[:16]}")
+        changed.append((row_id, mx, sha(sp)))
+        continue
     json.dump(d, open(sp, "w"), indent=2, ensure_ascii=False)
     open(sp, "a").write("\n")
     a = json.load(open(sp))
@@ -116,4 +133,11 @@ for row_id, label in JOBS:
 
 if len(changed) != len(JOBS):
     fail(f"only {len(changed)} of {len(JOBS)} rows stamped")
-print("STAMPED", len(changed), "rows; measurements and known_failures untouched")
+# FINAL PROOF: every row in JOBS must now carry a caveat naming its replication run.
+# A re-run reaching here with 0 writes still has to pass this, so a partial apply can never
+# look like success (wl91 empty-deliverable family).
+for row_id, label in JOBS:
+    a = json.load(open(os.path.join(DATA, "setups", row_id + ".json")))
+    if not booked(a.get("caveats") or [], label):
+        fail(f"PROOF {row_id}: no 'n=2 REPLICATION' caveat names {label} after the run")
+print(f"STAMPED/VERIFIED {len(JOBS)} rows; measurements and known_failures untouched")

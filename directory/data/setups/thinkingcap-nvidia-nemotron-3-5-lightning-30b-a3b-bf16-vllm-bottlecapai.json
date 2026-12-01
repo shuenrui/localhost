@@ -30,8 +30,8 @@
       "--gpu-memory-utilization 0.80",
       "--port 30030"
     ],
-    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d",
-    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d"
+    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1"
   },
   "hardware": [
     "dgx-spark",
@@ -154,7 +154,8 @@
     "works_as_written is unknown: the card command as published was never booted on this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph capture on GB10), so this row records the pinned configuration only. The runner's own flag was reset to null for exactly this reason (wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command).",
     "GPU attribution: decode x weight size = 29.16 tok/s x 65.83 GB = ~1919.6 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.0+cu130 cuda True NVIDIA GB10).",
     "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'not_verified'.",
-    "Runner note: Nemotron-3.5-Lightning-30B-A3B fine-tune; card pairs reasoning-parser nemotron_v3 with qwen3_coder tool parser (odd mix - watch for boot error). No max-model-len on the card; 16384 + batch pin added, deviation recorded."
+    "Runner note: Nemotron-3.5-Lightning-30B-A3B fine-tune; card pairs reasoning-parser nemotron_v3 with qwen3_coder tool parser (odd mix - watch for boot error). No max-model-len on the card; 16384 + batch pin added, deviation recorded.",
+    "Runtime pin repaired 2026-12-01: the row carried the 80-character digest 'vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d...' left by the pre-wl202 runner (its `docker image inspect | cut -c1-80`). The full digest is proven by our own boot of the same public tag vllm/vllm-openai:latest (spark:~/lab/queue/results/wl192-thinklite27bn2.json), of which this value is a strict prefix, so the image identity is unchanged and the pin is now pullable exactly."
   ],
   "provenance_tier": "box",
   "sources": [

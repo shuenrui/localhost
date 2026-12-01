@@ -28,8 +28,8 @@
       "--max-num-seqs 48",
       "--gpu-memory-utilization 0.80"
     ],
-    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d",
-    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d"
+    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1"
   },
   "hardware": [
     "dgx-spark",
@@ -152,7 +152,9 @@
     "works_as_written is unknown: the card command as published was never booted on this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph capture on GB10), so this row records the pinned configuration only. The runner's own flag was reset to null for exactly this reason (wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command).",
     "GPU attribution: decode x weight size = 4.58 tok/s x 55.56 GB = ~254.5 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.0+cu130 cuda True NVIDIA GB10).",
     "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'not_verified'.",
-    "Runner note: Card max-model-len 135168 lowered to 16384 so the fp8 KV fits beside 55.6 GB of weights on 128 GB unified (SR-75 class guard). llama.cpp arm of this model measured 12.5 tok/s Q4_K_M (scout thinklite27b)."
+    "Runner note: Card max-model-len 135168 lowered to 16384 so the fp8 KV fits beside 55.6 GB of weights on 128 GB unified (SR-75 class guard). llama.cpp arm of this model measured 12.5 tok/s Q4_K_M (scout thinklite27b).",
+    "Runtime pin repaired 2026-12-01: the row carried the 80-character digest 'vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d...' left by the pre-wl202 runner (its `docker image inspect | cut -c1-80`). The full digest is proven by our own boot of the same public tag vllm/vllm-openai:latest (spark:~/lab/queue/results/wl192-thinklite27bn2.json), of which this value is a strict prefix, so the image identity is unchanged and the pin is now pullable exactly.",
+    "n=2 REPLICATION 2026-12-01 (spark:~/lab/queue/results/wl192-thinklite27bn2.json, same public image digest vllm/vllm-openai@sh..., same command, only the port differed): single-stream decode summ_1k 4.58->4.45 (2.84%), summ_8k 4.52->4.42 (2.21%), code 4.58->4.44 (3.06%), essay 4.58->4.45 (2.84%) tok/s; max spread 3.06 pct, inside the 6.9 pct house bar (CAPACITY-2026-11-29), so the row reproduces across boots. Cold start to /health 120 s, MemAvailable at ready 19 GiB."
   ],
   "provenance_tier": "box",
   "sources": [

@@ -27,8 +27,8 @@
       "--max-running-requests 16",
       "--context-length 131072"
     ],
-    "version": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c53",
-    "image_digest": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c53"
+    "version": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "image_digest": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
   },
   "hardware": [
     "dgx-spark",
@@ -158,7 +158,8 @@
     "Measured on our DGX Spark on 2026-12-01 in the public container lmsysorg/sglang:latest at digest f832b5c39559c9ca. The card's own context/request settings were overridden by the box's memory pins (none), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
     "GPU attribution: decode x weight size = 12.9 tok/s x 19.3 GB = ~249.0 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.1+cu130 cuda True NVIDIA GB10).",
     "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'selected'.",
-    "Runner note: wl198 deviation run of card qwen35-9b-bf16-sglang: card run.command (PROFILE=profiles/qwen3.5-9b.env ./start-model.sh) is BROKEN AS WRITTEN - repo MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark HEAD 9fb18edf has NO start-model.sh and NO profiles/ dir (GitHub tree API + commits?path queries empty, 30 Nov 21:5x). Flags taken verbatim from the setup JSON engine.flags (0.9 / 16 / 131072, spec off per card). PUBLIC lmsysorg/sglang:latest instead of the card image lmsysorg/sglang:qwen38-27b (operator image, never touched). Arch Qwen3_5ForConditionalGeneration - if latest cannot load it, fallback IMAGE lmsysorg/sglang:v0.5.15-cu130 per the family card note."
+    "Runner note: wl198 deviation run of card qwen35-9b-bf16-sglang: card run.command (PROFILE=profiles/qwen3.5-9b.env ./start-model.sh) is BROKEN AS WRITTEN - repo MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark HEAD 9fb18edf has NO start-model.sh and NO profiles/ dir (GitHub tree API + commits?path queries empty, 30 Nov 21:5x). Flags taken verbatim from the setup JSON engine.flags (0.9 / 16 / 131072, spec off per card). PUBLIC lmsysorg/sglang:latest instead of the card image lmsysorg/sglang:qwen38-27b (operator image, never touched). Arch Qwen3_5ForConditionalGeneration - if latest cannot load it, fallback IMAGE lmsysorg/sglang:v0.5.15-cu130 per the family card note.",
+    "Runtime pin repaired 2026-12-01: the row carried the 80-character digest 'lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c53...' left by the pre-wl202 runner (its `docker image inspect | cut -c1-80`). The full digest is proven by our own boot of the same public tag lmsysorg/sglang:latest (spark:~/lab/queue/results/wl192-q3635f8n2.json), of which this value is a strict prefix, so the image identity is unchanged and the pin is now pullable exactly."
   ],
   "provenance_tier": "box",
   "sources": [
