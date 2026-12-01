@@ -53,10 +53,22 @@
     "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
     "profile": "profiles/qwen3.8-27b.env",
     "steps": [
-      {"kind": "cmd", "text": "cp .env.sample .env"},
-      {"kind": "cmd", "text": "./start-dflash.sh"},
-      {"kind": "cmd", "text": "curl http://127.0.0.1:8888/v1/models"},
-      {"kind": "cmd", "text": "./stop.sh"}
+      {
+        "kind": "cmd",
+        "text": "cp .env.sample .env"
+      },
+      {
+        "kind": "cmd",
+        "text": "./start-dflash.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:8888/v1/models"
+      },
+      {
+        "kind": "cmd",
+        "text": "./stop.sh"
+      }
     ],
     "auto_bootable": true
   },
@@ -126,7 +138,8 @@
     "No released SGLang image has DFlash2 — it merged upstream 2026-08-19, after every published tag. start-dflash.sh builds the image from patch/ on first run, which needs git and network once.",
     "Crash history, now fixed: the original head handling dequantized the whole NVFP4 lm_head (~2.5-5GB) during draft-graph capture and hard-rebooted the box at mem-fraction 0.95, and at 0.80 with concurrency >= 8-10. The image now runs the quantized head in place via lm_head.quant_method.apply. If you still see that reboot signature it is not the memory fraction.",
     "Measured 2026-08-19 on a single boot, one day after the DSpark/MTP figures. Cross-engine deltas are indicative, not a race. The recommendation in the repo is one replication boot before switching a production default.",
-    "A minimal 5-file overlay build measured 61.1 code / 28.4 essay versus 50.9 / 25.4 for the whole-tree build at the same base digest — but that A/B is confounded (fresh boot, concurrency 10 vs 4), so it is recorded and not believed."
+    "A minimal 5-file overlay build measured 61.1 code / 28.4 essay versus 50.9 / 25.4 for the whole-tree build at the same base digest — but that A/B is confounded (fresh boot, concurrency 10 vs 4), so it is recorded and not believed.",
+    "CANONICAL BENCH MOVED 2026-12-01: the openai_bench table for this checkpoint + DFlash2 draft was measured on the PUBLIC lmsysorg/sglang:latest image (digest f832b5c3...), not on this row fork tag, so it is booked as its own setup row qwen38-27b-nvfp4-packed-sglang-dflash2-public-2026-12 rather than appended here. The 2026-08-18 bench/ndec.py measurements on this row stand untouched and measure a DIFFERENT probe; do not publish code 50.9 tok/s next to that row ~32 tok/s as if they were the same test."
   ],
   "provenance_tier": "box",
   "sources": [

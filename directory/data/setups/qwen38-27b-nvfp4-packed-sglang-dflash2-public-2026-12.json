@@ -1,0 +1,200 @@
+{
+  "id": "qwen38-27b-nvfp4-packed-sglang-dflash2-public-2026-12",
+  "title": "Qwen3.8-27B NVFP4 (packed FP4 lm_head) - SGLang DFlash2 on the PUBLIC image, DGX Spark canonical bench",
+  "slug_note": "Same DFlash2 draft and same public image digest as the BF16-head twin row, only the checkpoint differs (packed lm_head vs BF16 lm_head). One boot, openai_bench table: code 32.23 / essay 26.31 / short summarise 32.65 / long summarise 27.22 tok/s single-stream. READ THE REASONING-CHANNEL CAVEAT AND THE n=1 CAVEAT BEFORE QUOTING.",
+  "model": "qwen3-8-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "RadixArk/Qwen3.8-27B-NVFP4",
+    "publisher": "radixark",
+    "quant": "nvfp4",
+    "quant_detail": "W4A4 body with lm_head packed to FP4. ~1.7GB smaller on disk than the BF16-head twin.",
+    "format": "safetensors",
+    "size_gb": 21.9,
+    "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "python3 -m sglang.launch_server --trust-remote-code --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 64 --max-running-requests 16 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mamba-radix-cache-strategy extra_buffer --mem-fraction-static 0.90 --port 30204",
+    "image": "lmsysorg/sglang:latest",
+    "requires_fork": false,
+    "draft_model": "z-lab/Qwen3.8-27B-DFlash2@50307d4",
+    "spec_decode": "dflash2",
+    "flags": [],
+    "version": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "image_digest": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 30,
+    "disk_gb": 25,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: --mem-fraction-static 0.90 left only 8 GiB MemAvailable at the ready line (idle box ~118 GiB) and the box mem_guard (12 GiB trigger) fired four times during the bench (recipes.log 2026-12-01 22:53-22:56); cold start to /health 255 s. The 0.85 profile used by the MTP and DSpark rows is the safe one on this box."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "command": "./start-dflash.sh",
+    "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+    "profile": "profiles/qwen3.8-27b.env",
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "cp .env.sample .env"
+      },
+      {
+        "kind": "cmd",
+        "text": "./start-dflash.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:8888/v1/models"
+      },
+      {
+        "kind": "cmd",
+        "text": "./stop.sh"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-01-p16dflashpub-01",
+      "metric": "decode_per_stream",
+      "value": 32.65,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "n": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16dflash27b), served with the DFlash2 spec-decode flags of the MiaAI-Lab card spelled out in full against the PACKED NVFP4 checkpoint (lm_head quantised, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mem-fraction-static 0.90 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder (full line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs; n=1 means ONE boot, so these are single points, not a replicated cell. ; short prompt (~675-token prefill); within-boot range 31.96-42.61 tok/s",
+      "range": [
+        31.96,
+        42.61
+      ],
+      "note": "n=1: a second boot of the identical command is queued as wl192-p16dflash27bn2 (port 30207). Until it lands this cell is a single point, NOT a replicated figure; if the two boots disagree by more than the 6.9 pct house bar it ships as a RANGE."
+    },
+    {
+      "id": "box-2026-12-01-p16dflashpub-02",
+      "metric": "decode_per_stream",
+      "value": 27.22,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "n": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16dflash27b), served with the DFlash2 spec-decode flags of the MiaAI-Lab card spelled out in full against the PACKED NVFP4 checkpoint (lm_head quantised, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mem-fraction-static 0.90 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder (full line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs; n=1 means ONE boot, so these are single points, not a replicated cell. ; long prompt (~4,700-token prefill); within-boot range 25.59-30.25 tok/s",
+      "range": [
+        25.59,
+        30.25
+      ]
+    },
+    {
+      "id": "box-2026-12-01-p16dflashpub-03",
+      "metric": "decode_code",
+      "value": 32.23,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "n": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16dflash27b), served with the DFlash2 spec-decode flags of the MiaAI-Lab card spelled out in full against the PACKED NVFP4 checkpoint (lm_head quantised, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mem-fraction-static 0.90 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder (full line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs; n=1 means ONE boot, so these are single points, not a replicated cell. ; code prompt (79-token prefill, 512 max_tokens); within-boot range 28.82-33.39 tok/s",
+      "range": [
+        28.82,
+        33.39
+      ]
+    },
+    {
+      "id": "box-2026-12-01-p16dflashpub-04",
+      "metric": "decode_essay",
+      "value": 26.31,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "n": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16dflash27b), served with the DFlash2 spec-decode flags of the MiaAI-Lab card spelled out in full against the PACKED NVFP4 checkpoint (lm_head quantised, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mem-fraction-static 0.90 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder (full line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs; n=1 means ONE boot, so these are single points, not a replicated cell. ; essay prompt (73-token prefill, 512 max_tokens); within-boot range 24.65-26.57 tok/s",
+      "range": [
+        24.65,
+        26.57
+      ]
+    },
+    {
+      "id": "box-2026-12-01-p16dflashpub-05",
+      "metric": "ttft_ms",
+      "value": 2294,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "n": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16dflash27b), served with the DFlash2 spec-decode flags of the MiaAI-Lab card spelled out in full against the PACKED NVFP4 checkpoint (lm_head quantised, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mem-fraction-static 0.90 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder (full line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs; n=1 means ONE boot, so these are single points, not a replicated cell. ; time to first streamed token, long prompt; 2.294 s"
+    },
+    {
+      "id": "box-2026-12-01-p16dflashpub-06",
+      "metric": "ttft_ms",
+      "value": 358,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-01",
+      "n": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). One container boot of the PUBLIC image lmsysorg/sglang:latest at digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (label wl192-p16dflash27b), served with the DFlash2 spec-decode flags of the MiaAI-Lab card spelled out in full against the PACKED NVFP4 checkpoint (lm_head quantised, not the BF16-head twin): python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --speculative-algorithm DFLASH --speculative-draft-model-path z-lab/Qwen3.8-27B-DFlash2 --speculative-draft-model-revision 50307d4c4cde6860d4eee73e2547cd786fe8e8a4 --speculative-num-draft-tokens 8 --mem-fraction-static 0.90 --context-length 262144 --reasoning-parser qwen3 --tool-call-parser qwen3_coder (full line in engine.config). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs; n=1 means ONE boot, so these are single points, not a replicated cell. ; time to first streamed token, short prompt; 0.358 s"
+    }
+  ],
+  "caveats": [
+    "DIFFERENT ENGINE IMAGE FROM THE SIBLING ROW. qwen38-27b-nvfp4-packed-sglang-dflash2 books lmsysorg/sglang:qwen38-27b-dflash2 (the repo fork tag, entered by ./start-dflash.sh). Everything on THIS row was served from the PUBLIC lmsysorg/sglang:latest digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f with the DFLASH flags written out by hand. This row certifies DFlash2 spec-decode on the packed checkpoint under the public image; it does NOT certify ./start-dflash.sh as written - that entry point was never run on this box (wl190 rule).",
+    "THE TWO PROBES ARE NOT COMPARABLE. The 2026-08-18/19 figures on the sibling row (code 50.9, essay 25.4, chat 66.6 tok/s) come from bench/ndec.py two-call net-decode with tokens read from completion_tokens; the numbers here come from openai_bench.py (summ_1k / summ_8k / code / essay, fresh-nonce cold prefill, streaming). Never publish one next to the other as if it were the same test, and do not read the 50.9 -> 32.23 drop as a regression: it is a probe change.",
+    "n=1, NOT A REPLICATED CELL. One boot. The 6.9 pct house replication bar cannot be evaluated across a single point, so every value here is a single measurement, not a settled figure. The identical second boot is queued (wl192-p16dflash27bn2, port 30207); the next work loop applies the pre-registered pair/outlier rule and restamps this row.",
+    "SPEED OF GENERATION, NOT SPEED OF ANSWER - measured in the raw run rows, not assumed: code: 3 of 3 runs returned EMPTY visible content (reasoning_chars 2092-2260); essay: 3 of 3 runs returned EMPTY visible content (reasoning_chars 2405-2611); summ_1k: 2 of 3 runs returned EMPTY visible content (reasoning_chars 996-1553); summ_8k: 2 of 3 runs returned EMPTY visible content (reasoning_chars 1102-1284). Overall 10 of 12 runs returned no visible text and the 512-token code/essay probes were empty 6 of 6. This checkpoint spends the whole token budget inside the thinking channel under --reasoning-parser qwen3, so these tok/s count content + reasoning tokens (the wl17 convention). The honest user-facing statement: the draft runs and decodes fast, but at this token budget the visible answer frequently never arrives.",
+    "PACKED lm_head vs BF16 lm_head, SAME draft, SAME image digest, SAME flags except --model-path (twin row qwen38-27b-nvfp4-bf16head-sglang-dflash2-public-2026-12, whose values are read from its own shipped measurements: summ_1k n=2, summ_8k/code n=3, essay n=2 settled pair). Packed is at least as fast on every task: summ_1k 28.2 -> 32.65 tok/s (+15.78 pct); summ_8k 26.07 -> 27.22 tok/s (+4.41 pct); code 28.06 -> 32.23 tok/s (+14.86 pct); essay 23.59 -> 26.31 tok/s (+11.53 pct). Directional only: the packed side is n=1. The code (+14.86 pct) and summ_1k (+15.78 pct) gaps are larger than the 6.9 pct replication bar; the summ_8k gap (+4.41 pct) is not, so summ_8k is a tie on this evidence. Dropping the lm_head to FP4 costs nothing measurable here and buys ~1.7 GB of disk.",
+    "vs MTP on the BF16-head checkpoint (row qwen38-27b-nvfp4-bf16head-sglang-mtp, n=3) the packed+DFlash2 cell is faster on code and essay, but that is a cross-checkpoint comparison and this cell is n=1; the packed side has no public-image MTP or DSpark row until the queued wl192-p16mtp27b boot lands.",
+    "Deviation recorded by the runner: served inside the public container with --network host (card publishes the same port on the host). The boot passed a 1-request functional check (answer tail 'OK') before the bench."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+      "kind": "repo",
+      "note": "recipe + start-dflash.sh"
+    },
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+      "kind": "model",
+      "note": "weights"
+    },
+    {
+      "url": "https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2",
+      "kind": "model",
+      "note": "block-diffusion draft"
+    },
+    {
+      "url": "https://inco.ai/blog/dflash2/",
+      "kind": "blog",
+      "note": "DFlash2 write-up, serving recipe"
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/commit/c14312a66",
+      "kind": "repo",
+      "note": "upstream DFlash2 support"
+    }
+  ],
+  "updated": "2026-12-01",
+  "schema_version": 2
+}

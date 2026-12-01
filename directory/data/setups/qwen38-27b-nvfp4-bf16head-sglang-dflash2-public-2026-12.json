@@ -127,7 +127,7 @@
         23.19,
         23.99
       ],
-      "note": "cross-boot spread 11.01 pct EXCEEDS the 6.9 pct replication bar (boot medians [21.61, 23.99]), so this cell ships as a RANGE 21.61-23.99 tok/s, not the point 22.8. A third boot (queued as wl192-dflash27bn3) is pending to settle it - wl215c pattern."
+      "note": "Cross-boot spread over the first two boots was 11.01 pct (21.61 / 23.99), above the 6.9 pct house bar, so this cell shipped as a RANGE. The pre-registered third boot (wl192-dflash27bn3, 23.19) settled it: boots 2+3 reproduce at 3.45 pct, so the booked value is the POINT 23.59 (range 23.19-23.99) and the FIRST boot wl192-dflash27b (21.61) is a named outlier, not averaged (wl229 rule, wl215c pattern). See caveat 'Cross-boot replication, three boots'."
     },
     {
       "id": "box-2026-12-01-dflashpub-05",
