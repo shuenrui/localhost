@@ -3,7 +3,7 @@
   "title": "Qwen3.6-35B-A3B — unsloth NVFP4 Fast on vLLM",
   "slug_note": "The tool-calling lane: reported +6.7% on tool-call accuracy and 83.8 tok/s on vLLM.",
   "model": "qwen3-6-35b-a3b",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "checkpoint": "unsloth/Qwen3.6-35B-A3B-NVFP4",
     "publisher": "unsloth",
@@ -11,22 +11,18 @@
     "quant_detail": "unsloth 'Fast' NVFP4 with tool-call fixes and a developer role.",
     "format": "safetensors",
     "size_gb": 26.5,
-    "url": "https://huggingface.co/unsloth",
+    "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-NVFP4",
     "license": "Apache-2.0",
     "downloads": null
   },
   "engine": {
     "id": "vllm",
-    "config": "SGLang from our recipe card. Speculative decoding off.",
-    "image": "lmsysorg/sglang:qwen38-27b",
+    "config": "Card claims vLLM (unsloth 'Fast' NVFP4); the seed left the engine block from the SGLang card family - image lmsysorg/sglang:qwen38-27b, sglang flags, spec mtp - none of it verifiable for a vllm recipe (wl199 audit + rc127 run 2026-12-01). Image/flags cleared, spec_decode none; no image published until a real vllm command exists.",
+    "image": null,
     "requires_fork": false,
     "draft_model": null,
-    "spec_decode": "mtp",
-    "flags": [
-      "--mem-fraction-static 0.85",
-      "--max-running-requests 10",
-      "--context-length 262144"
-    ]
+    "spec_decode": "none",
+    "flags": []
   },
   "hardware": [
     "dgx-spark"
@@ -46,13 +42,13 @@
     "max_context": 262144
   },
   "run": {
-    "command": "PROFILE=profiles/qwen36-35b-a3b-unsloth-nvfp4-vllm.env ./start-model.sh",
+    "command": null,
     "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
     "profile": null,
     "steps": [
       {
         "kind": "do",
-        "text": "PROFILE=profiles/<card>.env ./start-model.sh"
+        "text": "Recipe dead as seeded: no start-model.sh and no profiles/ dir exists in the cited repo at origin/main 9fb18ed (rc127 run 2026-12-01, see known_failures). The repo's real entry point is ./start.sh (sibling row qwen38-27b-nvfp4-bf16head-sglang-mtp); adapting it to this checkpoint would be a NEW measured deviation, not this recipe."
       }
     ],
     "auto_bootable": false
@@ -62,7 +58,8 @@
     "The 83.8 tok/s and +6.7% figures are publisher claims, not measurements, and are recorded in the model notes rather than as measurements on this entry until we can source them to a specific page.",
     "Exact repo id needs re-verification against the publisher before download.",
     "Recipe card validates and the container reaches 'Starting container', but no benchmark has been run. There are no numbers for this entry yet.",
-    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen36-35b-a3b-unsloth-nvfp4-vllm.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured."
+    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen36-35b-a3b-unsloth-nvfp4-vllm.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured.",
+    "wl216 SHAPE DECISION 2026-12-01: the start-model.sh command is a seed fabrication, and we now hold OUR OWN negative - the command run verbatim against origin/main 9fb18edf8cfb3364e8aa89258e6d5ab1fe1fd11a of the cited repo dies rc=127 (No such file or directory, spark:~/lab/wl216-neg.json). So the row is booked status broken with that known_failure instead of an untested placeholder (an untested row with no command and no measurement is exactly what the SR-491 hygiene rule rejects). run.command is null - the fake text is not a recipe; it stays quoted in the Command-unverified caveat and the KF for provenance. auto_bootable false unchanged; no GPU run was or will be queued against the fake command. The checkpoint itself is live and verified: https://huggingface.co/unsloth/Qwen3.6-35B-A3B-NVFP4 returned HTTP 200 from the HF API on 2026-12-01. Additionally the vllm/sglang engine-block contradiction was cleared (image/flags null, spec_decode none, config rewritten) and variation.url raised from the bare org page to the verified repo id."
   ],
   "provenance_tier": null,
   "sources": [
@@ -72,10 +69,25 @@
       "note": "recipe card in profiles/"
     },
     {
-      "url": "https://huggingface.co/unsloth",
+      "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-NVFP4",
       "kind": "model",
-      "note": "weights"
+      "note": "weights (repo id verified via HF API 200 on 2026-12-01)"
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-11-30",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "qwen36-35b-a3b-unsloth-nvfp4-vllm-startmodel-rc127",
+      "stage": "serve",
+      "trigger": "'PROFILE=profiles/qwen36-35b-a3b-unsloth-nvfp4-vllm.env ./start-model.sh' run VERBATIM in a clone of MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark at origin/main 9fb18edf8cfb3364e8aa89258e6d5ab1fe1fd11a on our DGX Spark, 2026-12-01 13:05",
+      "effect": "bash: ./start-model.sh: No such file or directory, rc=127 - the script and the whole profiles/ dir do not exist in the cited repo (tree: start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/, README, LICENSE, CHANGELOG). The command is a seed fabrication, so nothing about the checkpoint's bootability is disproved by this: it only disproves the recipe text.",
+      "status": "open",
+      "observed_date": "2026-12-01",
+      "date": "2026-12-01",
+      "source": "spark:~/lab/wl216-neg.json (local copy ~/.hermes/state/sr491/wl216-neg.json)",
+      "locator": "spark:~/lab/wl216-neg.log",
+      "note": "re-book from a real run if Mia ships start-model.sh/profiles/ later, or from an adapted ./start.sh deviation; the checkpoint itself is live on HF (200 2026-12-01)."
+    }
+  ]
 }

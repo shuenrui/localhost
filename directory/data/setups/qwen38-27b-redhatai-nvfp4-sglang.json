@@ -3,7 +3,7 @@
   "title": "Qwen3.8-27B RedHatAI NVFP4 on SGLang (our recipe card)",
   "slug_note": "The second NVFP4 source for the 27B: RedHatAI's export, kept as a cross-check against RadixArk's.",
   "model": "qwen3-8-27b",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "checkpoint": "RedHatAI/Qwen3.8-27B-NVFP4",
     "publisher": "redhatai",
@@ -43,16 +43,12 @@
   },
   "run": {
     "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
-    "command": "PROFILE=profiles/qwen3.8-27b-redhat-nvfp4.env ./start-model.sh",
+    "command": null,
     "profile": null,
     "steps": [
       {
-        "kind": "cmd",
-        "text": "PROFILE=profiles/qwen3.8-27b-redhat-nvfp4.env ./start-model.sh"
-      },
-      {
-        "kind": "cmd",
-        "text": "curl http://127.0.0.1:8888/v1/models"
+        "kind": "do",
+        "text": "Recipe dead as seeded: no start-model.sh and no profiles/ dir exists in the cited repo at origin/main 9fb18ed (rc127 run 2026-12-01, see known_failures). The repo's real entry point is ./start.sh (sibling row qwen38-27b-nvfp4-bf16head-sglang-mtp); adapting it to this checkpoint would be a NEW measured deviation, not this recipe."
       }
     ],
     "auto_bootable": false
@@ -60,7 +56,8 @@
   "measurements": [],
   "caveats": [
     "No numbers yet; note the 122B RedHatAI NVFP4 row elsewhere: FP4 CUTLASS kernels on SM121 have been the slow path, so measure before assuming parity with RadixArk.",
-    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen3.8-27b-redhat-nvfp4.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured."
+    "Command unverified 2026-11-30: this row publishes 'PROFILE=profiles/qwen3.8-27b-redhat-nvfp4.env ./start-model.sh', but MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark tree at main has 18 entries (start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/) and no start-model.sh or profiles/ dir; checked via the GitHub trees API 2026-11-30, and a repo-wide code search for 'start-model.sh' plus 'qwen3.5-9b.env' found no repo shipping that script with these profile files. The cited repo only serves the Qwen3.8-27B checkpoints, so there is no recipe here for this model. The command comes from our own seed import (commit 19821b1), not from the vendor, so this row is flagged as NOT runnable-as-written rather than as a failed test - no box run was performed, and no speed is claimed. Needs re-sourcing from a real recipe before it can be measured.",
+    "wl216 SHAPE DECISION 2026-12-01: the start-model.sh command is a seed fabrication, and we now hold OUR OWN negative - the command run verbatim against origin/main 9fb18edf8cfb3364e8aa89258e6d5ab1fe1fd11a of the cited repo dies rc=127 (No such file or directory, spark:~/lab/wl216-neg.json). So the row is booked status broken with that known_failure instead of an untested placeholder (an untested row with no command and no measurement is exactly what the SR-491 hygiene rule rejects). run.command is null - the fake text is not a recipe; it stays quoted in the Command-unverified caveat and the KF for provenance. auto_bootable false unchanged; no GPU run was or will be queued against the fake command. The checkpoint itself is live and verified: https://huggingface.co/RedHatAI/Qwen3.8-27B-NVFP4 returned HTTP 200 from the HF API on 2026-12-01."
   ],
   "provenance_tier": null,
   "sources": [
@@ -75,5 +72,20 @@
       "note": "weights"
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-11-30",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "qwen38-27b-redhatai-nvfp4-sglang-startmodel-rc127",
+      "stage": "serve",
+      "trigger": "'PROFILE=profiles/qwen3.8-27b-redhat-nvfp4.env ./start-model.sh' run VERBATIM in a clone of MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark at origin/main 9fb18edf8cfb3364e8aa89258e6d5ab1fe1fd11a on our DGX Spark, 2026-12-01 13:05",
+      "effect": "bash: ./start-model.sh: No such file or directory, rc=127 - the script and the whole profiles/ dir do not exist in the cited repo (tree: start.sh, start-dflash.sh, start-dspark.sh, stop.sh, .env.sample, bench/, docs/, README, LICENSE, CHANGELOG). The command is a seed fabrication, so nothing about the checkpoint's bootability is disproved by this: it only disproves the recipe text.",
+      "status": "open",
+      "observed_date": "2026-12-01",
+      "date": "2026-12-01",
+      "source": "spark:~/lab/wl216-neg.json (local copy ~/.hermes/state/sr491/wl216-neg.json)",
+      "locator": "spark:~/lab/wl216-neg.log",
+      "note": "re-book from a real run if Mia ships start-model.sh/profiles/ later, or from an adapted ./start.sh deviation; the checkpoint itself is live on HF (200 2026-12-01)."
+    }
+  ]
 }
