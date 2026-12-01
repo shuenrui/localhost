@@ -1,0 +1,203 @@
+{
+  "id": "qwen38-27b-nvfp4-packed-sglang-dspark-public-2026-12",
+  "title": "Qwen3.8-27B NVFP4 (packed FP4 lm_head) — SGLang + DSpark block-7 draft on the PUBLIC image, DGX Spark canonical bench",
+  "slug_note": "Three boots of the DSpark draft on the PACKED checkpoint, public image: summ_1k 3.54 / summ_8k 3.56 / code 3.7 / essay 2.88 tok/s single-stream. DSpark runs but is ~3.4x SLOWER than the same weights with no draft (row qwen38-27b-nvfp4-packed-sglang-nodraft-public-2026-12) and 8x slower than DFlash2 on the same checkpoint. READ the reasoning-channel caveat.",
+  "model": "qwen3-8-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "RadixArk/Qwen3.8-27B-NVFP4",
+    "publisher": "radixark",
+    "quant": "nvfp4",
+    "quant_detail": "W4A4 body with lm_head packed to FP4; DSpark block-7 draft, unquantized draft weights",
+    "format": "safetensors",
+    "size_gb": 21.9,
+    "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.80 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm DSPARK --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark --speculative-dspark-block-size 7 --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 8 --enable-torch-compile --torch-compile-max-bs 4 --cuda-graph-max-bs-decode 4 --num-continuous-decode-steps 2 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0",
+    "image": "lmsysorg/sglang:latest",
+    "requires_fork": false,
+    "draft_model": "RadixArk/Qwen3.8-27B-DSpark",
+    "spec_decode": "dspark",
+    "flags": [
+      "--mem-fraction-static 0.80",
+      "--context-length 262144",
+      "--max-running-requests 10",
+      "--speculative-dspark-block-size 7",
+      "--speculative-num-draft-tokens 8",
+      "--enable-torch-compile",
+      "--num-continuous-decode-steps 2"
+    ],
+    "version": "lmsysorg/sglang@lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+    "image_digest": "lmsysorg/sglang@lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 30,
+    "disk_gb": 27,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: --mem-fraction-static 0.80 with 21.9 GB of packed weights plus a 2.7 GB unquantized DSpark draft left MemAvailable 19 GiB / 17 GiB / 21 GiB at the /health line; cold start to ready 525 s / 510 s / 570 s (DSpark boots are the slowest in the lane: torch.compile for the draft runs inside startup). The BF16-head sibling needed 0.85 of the same knob to fail and 0.80 to work, and this row reproduces that: 0.80 is a requirement, not a tuning knob."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+    "command": "./start-dspark.sh",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "./start-dspark.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:8888/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-p16dspub-01",
+      "metric": "decode_per_stream",
+      "value": 3.54,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boot(s) of the PUBLIC image lmsysorg/sglang:latest, all on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-p16dspark27b, wl192-p16dspark27bn2, wl192-p16dspark27bn3), served with ds: python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.80 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm DSPARK --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark --speculative-dspark-block-size 7 --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 8 --enable-torch-compile --torch-compile-max-bs 4 --cuda-graph-max-bs-decode 4 --num-continuous-decode-steps 2 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; short prompt (~675-token prefill, 256-token probe); boot medians 3.47 (p16dspark27b) / 3.61 (p16dspark27bn2) / 4.06 (p16dspark27bn3) tok/s; pairwise spreads p16dspark27bp16dspark27bn2 4.03 / p16dspark27bn2p16dspark27bn3 12.47 / p16dspark27bp16dspark27bn3 17.0 pct; the closest pair sits inside the bar -> booked value 3.54 = median of the reproduced pair, outlier boot p16dspark27bn3 (4.06) NAMED not averaged",
+      "range": [
+        3.47,
+        3.61
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16dspub-02",
+      "metric": "decode_per_stream",
+      "value": 3.56,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boot(s) of the PUBLIC image lmsysorg/sglang:latest, all on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-p16dspark27b, wl192-p16dspark27bn2, wl192-p16dspark27bn3), served with ds: python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.80 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm DSPARK --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark --speculative-dspark-block-size 7 --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 8 --enable-torch-compile --torch-compile-max-bs 4 --cuda-graph-max-bs-decode 4 --num-continuous-decode-steps 2 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; long prompt (~4,700-token prefill, 256-token probe); boot medians 3.56 (p16dspark27b) / 3.56 (p16dspark27bn2) / 3.98 (p16dspark27bn3) tok/s; pairwise spreads p16dspark27bp16dspark27bn2 0.0 / p16dspark27bp16dspark27bn3 11.8 / p16dspark27bn2p16dspark27bn3 11.8 pct; the closest pair sits inside the bar -> booked value 3.56 = median of the reproduced pair, outlier boot p16dspark27bn3 (3.98) NAMED not averaged",
+      "range": [
+        3.56,
+        3.56
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-p16dspub-03",
+      "metric": "decode_code",
+      "value": 3.7,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boot(s) of the PUBLIC image lmsysorg/sglang:latest, all on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-p16dspark27b, wl192-p16dspark27bn2, wl192-p16dspark27bn3), served with ds: python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.80 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm DSPARK --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark --speculative-dspark-block-size 7 --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 8 --enable-torch-compile --torch-compile-max-bs 4 --cuda-graph-max-bs-decode 4 --num-continuous-decode-steps 2 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; code prompt (79-token prefill, 512 max_tokens); boot medians 5.07 (p16dspark27b) / 3.64 (p16dspark27bn2) / 3.76 (p16dspark27bn3) tok/s; pairwise spreads p16dspark27bn2p16dspark27bn3 3.3 / p16dspark27bp16dspark27bn3 34.84 / p16dspark27bp16dspark27bn2 39.29 pct; the closest pair sits inside the bar -> booked value 3.7 = median of the reproduced pair, outlier boot p16dspark27b (5.07) NAMED not averaged",
+      "range": [
+        3.64,
+        3.76
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16dspub-04",
+      "metric": "decode_essay",
+      "value": 2.88,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boot(s) of the PUBLIC image lmsysorg/sglang:latest, all on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-p16dspark27b, wl192-p16dspark27bn2, wl192-p16dspark27bn3), served with ds: python3 -m sglang.launch_server --model-path RadixArk/Qwen3.8-27B-NVFP4 --trust-remote-code --mem-fraction-static 0.80 --sleep-on-idle --attention-backend flashinfer --chunked-prefill-size 8192 --disable-prefill-cuda-graph --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --mamba-full-memory-ratio 4.21 --mamba-radix-cache-strategy extra_buffer_lazy --max-mamba-cache-size 40 --max-running-requests 10 --context-length 262144 --speculative-algorithm DSPARK --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark --speculative-dspark-block-size 7 --speculative-draft-model-quantization unquant --speculative-num-draft-tokens 8 --enable-torch-compile --torch-compile-max-bs 4 --cuda-graph-max-bs-decode 4 --num-continuous-decode-steps 2 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --sampling-defaults model --enable-metrics --enable-cache-report --host 0.0.0.0 (verbatim line in engine.config; the boots differed only in --port). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the boots named below and 'range' is their min/max, so 'n' counts the boots behind the number.; essay prompt (73-token prefill, 512 max_tokens); boot medians 2.84 (p16dspark27b) / 2.93 (p16dspark27bn2) / 3.07 (p16dspark27bn3) tok/s; pairwise spreads p16dspark27bp16dspark27bn2 3.17 / p16dspark27bn2p16dspark27bn3 4.78 / p16dspark27bp16dspark27bn3 8.1 pct; the closest pair sits inside the bar -> booked value 2.88 = median of the reproduced pair, outlier boot p16dspark27bn3 (3.07) NAMED not averaged",
+      "range": [
+        2.84,
+        2.93
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16dspub-05",
+      "metric": "ttft_ms",
+      "value": 1133,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [1133, 1138, 1117]; same boot set, checkpoint and image digest as the decode rows on this row; short-prompt prefill ~675 tokens",
+      "range": [
+        1117,
+        1138
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16dspub-06",
+      "metric": "ttft_ms",
+      "value": 2903,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [2894, 2903, 2948]; same boot set, checkpoint and image digest as the decode rows on this row; long-prompt prefill ~4,700 tokens",
+      "range": [
+        2894,
+        2948
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "Card entry point NOT run: the recipe card ships ./start-dspark.sh and we served the engine flags directly (the runner's deviation: served inside the public container with --network host, the card publishes the same port on the host). So works_as_written stays null for this row - a bench that ran on our substituted launch cannot certify the unmodified card script (wl190 rule).",
+    "REPLICATION: n=3 boots (wl192-p16dspark27b DONE 01:12, n2 DONE 02:23, n3 DONE 03:47) on one image digest 70676855c42052102c537812f1f, commands byte-equal after --port is stripped. Settlement computed per task by the wl215c rule and written into each measurement method: summ_1k closest-pair -> 3.54 (n=2, worst pair 17.0); summ_8k closest-pair -> 3.56 (n=2, worst pair 11.8); code closest-pair -> 3.7 (n=2, worst pair 39.29); essay closest-pair -> 2.88 (n=2, worst pair 8.1). Three of four cells fall back to a reproduced PAIR and name the other boot as an outlier; no cell ships as a span, which is itself the honest signal that DSpark decode on this box is noisy at the 3-4 tok/s scale.",
+    "SPEED OF GENERATION, NOT SPEED OF ANSWER - measured in the raw run rows of all three boots, not assumed: empty visible-reply runs were p16dspark27b 10/12, p16dspark27bn2 8/12, p16dspark27bn3 9/12 of 12, and the 512-token code and essay probes returned an empty content field on every boot (wl218c).",
+    "DO NOT CONFUSE WITH THE BF16-HEAD DSPARK ROW. Row qwen38-27b-nvfp4-bf16head-sglang-dspark-public-2026-12 is the same draft and the same flags against RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead; guard N5 proves the two commands differ ONLY in --model-path. Its published points are summ_1k 4.12 / summ_8k 3.88 / code 4.24 / essay 3.04 tok/s, i.e. the lm_head export barely moves DSpark (-14.1 / -8.2 / -12.7 / -5.3 pct), while the same export swap moves the drafts that matter - see the packed MTP and DFlash2 rows.",
+    "DRAFT LADDER, PACKED CHECKPOINT, ONE ENGINE BUILD - quoted from the rows, never retyped: no draft 12.41 / 12.29 / 12.39 / 12.44, MTP 25.26 / 25.93 / 25.64 / 21.81, DFlash2 32.65 / 27.34 / 32.94 / 26.19, DSpark 3.54 / 3.56 / 3.7 / 2.88 tok/s (summ_1k / summ_8k / code / essay). DSpark versus no draft: -71.5 / -71.0 / -70.1 / -76.8 pct - a REGRESSION, about 3.4x slower than plain decode, and versus DFlash2 a factor of 0.11 / 0.13 / 0.11 / 0.11. The vendor README's DSpark-as-code-peak claim (51.5 tok/s) does not reproduce on this box under our probe.",
+    "Draft revision caveat (honest gap): the runner passes --speculative-draft-model-path RadixArk/Qwen3.8-27B-DSpark and sglang resolves it from the local HF cache, so we did NOT pin the draft revision per boot the way the image is pinned. The booked BF16-head DSpark row records rev 923ed3a8 (2,718,609,440 B); by 2026-12-02 the repo HEAD had moved to b9a5dbdf (3,714,725,770 B snapshot proved cached, wl235b). All three boots here ran within 3 hours on the same cache on the same box, so they are one cell, but a future reader cannot prove from this row WHICH draft rev was loaded. Treat the absolute DSpark numbers as rev-ambiguous; the ladder conclusion (DSpark < no draft) does not depend on it because a wrong draft could not make decode 3.4x slower than no draft."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://github.com/MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+      "kind": "repo",
+      "note": "recipe card, DSpark flags"
+    },
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+      "kind": "model",
+      "note": "packed FP4-head weights, revision 319f741cce68d7914884900c138a1fbb70a42f30 (HEAD proved live)"
+    },
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-DSpark",
+      "kind": "model",
+      "note": "draft weights, resolved from the local cache - see the draft-revision caveat"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
