@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "version": "qwen-kl-battle-v1.1",
+    "event": "Qwen KL Local Hosting Night, Block B benchmark battle, Thu 19 Nov 2026",
+    "status": "FROZEN 2026-11-10 (Shuenrui). Decisions: (1) S1 K4 accepts 'twelve cameras' as well as '12 cameras' (scorer bug fix); (2) A1 stays strict on the exact word 'private'; (3) F1 keeps its 96-token cap and the no-explanation rule; (4) difficulty unchanged. Wording, answers and token caps identical to v1-candidate. Any change = a new version.",
+    "created": "2026-11-02",
+    "note": "All company/people names and stimuli numbers are fictional; every expected answer is computed and unit-asserted by make_prompts.py. Scoring is rule-based, no LLM judge.",
+    "items": 8
+  },
+  "items": [
+    {
+      "id": "A1",
+      "category": "chat",
+      "max_tokens": 64,
+      "prompt": "In two short sentences, tell me one reason someone would run an AI model on their own laptop instead of in the cloud. Keep the reply under 40 words. Your reply must contain the words private and offline.",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "max40",
+            "kind": "max_words",
+            "params": {
+              "max": 40
+            },
+            "weight": 1,
+            "gate": true
+          },
+          {
+            "id": "has_private",
+            "kind": "pattern",
+            "params": {
+              "regex": "\\bprivate\\b"
+            },
+            "weight": 1
+          },
+          {
+            "id": "has_offline",
+            "kind": "pattern",
+            "params": {
+              "regex": "\\boffline\\b"
+            },
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "category": "instruct",
+      "max_tokens": 640,
+      "prompt": "Convert each weight from kg/week to g/day (a week has 7 days). The results are whole numbers of grams.\nA: 14 kg/week\nB: 5.6 kg/week\nC: 3.5 kg/week\nD: 2.1 kg/week\nPut all four results, in grams, inside one <answer> tag, ordered from smallest to largest and separated by single spaces. Do not use commas anywhere inside the tag. Keep any working to one short line per item, no LaTeX.",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "tag_has_4",
+            "kind": "tag_exact_nums",
+            "params": {
+              "expected": [
+                "2000",
+                "800",
+                "500",
+                "300"
+              ]
+            },
+            "weight": 2,
+            "gate": true
+          },
+          {
+            "id": "no_commas",
+            "kind": "tag_no_commas",
+            "params": {},
+            "weight": 1
+          },
+          {
+            "id": "ascending",
+            "kind": "pattern",
+            "params": {
+              "regex": "300\\s+500\\s+800\\s+2000",
+              "scope": "tag"
+            },
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "S1",
+      "category": "summary",
+      "max_tokens": 320,
+      "prompt": "You will read a report about a glove factory in Penang.\n\nWrite a summary of the report in 80 to 150 words. Your summary must state:\n- the six-month saving in ringgit\n- the number of cameras on Line 2\n- the end defect rate on Line 2\n\nDo not invent any number that is not in the report. Reply with the summary text only, no headings and no bullets.\n\nReport:\nMei Long Industrial is a glove factory in Batu Kawan, Penang. The factory has three lines, each running twenty hours a day. Line 1 makes rubber gloves, Line 2 makes nitrile gloves, and Line 3 makes latex gloves for household use. In March 2026 the site employed 310 workers and shipped gloves to twelve countries, including Japan, Australia, Germany and Saudi Arabia. The story below explains how the factory cut its defect rate in eight months, and why the inspectors stayed on staff.\n\nQuality at the factory used to be entirely manual. Trained inspectors stood under bright lamps and watched gloves pass on belts, pulling out any glove with a hole, a thin spot or a torn cuff. In mid 2025 the defect rate across all lines was 2.8 percent, which is to say 28 gloves in every 1000. Every rejected glove represented wasted latex, wasted packing and wasted machine time, so the numbers mattered on the monthly statement.\n\nFarah Ismail, the managing director, first heard about machine vision at a trade lunch in Kuala Lumpur in July 2025. A supplier described cameras that could watch a belt and flag a bad glove in seconds. Farah was sceptical because her team had tried two automation projects that failed. In September 2025 she accepted an introduction to Vizium Sdn Bhd, a small Penang company with 9 employees that builds vision systems for factories.\n\nVizium proposed a narrow trial rather than a full rollout. Twelve cameras would watch Line 2, the nitrile line, whose medical customers complained the loudest about defects. Each camera cost 41000 ringgit. The cameras would photograph every glove at a rate of 50 images per second, and a small industrial computer in the electrical room would run the detection model beside the belt, not in a distant data centre.\n\nThe trial ran for six months, from October 2025 to March 2026. The first weeks were rough. In the first week the system raised more than 900 false alarms because the cameras flagged harmless dust and water marks as defects. Operators were annoyed and said the machine was worse than a human. Line supervisors almost cancelled the trial.\n\nVizium and the factory staff fixed the model together. The 22 inspectors photographed every rejected glove, and these photographs became the training set: 9000 images by the end of November. A second version of the detection model, trained on the factory's own pictures, went live in December 2025. False alarms dropped from over 900 a week to 140 a week.\n\nResults improved month by month. The defect rate on Line 2 fell from 2.8 percent to 2.1 percent in December 2025, then to 1.9 percent in February 2026 and stayed there in March. Line 1, which served as the control and used only human eyes, hovered near 2.7 percent the whole time. The waste bin on Line 2 produced 6.5 percent less material by March 2026.\n\nThe money worked out clearly. The 12 cameras cost 41000 ringgit each, so the trial hardware came to 492000 ringgit. Over the six months the saved material and rework were worth about 186000 ringgit, and management expected the full system to pay for itself within 18 months. In April 2026 the board approved the cameras for all three lines, with work to finish by August 2026, when the factory expects to employ 340 workers.\n\nThe people question mattered most to Farah. All 22 inspectors kept their jobs. Six of them retrained as camera technicians with help from Vizium, and now maintain the 12 cameras in the electrical room. The other 16 moved to packaging, a department that had always been short handed. The factory used part of the savings to fund a new night-shift allowance.\n\nFarah said the lesson was patience. The first version of the model was bad, and the only fix was honest data from the factory's own line. She also credited the line supervisors, who were involved from the planning stage and could explain the trial to operators. Two lessons stand out clearly from the six months: involve the workers early, and let the workers feed the model.\n\nFor other factories considering a similar step, the team offered three practical notes. Start with one noisy line rather than the whole plant. Budget for retraining, not only for cameras. And keep a human decision on every rejection in the first month, because trust in the machine takes longer to build than accuracy.\n\nA smaller local supplier, Straits Components, made the camera mounts for Vizium and hired two additional machinists during the trial, so some of the spending stayed inside the Bayan Lepas district. The state trade office wrote a short case study about the project in January 2026 and displayed it at a manufacturing expo.\n\nTraining the second model took Vizium three weeks. One engineer, Hafiz Rahman, spent two days a week on the factory floor working beside the inspectors. The team collected 9000 usable images in total, split between good gloves and rejects, and the finished model reviews each photograph in under a second.\n\nEnergy use stayed modest. The twelve cameras and the small computer together drew about forty watts, less than one of the bright lamps above each belt. The electricity bill barely moved during the trial, which surprised the finance team, who had set aside 60000 ringgit a year for power that they did not end up needing.\n\nSix months after the first false alarms, the trial is widely regarded inside the factory as a success. The defect rate on Line 2 fell from 2.8 percent to 1.9 percent, the saving reached 186000 ringgit, and the cameras now watch 50 images per second along the nitrile belt. This report has 15 paragraphs and uses about 1000 words.",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "K1_end_defect_1.9",
+            "kind": "pattern",
+            "params": {
+              "regex": "(?<!\\d)1\\.9\\s*(?:%|per\\s*cent)"
+            },
+            "weight": 1
+          },
+          {
+            "id": "K2_saving_186k",
+            "kind": "pattern",
+            "params": {
+              "regex": "(?<!\\d)(?:RM\\s*)?186\\s*,?\\s*000(?!\\d)"
+            },
+            "weight": 1
+          },
+          {
+            "id": "K3_16_inspectors_packaging",
+            "kind": "pattern",
+            "params": {
+              "regex": "(?:\\b16\\s+inspectors|\\b16\\b[^.]{0,60}(?:packaging|packing))"
+            },
+            "weight": 1
+          },
+          {
+            "id": "K4_12_cameras",
+            "kind": "pattern",
+            "params": {
+              "regex": "(?<!\\d)(?:12|twelve)\\s+cameras?\\b"
+            },
+            "weight": 1
+          },
+          {
+            "id": "K5_vendor_vizium",
+            "kind": "pattern",
+            "params": {
+              "regex": "Vizium"
+            },
+            "weight": 1
+          },
+          {
+            "id": "min60",
+            "kind": "min_words",
+            "params": {
+              "min": 60
+            },
+            "weight": 1
+          },
+          {
+            "id": "cap170",
+            "kind": "max_words",
+            "params": {
+              "max": 170
+            },
+            "weight": 1,
+            "gate": true
+          },
+          {
+            "id": "all_numbers_sourced",
+            "kind": "numbers_sourced",
+            "params": {},
+            "weight": 2,
+            "gate": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "category": "code",
+      "max_tokens": 512,
+      "prompt": "Write a Python function `tidy_caps(s)` that takes a string of words separated by spaces, tabs or newlines and returns those words joined by a single space, each word with its first letter uppercased and every other character left exactly as it was. An empty string returns an empty string.\n\nReply with the complete function in one ```python code block. No explanation needed.",
+      "scoring": {
+        "type": "code",
+        "checks": [
+          {
+            "id": "no_imports",
+            "kind": "code_forbid",
+            "params": {
+              "regex": "(^|\\n)[ \\t]*(import|from)\\s+\\w+|__import__|\\beval\\s*\\(|\\bexec\\s*\\("
+            },
+            "weight": 1,
+            "gate": true
+          },
+          {
+            "id": "tests_pass",
+            "kind": "code_all",
+            "params": {
+              "tests": [
+                "assert tidy_caps('') == ''",
+                "assert tidy_caps('hello world') == 'Hello World'",
+                "assert tidy_caps('the END stays unchanged') == 'The END Stays Unchanged'",
+                "assert tidy_caps('  multiple   spaces \there') == 'Multiple Spaces Here'",
+                "assert tidy_caps('penang 123 glove') == 'Penang 123 Glove'"
+              ]
+            },
+            "weight": 2,
+            "gate": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "category": "chinese",
+      "max_tokens": 640,
+      "prompt": "一家吉隆坡咖啡店星期一卖出120杯咖啡，星期二以后每天比前一天多卖出15杯，一直卖到星期日，一共卖了7天。\n请问：这7天一共卖出多少杯咖啡？卖得最多的是星期几？\n请简要思考（不超过5行，不用LaTeX），然后把最终答案放在 <answer> 标签里，格式：总杯数 星期名，例如：<answer>100 星期五</answer>",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "tag_exists",
+            "kind": "tag_exists",
+            "params": {},
+            "weight": 1,
+            "gate": true
+          },
+          {
+            "id": "total_1155",
+            "kind": "tag_has_num",
+            "params": {
+              "expect": 1155,
+              "tol": 0
+            },
+            "weight": 2,
+            "gate": true
+          },
+          {
+            "id": "peak_day_sunday",
+            "kind": "tag_pattern",
+            "params": {
+              "regex": "(星期日|星期天|周日|礼拜天|礼拜日)"
+            },
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "E1",
+      "category": "math",
+      "max_tokens": 640,
+      "prompt": "Meiling sells kuih at a pasar pagi. She sold 72 boxes on Monday, 78 on Tuesday, 65 on Wednesday, 81 on Thursday, 90 on Friday and 64 on Saturday. Every box cost the same and she paid RM 6210 for all the boxes together. She sells every box for 15 percent more than what one box cost her.\nIf she sells all the boxes, how much money does she collect in total (in ringgit)? Show your working in at most 5 short lines (no LaTeX), then put only the final number inside <answer> tags.",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "tag_exists",
+            "kind": "tag_exists",
+            "params": {},
+            "weight": 1,
+            "gate": true
+          },
+          {
+            "id": "revenue_7141.5",
+            "kind": "tag_has_num",
+            "params": {
+              "expect": 7141.5,
+              "tol": 0.005
+            },
+            "weight": 2,
+            "gate": true
+          },
+          {
+            "id": "boxes_450",
+            "kind": "pattern",
+            "params": {
+              "regex": "(?<!\\d)450(?!\\d)",
+              "scope": "full"
+            },
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "F1",
+      "category": "math",
+      "max_tokens": 96,
+      "prompt": "What are the last three digits of 3^50 (3 raised to the power 50)? Give exactly three digits, keeping leading zeros if needed, inside <answer> tags. No explanation.",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "tag_exists",
+            "kind": "tag_exists",
+            "params": {},
+            "weight": 1,
+            "gate": true
+          },
+          {
+            "id": "last3_exact",
+            "kind": "tag_pattern",
+            "params": {
+              "regex": "^\\s*249\\s*$"
+            },
+            "weight": 2,
+            "gate": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "J1",
+      "category": "extraction",
+      "max_tokens": 128,
+      "prompt": "Read the listing:\n\"For sale: Sentra X2 laptop, 16 GB RAM and a 512 GB SSD, priced at RM 1299. This model ships from the factory in September 2026. Warranty: 2 years.\"\nExtract four fields as one JSON object with exactly these keys: model (string), ram_gb (number), price_rm (number), release (string in YYYY-MM form). Output only the JSON object and nothing else.",
+      "scoring": {
+        "type": "rules",
+        "checks": [
+          {
+            "id": "json_exact",
+            "kind": "json_exact",
+            "params": {
+              "expect": {
+                "model": "Sentra X2",
+                "ram_gb": 16,
+                "price_rm": 1299,
+                "release": "2026-09"
+              }
+            },
+            "weight": 2,
+            "gate": true
+          }
+        ]
+      }
+    }
+  ]
+}

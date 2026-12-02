@@ -1,0 +1,560 @@
+{
+ "summary": {
+  "tier": "spark_qwen3-235b-a22b-q2kxl",
+  "model": "Qwen3-235B-A22B UD-Q2_K_XL",
+  "hardware": "DGX Spark (GB10, 128 GB LPDDR5)",
+  "price_usd": null,
+  "engine": "llama.cpp build 12035 (4e910a86e), CUDA, -c 16384 -np 1 -ngl 99 --jinja --seed 42",
+  "base_url": "http://127.0.0.1:9952/v1",
+  "prompts_version": "qwen-kl-battle-v1.1",
+  "prompts_sha256": "5e672fa9c6aebe5c9048a1bb1252c4f1e2608e1ba7ee2c03a9aa93f4622ca9c0",
+  "scorer": "score.py",
+  "n_prompts": 8,
+  "mean_decode_tok_s": 18.05,
+  "decode_timing_source": "server-side",
+  "total_score": 6.5556,
+  "mean_score": 0.8195,
+  "ran_at_utc": "20261104T161642Z",
+  "rescored": {
+   "from_prompts_sha256": "345a374a74793b48b7a6e2b00fd7ed3ef232dbc6e7fe9da789603550195da8f6",
+   "from_file_sha256": "7558202c848bfee53e33a9e52384bd71c111cbab88d0a9d30c961208e7f9ffe6",
+   "scorer_sha256": "92287415ed925b7258384202688e7eecc224cae991c4e68a76ff98104800d51f",
+   "why": "items byte-identical to v1.1 (FROZEN.md); stored answers re-scored, no new GPU run"
+  }
+ },
+ "config": {
+  "name": "spark_qwen3-235b-a22b-q2kxl",
+  "base_url": "http://127.0.0.1:9952/v1",
+  "model": "Qwen3-235B-A22B UD-Q2_K_XL",
+  "hardware": "DGX Spark (GB10, 128 GB LPDDR5)",
+  "price_usd": null,
+  "engine": "llama.cpp build 12035 (4e910a86e), CUDA, -c 16384 -np 1 -ngl 99 --jinja --seed 42"
+ },
+ "defaults": {
+  "seed": 42,
+  "temperature": 0,
+  "timeout_s": 600,
+  "retries": 1
+ },
+ "records": [
+  {
+   "prompt_id": "A1",
+   "category": "chat",
+   "max_tokens": 64,
+   "attempts": 1,
+   "response_text": "Running an AI model privately on a laptop ensures data stays offline, protecting sensitive information from cloud exposure.",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 56,
+    "total_tokens": 77,
+    "prompt_tokens_details": {
+     "cached_tokens": 55
+    }
+   },
+   "finish_reason": "stop",
+   "score": 0.6667,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "max40",
+      "pass": true,
+      "weight": 1,
+      "gate": true,
+      "detail": "18 words"
+     },
+     {
+      "id": "has_private",
+      "pass": false,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     },
+     {
+      "id": "has_offline",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     }
+    ]
+   },
+   "latency_s": 1.163,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.18,
+    "prefill_tok_s": 18.0,
+    "raw": {
+     "cache_n": 55,
+     "prompt_n": 1,
+     "prompt_ms": 55.551,
+     "prompt_per_token_ms": 55.551,
+     "prompt_per_second": 18.001476121041925,
+     "predicted_n": 21,
+     "predicted_ms": 1100.233,
+     "predicted_per_token_ms": 55.011649999999996,
+     "predicted_per_second": 18.17796775773859
+    }
+   },
+   "score_v1_candidate": 0.6667
+  },
+  {
+   "prompt_id": "B1",
+   "category": "instruct",
+   "max_tokens": 640,
+   "attempts": 1,
+   "response_text": "A: 14 kg/week = 14000 g/week = 14000 ÷ 7 = 2000 g/day  \nB: 5.6 kg/week = 5600 g/week = 5600 ÷ 7 = 800 g/day  \nC: 3.5 kg/week = 3500 g/week = 3500 ÷ 7 = 500 g/day  \nD: 2.1 kg/week = 2100 g/week = 2100 ÷ 7 = 300 g/day  \n\n<answer>300 500 800 2000</answer>",
+   "usage": {
+    "completion_tokens": 169,
+    "prompt_tokens": 125,
+    "total_tokens": 294,
+    "prompt_tokens_details": {
+     "cached_tokens": 124
+    }
+   },
+   "finish_reason": "stop",
+   "score": 1.0,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "tag_has_4",
+      "pass": true,
+      "weight": 2,
+      "gate": true,
+      "detail": "300 500 800 2000"
+     },
+     {
+      "id": "no_commas",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": "300 500 800 2000"
+     },
+     {
+      "id": "ascending",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     }
+    ]
+   },
+   "latency_s": 9.342,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.11,
+    "prefill_tok_s": 17.65,
+    "raw": {
+     "cache_n": 124,
+     "prompt_n": 1,
+     "prompt_ms": 56.673,
+     "prompt_per_token_ms": 56.673,
+     "prompt_per_second": 17.645086725601256,
+     "predicted_n": 169,
+     "predicted_ms": 9274.882,
+     "predicted_per_token_ms": 55.20763095238095,
+     "predicted_per_second": 18.113437993065574
+    }
+   },
+   "score_v1_candidate": 1.0
+  },
+  {
+   "prompt_id": "S1",
+   "category": "summary",
+   "max_tokens": 320,
+   "attempts": 1,
+   "response_text": "Mei Long Industrial in Penang conducted a six-month trial using machine vision on Line 2, which produces nitrile gloves. The trial involved installing twelve cameras, costing 492,000 ringgit in total. The defect rate on Line 2 dropped from 2.8 percent to 1.9 percent, resulting in a saving of 186,000 ringgit. The cameras inspected gloves at a rate of 50 images per second, helping reduce waste by 6.5 percent. Despite initial challenges with false alarms, collaboration between Vizium and factory staff improved the detection model. All 22 inspectors retained their jobs, with six retrained as camera technicians. The success of the trial led to board approval for expanding the system to all three lines.",
+   "usage": {
+    "completion_tokens": 166,
+    "prompt_tokens": 1394,
+    "total_tokens": 1560,
+    "prompt_tokens_details": {
+     "cached_tokens": 1393
+    }
+   },
+   "finish_reason": "stop",
+   "score": 0.8889,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "K1_end_defect_1.9",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     },
+     {
+      "id": "K2_saving_186k",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     },
+     {
+      "id": "K3_16_inspectors_packaging",
+      "pass": false,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     },
+     {
+      "id": "K4_12_cameras",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     },
+     {
+      "id": "K5_vendor_vizium",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     },
+     {
+      "id": "min60",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": "113 words"
+     },
+     {
+      "id": "cap170",
+      "pass": true,
+      "weight": 1,
+      "gate": true,
+      "detail": "113 words"
+     },
+     {
+      "id": "all_numbers_sourced",
+      "pass": true,
+      "weight": 2,
+      "gate": true,
+      "detail": null
+     }
+    ]
+   },
+   "latency_s": 9.644,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 17.29,
+    "prefill_tok_s": 16.0,
+    "raw": {
+     "cache_n": 1393,
+     "prompt_n": 1,
+     "prompt_ms": 62.511,
+     "prompt_per_token_ms": 62.511,
+     "prompt_per_second": 15.997184495528787,
+     "predicted_n": 166,
+     "predicted_ms": 9543.484,
+     "predicted_per_token_ms": 57.839296969696974,
+     "predicted_per_second": 17.289283452458243
+    }
+   },
+   "score_v1_candidate": 0.7778
+  },
+  {
+   "prompt_id": "C1",
+   "category": "code",
+   "max_tokens": 512,
+   "attempts": 1,
+   "response_text": "```python\ndef tidy_caps(s):\n    return ' '.join(word[:1].upper() + word[1:] for word in s.split())\n```",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 88,
+    "total_tokens": 120,
+    "prompt_tokens_details": {
+     "cached_tokens": 87
+    }
+   },
+   "finish_reason": "stop",
+   "score": 1.0,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "no_imports",
+      "pass": true,
+      "weight": 1,
+      "gate": true,
+      "detail": null
+     },
+     {
+      "id": "tests_pass",
+      "pass": true,
+      "weight": 2,
+      "gate": true,
+      "detail": "5 tests passed"
+     }
+    ]
+   },
+   "latency_s": 1.829,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.2,
+    "prefill_tok_s": 16.6,
+    "raw": {
+     "cache_n": 87,
+     "prompt_n": 1,
+     "prompt_ms": 60.234,
+     "prompt_per_token_ms": 60.234,
+     "prompt_per_second": 16.601919181857422,
+     "predicted_n": 32,
+     "predicted_ms": 1703.667,
+     "predicted_per_token_ms": 54.957,
+     "predicted_per_second": 18.19604417999527
+    }
+   },
+   "score_v1_candidate": 1.0
+  },
+  {
+   "prompt_id": "D1",
+   "category": "chinese",
+   "max_tokens": 640,
+   "attempts": 1,
+   "response_text": "星期一：120杯，之后每天增加15杯。  \n7天依次为：120, 135, 150, 165, 180, 195, 210。  \n总和为：120+135+150+165+180+195+210 = 1155杯。  \n卖得最多的是星期日。  \n\n<answer>1155 星期日</answer>",
+   "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 119,
+    "total_tokens": 238,
+    "prompt_tokens_details": {
+     "cached_tokens": 118
+    }
+   },
+   "finish_reason": "stop",
+   "score": 1.0,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "tag_exists",
+      "pass": true,
+      "weight": 1,
+      "gate": true,
+      "detail": null
+     },
+     {
+      "id": "total_1155",
+      "pass": true,
+      "weight": 2,
+      "gate": true,
+      "detail": "1155 星期日"
+     },
+     {
+      "id": "peak_day_sunday",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": "1155 星期日"
+     }
+    ]
+   },
+   "latency_s": 6.565,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.16,
+    "prefill_tok_s": 17.43,
+    "raw": {
+     "cache_n": 118,
+     "prompt_n": 1,
+     "prompt_ms": 57.359,
+     "prompt_per_token_ms": 57.359,
+     "prompt_per_second": 17.434055684373856,
+     "predicted_n": 119,
+     "predicted_ms": 6498.022,
+     "predicted_per_token_ms": 55.06798305084746,
+     "predicted_per_second": 18.159372190491197
+    }
+   },
+   "score_v1_candidate": 1.0
+  },
+  {
+   "prompt_id": "E1",
+   "category": "math",
+   "max_tokens": 640,
+   "attempts": 1,
+   "response_text": "Total boxes sold = 72 + 78 + 65 + 81 + 90 + 64 = 450  \nCost per box = 6210 ÷ 450 = 13.8  \nSelling price per box = 13.8 × 1.15 = 15.87  \nTotal money collected = 15.87 × 450 = 7141.5  \n\n<answer>7141.5</answer>",
+   "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 146,
+    "total_tokens": 263,
+    "prompt_tokens_details": {
+     "cached_tokens": 145
+    }
+   },
+   "finish_reason": "stop",
+   "score": 1.0,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "tag_exists",
+      "pass": true,
+      "weight": 1,
+      "gate": true,
+      "detail": null
+     },
+     {
+      "id": "revenue_7141.5",
+      "pass": true,
+      "weight": 2,
+      "gate": true,
+      "detail": "7141.5"
+     },
+     {
+      "id": "boxes_450",
+      "pass": true,
+      "weight": 1,
+      "gate": false,
+      "detail": null
+     }
+    ]
+   },
+   "latency_s": 6.47,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.14,
+    "prefill_tok_s": 17.07,
+    "raw": {
+     "cache_n": 145,
+     "prompt_n": 1,
+     "prompt_ms": 58.589,
+     "prompt_per_token_ms": 58.589,
+     "prompt_per_second": 17.068050316612332,
+     "predicted_n": 117,
+     "predicted_ms": 6393.611,
+     "predicted_per_token_ms": 55.11733620689655,
+     "predicted_per_second": 18.14311192845483
+    }
+   },
+   "score_v1_candidate": 1.0
+  },
+  {
+   "prompt_id": "F1",
+   "category": "math",
+   "max_tokens": 96,
+   "attempts": 1,
+   "response_text": "To find the last three digits of $ 3^{50} $, we compute $ 3^{50} \\mod 1000 $.\n\nUsing modular exponentiation:\n\n$$\n3^{50} \\mod 1000 = 49\n$$\n\nSo, the last three digits are:\n\n<answer>049</answer>",
+   "usage": {
+    "completion_tokens": 78,
+    "prompt_tokens": 54,
+    "total_tokens": 132,
+    "prompt_tokens_details": {
+     "cached_tokens": 53
+    }
+   },
+   "finish_reason": "stop",
+   "score": 0.0,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": true,
+    "breakdown": [
+     {
+      "id": "tag_exists",
+      "pass": true,
+      "weight": 1,
+      "gate": true,
+      "detail": null
+     },
+     {
+      "id": "last3_exact",
+      "pass": false,
+      "weight": 2,
+      "gate": true,
+      "detail": "049"
+     }
+    ]
+   },
+   "latency_s": 4.314,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.17,
+    "prefill_tok_s": 16.65,
+    "raw": {
+     "cache_n": 53,
+     "prompt_n": 1,
+     "prompt_ms": 60.077,
+     "prompt_per_token_ms": 60.077,
+     "prompt_per_second": 16.64530519167069,
+     "predicted_n": 78,
+     "predicted_ms": 4237.999,
+     "predicted_per_token_ms": 55.03894805194805,
+     "predicted_per_second": 18.168951903952788
+    }
+   },
+   "score_v1_candidate": 0.0
+  },
+  {
+   "prompt_id": "J1",
+   "category": "extraction",
+   "max_tokens": 128,
+   "attempts": 1,
+   "response_text": "{\n  \"model\": \"Sentra X2\",\n  \"ram_gb\": 16,\n  \"price_rm\": 1299,\n  \"release\": \"2026-09\"\n}",
+   "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 111,
+    "total_tokens": 157,
+    "prompt_tokens_details": {
+     "cached_tokens": 110
+    }
+   },
+   "finish_reason": "stop",
+   "score": 1.0,
+   "score_breakdown": {
+    "scorer": "score.py",
+    "gates_failed": false,
+    "breakdown": [
+     {
+      "id": "json_exact",
+      "pass": true,
+      "weight": 2,
+      "gate": true,
+      "detail": "{\"model\": \"Sentra X2\", \"ram_gb\": 16, \"price_rm\": 1299, \"release\": \"2026-09\"}"
+     }
+    ]
+   },
+   "latency_s": 2.539,
+   "timing_source": "server-side (llama.cpp timings)",
+   "timings": {
+    "source": "server-side (llama.cpp timings)",
+    "server_side": true,
+    "decode_tok_s": 18.18,
+    "prefill_tok_s": 18.02,
+    "raw": {
+     "cache_n": 110,
+     "prompt_n": 1,
+     "prompt_ms": 55.504,
+     "prompt_per_token_ms": 55.504,
+     "prompt_per_second": 18.01671951571058,
+     "predicted_n": 46,
+     "predicted_ms": 2475.408,
+     "predicted_per_token_ms": 55.00906666666666,
+     "predicted_per_second": 18.17882143064901
+    }
+   },
+   "score_v1_candidate": 1.0
+  }
+ ]
+}

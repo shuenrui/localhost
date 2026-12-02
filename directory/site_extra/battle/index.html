@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen KL Local Hosting Night · model battle results</title>
+<meta name="description" content="Same 8 frozen questions, 8 local model setups, rule-scored. Measured on a DGX Spark and an Orange Pi, Nov 2026.">
+<meta property="og:title" content="Qwen KL Local Hosting Night · model battle results">
+<meta property="og:description" content="Same 8 frozen questions, 8 local model setups, rule-scored. Measured on a DGX Spark and an Orange Pi, Nov 2026.">
+<style>
+  :root { --bg:#0f1115; --fg:#e8e8ea; --dim:#8b8f98; --line:#262a33; --bar:#4fa3ff; --ok:#3ecf8e; --mid:#e8b84a; --bad:#ef5b5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:18px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; background:#3a2a10; color:var(--mid); font-size:12px; margin-left:6px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .model { font-weight:600; }
+  .small { color:var(--dim); font-size:12px; }
+  .barwrap { width:120px; height:6px; background:var(--line); border-radius:3px; margin-top:5px; }
+  .bar { height:6px; background:var(--bar); border-radius:3px; }
+  .items { display:flex; gap:3px; flex-wrap:wrap; }
+  .it { font-size:11px; padding:1px 5px; border-radius:4px; font-variant-numeric:tabular-nums; }
+  .s1 { background:#123d2b; color:var(--ok); } .s0 { background:#3d1616; color:var(--bad); } .sm { background:#3a2f12; color:var(--mid); }
+  details { margin-top:22px; color:var(--dim); font-size:12px; }
+  code { font-size:12px; word-break:break-all; }
+  #err { color:var(--bad); }
+  ul.notes { color:var(--dim); font-size:13px; padding-left:18px; margin:0 0 18px; }
+  ul.notes li { margin:3px 0; }
+  .rownote { color:var(--mid); font-size:12px; margin-top:3px; }
+  a { color:var(--bar); }
+  @media (max-width:760px){ .hide-m { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Model battle results</h1>
+  <div class="sub" id="sub">Loading…</div>
+  <ul class="notes" id="notes"></ul>
+  <div id="err"></div>
+  <table id="board" hidden>
+    <thead><tr>
+      <th>#</th><th>Model · hardware</th><th>Score</th><th>Speed (decode)</th><th class="hide-m">Per prompt</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <details id="prov"><summary>Where every number comes from</summary><div id="provbody"></div></details>
+</main>
+<script>
+(function () {
+  // Data file: results.json next to this page, or ?data=<file.json>. No numbers live in this file.
+  var src = new URLSearchParams(location.search).get("data") || "results.json";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var fmt = function (x, d) { return x == null ? "—" : Number(x).toFixed(d); };
+  var cls = function (v) { return v >= 0.999 ? "s1" : (v <= 0.001 ? "s0" : "sm"); };
+
+  fetch(src, {cache: "no-store"}).then(function (r) {
+    if (!r.ok) throw new Error(src + " → HTTP " + r.status);
+    return r.json();
+  }).then(render).catch(function (e) {
+    document.getElementById("sub").textContent = "";
+    document.getElementById("err").textContent = "Could not load results: " + e.message;
+  });
+
+  function render(d) {
+    var p = (d.prompts || [])[0] || {};
+    if (d.title) { document.getElementById("title").textContent = d.title; }
+    document.getElementById("notes").innerHTML = (d.notes || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+    var names = d.item_names || {};
+    document.getElementById("sub").innerHTML =
+      esc(d.tiers.length) + " tiers · " + esc(d.n_files) + " runs · prompt set <code>" + esc(p.version) +
+      "</code> · rule-scored, no AI judge, max " + esc(d.max_score) +
+      (d.label ? '<span class="badge">' + esc(d.label) + "</span>" : "");
+    var maxTok = Math.max.apply(null, d.tiers.map(function (t) { return t.tok_s_mean || 0; })) || 1;
+    var rows = d.tiers.map(function (t, i) {
+      var price = t.price_usd == null ? "price n/a" : "US$" + Number(t.price_usd).toLocaleString("en-US");
+      var tokRange = (t.reps > 1 && t.tok_s_min != null) ? fmt(t.tok_s_min, 1) + "–" + fmt(t.tok_s_max, 1) : "";
+      var scRange = t.reps > 1 ? "reps: " + t.score_reps.map(function (s) { return fmt(s, 2); }).join(" / ") : "";
+      var timing = (t.timing_source || []).join(", ");
+      var items = d.items.map(function (k) {
+        var v = t.items[k]; return '<span class="it ' + cls(v) + '" title="' + esc(k + (names[k] ? " (" + names[k] + ")" : "")) + ": " + fmt(v, 3) + '">' + esc(k) + "</span>";
+      }).join("");
+      return "<tr>" +
+        '<td class="num">' + (i + 1) + "</td>" +
+        '<td><div class="model">' + esc(t.model) + '</div><div class="small">' + esc(t.hardware) + " · " + esc(price) +
+          '</div><div class="small">' + esc(t.engine) + "</div>" + (t.note ? '<div class="rownote">' + esc(t.note) + "</div>" : "") + "</td>" +
+        '<td class="num"><b>' + fmt(t.score_mean, 2) + "</b> / " + esc(d.max_score) + '<div class="small">' + esc(scRange) + "</div></td>" +
+        '<td class="num"><b>' + fmt(t.tok_s_mean, 1) + "</b> tok/s" +
+          '<div class="barwrap"><div class="bar" style="width:' + (100 * (t.tok_s_mean || 0) / maxTok).toFixed(1) + '%"></div></div>' +
+          '<div class="small">' + esc(tokRange) + (tokRange ? " · " : "") + esc(timing) + " · n=" + esc(t.reps) + "</div></td>" +
+        '<td class="hide-m"><div class="items">' + items + "</div></td>" +
+        "</tr>";
+    }).join("");
+    var tb = document.querySelector("#board tbody");
+    tb.innerHTML = rows;
+    document.getElementById("board").hidden = false;
+    document.getElementById("provbody").innerHTML =
+      "<p>Data file: <code>" + esc(src) + "</code>. Prompt set sha256 <code>" + esc(p.sha256) + "</code>. Scorer: " +
+      esc((d.scorer || []).join(", ")) + ". Same 8 prompts, temperature 0, fixed seed, for every tier. " +
+      "Score = mean of reps. Speed = mean decode tokens/s across reps (server-side timing unless flagged).</p>" +
+      "<p>Questions: " + d.items.map(function (k) { return "<b>" + esc(k) + "</b> " + esc(names[k] || ""); }).join(" · ") + "</p>" +
+      (d.source_repo ? "<p>Raw files: " + esc(d.source_repo) + "</p>" : "") +
+      d.tiers.map(function (t) {
+        return "<p><b>" + esc(t.model) + "</b><br>" + t.files.map(function (f) {
+          return '<a href="runs/' + encodeURIComponent(f.file) + '"><code>' + esc(f.file) + "</code></a> sha256 <code>" + esc(f.sha256.slice(0, 16)) + "…</code>"; }).join("<br>") +
+          (t.price_source === "tiers.json" ? "<br>price from tiers.json" : "") + "</p>";
+      }).join("");
+    document.body.setAttribute("data-rows", String(d.tiers.length));
+  }
+})();
+</script>
+</body>
+</html>

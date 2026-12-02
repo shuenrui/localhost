@@ -1,0 +1,29 @@
+# Block B battle prompts — FROZEN v1.1 (10 Nov 2026)
+
+Frozen by Shuenrui's spot-check decisions (Slack, 10 Nov 2026). Any change after this = a new version.
+
+- **Set:** `qwen-kl-battle-v1.1`
+- **prompts.json sha256:** `5e672fa9c6aebe5c9048a1bb1252c4f1e2608e1ba7ee2c03a9aa93f4622ca9c0`
+- **score.py sha256:** `92287415ed925b7258384202688e7eecc224cae991c4e68a76ff98104800d51f`
+- **selftest.py sha256:** `be13f90e46383a917d2efc3d3673d7a06ac6f8786d1f433367b68d7d23947e89`
+- **Self-test on the frozen file:** reference 8.0/8, wrong 0.0/8 → PASS
+- Items are byte-identical to `v1.1-candidate` (only the meta block changed). Files are read-only (`chmod a-w`).
+
+## Decisions
+1. S1 K4 accepts "twelve cameras" as well as "12 cameras" — YES (our scorer bug; 18/18 runs wrote the word form).
+2. A1 counts "privately" / "privacy" as "private" — NO (the prompt names the exact word).
+3. F1 keeps its 96-token cap and the "No explanation" rule — YES (it tests instruction following).
+4. Make the set harder — NO (story: most items tie, speed decides).
+
+## Results on the frozen set (`results/frozen_v1.1_scores.json`)
+Stored 4 Nov answers re-scored with the frozen scorer. The text sent to the models is identical, so no new GPU run is needed. 0 record errors.
+
+- Qwen3.6-35B-A3B (Spark): 7.778/8, 66 tok/s ← **stage model**
+- Qwen3-Coder-Next (Spark): 6.778/8, 64 tok/s
+- Qwen3.8-27B + MTP (Spark): 6.778/8
+- Qwen3.8-27B (Spark): 6.778/8, 11 tok/s
+- Qwen3-235B-A22B Q2_K_XL (Spark): 6.519/8, 18 tok/s
+- Qwen3.8-Flash-Next IQ3_XXS (Spark): 6.444/8, 34 tok/s
+- Qwen3.5-4B (Orange Pi, CPU): 6.444/8, 10 tok/s
+
+n=3 reps each, temperature 0, seed 42. v1-candidate files are kept in `v1-archive/`.

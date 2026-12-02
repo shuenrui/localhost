@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Block B battle scorer (SR-70). Rule-based, no LLM judge. Stdlib only.
+
+    from score import score
+    s, detail = score("C1", response_text)      # s in 0..1
+
+    python3 score.py results/orangepi_X.json    # re-score a runner results file
+
+Rules
+- Each prompt has weighted checks (prompts.json -> items[].scoring.checks).
+- A failed GATE check makes the whole prompt score 0. Otherwise score =
+  passed weight / total weight.
+- <think>...</think> blocks are stripped before scoring (only the final reply counts).
+- Code answers run in a separate python3 -I subprocess: 10 s wall clock, 5 s CPU,
+  1 GiB address space, empty env, throwaway cwd. Model code never runs in-process.
+"""
+import json
+import os
+import re
+import resource
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_PROMPTS = json.load(open(os.path.join(HERE, "prompts.json"), encoding="utf-8"))
+ITEMS = {i["id"]: i for i in _PROMPTS["items"]}
+ALLOWED = {float(x) for x in json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
+           ["doc"]["allowed_numbers_sorted"]}
+
+NUM_RE = re.compile(r"(?<![A-Za-z0-9])-?(?:\d+,)*\d+(?:\.\d+)?(?![A-Za-z0-9])")
+WORDNUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+           "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
+THINK_RE = re.compile(r"<think>.*?</think>", re.S | re.I)
+
+
+def clean(text):
+    text = THINK_RE.sub("", text or "")
+    if "</think>" in text.lower():          # template that only emits the closing tag
+        text = re.split(r"</think>", text, flags=re.I)[-1]
+    return text.strip()
+
+
+def _numbers(text):
+    return [float(m.group(0).replace(",", "")) for m in NUM_RE.finditer(text)]
+
+
+def _tag(text):
+    tags = re.findall(r"<answer>(.*?)</answer>", text, re.S | re.I)
+    return tags[-1] if tags else None
+
+
+def _code(text):
+    fences = re.findall(r"```(?:python|py)?[ \t]*\n(.*?)```", text, re.S | re.I)
+    return fences[-1] if fences else text
+
+
+def _json_obj(text):
+    i, j = text.find("{"), text.rfind("}")
+    if i == -1 or j <= i:
+        return None
+    try:
+        return json.loads(text[i:j + 1])
+    except ValueError:
+        return None
+
+
+def _limits():
+    resource.setrlimit(resource.RLIMIT_CPU, (5, 5))
+    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (1 << 20, 1 << 20))
+
+
+HARNESS = """import json, sys
+ns = {}
+src = open('model_code.py', encoding='utf-8').read()
+tests = json.load(open('tests.json', encoding='utf-8'))
+try:
+    exec(compile(src, 'model_code.py', 'exec'), ns)
+except BaseException as e:
+    print(json.dumps({'ok': False, 'detail': 'compile/exec error: %r' % (e,)})); sys.exit(0)
+for t in tests:
+    try:
+        exec(t, dict(ns))
+    except BaseException as e:
+        print(json.dumps({'ok': False, 'detail': '%s -> %r' % (t, e)})); sys.exit(0)
+print(json.dumps({'ok': True, 'detail': '%d tests passed' % len(tests)}))
+"""
+
+
+def run_code(code, tests):
+    with tempfile.TemporaryDirectory(prefix="klb_") as d:
+        for name, body in (("model_code.py", code), ("harness.py", HARNESS),
+                           ("tests.json", json.dumps(tests))):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                f.write(body)
+        try:
+            p = subprocess.run([sys.executable, "-I", "harness.py"], cwd=d, env={},
+                               capture_output=True, text=True, timeout=10, preexec_fn=_limits)
+        except subprocess.TimeoutExpired:
+            return False, "timeout (10 s)"
+        last = (p.stdout.strip().splitlines() or [""])[-1]
+        try:
+            r = json.loads(last)
+            return bool(r["ok"]), r["detail"]
+        except (ValueError, KeyError):
+            return False, f"no result (exit {p.returncode}): {p.stderr.strip()[-200:]}"
+
+
+def check(c, text):
+    """-> (passed: bool, detail: str|None)"""
+    kind, p = c["kind"], c.get("params", {})
+    tag = _tag(text)
+    if kind == "max_words":
+        n = len(text.split()); return n <= p["max"], f"{n} words"
+    if kind == "min_words":
+        n = len(text.split()); return n >= p["min"], f"{n} words"
+    if kind == "pattern":
+        hay = tag if p.get("scope") == "tag" else text
+        return hay is not None and re.search(p["regex"], hay, re.S | re.I) is not None, None
+    if kind == "tag_exists":
+        return tag is not None, None
+    if tag is None and kind.startswith("tag_"):
+        return False, "no <answer> tag"
+    if kind == "tag_has_num":
+        return any(abs(v - float(p["expect"])) <= p.get("tol", 0) for v in _numbers(tag)), tag
+    if kind == "tag_exact_nums":
+        return set(_numbers(tag)) == {float(x) for x in p["expected"]}, tag
+    if kind == "tag_no_commas":
+        return "," not in tag, tag
+    if kind == "tag_contains":
+        return str(p["expect"]) in tag, tag
+    if kind == "tag_pattern":
+        return re.search(p["regex"], tag, re.S | re.I) is not None, tag
+    if kind == "numbers_sourced":
+        bad = [v for v in _numbers(text) if v not in ALLOWED]
+        bad += [w for w in re.findall(r"[a-z]+", text.lower()) if w in WORDNUM and WORDNUM[w] not in ALLOWED]
+        return not bad, (f"not in source: {bad[:5]}" if bad else None)
+    if kind == "code_forbid":
+        return re.search(p["regex"], _code(text)) is None, None
+    if kind == "code_all":
+        return run_code(_code(text), p["tests"])
+    if kind == "json_exact":
+        o = _json_obj(text); return o == p["expect"], None if o is None else json.dumps(o, ensure_ascii=False)
+    raise ValueError(f"unknown check kind {kind!r}")
+
+
+def score(prompt_id, response_text):
+    item = ITEMS[prompt_id]
+    text = clean(response_text)
+    rows, tot, got, gate_failed = [], 0, 0, False
+    for c in item["scoring"]["checks"]:
+        w = c.get("weight", 1)
+        try:
+            ok, detail = check(c, text)
+        except Exception as e:  # malformed reply must never crash the stage run
+            ok, detail = False, f"error: {e!r}"
+        rows.append({"id": c["id"], "pass": bool(ok), "weight": w, "gate": bool(c.get("gate")), "detail": detail})
+        tot += w
+        if ok:
+            got += w
+        elif c.get("gate"):
+            gate_failed = True
+    s = 0.0 if gate_failed else (got / tot if tot else 0.0)
+    return round(s, 4), {"scorer": "score.py", "gates_failed": gate_failed, "breakdown": rows}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    data = json.load(open(sys.argv[1], encoding="utf-8"))
+    recs = data.get("records") or data.get("results") or data.get("items") or []
+    total = 0.0
+    for r in recs:
+        pid = r.get("id") or r.get("prompt_id")
+        s, d = score(pid, r.get("response") or r.get("response_text") or "")
+        total += s
+        fails = [b["id"] for b in d["breakdown"] if not b["pass"]]
+        print(f"{pid}: {s:.3f}  failed={fails}")
+    print(f"TOTAL {total:.3f} / {len(recs)}")
