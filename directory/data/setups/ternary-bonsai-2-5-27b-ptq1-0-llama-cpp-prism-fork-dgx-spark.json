@@ -1,0 +1,248 @@
+{
+  "id": "ternary-bonsai-2-5-27b-ptq1-0-llama-cpp-prism-fork-dgx-spark",
+  "title": "Ternary Bonsai 2.5 27B PTQ1_0 on DGX Spark - PrismML llama.cpp fork, 32K context, one stream",
+  "slug_note": "First Spark measurement of PrismML's ternary 27B agentic release: 5.99 GB of weights (1.76 bits per weight) decoding at ~35 tok/s single-stream. Needs the PrismML fork; stock llama.cpp rejects PTQ1_0.",
+  "model": "ternary-bonsai-2-5-27b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 793413,
+    "checkpoint": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "publisher": "prismml",
+    "quant": "other",
+    "quant_detail": "PTQ1_0 ternary g128, 1.76 bits per weight, 5,993,834,848 B (also published: PQ2_0 7,253,354,848 B, Q2_0 7,673,194,848 B for stock llama.cpp; each also as an -mtp variant). sha256 head 929560ec9d37cf3c, full sha256 929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+    "format": "gguf",
+    "size_gb": 5.99,
+    "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "revision_note": "HF HEAD of prism-ml/Ternary-Bonsai-2.5-27B-GGUF on 2026-12-02 is still 28a7093c (repo last modified 2026-11-24T21:12Z, API), i.e. the file we measured is the current published file; size proved per file at 5,993,834,848 B against the tree API (5,993,834,848). The card's own README spells the repo `-gguf` (lowercase); the resolved API id is `-GGUF`."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "PrismML llama.cpp fork commit c96baf4 (built locally, `0.2.0-dev build 1`), CUDA on GB10. Stock/upstream llama.cpp build 12035 CANNOT load this file: `gguf_init: tensor output.weight type 143 not in [0,44)` - which is exactly what the card's packing table says (PTQ1_0 = fork, under upstream review).",
+    "image": null,
+    "requires_fork": true,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-c 32768",
+      "--jinja"
+    ],
+    "version": "0.2.0-dev (build 1, commit c96baf4)",
+    "fork_revision": {
+      "repo": "https://github.com/PrismML-Eng/llama.cpp",
+      "branch": "prism",
+      "commits": [
+        "c96baf4abe24d11a50f326e40b6223b687449d63"
+      ],
+      "anchor_date": "2026-10-26",
+      "resolution": "exact",
+      "ambiguous": false,
+      "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "locator": "`git rev-parse HEAD` = c96baf4abe24d11a50f326e40b6223b687449d63 in our ~/lab/llama.cpp-prism checkout (branch prism, `git status --short` empty, HEAD commit date 2026-10-26T01:47:40+08:00); the binary itself prints `version: 0.2.0-dev (build 1, commit c96baf4)`",
+      "retrieved": "2026-12-02",
+      "note": "The engine is pinned by the exact commit of the source we built on the Spark, not by an upstream release tag - PrismML ships prebuilt archives too, but we ran our own build of this commit. This is what makes the row reproducible: fork + commit + file sha256."
+    },
+    "kernel_patches": [
+      {
+        "id": "ternary-hybrid-attention",
+        "purpose": "Ternary g128 + Hadamard-rotated activation kernels for {-1,0,+1} 27B weights",
+        "source": "https://github.com/PrismML-Eng/llama.cpp",
+        "locator": "PrismML-Eng/llama.cpp (fork); card: 'PTQ1_0 and PQ2_0 need the ternary hybrid-attention kernels'"
+      }
+    ]
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 12,
+    "disk_gb": 6,
+    "min_vram_gb": null,
+    "notes": "Measured on DGX Spark 2026-12-02: MemAvailable 106 GiB at the ready line (idle box ~118 GiB), so ~12 GiB resident for 5.56 GiB of weights + a 32,768-token shared KV pool (geometry line: n_slots=4, n_ctx_slot=32768, kv_unified='true'). Startup to ready 10 s with the file already cached. Card's own note: add -np 1 on a VRAM-limited box because automatic server parallelism pre-allocates per-slot KV."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "command": "./bin/llama-cli -m Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -ngl 99 -fa on -c 32768 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 -p \"Explain quantum computing in simple terms.\" -n 16384",
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "git clone https://github.com/PrismML-Eng/llama.cpp && cd llama.cpp && cmake -B build -DGGML_CUDA=ON && cmake --build build -j"
+      },
+      {
+        "kind": "cmd",
+        "text": "hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-PTQ1_0.gguf --local-dir ."
+      },
+      {
+        "kind": "cmd",
+        "text": "build/bin/llama-cli -m Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -ngl 99 -fa on -c 32768 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 -p \"Explain quantum computing in simple terms.\" -n 16384"
+      },
+      {
+        "kind": "do",
+        "text": "Card's own Quickstart. The binary must be the PrismML fork (a prebuilt archive from PrismML-Eng/llama.cpp releases, or your own build of it) - stock llama.cpp rejects PTQ1_0 as an unknown type, and older stock builds load Q2_0 as garbage. -n 16384 is deliberate: the template defaults to xhigh reasoning effort, so a small cap ends generation mid-thought."
+      },
+      {
+        "kind": "do",
+        "text": "What WE measured instead: the same fork binary served as `llama-server -m <file> --host 127.0.0.1 -c 32768 --jinja -ngl 99` (no -fa on, no card sampling flags - the bench drives /v1/chat/completions at temperature 0.6). Numbers above are that server, not the CLI."
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-wl258ternary25-01",
+      "metric": "decode_per_stream",
+      "value": 35.65,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Engine = PrismML llama.cpp fork, binary c96baf4 (`version: 0.2.0-dev (build 1, commit c96baf4)`), NOT stock llama.cpp. Served: /home/severus/lab/llama.cpp-prism/build/bin/llama-server -m /home/severus/lab/uncens/models/bonsai25/PTQ1_0.gguf --host 127.0.0.1 --port 9991 -c 32768 --jinja -ngl 99 --port 9991. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6 seed 1, decode = median of 3 runs. Weights: prism-ml/Ternary-Bonsai-2.5-27B-GGUF snapshot 28a7093c, PTQ1_0 file 5,993,834,848 B, sha256 head 929560ec9d37cf3c (re-proved on the blob 2026-12-02 17:44 after the 16:25 cleanup recreated the dir).; short summarise (671-token prompt, cold prefill); within-boot range [35.61, 35.87]",
+      "range": [
+        35.61,
+        35.87
+      ]
+    },
+    {
+      "id": "box-2026-12-02-wl258ternary25-02",
+      "metric": "decode_per_stream",
+      "value": 33.87,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Engine = PrismML llama.cpp fork, binary c96baf4 (`version: 0.2.0-dev (build 1, commit c96baf4)`), NOT stock llama.cpp. Served: /home/severus/lab/llama.cpp-prism/build/bin/llama-server -m /home/severus/lab/uncens/models/bonsai25/PTQ1_0.gguf --host 127.0.0.1 --port 9991 -c 32768 --jinja -ngl 99 --port 9991. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6 seed 1, decode = median of 3 runs. Weights: prism-ml/Ternary-Bonsai-2.5-27B-GGUF snapshot 28a7093c, PTQ1_0 file 5,993,834,848 B, sha256 head 929560ec9d37cf3c (re-proved on the blob 2026-12-02 17:44 after the 16:25 cleanup recreated the dir).; long summarise (4702-token prompt, cold prefill); within-boot range [33.84, 34.0]",
+      "range": [
+        33.84,
+        34.0
+      ]
+    },
+    {
+      "id": "box-2026-12-02-wl258ternary25-03",
+      "metric": "decode_code",
+      "value": 35.49,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Engine = PrismML llama.cpp fork, binary c96baf4 (`version: 0.2.0-dev (build 1, commit c96baf4)`), NOT stock llama.cpp. Served: /home/severus/lab/llama.cpp-prism/build/bin/llama-server -m /home/severus/lab/uncens/models/bonsai25/PTQ1_0.gguf --host 127.0.0.1 --port 9991 -c 32768 --jinja -ngl 99 --port 9991. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6 seed 1, decode = median of 3 runs. Weights: prism-ml/Ternary-Bonsai-2.5-27B-GGUF snapshot 28a7093c, PTQ1_0 file 5,993,834,848 B, sha256 head 929560ec9d37cf3c (re-proved on the blob 2026-12-02 17:44 after the 16:25 cleanup recreated the dir).; code prompt (79 tok); within-boot range [35.41, 35.5] - QUOTE THIS for any speed claim",
+      "range": [
+        35.41,
+        35.5
+      ]
+    },
+    {
+      "id": "box-2026-12-02-wl258ternary25-04",
+      "metric": "decode_essay",
+      "value": 34.86,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Engine = PrismML llama.cpp fork, binary c96baf4 (`version: 0.2.0-dev (build 1, commit c96baf4)`), NOT stock llama.cpp. Served: /home/severus/lab/llama.cpp-prism/build/bin/llama-server -m /home/severus/lab/uncens/models/bonsai25/PTQ1_0.gguf --host 127.0.0.1 --port 9991 -c 32768 --jinja -ngl 99 --port 9991. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6 seed 1, decode = median of 3 runs. Weights: prism-ml/Ternary-Bonsai-2.5-27B-GGUF snapshot 28a7093c, PTQ1_0 file 5,993,834,848 B, sha256 head 929560ec9d37cf3c (re-proved on the blob 2026-12-02 17:44 after the 16:25 cleanup recreated the dir).; essay prompt (73 tok); within-boot range [34.61, 35.6] - QUOTE THIS for any speed claim",
+      "range": [
+        34.61,
+        35.6
+      ]
+    },
+    {
+      "id": "box-2026-12-02-wl258ternary25-05",
+      "metric": "ttft_ms",
+      "value": 5118,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Engine = PrismML llama.cpp fork, binary c96baf4 (`version: 0.2.0-dev (build 1, commit c96baf4)`), NOT stock llama.cpp. Served: /home/severus/lab/llama.cpp-prism/build/bin/llama-server -m /home/severus/lab/uncens/models/bonsai25/PTQ1_0.gguf --host 127.0.0.1 --port 9991 -c 32768 --jinja -ngl 99 --port 9991. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6 seed 1, decode = median of 3 runs. Weights: prism-ml/Ternary-Bonsai-2.5-27B-GGUF snapshot 28a7093c, PTQ1_0 file 5,993,834,848 B, sha256 head 929560ec9d37cf3c (re-proved on the blob 2026-12-02 17:44 after the 16:25 cleanup recreated the dir).; time to first streamed token on the 4702-token prompt"
+    },
+    {
+      "id": "box-2026-12-02-wl258ternary25-06",
+      "metric": "ttft_ms",
+      "value": 935,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). Engine = PrismML llama.cpp fork, binary c96baf4 (`version: 0.2.0-dev (build 1, commit c96baf4)`), NOT stock llama.cpp. Served: /home/severus/lab/llama.cpp-prism/build/bin/llama-server -m /home/severus/lab/uncens/models/bonsai25/PTQ1_0.gguf --host 127.0.0.1 --port 9991 -c 32768 --jinja -ngl 99 --port 9991. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6 seed 1, decode = median of 3 runs. Weights: prism-ml/Ternary-Bonsai-2.5-27B-GGUF snapshot 28a7093c, PTQ1_0 file 5,993,834,848 B, sha256 head 929560ec9d37cf3c (re-proved on the blob 2026-12-02 17:44 after the 16:25 cleanup recreated the dir).; time to first streamed token on the 671-token prompt"
+    }
+  ],
+  "caveats": [
+    "FORK-ONLY ROW. Every other llama.cpp row on this site runs our mainline build 12035; this one runs the PrismML fork (c96baf4). We proved the requirement, not just copied the card: mainline b12035 died on load with `gguf_init: tensor output.weight type 143 not in [0,44)` (spark:~/lab/logs/wl255_bonsai_dl.log, 16:18 2026-12-02), and the fork loaded and answered the same file. Do not compare this row's tok/s against mainline rows as if only the model changed - the engine changed too.",
+    "works_as_written is NOT claimed. The card's own CLI command was never executed as written in this run: the runner's CLI leg was an explicit skip (cli_as_written_rc=127 = our placeholder `echo skipped: ...`), and the served command is a deviation (llama-server, --jinja, port, no -fa on, bench sampling params). A bench that ran after a deviation cannot certify the un-deviated command (our standing wl190 rule). The fork DID answer: 1-request functional check passed (answer tail OK, 132 reasoning chars), so the recipe works - the as-written form is simply unproven.",
+    "Two harness bugs had to be fixed before this number was real, and both are stated so nobody re-uses the earlier logs: (1) the first 17:30 attempt logged FAIL because an approved disk cleanup `rm -rf`-ed the model dir out from under the queued job (harness wipe, not a model fail - the blob survived and was re-linked from the same snapshot, sha16 re-proved); (2) the queued serve line was missing -ngl 99, which would have benched the fork on CPU at ~4.9 tok/s. A GPU probe before re-queueing gave 34.80 tok/s with CUDA graphs reused, then the real bench: spark:~/lab/wl257_gpu_probe.log.",
+    "Quote code/essay, not the short summarise. summ_1k 35.65 and summ_8k 33.87 are consistent with them here (all four within 5 pct), so no empty-content artifact: the highest within-boot range top across all four tasks is 35.87 tok/s, well under the ~90 tok/s flag that marks an empty-content run on a draft boot. This boot has spec_decode=none, so the MTP artifact rule does not apply anyway.",
+    "Bandwidth check on the GPU claim: 35.49 tok/s x 5.56 GiB of weights implies ~198 GB/s of steady weight traffic, which the 20 Arm cores cannot reach from system memory alone - consistent with the model living on the GB10 (backend line: CUDA0 NVIDIA GB10, 109,089 MiB free at load).",
+    "This row measures the NON-mtp file. The card claims the MTP variants are +1.5-1.8x decode on NVIDIA GPUs; that claim is UNVERIFIED on this box (queued as a separate cell, spark:~/lab/wl189_jobs/ternary25mtp.env once built). Vendor speed table for reference: ~300 tok/s on H200/B200 - different hardware, not comparable."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "kind": "model",
+      "note": "GGUF card: packings, fork requirement, MTP variants, Quickstart command, 262K context",
+      "lineage_id": "prismml-bonsai25-card"
+    },
+    {
+      "url": "https://github.com/PrismML-Eng/llama.cpp",
+      "kind": "repo",
+      "note": "the fork the card names as required for PTQ1_0/PQ2_0",
+      "lineage_id": "prismml-bonsai25-card"
+    },
+    {
+      "url": "https://github.com/PrismML-Eng/Bonsai-demo",
+      "kind": "repo",
+      "note": "card's 'source of truth for running these models' (pinned binaries, run scripts)",
+      "lineage_id": "prismml-bonsai25-card"
+    }
+  ],
+  "updated": "2026-12-02",
+  "schema_version": 2,
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "prismml-bonsai25-card",
+        "actor": "PrismML",
+        "publisher": "prismml",
+        "kind": "vendor_card",
+        "sources": [
+          "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "https://github.com/PrismML-Eng/llama.cpp",
+          "https://github.com/PrismML-Eng/Bonsai-demo"
+        ],
+        "locator": "GGUF card README (revision 28a7093c): packing table, Quickstart, MTP claim",
+        "note": "Vendor-published card; all capability/benchmark figures on the card are vendor-run."
+      },
+      {
+        "id": "severus-spark-ternary25",
+        "actor": "Severus (this site)",
+        "kind": "own_measurement",
+        "sources": [
+          "spark:~/lab/queue/results/wl189-ternary25ptq1.json"
+        ],
+        "locator": "wl189_card.sh run 2026-12-02T17:52:54+08:00, label ternary25ptq1, port 9991",
+        "note": "Single box, single stream, n=3 warm runs after one cold boot, one boot only (n=1 boot)."
+      }
+    ]
+  }
+}

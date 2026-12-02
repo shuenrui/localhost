@@ -1,0 +1,46 @@
+{
+  "id": "ternary-bonsai-2-5-27b",
+  "name": "Ternary Bonsai 2.5 27B",
+  "family": "Ternary Bonsai 2.5",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "prismml",
+  "released": "2026-11-24",
+  "released_note": "HF repo created 2026-11-24T16:32Z (API createdAt), checked 2026-12-02.",
+  "license": "Apache-2.0",
+  "based_on": {
+    "model": "qwen3-8-27b",
+    "note": "PrismML's agentic release of the ternary Bonsai line: same Qwen3.8-27B hybrid-attention design, weights retrained to ternary {-1,0,+1} (g128, Hadamard-rotated basis). 5.93 GB against 53.8 GB FP16."
+  },
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 27.36,
+    "params_active_b": 27.36,
+    "layers": 64,
+    "layer_mix": "~75% linear / ~25% full attention (card: hybrid attention), SwiGLU MLP, RoPE, RMSNorm",
+    "hybrid": true,
+    "mtp_head": true,
+    "thinking_depths": [
+      "medium",
+      "xhigh"
+    ],
+    "default_thinking": "xhigh"
+  },
+  "context": {
+    "native": 262144,
+    "max": 262144
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "summary": "PrismML's 27B ternary agent model: 1.76 bits per weight in a 5.99 GB file, 262K context, tool calling, and an optional MTP draft head. Text and (with the separate mmproj) image input. It needs the PrismML llama.cpp fork - stock llama.cpp rejects PTQ1_0, and stock builds older than b11555 load the Q2_0 file silently as garbage. Measured on our DGX Spark: ~35 tok/s single-stream.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "The only measured run on this page is a ternary packing (1.76 bits per weight), which fails the baseline rule (stable 4-bit-or-better). The speed cell is real box data, but the quality of this packing is PrismML's own benchmark suite, not independently reproduced - so no baseline is selected.",
+    "reviewed": "2026-12-02"
+  },
+  "updated": "2026-12-02"
+}

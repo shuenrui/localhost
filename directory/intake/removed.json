@@ -3323,7 +3323,10 @@
       ],
       "updated": "2026-11-26",
       "schema_version": 2
-    }
+    },
+    "re-added": "2026-12-02",
+    "readd_reason": "the withdrawal premises are now false: the card records a run command (Quickstart llama-cli line) and we hold a box-tier measurement on this checkpoint",
+    "readded_as": "ternary-bonsai-2-5-27b-ptq1-0-llama-cpp-prism-fork-dgx-spark"
   },
   {
     "kind": "setup",
@@ -4304,7 +4307,10 @@
         "model": "qwen3-8-27b",
         "note": "prism-ml tuned Qwen/Qwen3.8-27B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "re-added": "2026-12-02",
+    "readd_reason": "the withdrawal premises are now false: the card records a run command (Quickstart llama-cli line) and we hold a box-tier measurement on this checkpoint",
+    "readded_as": "ternary-bonsai-2-5-27b"
   },
   {
     "kind": "model",
