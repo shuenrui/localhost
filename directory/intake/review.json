@@ -42,15 +42,6 @@
    ],
    "first_seen": "2026-11-24"
   },
-  "Strata": {
-   "count": 7,
-   "examples": [
-    "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
-    "https://x.com/uctive/status/2125181271936524665",
-    "https://x.com/TeksEdge/status/2124601310599422302"
-   ],
-   "first_seen": "2026-11-24"
-  },
   "arcangel": {
    "count": 1,
    "examples": [
@@ -80,14 +71,28 @@
    ],
    "first_seen": "2026-11-24"
   },
-  "magnitude": {
-   "count": 7,
+  "llama.cpp + p3 KV-share patch": {
+   "count": 3,
    "examples": [
-    "https://x.com/tomgreenwald/status/2126387304541339827",
-    "https://x.com/akshay_pachaar/status/2125573832039891119",
-    "https://x.com/tomgreenwald/status/2125349154507641143"
+    "https://x.com/analogalok/status/2127422613815468043"
+   ],
+   "first_seen": "2026-12-01"
+  },
+  "magnitude": {
+   "count": 12,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2127791383868063874",
+    "https://x.com/tomgreenwald/status/2127835084615274738",
+    "https://x.com/tomgreenwald/status/2126387304541339827"
    ],
    "first_seen": "2026-11-25"
+  },
+  "maya-ik2": {
+   "count": 3,
+   "examples": [
+    "https://x.com/superalesha/status/2127011116492464228"
+   ],
+   "first_seen": "2026-11-30"
   },
   "mlx-serve": {
    "count": 5,
@@ -99,42 +104,63 @@
    "first_seen": "2026-11-27"
   },
   "not stated": {
-   "count": 4,
+   "count": 8,
    "examples": [
+    "https://x.com/MiaAI_lab/status/2127071029084233985",
     "https://x.com/christopherowen/status/2125957886564053046",
-    "https://x.com/yume_arasaki/status/2124925408412086607",
-    "https://x.com/lotar_vk/status/2124987924370333786"
+    "https://x.com/yume_arasaki/status/2124925408412086607"
    ],
    "first_seen": "2026-11-24"
   },
   "oMLX": {
-   "count": 4,
+   "count": 5,
    "examples": [
+    "https://x.com/herbertyang/status/2127367286453641444",
     "https://x.com/jundotkim/status/2125956304976114170",
     "https://x.com/CerebralCoding_/status/2125973653661561227"
    ],
    "first_seen": "2026-11-27"
   },
-  "tensorfold": {
-   "count": 17,
-   "examples": [
-    "https://x.com/MiaAI_lab/status/2126259007698440271",
-    "https://x.com/MiaAI_lab/status/2126264744289902942",
-    "https://x.com/ashxhart/status/2126056575710188011"
-   ],
-   "first_seen": "2026-11-25"
-  }
- },
- "file_size": {
-  "unsloth/Inkling-2-Mini-GGUF UNSLOTH UD GGUF": {
+  "quill": {
    "count": 1,
    "examples": [
-    "https://x.com/UnslothAI/status/2124898356770263382"
+    "https://x.com/MatteoBonaldi/status/2127816635704606742"
+   ],
+   "first_seen": "2026-12-02"
+  },
+  "strata": {
+   "count": 10,
+   "examples": [
+    "https://x.com/superalesha/status/2127869749828710842",
+    "https://x.com/TeksEdge/status/2127281471933276614",
+    "https://huggingface.co/AngelSlim/Hy4-flash-GGUF"
    ],
    "first_seen": "2026-11-24"
+  },
+  "vulkan_tf": {
+   "count": 4,
+   "examples": [
+    "https://x.com/ashxhart/status/2127142376078512459"
+   ],
+   "first_seen": "2026-11-30"
   }
  },
+ "file_size": {},
  "hardware": {
+  "3090": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2127011116492464228"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  "64-core M5 Ultra Mac Studio": {
+   "count": 2,
+   "examples": [
+    "https://x.com/grantoverton/status/2126950352880816144"
+   ],
+   "first_seen": "2026-11-30"
+  },
   "8GB laptop GPU": {
    "count": 1,
    "examples": [
@@ -176,6 +202,42 @@
     "https://huggingface.co/Lucebox/Inkling-2-Mini-Fast-GGUF"
    ],
    "first_seen": "2026-11-26"
+  },
+  "Apple M5 Pro": {
+   "count": 2,
+   "examples": [
+    "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+   ],
+   "first_seen": "2026-12-02"
+  },
+  "Apple Silicon Mac": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2127773548580360352"
+   ],
+   "first_seen": "2026-12-02"
+  },
+  "DGX Station": {
+   "count": 2,
+   "examples": [
+    "https://x.com/tobi/status/2127894467030253948",
+    "https://x.com/tobi/status/2127474727698448777"
+   ],
+   "first_seen": "2026-12-01"
+  },
+  "GTX 1660 SUPER 6GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/Cavemtech/status/2127824645915050297"
+   ],
+   "first_seen": "2026-12-02"
+  },
+  "Intel i7 gen 11 with 32 Gb of ram": {
+   "count": 1,
+   "examples": [
+    "https://x.com/TeksEdge/status/2126851638811910328"
+   ],
+   "first_seen": "2026-11-30"
   },
   "M2 Ultra": {
    "count": 1,
@@ -223,9 +285,17 @@
    ],
    "first_seen": "2026-11-24"
   },
-  "Mac mini M5 Pro 48GB": {
-   "count": 1,
+  "Mac mini M5 Pro (48 GB)": {
+   "count": 2,
    "examples": [
+    "https://x.com/JRB_AI/status/2126943493645869348"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  "Mac mini M5 Pro 48GB": {
+   "count": 2,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2127791383868063874",
     "https://x.com/tomgreenwald/status/2125348896805175791"
    ],
    "first_seen": "2026-11-25"
@@ -236,6 +306,13 @@
     "https://x.com/niklaslenz_ai/status/2125255622346310086"
    ],
    "first_seen": "2026-11-25"
+  },
+  "RTX 2060 6GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/ctrl_stack/status/2127797285392204084"
+   ],
+   "first_seen": "2026-12-02"
   },
   "RTX 3080 10GB": {
    "count": 1,
@@ -251,12 +328,26 @@
    ],
    "first_seen": "2026-11-26"
   },
+  "RTX 5060 Ti 16GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/TeksEdge/status/2127281471933276614"
+   ],
+   "first_seen": "2026-12-01"
+  },
   "RTX 5060 Ti 16GB + CPU offload (n-cpu-moe 8)": {
    "count": 1,
    "examples": [
     "https://x.com/redStapler_twit/status/2124852518538952709"
    ],
    "first_seen": "2026-11-24"
+  },
+  "RX 7900 XTX": {
+   "count": 1,
+   "examples": [
+    "https://x.com/max06_b/status/2127912658540138872"
+   ],
+   "first_seen": "2026-12-02"
   },
   "Radeon AI PRO R9700": {
    "count": 2,
@@ -339,6 +430,12 @@
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-26"
   },
+  "meta-llama/llama-3.1-8b": {
+   "decision": "review",
+   "radar_date": "2026-12-02",
+   "reason": "gated repo: licence/access terms need a human read",
+   "seen": "2026-12-02"
+  },
   "migtissera/tess-4.5-26b-a3b-gguf": {
    "decision": "review",
    "radar_date": "2026-11-28",
@@ -362,6 +459,12 @@
    "radar_date": "2026-11-18",
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-19"
+  },
+  "oracomputing/inkling-2-mini-ora-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-02",
+   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
+   "seen": "2026-12-02"
   },
   "orcarouter/inkling-2-mini-abliterated-gguf": {
    "decision": "review",
@@ -394,5 +497,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-11-29"
+ "updated": "2026-12-02"
 }

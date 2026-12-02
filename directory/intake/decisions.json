@@ -41,6 +41,18 @@
   "reason": "model+recipe",
   "seen": "2026-11-26"
  },
+ "alesha-pro/looped-qwen3.8-flash-next": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "derived",
+  "seen": "2026-12-02"
+ },
+ "amazon-fmr/ergo": {
+  "decision": "skip",
+  "radar_date": "2026-12-02",
+  "reason": "too big for any listed hardware class (~729.7 GB at 4-bit)",
+  "seen": "2026-12-02"
+ },
  "angelslim/hy4-flash-gguf": {
   "decision": "skip",
   "radar_date": "2026-11-19",
@@ -71,6 +83,12 @@
   "reason": "derived",
   "seen": "2026-11-26"
  },
+ "baidu/unlimited-svg": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "model",
+  "seen": "2026-12-02"
+ },
  "bartowski/qwen3.5-4b-qwen3.8-27b-draft-gguf": {
   "decision": "review",
   "radar_date": "2026-11-18",
@@ -100,6 +118,12 @@
   "radar_date": "2026-11-21",
   "reason": "derived",
   "seen": "2026-11-21"
+ },
+ "ccore/inkling-2-mini-3d-coder": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "derived",
+  "seen": "2026-12-02"
  },
  "ccore/qwen3-1.7b-glb-3d-coder": {
   "decision": "skip",
@@ -167,6 +191,12 @@
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-11-19"
  },
+ "ekam/libra-tts": {
+  "decision": "skip",
+  "radar_date": "2026-12-02",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-speech)",
+  "seen": "2026-12-02"
+ },
  "fabriciocarraro/lfm3-1.7b-br": {
   "decision": "skip",
   "radar_date": "2026-11-29",
@@ -190,6 +220,18 @@
   "radar_date": "2026-11-27",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-classification)",
   "seen": "2026-11-27"
+ },
+ "google/cellgemma-e4b": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "derived",
+  "seen": "2026-12-02"
+ },
+ "harness-hub/inkling-2-mini-pi-adapted": {
+  "decision": "skip",
+  "radar_date": "2026-12-01",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-02"
  },
  "harness-hub/qwen3.8-27b-hermes-adapted": {
   "decision": "skip",
@@ -233,6 +275,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline audio-to-audio)",
   "seen": "2026-11-19"
  },
+ "ibm-granite/granite-docling-v2-2b": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "derived",
+  "seen": "2026-12-02"
+ },
  "inclusionai/ling-3.2-air": {
   "decision": "add",
   "radar_date": "2026-11-24",
@@ -244,6 +292,12 @@
   "radar_date": "2026-11-24",
   "reason": "too big for any listed hardware class (~377.6 GB at 4-bit)",
   "seen": "2026-11-26"
+ },
+ "inclusionai/ming-image-0.2-design": {
+  "decision": "skip",
+  "radar_date": "2026-12-01",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-image)",
+  "seen": "2026-12-02"
  },
  "inclusionai/zwz2-9b": {
   "decision": "skip",
@@ -274,6 +328,12 @@
   "radar_date": "2026-11-27",
   "reason": "recipe",
   "seen": "2026-11-27"
+ },
+ "jstarks/inkling-2-mini-weight-space-programming": {
+  "decision": "skip",
+  "radar_date": "2026-12-01",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-02"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -347,6 +407,12 @@
   "reason": "too big for any listed hardware class (~372.7 GB at 4-bit)",
   "seen": "2026-11-26"
  },
+ "meta-llama/llama-3.1-8b": {
+  "decision": "review",
+  "radar_date": "2026-12-02",
+  "reason": "gated repo: licence/access terms need a human read",
+  "seen": "2026-12-02"
+ },
  "microsoft/userrepgen-4b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -370,6 +436,12 @@
   "radar_date": "2026-11-11",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-image)",
   "seen": "2026-11-19"
+ },
+ "mistralai/mistral-multimodal-embed-1b": {
+  "decision": "skip",
+  "radar_date": "2026-12-01",
+  "reason": "out of scope for an LLM-hosting directory (pipeline feature-extraction)",
+  "seen": "2026-12-02"
  },
  "ml-intern-lab/qwen3.5-0.8b-weight-space-programming": {
   "decision": "skip",
@@ -443,6 +515,24 @@
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-19"
  },
+ "occ-ai/occ-4b": {
+  "decision": "add",
+  "radar_date": "2026-12-01",
+  "reason": "derived",
+  "seen": "2026-12-02"
+ },
+ "occ-ai/qwen3.5-0.8b-unloop": {
+  "decision": "skip",
+  "radar_date": "2026-12-01",
+  "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
+  "seen": "2026-12-02"
+ },
+ "oracomputing/inkling-2-mini-ora-gguf": {
+  "decision": "review",
+  "radar_date": "2026-12-02",
+  "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
+  "seen": "2026-12-02"
+ },
  "orcarouter/inkling-2-mini-abliterated-gguf": {
   "decision": "review",
   "radar_date": "2026-11-25",
@@ -455,11 +545,23 @@
   "reason": "model+recipe",
   "seen": "2026-11-26"
  },
+ "poseljacob/inkling-2-mini-tweet-v5": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "model",
+  "seen": "2026-12-02"
+ },
  "prism-ml/ternary-bonsai-2.5-27b-gguf": {
   "decision": "add",
   "radar_date": "2026-11-25",
   "reason": "derived",
   "seen": "2026-11-26"
+ },
+ "prism-ml/ternary-bonsai-2.5-27b-mlx-2bit": {
+  "decision": "add",
+  "radar_date": "2026-12-02",
+  "reason": "derived",
+  "seen": "2026-12-02"
  },
  "qvac/botpsy-0.8b": {
   "decision": "skip",
@@ -544,6 +646,12 @@
   "radar_date": "2026-11-24",
   "reason": "model",
   "seen": "2026-11-26"
+ },
+ "sliderforthewin/looped-qwen3.8-27b": {
+  "decision": "add",
+  "radar_date": "2026-12-01",
+  "reason": "derived",
+  "seen": "2026-12-02"
  },
  "sparset/thinklite-27b": {
   "decision": "skip",
@@ -634,6 +742,12 @@
   "radar_date": "2026-11-12",
   "reason": "already in the directory",
   "seen": "2026-11-19"
+ },
+ "xingchen-agi/xing4.1-preview-nvfp4": {
+  "decision": "add",
+  "radar_date": "2026-12-01",
+  "reason": "model",
+  "seen": "2026-12-02"
  },
  "yasakani-dev/qwen3.8-27b-yasakani-quality": {
   "decision": "skip",
