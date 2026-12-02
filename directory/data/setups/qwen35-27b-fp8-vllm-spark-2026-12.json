@@ -1,0 +1,226 @@
+{
+  "id": "qwen35-27b-fp8-vllm-spark-2026-12",
+  "title": "Qwen3.5-27B FP8 — vLLM v0.32.0, NO speculative decode, DGX Spark engine control",
+  "slug_note": "The vLLM baseline for this checkpoint: summ_1k 7.82 / 7.75 / 7.85 / 7.82 tok/s single-stream over 2 boots, every task reproducing inside the 6.9 pct bar (worst 1.43 pct). Same weights as the booked SGLang row qwen35-27b-fp8-sglang, engines agree within ~1 pct.",
+  "model": "qwen3-5-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "Qwen/Qwen3.5-27B-FP8",
+    "publisher": "qwen",
+    "quant": "fp8",
+    "quant_detail": "Official FP8 export.",
+    "format": "safetensors",
+    "size_gb": 30.9,
+    "url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42",
+    "image": "vllm/vllm-openai:v0.32.0",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "--max-model-len 16384",
+      "--max-num-seqs 4",
+      "--gpu-memory-utilization 0.50"
+    ],
+    "version": "vllm/vllm-openai:v0.32.0",
+    "image_digest": "sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 36,
+    "disk_gb": 28,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: 2 boots of the public image, weights 30,890,098,904 B proved per file (du -sbL on snapshot 97f5941b), --gpu-memory-utilization 0.50, MemAvailable 55 GiB at readiness, startup 315 s."
+  },
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+    "command": "vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:30234/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-v35nd-01",
+      "metric": "decode_per_stream",
+      "value": 7.82,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boot(s) of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllm, wl192-q3527vllmn2), served with the plain no-draft command: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; short prompt (~634-token prefill, 256-token probe); boot medians 7.87 (q3527vllm) / 7.77 (q3527vllmn2) tok/s; pairwise spread q 3 5 2 7 v l l m x q 3 5 2 7 v l l m n 2   1 . 2 9   p c t; the two boots reproduce inside the 6.9 pct bar -> booked value 7.82 = median of 2 boots, no third boot needed",
+      "range": [
+        7.77,
+        7.87
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-02",
+      "metric": "decode_per_stream",
+      "value": 7.75,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boot(s) of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllm, wl192-q3527vllmn2), served with the plain no-draft command: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; long prompt (~4,660-token prefill, 256-token probe); boot medians 7.8 (q3527vllm) / 7.69 (q3527vllmn2) tok/s; pairwise spread q 3 5 2 7 v l l m x q 3 5 2 7 v l l m n 2   1 . 4 3   p c t; the two boots reproduce inside the 6.9 pct bar -> booked value 7.75 = median of 2 boots, no third boot needed",
+      "range": [
+        7.69,
+        7.8
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-03",
+      "metric": "decode_code",
+      "value": 7.85,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boot(s) of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllm, wl192-q3527vllmn2), served with the plain no-draft command: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; code prompt (37-token prefill, 512 max_tokens); boot medians 7.87 (q3527vllm) / 7.82 (q3527vllmn2) tok/s; pairwise spread q 3 5 2 7 v l l m x q 3 5 2 7 v l l m n 2   0 . 6 4   p c t; the two boots reproduce inside the 6.9 pct bar -> booked value 7.85 = median of 2 boots, no third boot needed",
+      "range": [
+        7.82,
+        7.87
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-04",
+      "metric": "decode_essay",
+      "value": 7.82,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boot(s) of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllm, wl192-q3527vllmn2), served with the plain no-draft command: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so 'n' counts the boots behind the number.; essay prompt (31-token prefill, 512 max_tokens); boot medians 7.81 (q3527vllm) / 7.83 (q3527vllmn2) tok/s; pairwise spread q 3 5 2 7 v l l m x q 3 5 2 7 v l l m n 2   0 . 2 6   p c t; the two boots reproduce inside the 6.9 pct bar -> booked value 7.82 = median of 2 boots, no third boot needed",
+      "range": [
+        7.81,
+        7.83
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-05",
+      "metric": "ttft_ms",
+      "value": 294.0,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "same boots and same bench; short prompt (~634-token prefill, 256-token probe); time to first token per boot 298 ms (q3527vllm) / 290 ms (q3527vllmn2); booked value 294.0 = median of 2 boots (cold prefill every run by nonce)",
+      "range": [
+        290.0,
+        298.0
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-06",
+      "metric": "ttft_ms",
+      "value": 2177.0,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "same boots and same bench; long prompt (~4,660-token prefill, 256-token probe); time to first token per boot 2185 ms (q3527vllm) / 2169 ms (q3527vllmn2); booked value 2177.0 = median of 2 boots (cold prefill every run by nonce)",
+      "range": [
+        2169.0,
+        2185.0
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-07",
+      "metric": "ttft_ms",
+      "value": 151.5,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "same boots and same bench; code prompt (37-token prefill, 512 max_tokens); time to first token per boot 151 ms (q3527vllm) / 152 ms (q3527vllmn2); booked value 151.5 = median of 2 boots (cold prefill every run by nonce)",
+      "range": [
+        151.0,
+        152.0
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-v35nd-08",
+      "metric": "ttft_ms",
+      "value": 148.5,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "same boots and same bench; essay prompt (31-token prefill, 512 max_tokens); time to first token per boot 148 ms (q3527vllm) / 149 ms (q3527vllmn2); booked value 148.5 = median of 2 boots (cold prefill every run by nonce)",
+      "range": [
+        148.0,
+        149.0
+      ],
+      "note": null
+    }
+  ],
+  "caveats": [
+    "NOT A CARD RECIPE - THIS IS A CONTROL. The directory's recipe for this checkpoint is the SGLang card (row qwen35-27b-fp8-sglang, whose command is broken as written); this row is the vLLM equivalent we booted ourselves: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42. Guard M5 proves no --speculative/--draft token appears in either boot, so every number here is a NO-SPEC baseline for vLLM draft legs on these weights. works_as_written on the boots certifies OUR boot line, not a vendor card command.",
+    "ENGINE AGREEMENT, 5TH PAIR, ONE CHECKPOINT: against the booked SGLang control on the SAME weights (row qwen35-27b-fp8-sglang, n=3): 7.85 / 7.78 / 7.91 / 7.91 vs 7.82 / 7.75 / 7.85 / 7.82 tok/s = -0.38 pct / -0.39 pct / -0.76 pct / -1.14 pct (negative = vLLM slower). The two engines sit inside about 1 pct of each other on this checkpoint, tighter than the ~1.5-3 pct seen on Qwen3.6-27B-FP8 (row qwen36-27b-fp8-vllm-spark-2026-12) and on the BF16-head Qwen3.8 export, so 'engine choice barely moves single-stream speed on a dense FP8 27B' now holds on three checkpoints.",
+    "SPEED OF THE VISIBLE ANSWER, not just of generation - computed from the raw runs, never assumed (guard M6): q3527vllm 0/12 empty visible replies (per kind {}), reasoning_chars 0; q3527vllmn2 0/12 empty visible replies (per kind {}), reasoning_chars 0. Both boots answered in the content channel on every run, so these tok/s are what a user sees. That is the opposite of the SGLang BF16-head lane (11/12 and 8/12 empty on the same class of probe), which is why the empty-reply artifact is attributed to the engine/parser and not to the weights.",
+    "Serving window: this row ran --max-model-len 16384, while the SGLang twin booted at --context-length 131072. Every probe here is far below both, so the decode cells are comparable, but a >16K-token request would need its own boot on this row - it is not certified by these numbers."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+      "kind": "model",
+      "note": "official FP8 weights, snapshot 97f5941b cached (30,890,098,904 B proved per file)"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+      "kind": "model",
+      "note": "the other vLLM box row this cell shares an image digest with (same build, no cross-build claim)"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
