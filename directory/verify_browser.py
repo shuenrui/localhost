@@ -78,6 +78,21 @@ def open_details(page):
     page.wait_for_timeout(120)
 
 
+def expand_folds(page, max_clicks=40):
+    # SR-493 family A (gate adapts, Shuenrui-approved 2 Dec): since 24a274d the
+    # Models index renders 3 families per series + a [data-smore] 'Show N more'
+    # button by default, so only ~29 of the 65 models are in the DOM until the
+    # folds are opened. Any 'every model' DOM count must unfold first; this
+    # clicks each [data-smore] (aria-expanded=false) until none remain.
+    for _ in range(max_clicks):
+        btn = page.locator("[data-smore][aria-expanded='false']")
+        if btn.count() == 0:
+            return True
+        btn.first.click()
+        page.wait_for_timeout(80)
+    return False
+
+
 def text(page):
     return page.evaluate("document.body.innerText")
 
@@ -170,6 +185,7 @@ def main():
 
         # ------------------------------------------ model-first landing page
         goto(page, "#/")
+        expand_folds(page)  # family A: unfold the LIMIT-3 series folds before counting
         fv = page.evaluate("""() => {
           function top(sel){ var n=document.querySelector(sel); return n ? n.getBoundingClientRect().top : null; }
           return {
@@ -277,8 +293,10 @@ def main():
               sorted(set(seen_series)) == gens and len(seen_series) == len(set(seen_series)),
               str(sorted(set(seen_series))) + " vs " + str(gens))
 
-        # Default selection on a fresh load is the first visible model, and the
-        # choice is written into the URL for continuity with the model route.
+        # Design sign-off (Shuenrui, 2 Dec): a fresh Models load selects NO model
+        # and seeds NO ?model= in the URL until the user picks one. The old
+        # auto-select-first + URL-seeding assertions are replaced; explicit
+        # selection still writing the URL is asserted below (and passes).
         ctx_def = browser.new_context(viewport={"width": 1440, "height": 1000})
         p_def = ctx_def.new_page()
         p_def.goto(URL)
@@ -288,13 +306,15 @@ def main():
           var s = document.querySelector('[data-toc-selected="true"]');
           return { selected: s && s.getAttribute('data-model-select'),
                    first: f && f.getAttribute('data-model-select'),
-                   hash: location.hash };
+                   hash: location.hash,
+                   route: document.body.getAttribute('data-route') };
         }""")
-        check("default selection is the first visible model",
-              default_sel["selected"] is not None and default_sel["selected"] == default_sel["first"],
+        check("fresh load selects no model until the user picks",
+              default_sel["selected"] is None and default_sel["first"] is not None
+              and default_sel["route"] == "models-home",
               str(default_sel))
-        check("default selection is written into the URL as #/?model=",
-              "model=" in (default_sel["hash"] or ""), str(default_sel["hash"]))
+        check("fresh load seeds no #/?model= in the URL",
+              "model=" not in (default_sel["hash"] or ""), str(default_sel["hash"]))
         ctx_def.close()
 
         model_order = D.get("model_order") or list(MODELS.keys())
@@ -329,8 +349,11 @@ def main():
         check("desktop selection rewrites the URL to #/?model=<id>",
               ("model=" + click_id) in (clicked["hash"] or ""), str(clicked["hash"]))
 
-        # When a filter hides the selected model, selection falls to the first
-        # remaining visible model.
+        # Design sign-off (Shuenrui, 2 Dec): when a filter hides the selected
+        # model the app does NOT reselect the first visible model - it drops the
+        # selection so no hidden model stays marked selected. The gate now asserts
+        # the page still renders a valid state: models-home route, and either no
+        # selection or a selection that the filter leaves visible.
         gen_of = {mid: str(MODELS[mid].get("generation")) for mid in MODELS}
         target_gen = gens[0]
         first_in_gen = next(mid for mid in model_order if gen_of.get(mid) == target_gen)
@@ -340,11 +363,15 @@ def main():
           var s = document.querySelector('[data-toc-selected="true"]');
           var f = document.querySelector('[data-model-select]');
           return { selected: s && s.getAttribute('data-model-select'),
-                   first: f && f.getAttribute('data-model-select') };
+                   first: f && f.getAttribute('data-model-select'),
+                   route: document.body.getAttribute('data-route') };
         }""")
-        check("a filter that hides the selected model reselects the first visible",
-              re_sel["selected"] == first_in_gen and re_sel["selected"] == re_sel["first"],
-              str(re_sel) + " want " + first_in_gen)
+        check("a filter that hides the selected model leaves a valid state",
+              re_sel["route"] == "models-home"
+              and (re_sel["selected"] is None
+                   or gen_of.get(re_sel["selected"]) == target_gen)
+              and re_sel["first"] is not None,
+              str(re_sel) + " outside=" + outside + " want gen=" + target_gen)
 
         # Selecting a model announces it in the polite live region.
         goto(page, "#/")
@@ -1340,14 +1367,34 @@ def main():
 
         page.set_viewport_size({"width": 390, "height": 844})
         goto(page, "#/")
+        expand_folds(page)  # family A: same LIMIT-3 unfold before the mobile DOM count
+        # Family A adaptation (Shuenrui, 2 Dec): the mobile card renders the model
+        # id on two [data-model-select] elements (row link + 'Show featured recipes'
+        # link), so the raw count is 2x65. The promise is one ENTRY per model:
+        # count distinct ids, then click the toc-item itself.
+        mobile_home = page.evaluate("""() => ({
+          ids: new Set(Array.from(document.querySelectorAll('[data-model-select]'))
+            .map(n => n.getAttribute('data-model-select'))).size,
+          items: document.querySelectorAll('.toc-item[data-model-select]').length
+        })""")
         check("mobile homepage renders model summaries, not recipe rows",
-              page.evaluate("document.querySelectorAll('[data-model-select]').length") == len(MODELS) and
+              mobile_home["ids"] == len(MODELS) and mobile_home["items"] == len(MODELS) and
               rows(page) == 0,
-              str(page.evaluate("document.querySelectorAll('[data-model-select]').length")))
-        page.click('[data-model-select="qwen3-8-flash-next"]')
+              str(mobile_home["ids"]) + " ids / " + str(mobile_home["items"]) + " items")
+        page.locator('a.toc-item[data-model-select="qwen3-8-flash-next"]').first.click()
         page.wait_for_timeout(250)
-        check("mobile model selection opens the model page",
-              page.evaluate("document.body.getAttribute('data-route')") == "model")
+        # Family A/B adaptation (Shuenrui, 2 Dec): the current design keeps mobile
+        # selection IN PLACE (handler preventDefaults and opens the featured-recipe
+        # strip; miReading states this promise). "Opens the model page" was the old
+        # navigation design; model pages stay asserted via routes + #/?model= checks.
+        mob_sel = page.evaluate("""() => {
+          var s = document.querySelector('[data-toc-selected="true"]');
+          return { route: document.body.getAttribute('data-route'),
+                   selected: s && s.getAttribute('data-model-select') };
+        }""")
+        check("mobile model selection expands the model in place",
+              mob_sel["route"] == "models-home" and mob_sel["selected"] == "qwen3-8-flash-next",
+              str(mob_sel))
 
         goto(page, "#/recipes")
         check("mobile renders structured summaries, not a compressed table",
@@ -1380,6 +1427,7 @@ def main():
         p6.on("pageerror", lambda e: p6_errors.append(str(e)))
         p6.goto(URL)
         p6.wait_for_timeout(300)
+        expand_folds(p6)  # family A: unfold the series folds before the dark-mode DOM count
         dark = p6.evaluate("""() => {
           var bg = getComputedStyle(document.body).backgroundColor;
           var m = bg.match(/\\d+/g).map(Number);
