@@ -1,0 +1,192 @@
+{
+  "id": "qwen36-35b-a3b-nvidia-nvfp4-sglang-mtp-spark-2026-12",
+  "title": "Qwen3.6-35B-A3B NVFP4 (nvidia ModelOpt) - SGLang v0.5.15-cu130 + in-checkpoint MTP head driven by --speculative-algorithm EAGLE (steps 3, topk 1, draft tokens 4), DGX Spark",
+  "slug_note": "FIRST MoE x engine-draft row on this box: 95.68 / 103.5 / 102.24 / 90.44 tok/s single-stream over 2 boots = +40 / +53 / +49 / +31 pct against the same-engine no-draft control qwen36-35b-a3b-nvidia-nvfp4-sglang - roughly HALF the +99 to +128 pct the dense 27Bs gained on the same path, matching the llama.cpp under-load finding that MoE drafts far less than dense.",
+  "model": "qwen3-6-35b-a3b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+    "publisher": "nvidia",
+    "quant": "nvfp4",
+    "quant_detail": "ModelOpt v0.44 NVFP4, ~21-24GB. The default in our recipe card.",
+    "format": "safetensors",
+    "size_gb": 23.4,
+    "url": "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
+    "image": "lmsysorg/sglang:v0.5.15-cu130",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "eagle",
+    "flags": [
+      "--mem-fraction-static 0.85",
+      "--max-running-requests 10",
+      "--context-length 262144",
+      "--speculative-algorithm EAGLE",
+      "--speculative-num-steps 3",
+      "--speculative-eagle-topk 1",
+      "--speculative-num-draft-tokens 4"
+    ],
+    "version": "lmsysorg/sglang:v0.5.15-cu130",
+    "image_digest": "sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 29,
+    "disk_gb": 23,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: --mem-fraction-static 0.85 against 23.4 GB of NVFP4 weights (du -sbL proved 23462477857 B on snapshot 1355db6a052410cfd62085d94b58866fd0f2c3c5, 2 Dec, single revision on disk); the MTP head ships inside that snapshot - 19 mtp.* keys proved in its safetensors index 2 Dec - so no draft model is downloaded. Cold start to ready 360 s / 345 s and MemAvailable 13 GiB / 13 GiB at the health line."
+  },
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4",
+    "command": "sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:30264/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-a3bmtp-01",
+      "metric": "decode_per_stream",
+      "value": 95.68,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:v0.5.15-cu130, both on digest lmsysorg/sglang@sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988 (labels wl192-q3635nv4mtpb, wl192-q3635nv4mtpb2), served with: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-35b-a3b-nvidia-nvfp4-sglang character for character on the SAME image digest and the SAME --context-length 262144, so this is a one-flag draft A/B. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement (wl215): pair inside the 6.9 pct bar on every task (worst 5.80 pct on summ_8k) -> POINT, median of the pair at n=2.; short prompt (~633-token prefill, 256-token probe); boot medians 96.2 (q3635nv4mtpb) / 95.16 (q3635nv4mtpb2) tok/s; pair spread 1.09 pct -> booked value 95.68 = median of the 2 boots, n=2, range [95.16, 96.2]",
+      "range": [
+        95.16,
+        96.2
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-a3bmtp-02",
+      "metric": "decode_per_stream",
+      "value": 103.5,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:v0.5.15-cu130, both on digest lmsysorg/sglang@sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988 (labels wl192-q3635nv4mtpb, wl192-q3635nv4mtpb2), served with: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-35b-a3b-nvidia-nvfp4-sglang character for character on the SAME image digest and the SAME --context-length 262144, so this is a one-flag draft A/B. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement (wl215): pair inside the 6.9 pct bar on every task (worst 5.80 pct on summ_8k) -> POINT, median of the pair at n=2.; long prompt (~4,663-token prefill, 256-token probe); boot medians 106.42 (q3635nv4mtpb) / 100.59 (q3635nv4mtpb2) tok/s; pair spread 5.8 pct -> booked value 103.5 = median of the 2 boots, n=2, range [100.59, 106.42]",
+      "range": [
+        100.59,
+        106.42
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-a3bmtp-03",
+      "metric": "decode_code",
+      "value": 102.24,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:v0.5.15-cu130, both on digest lmsysorg/sglang@sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988 (labels wl192-q3635nv4mtpb, wl192-q3635nv4mtpb2), served with: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-35b-a3b-nvidia-nvfp4-sglang character for character on the SAME image digest and the SAME --context-length 262144, so this is a one-flag draft A/B. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement (wl215): pair inside the 6.9 pct bar on every task (worst 5.80 pct on summ_8k) -> POINT, median of the pair at n=2.; code prompt (37-token prefill, 512 max_tokens); boot medians 103.47 (q3635nv4mtpb) / 101.01 (q3635nv4mtpb2) tok/s; pair spread 2.44 pct -> booked value 102.24 = median of the 2 boots, n=2, range [101.01, 103.47]",
+      "range": [
+        101.01,
+        103.47
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-a3bmtp-04",
+      "metric": "decode_essay",
+      "value": 90.44,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:v0.5.15-cu130, both on digest lmsysorg/sglang@sha256:af911a303a12516adf23ab8bb89c8fdf161ec0ceafc278a436fa111f5c118988 (labels wl192-q3635nv4mtpb, wl192-q3635nv4mtpb2), served with: sglang serve --model-path nvidia/Qwen3.6-35B-A3B-NVFP4 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-35b-a3b-nvidia-nvfp4-sglang character for character on the SAME image digest and the SAME --context-length 262144, so this is a one-flag draft A/B. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement (wl215): pair inside the 6.9 pct bar on every task (worst 5.80 pct on summ_8k) -> POINT, median of the pair at n=2.; essay prompt (31-token prefill, 512 max_tokens); boot medians 90.89 (q3635nv4mtpb) / 89.98 (q3635nv4mtpb2) tok/s; pair spread 1.01 pct -> booked value 90.44 = median of the 2 boots, n=2, range [89.98, 90.89]",
+      "range": [
+        89.98,
+        90.89
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-a3bmtp-05",
+      "metric": "ttft_ms",
+      "value": 213,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [213, 213]; same boot set, checkpoint, image digest and draft flags as the decode rows here; short-prompt prefill ~633 tokens",
+      "range": [
+        213,
+        213
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-a3bmtp-06",
+      "metric": "ttft_ms",
+      "value": 764,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [761, 767]; same boot set, checkpoint, image digest and draft flags as the decode rows here; long-prompt prefill ~4,663 tokens",
+      "range": [
+        761,
+        767
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "WHAT THIS ROW IS AND WHAT IT IS NOT: the flags are the booked control boot of row qwen36-35b-a3b-nvidia-nvfp4-sglang plus exactly the four --speculative-* arguments (guard M5 removes them and compares character for character). Not a card recipe - it is our one-flag A/B of the in-checkpoint MTP head under SGLang, on our box. The earlier boot with the SAME model but the position-as-path form (label q3635nv4mtp) died in the v0.5.15 CLI argparse ('--model-path is required') - that is why the b-form labels are cited here (wl252).",
+    "FIRST MoE ENGINE-DRAFT MEASUREMENT ON THIS BOX, and the matrix read is consistent: summ_1k +39.6 pct (68.56 -> 95.68), summ_8k +53.4 pct (67.49 -> 103.5), code +49.1 pct (68.56 -> 102.24), essay +31.3 pct (68.89 -> 90.44) (span +31 to +53). The same instrument on four DENSE 27B checkpoints gave +99 to +128 pct, and the llama.cpp under-load table gave +17-27 pct on the MoE vs +52-76 pct on a dense 27B - so MoE drafts much less than dense under BOTH instruments. Do not average the two methods: they measure different things (single-stream latency vs per-stream throughput under concurrency).",
+    "Image fallback inherited from the control row: lmsysorg/sglang:latest CRASHES on these weights (AttributeError FusedMoE g1_scale_c, ModelOpt NVFP4 path, wl202); both draft boots here ran on the card-cited v0.5.15-cu130 image - same digest as the control, so the one-flag A/B is intact (guard M6).",
+    "ANSWERS LAND IN THE VISIBLE CHANNEL, read from the raw run rows, not assumed (guard M7): empty visible-reply runs q3635nv4mtpb 0/12, q3635nv4mtpb2 0/12 (12 runs per boot) and reasoning_chars summed to 0 on both boots. A speculative run that produced empty content would still report a fast tok/s number (wl218c), so this check is what makes the 100+ tok/s usable.",
+    "Deviation recorded by the runner: served inside the public container with --network host; the two boots differed only in --port."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "kind": "model",
+      "note": "nvidia ModelOpt NVFP4 export, snapshot 1355db6a0524 (cached, size proved per file at 23462477857 B); the in-checkpoint MTP head appears as 19 mtp.* keys in the safetensors index."
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
