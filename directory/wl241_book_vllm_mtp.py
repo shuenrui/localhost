@@ -131,7 +131,7 @@ for L in LABELS:
     if NEG in (short + "-cmd", "cmd") and short == LABELS[-1].replace("wl192-", ""):
         d = dict(d, served_command=norm(d.get("served_command")) + " --max-num-seqs 9")
     if NEG in (short + "-nodraft", "nodraft"):
-        d = dict(d, served_command=re.sub(r"--speculative-config '\{[^}]*\}'", "",
+        d = dict(d, served_command=re.sub("--speculative-config '[^']+'", "",
                                           str(d.get("served_command"))))
     runs = b.get("runs") or []
     if os.environ.get("BADKIND"):
