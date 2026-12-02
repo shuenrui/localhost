@@ -1,0 +1,195 @@
+{
+  "id": "qwen38-27b-nvfp4-bf16head-vllm-spark-2026-12",
+  "title": "Qwen3.8-27B NVFP4 (BF16 lm_head) — vLLM v0.32.0, NO speculative decode, DGX Spark engine control",
+  "slug_note": "The vLLM baseline this checkpoint never had: summ_1k 10.51 / summ_8k 10.45 / code 10.48 / essay 10.48 tok/s single-stream over 2 boots, every task reproducing inside the 6.9 pct bar (worst 0.86 pct). It sits within 3.2 pct of the SGLang control on the same weights, and unlike that SGLang lane it answers visibly on every one of its 24 runs.",
+  "model": "qwen3-8-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+    "publisher": "radixark",
+    "quant": "nvfp4",
+    "quant_detail": "W4A4 body with a dense BF16 lm_head, served with NO draft model at all (the in-checkpoint MTP head is present in the weights but not activated).",
+    "format": "safetensors",
+    "size_gb": 23.7,
+    "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42",
+    "image": "vllm/vllm-openai:v0.32.0",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "--max-model-len 16384",
+      "--max-num-seqs 4",
+      "--gpu-memory-utilization 0.50",
+      "--seed 42",
+      "--served-model-name qwen38-nvfp4-bf16",
+      "--trust-remote-code"
+    ],
+    "version": "vllm/vllm-openai:v0.32.0",
+    "image_digest": "sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 30,
+    "disk_gb": 27,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: --gpu-memory-utilization 0.50 against the 23.7 GB BF16-lm_head NVFP4 export left MemAvailable 56 GiB / 56 GiB at the health line; cold start to ready 270 s / 285 s. Same flag set as the booked packed-vLLM and Qwen3.6-27B-FP8 vLLM rows (guard N6 pins all three to one image digest), so these vLLM cells differ only in the weights."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+    "command": "vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:30228/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-vbf16nd-01",
+      "metric": "decode_per_stream",
+      "value": 10.51,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3827vllm, wl192-q3827vllmn2), served with the plain NO-DRAFT command: vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (so prefill is always cold), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so n counts the boots.; summarise filler, short prompt (~673-token prefill, 256-token probe); boot medians 10.46 / 10.55 tok/s (pairwise spread 0.86 pct, inside the 6.9 pct house bar) -> booked value 10.51 = median of 2 boots",
+      "range": [
+        10.46,
+        10.55
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-vbf16nd-02",
+      "metric": "decode_per_stream",
+      "value": 10.45,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3827vllm, wl192-q3827vllmn2), served with the plain NO-DRAFT command: vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (so prefill is always cold), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so n counts the boots.; summarise filler, long prompt (~4,704-token prefill, 256-token probe); boot medians 10.42 / 10.48 tok/s (pairwise spread 0.58 pct, inside the 6.9 pct house bar) -> booked value 10.45 = median of 2 boots",
+      "range": [
+        10.42,
+        10.48
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-vbf16nd-03",
+      "metric": "decode_code",
+      "value": 10.48,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3827vllm, wl192-q3827vllmn2), served with the plain NO-DRAFT command: vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (so prefill is always cold), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so n counts the boots.; code prompt (37-token prefill, 512 max_tokens); boot medians 10.48 / 10.49 tok/s (pairwise spread 0.1 pct, inside the 6.9 pct house bar) -> booked value 10.48 = median of 2 boots",
+      "range": [
+        10.48,
+        10.49
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-vbf16nd-04",
+      "metric": "decode_essay",
+      "value": 10.48,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3827vllm, wl192-q3827vllmn2), served with the plain NO-DRAFT command: vllm serve RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead --served-model-name qwen38-nvfp4-bf16 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (so prefill is always cold), median of 3 runs PER BOOT; the booked value is the median of the two boots and 'range' is their min/max, so n counts the boots.; essay prompt (73-token prefill, 512 max_tokens); boot medians 10.48 / 10.48 tok/s (pairwise spread 0.0 pct, inside the 6.9 pct house bar) -> booked value 10.48 = median of 2 boots",
+      "range": [
+        10.48,
+        10.48
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-vbf16nd-05",
+      "metric": "ttft_ms",
+      "value": 288,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "range": [
+        246,
+        330
+      ],
+      "method": "Time to first streamed token: median of the 3 runs per boot, then the median of the boot medians. Per-boot values (ms) [330, 246]; same boot set, checkpoint and image digest as the decode cells; short-prompt prefill ~673 tokens",
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-vbf16nd-06",
+      "metric": "ttft_ms",
+      "value": 1582,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "range": [
+        1578,
+        1586
+      ],
+      "method": "Time to first streamed token: median of the 3 runs per boot, then the median of the boot medians. Per-boot values (ms) [1586, 1578]; same boot set, checkpoint and image digest as the decode cells; long-prompt prefill ~4,704 tokens",
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "NOT A CARD RECIPE - THIS IS A CONTROL. The directory's recipes for this checkpoint are SGLang cards (MTP / DFlash2 / DSpark); this row is vLLM with no speculative flag at all, guard N5 proves --speculative is absent from both boots. Its job is to be the A side of any vLLM draft number on these weights, so works_as_written on the boots certifies OUR boot, not a card command.",
+    "ENGINE AGREEMENT, 4TH PAIR, ONE CHECKPOINT: against the booked SGLang control on these same weights (row qwen38-27b-nvfp4-bf16head-sglang-nodraft-public-2026-12, n=2,2,2,2): summ_1k -3.22 pct / summ_8k -2.43 pct / code -2.78 pct / essay -3.05 pct (vLLM faster on every task). vLLM reaches the 10 tok/s single-user bar on all four tasks (10.45-10.51) and SGLang clears it by a hair (10.71-10.86), so for a plain dense-27B FP8 boot the engine choice is worth about 3 pct, not a tier. Same conclusion the packed NVFP4 lane (+3.5 pct) and Qwen3.6-27B-FP8 (1.5-2.6 pct) gave independently.",
+    "THE EMPTY-REPLY ARTIFACT IS THE ENGINE, NOT THE WEIGHTS - measured on this row, never assumed (guard N7 reads every raw run): on these SAME weights on this SAME box, the two SGLang boots (labels wl192-bf16nodraft27b, wl192-bf16nodraft27bn2) left 11 of 12 / 8 of 12 runs with an EMPTY visible answer, while both vLLM boots left 0 of 12 empty and reasoning_chars 0 on all 24 runs. The SGLang lane adds --reasoning-parser qwen3 and a 262,144-token context; the vLLM boot uses --max-model-len 16384 and the chat template's own thinking default. So a tok/s figure taken from an empty-visible run is a GENERATION speed, not a time-to-visible-answer, and the SGLang BF16-head quality read must come from the thinking channel - the vLLM cells on this row are answer-speed numbers and can be quoted directly (wl218c).",
+    "DRAFT GAIN IS ENGINE-SPECIFIC ON THIS CHECKPOINT, so the two engines are never averaged. SGLang MTP over its own same-engine control is +71.5 pct / +118.6 pct / +57.6 pct / +49.1 pct (rows qwen38-27b-nvfp4-bf16head-sglang-nodraft-public-2026-12 -> qwen38-27b-nvfp4-bf16head-sglang-mtp). The vLLM MTP=3 leg on these weights has two box boots measured (wl192-q3827vllmmtp / n2) that disagree by more than the 6.9 pct bar on summ_1k and code, so it is booked as its own row only once it settles; the cells on this row are its baseline."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+      "kind": "model",
+      "note": "weights"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm",
+      "kind": "repo",
+      "note": "vLLM v0.32.0 image"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
