@@ -1,0 +1,192 @@
+{
+  "id": "qwen36-27b-fp8-sglang-mtp-spark-2026-12",
+  "title": "Qwen3.6-27B FP8 — SGLang (public) + in-checkpoint MTP head driven by --speculative-algorithm EAGLE (steps 3, topk 1, draft tokens 4), DGX Spark",
+  "slug_note": "SGLang side of the draft-gain cross-engine table: summ_1k 17.23 / summ_8k 17.05 / code 16.85 / essay 15.34 tok/s single-stream over 2 boots, i.e. +117 / +118 / +113 / +93 pct against the same-engine, same-digest no-draft control qwen36-27b-fp8-sglang; every cell reproduced inside the bar, no outlier needed.",
+  "model": "qwen3-6-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "Qwen/Qwen3.6-27B-FP8",
+    "publisher": "qwen",
+    "quant": "fp8",
+    "quant_detail": "Official FP8 export, ~28GB.",
+    "format": "safetensors",
+    "size_gb": 30.9,
+    "url": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
+    "image": "lmsysorg/sglang:latest",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "eagle",
+    "flags": [
+      "--mem-fraction-static 0.85",
+      "--max-running-requests 10",
+      "--context-length 262144",
+      "--speculative-algorithm EAGLE",
+      "--speculative-num-steps 3",
+      "--speculative-eagle-topk 1",
+      "--speculative-num-draft-tokens 4"
+    ],
+    "version": "lmsysorg/sglang:latest",
+    "image_digest": "sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 36,
+    "disk_gb": 28,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: --mem-fraction-static 0.85 against 30.9 GB of FP8 weights (du -sbL proved 30,890,034,217 B on snapshot a56219b8202864dc6d3e565be5ff1eea01f54cb4); the MTP head ships inside that snapshot - 22 mtp.* tensors proved in its safetensors index 2 Dec - so no draft model is downloaded. Cold start to ready 540 s / 540 s and MemAvailable 16 GiB / 16 GiB at the health line on both boots."
+  },
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+    "command": "sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:30231/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-s36mtp-01",
+      "metric": "decode_per_stream",
+      "value": 17.23,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-q3627mtpsgl, wl192-q3627mtpsgln2), served with: sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-27b-fp8-sglang character for character, so this is a four-flag A/B against a row measured on the SAME image digest. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule: the two boot medians must sit inside the 6.9 pct bar per task (wl215); they do (worst 2.37 pct), so the booked value is the median of the pair at n=2 and a 3-boot settlement was unnecessary - the pre-registered extra queue line was parked instead (wl244, 2 Dec).; short prompt (~633-token prefill, 256-token probe); boot medians 17.42 (q3627mtpsgl) / 17.04 (q3627mtpsgln2) tok/s; pair spread 2.23 pct -> booked value 17.23 = median of the 2 boots, n=2, range [17.04, 17.42]",
+      "range": [
+        17.04,
+        17.42
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-s36mtp-02",
+      "metric": "decode_per_stream",
+      "value": 17.05,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-q3627mtpsgl, wl192-q3627mtpsgln2), served with: sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-27b-fp8-sglang character for character, so this is a four-flag A/B against a row measured on the SAME image digest. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule: the two boot medians must sit inside the 6.9 pct bar per task (wl215); they do (worst 2.37 pct), so the booked value is the median of the pair at n=2 and a 3-boot settlement was unnecessary - the pre-registered extra queue line was parked instead (wl244, 2 Dec).; long prompt (~4,663-token prefill, 256-token probe); boot medians 16.85 (q3627mtpsgl) / 17.25 (q3627mtpsgln2) tok/s; pair spread 2.37 pct -> booked value 17.05 = median of the 2 boots, n=2, range [16.85, 17.25]",
+      "range": [
+        16.85,
+        17.25
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-s36mtp-03",
+      "metric": "decode_code",
+      "value": 16.85,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-q3627mtpsgl, wl192-q3627mtpsgln2), served with: sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-27b-fp8-sglang character for character, so this is a four-flag A/B against a row measured on the SAME image digest. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule: the two boot medians must sit inside the 6.9 pct bar per task (wl215); they do (worst 2.37 pct), so the booked value is the median of the pair at n=2 and a 3-boot settlement was unnecessary - the pre-registered extra queue line was parked instead (wl244, 2 Dec).; code prompt (37-token prefill, 512 max_tokens); boot medians 16.66 (q3627mtpsgl) / 17.04 (q3627mtpsgln2) tok/s; pair spread 2.28 pct -> booked value 16.85 = median of the 2 boots, n=2, range [16.66, 17.04]",
+      "range": [
+        16.66,
+        17.04
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-s36mtp-04",
+      "metric": "decode_essay",
+      "value": 15.34,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image lmsysorg/sglang:latest, both on digest lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f (labels wl192-q3627mtpsgl, wl192-q3627mtpsgln2), served with: sglang serve --model-path Qwen/Qwen3.6-27B-FP8 --host 0.0.0.0 --mem-fraction-static 0.85 --max-running-requests 10 --context-length 262144 --speculative-algorithm EAGLE --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the four --speculative-* arguments removed the command equals the booked control row qwen36-27b-fp8-sglang character for character, so this is a four-flag A/B against a row measured on the SAME image digest. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule: the two boot medians must sit inside the 6.9 pct bar per task (wl215); they do (worst 2.37 pct), so the booked value is the median of the pair at n=2 and a 3-boot settlement was unnecessary - the pre-registered extra queue line was parked instead (wl244, 2 Dec).; essay prompt (31-token prefill, 512 max_tokens); boot medians 15.29 (q3627mtpsgl) / 15.39 (q3627mtpsgln2) tok/s; pair spread 0.65 pct -> booked value 15.34 = median of the 2 boots, n=2, range [15.29, 15.39]",
+      "range": [
+        15.29,
+        15.39
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-s36mtp-05",
+      "metric": "ttft_ms",
+      "value": 505,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [508, 502] across boots q3627mtpsgl=508, q3627mtpsgln2=502; same boot set, checkpoint, image digest and draft flags as the decode rows on this row; short-prompt prefill ~633 tokens",
+      "range": [
+        502,
+        508
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-s36mtp-06",
+      "metric": "ttft_ms",
+      "value": 4968,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [4970, 4967] across boots q3627mtpsgl=4970, q3627mtpsgln2=4967; same boot set, checkpoint, image digest and draft flags as the decode rows on this row; long-prompt prefill ~4,663 tokens",
+      "range": [
+        4967,
+        4970
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "WHAT THIS ROW IS AND WHAT IT IS NOT: the flags are the booked control boot of row qwen36-27b-fp8-sglang plus exactly the four --speculative-* arguments (guard M5 removes them and compares character for character). It is not a card recipe - this draft leg on this checkpoint has never been published as a recipe anywhere; it is our A/B of the in-checkpoint MTP head under SGLang, on our build and our box.",
+    "DRAFT GAIN, SAME ENGINE, SAME WEIGHTS: against qwen36-27b-fp8-sglang (n=3, digest 70676855c42052102c537812f1f) the per-stream decode gain is summ_1k +116.7 pct (7.95 -> 17.23), summ_8k +118.0 pct (7.82 -> 17.05), code +112.8 pct (7.92 -> 16.85), essay +93.0 pct (7.95 -> 15.34). The gain spans +93 to +118 pct, so the in-checkpoint MTP head roughly doubles single-stream decode on this dense 27B under SGLang on this box. The vLLM leg of the same checkpoint measured +127.4/+114.0/+107.4/+94.2 pct against its own engine control (row qwen36-27b-fp8-vllm-mtp3-spark-2026-12, 3 boots), so the doubling is engine-robust; the ranking of WHICH task gains most is NOT (SGLang pays relatively more on the long prompt here, vLLM on the short).",
+    "CROSS-ENGINE, DRAFT ON: the two engine MTP rows for this checkpoint sit 2.1 / 3.6 / 4.3 / 1.4 pct apart per task (SGLang 17.23 / 17.05 / 16.85 / 15.34 vs vLLM 17.6 / 16.46 / 16.16 / 15.13 tok/s). With no draft the same engines agreed within 2.6 pct on this checkpoint (wl240), so the engines agree on plain decode AND with the draft attached; the residual differences are task-shaped, not engine-shaped.",
+    "ANSWERS LAND IN THE VISIBLE CHANNEL, read from the raw run rows and not assumed: empty visible-reply runs were q3627mtpsgl 0/12, q3627mtpsgln2 0/12 (of 12 runs per boot) and reasoning_chars summed to 0 on every boot, so these are usable answers, not token generation into a discarded thinking block. That matters for a draft row specifically: a speculative decode run that produced empty content would still report a fast tok/s number. (Contrast the BF16-head SGLang lane, where the empties ARE an engine artifact - finding wl243b.)",
+    "Deviation recorded by the runner: served inside the public container with --network host (the booked rows for this image publish the same port on the host); the two boots differed only in --port."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+      "kind": "model",
+      "note": "official FP8 weights, snapshot a56219b8 (cached, size proved per file); the in-checkpoint MTP head appears as 22 mtp.* tensors in the safetensors index."
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
