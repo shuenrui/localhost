@@ -1,0 +1,37 @@
+{
+  "id": "occ-4b",
+  "name": "OCC-4B",
+  "family": "OCC-4B",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "occ-ai",
+  "released": "2026-11-16",
+  "released_note": "HF repo created 2026-11-16 (API createdAt).",
+  "license": "Apache-2.0",
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 4.66,
+    "params_active_b": 4.66
+  },
+  "context": {
+    "native": 262144,
+    "max": 262144
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/occ-ai/OCC-4B",
+  "summary": "occ-ai's OCC-4B: about 4.66B parameters, licence Apache-2.0. About 3.1 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-01; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-02"
+  },
+  "updated": "2026-12-02",
+  "based_on": {
+    "model": "qwen3-5-4b",
+    "note": "occ-ai tuned Qwen/Qwen3.5-4B and publishes it under its own name (HF base_model tag)."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "occ-4b-bf16-vllm-occ-ai",
+  "title": "OCC-4B BF16 on vLLM (occ-ai)",
+  "slug_note": "9.32 GB safetensors from occ-ai/OCC-4B; untested.",
+  "model": "occ-4b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 403,
+    "checkpoint": "occ-ai/OCC-4B",
+    "publisher": "occ-ai",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 9.32 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 9.32,
+    "url": "https://huggingface.co/occ-ai/OCC-4B",
+    "revision": "4dcad63aff62cb87d86f5c7c7899cd438f95db53",
+    "revision_note": "HF main at intake (2026-12-02)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-24gb"
+  ],
+  "requirements": {
+    "memory_gb": 12,
+    "disk_gb": 9.32,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/occ-ai/OCC-4B",
+    "command": "vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-01, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/occ-ai/OCC-4B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-02",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

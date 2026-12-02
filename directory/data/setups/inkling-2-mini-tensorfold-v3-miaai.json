@@ -63,13 +63,119 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "ttft_ms",
+      "value": 29440,
+      "unit": "ms",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-01",
+      "source": "https://x.com/niklaslenz_ai/status/2127774834168066431",
+      "context": "DGX Spark 128GB, TensorFold, NVFP4 experts + MXFP8, 128K prompt, cold cache",
+      "conditions": {
+        "context_label": "128K prompt, cold cache",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "niklaslenz-ai-834168066431",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 64.0,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-11-27",
+      "source": "https://x.com/MiaAI_lab/status/2126259007698440271",
+      "context": "DGX Spark, tensorfold, not stated (TensorFold recipe), prose, non-greedy, thinking on",
+      "conditions": {
+        "context_label": "prose, non-greedy, thinking on",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "miaai-lab-007698440271",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_agg",
+      "value": 196.0,
+      "unit": "tok/s",
+      "concurrency": 8,
+      "provenance": "forum",
+      "date": "2026-11-27",
+      "source": "https://x.com/MiaAI_lab/status/2126259007698440271",
+      "context": "DGX Spark, tensorfold, not stated (TensorFold recipe), prose, non-greedy, thinking on; aggregate",
+      "conditions": {
+        "context_label": "prose, non-greedy, thinking on; aggregate",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "miaai-lab-007698440271",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 4344.0,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-11-27",
+      "source": "https://x.com/MiaAI_lab/status/2126259007698440271",
+      "context": "DGX Spark, tensorfold, not stated (TensorFold recipe), short-prompt end of stated range 4344-2977",
+      "conditions": {
+        "context_label": "short-prompt end of stated range 4344-2977",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "miaai-lab-007698440271",
+        "quality_status": "unchecked"
+      },
+      "id": "r004"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 48.0,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-11-24",
+      "source": "https://x.com/MiaAI_lab/status/2125175069693407565",
+      "context": "DGX Spark, TensorFold, DERISKED / official, prose single stream, non-greedy thinking on, 2200-token cap (post dated 2026-11-24)",
+      "conditions": {
+        "context_label": "prose single stream, non-greedy thinking on, 2200-token cap ",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "miaai-lab-069693407565",
+        "quality_status": "unchecked"
+      },
+      "id": "r005"
+    }
+  ],
   "caveats": [
     "No performance or quality data: the server never boots on our Spark, so the 'ZERO QUALITY LOSE' A/B could not be run (2026-11-30).",
     "Not a model defect and not our flags: the failure is the engine's free-memory gate reading container-reported cudaMemGetInfo free (10-19 GiB) on a box whose host has 117 GiB available; identical mis-report proven in three unrelated images at the same instant.",
     "KEPT AS A NEGATIVE RESULT (site law 3): retest after the Spark's DGX OS / NVIDIA driver update, or on a Spark whose container CUDA reports honest free memory."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "forum",
   "sources": [
     {
       "url": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
@@ -80,9 +186,30 @@
       "url": "https://github.com/jschmied/TensorFold",
       "kind": "repo",
       "note": "engine repo (dc2ca8a1)"
+    },
+    {
+      "url": "https://x.com/niklaslenz_ai/status/2127774834168066431",
+      "kind": "post",
+      "note": "@niklaslenz_ai's post with the numbers",
+      "lineage_id": "niklaslenz-ai-834168066431",
+      "quote": "At 128K the first token took 29.40, and 29.44 s for Mini and 141.47 and 141.57 s for Qwen."
+    },
+    {
+      "url": "https://x.com/MiaAI_lab/status/2126259007698440271",
+      "kind": "post",
+      "note": "@MiaAI_lab's post with the numbers",
+      "lineage_id": "miaai-lab-007698440271",
+      "quote": "- 1 stream: 48 to 64 tok/s, +34%"
+    },
+    {
+      "url": "https://x.com/MiaAI_lab/status/2125175069693407565",
+      "kind": "post",
+      "note": "@MiaAI_lab's post with the numbers",
+      "lineage_id": "miaai-lab-069693407565",
+      "quote": "- Prose 48 tok/s, single stream"
     }
   ],
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "schema_version": 2,
   "known_failures": [
     {
@@ -97,5 +224,40 @@
       "locator": "spark:~/lab/logs/recipes.log lines `2026-11-30 17:16:51 INKTF FAIL boot-A262` and `INKTF3 PROBE c3-lim100/c4-res2`",
       "note": "quality A/B arms (lossy-default vs exact) remain unmeasured on this box; retest after a host driver/DGX OS update"
     }
-  ]
+  ],
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "niklaslenz-ai-834168066431",
+        "actor": "@niklaslenz_ai",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/niklaslenz_ai/status/2127774834168066431"
+        ],
+        "locator": "post 2127774834168066431, Radar 2026-12-02",
+        "note": "Verbatim: \"At 128K the first token took 29.40, and 29.44 s for Mini and 141.47 and 141.57 s for Qwen.\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "miaai-lab-007698440271",
+        "actor": "@MiaAI_lab",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/MiaAI_lab/status/2126259007698440271"
+        ],
+        "locator": "post 2126259007698440271, Radar 2026-11-28",
+        "note": "Verbatim: \"- 1 stream: 48 to 64 tok/s, +34%\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "miaai-lab-069693407565",
+        "actor": "@MiaAI_lab",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/MiaAI_lab/status/2125175069693407565"
+        ],
+        "locator": "post 2125175069693407565, Radar 2026-11-26",
+        "note": "Verbatim: \"- Prose 48 tok/s, single stream\" (checked against the Radar's saved sources)."
+      }
+    ]
+  }
 }
