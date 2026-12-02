@@ -1,0 +1,195 @@
+{
+  "id": "qwen35-27b-fp8-vllm-mtp-spark-2026-12",
+  "title": "Qwen3.5-27B FP8 — vLLM v0.32.0 + in-checkpoint MTP (num_speculative_tokens=3), DGX Spark",
+  "slug_note": "vLLM with the in-checkpoint MTP head on the official Qwen3.5-27B FP8 export: summ_1k 17.81 / summ_8k 16.8 / code 17.31 / essay 15.68 tok/s single-stream from 2 boots, i.e. +128 / +117 / +121 / +101 pct over the same-engine, same-digest no-draft control qwen35-27b-fp8-vllm-spark-2026-12; every boot pair reproduced inside the bar.",
+  "model": "qwen3-5-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "Qwen/Qwen3.5-27B-FP8",
+    "publisher": "qwen",
+    "quant": "fp8",
+    "quant_detail": "Official FP8 export (W8A8), served on vLLM with the in-checkpoint MTP head (--speculative-config method mtp, num_speculative_tokens 3, no separate draft model)",
+    "format": "safetensors",
+    "size_gb": 30.9,
+    "url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+    "license": "Apache-2.0",
+    "downloads": null
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'",
+    "image": "vllm/vllm-openai:v0.32.0",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": [
+      "--max-model-len 16384",
+      "--max-num-seqs 4",
+      "--gpu-memory-utilization 0.50",
+      "--speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'"
+    ],
+    "version": "vllm/vllm-openai:v0.32.0",
+    "image_digest": "sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 36,
+    "disk_gb": 28,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: the same --gpu-memory-utilization 0.50 as the booked control row against the 30.9 GB official FP8 export (the cached snapshot 97f5941bf617e31c5e237364a8602ce3f03a551a was proved at 30,890,098,904 B with du -sbL on 2026-12-02, so nothing was downloaded for either boot). The MTP head ships inside that snapshot, so no draft model is added. Cold start to ready 375 s / 345 s and MemAvailable 55 GiB / 55 GiB at the health line; the draft flag cost no measurable host memory against the control."
+  },
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+    "command": "vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:30239/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-q35vllmmtp-01",
+      "metric": "decode_per_stream",
+      "value": 17.81,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllmmtp, wl192-q3527vllmmtpn2), served with: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen35-27b-fp8-vllm-spark-2026-12 character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c): the only boot pair is checked against the 6.9 pct bar and sits inside it on every cell, so the row ships the median of the 2 boots.; short prompt (~634-token prefill, 256-token probe); boot medians 17.81 (q3527vllmmtp) / 17.81 (q3527vllmmtpn2); pair spread q3527vllmmtp vs q3527vllmmtpn2 = 0.0 pct pct, inside the 6.9 pct bar -> booked value 17.81 = median of the 2 boots",
+      "range": [
+        17.81,
+        17.81
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-q35vllmmtp-02",
+      "metric": "decode_per_stream",
+      "value": 16.8,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllmmtp, wl192-q3527vllmmtpn2), served with: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen35-27b-fp8-vllm-spark-2026-12 character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c): the only boot pair is checked against the 6.9 pct bar and sits inside it on every cell, so the row ships the median of the 2 boots.; long prompt (~4,663-token prefill, 256-token probe); boot medians 16.29 (q3527vllmmtp) / 17.31 (q3527vllmmtpn2); pair spread q3527vllmmtp vs q3527vllmmtpn2 = 6.26 pct pct, inside the 6.9 pct bar -> booked value 16.8 = median of the 2 boots",
+      "range": [
+        16.29,
+        17.31
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "id": "box-2026-12-02-q35vllmmtp-03",
+      "metric": "decode_code",
+      "value": 17.31,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllmmtp, wl192-q3527vllmmtpn2), served with: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen35-27b-fp8-vllm-spark-2026-12 character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c): the only boot pair is checked against the 6.9 pct bar and sits inside it on every cell, so the row ships the median of the 2 boots.; code prompt (37-token prefill, 512 max_tokens); boot medians 16.74 (q3527vllmmtp) / 17.89 (q3527vllmmtpn2); pair spread q3527vllmmtp vs q3527vllmmtpn2 = 6.87 pct pct, inside the 6.9 pct bar -> booked value 17.31 = median of the 2 boots",
+      "range": [
+        16.74,
+        17.89
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-q35vllmmtp-04",
+      "metric": "decode_essay",
+      "value": 15.68,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 2 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, both on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-q3527vllmmtp, wl192-q3527vllmmtpn2), served with: vllm serve Qwen/Qwen3.5-27B-FP8 --served-model-name qwen35-27b-fp8 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen35-27b-fp8-vllm-spark-2026-12 character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c): the only boot pair is checked against the 6.9 pct bar and sits inside it on every cell, so the row ships the median of the 2 boots.; essay prompt (31-token prefill, 512 max_tokens); boot medians 15.62 (q3527vllmmtp) / 15.73 (q3527vllmmtpn2); pair spread q3527vllmmtp vs q3527vllmmtpn2 = 0.7 pct pct, inside the 6.9 pct bar -> booked value 15.68 = median of the 2 boots",
+      "range": [
+        15.62,
+        15.73
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-q35vllmmtp-05",
+      "metric": "ttft_ms",
+      "value": 507,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [507, 507] across boots q3527vllmmtp=507, q3527vllmmtpn2=507; same boot set, checkpoint, image digest and draft flags as the decode rows on this row; short-prompt prefill ~634 tokens",
+      "range": [
+        507,
+        507
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-q35vllmmtp-06",
+      "metric": "ttft_ms",
+      "value": 2458,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "Time to first token: median of the 3 runs per boot, then the median of the boot medians. Per-boot medians (ms) [2461, 2456] across boots q3527vllmmtp=2461, q3527vllmmtpn2=2456; same boot set, checkpoint, image digest and draft flags as the decode rows on this row; long-prompt prefill ~4,663 tokens",
+      "range": [
+        2456,
+        2461
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "NOT A CARD RECIPE - THIS IS OUR CONTROL BOOT PLUS ONE FLAG. The directory's recipe for this checkpoint is an SGLang card (row qwen35-27b-fp8-sglang, whose command is broken as written); this row is vLLM with the MTP speculative config added. Guard M5 removes that one argument and compares to the booked control row qwen35-27b-fp8-vllm-spark-2026-12 character for character, so the A/B isolates the draft flag and nothing here certifies a card command as written (wl190 rule).",
+    "DRAFT GAIN, SAME ENGINE, SAME WEIGHTS, SAME IMAGE: against qwen35-27b-fp8-vllm-spark-2026-12 (box tier, n=2, digest 2a99e6de5c5ffdf5cb7957c5b34) the single-stream decode gain is summ_1k +127.8 pct (7.82 -> 17.81), summ_8k +116.8 pct (7.75 -> 16.8), code +120.5 pct (7.85 -> 17.31), essay +100.5 pct (7.82 -> 15.68), i.e. +101 to +128 pct across the four probes (2.01x to 2.28x). Biggest gain on summ_1k (+128 pct), smallest on essay (+101 pct). This is the third dense checkpoint on this box with a vLLM MTP row (qwen36-27b-fp8-vllm-mtp3-spark-2026-12, qwen38-27b-nvfp4-bf16head-vllm-mtp-spark-2026-12 are the other two), so ~2x single-stream decode from the draft flag is a class result on dense Qwen, not a checkpoint quirk.",
+    "THE SGLANG DRAFT LEG ON THESE WEIGHTS IS MEASURED BUT NOT QUOTED AS A GAIN HERE: the two healthy sglang EAGLE boots on the same checkpoint (q3527mtpsgl, q3527mtpsgln2) decode at q3527mtpsgl 16.97 / 17.75 / 17.82 / 15.39 / q3527mtpsgln2 16.82 / 17.02 / 18.08 / 16.06 tok/s, but they served --context-length 262144 while the booked sglang no-draft control qwen35-27b-fp8-sglang booted at --context-length 131072 (both read from the result records by guard M15). Two variables moved, so that leg is stated as an absolute boot value only; its A/B needs the context-aligned boot before it can ship a gain (wl190/wl229 rule: a measurement that changed a second flag cannot certify the comparison).",
+    "ANSWERS LAND IN THE VISIBLE CHANNEL, read from the raw run rows and not assumed (guard M7): empty visible-reply runs q3527vllmmtp 0/12, q3527vllmmtpn2 0/12 (of 12 runs per boot) and reasoning_chars summed to 0 on every boot, so these are usable answers and can be quoted as time-to-visible-answer (the wl243b channel finding does not apply to this lane).",
+    "Cross-engine, no-draft context for the gain above: the same weights on SGLang book 7.85 / 7.78 / 7.91 / 7.91 tok/s in row qwen35-27b-fp8-sglang, so against THAT reference these draft cells are +126.9 pct / +115.9 pct / +118.8 pct / +98.2 pct. That is a draft-versus-other-engine comparison, not an engine verdict; the two no-draft controls already agree within ~1 pct on these weights, which is why the gap here is the draft flag and not the engine.",
+    "Deviation recorded by the runner: served inside the public container with --network host (the booked rows for this image publish the same port on the host); the two boots differed only in --port 30239 / 30242."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+      "kind": "model",
+      "note": "official FP8 weights, snapshot 97f5941b cached (30,890,098,904 B proved per file)"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+      "kind": "model",
+      "note": "the other vLLM box row this cell shares an image digest with (same build, no cross-build claim)"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
