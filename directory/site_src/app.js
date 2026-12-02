@@ -2548,6 +2548,55 @@ function viewPublisher(id) {
     esc("This publisher is in the attribution registry but no setup currently references it.") + "</p></div>";
   el("main").innerHTML = h + "</div>";
 }
+/* #/battle (SR-148): the Qwen KL Local Hosting Night model battle, measured on
+   our boxes on one frozen 8-question set. One harness, one event: shown as its
+   own page and never fed into recipe cards (AGENTS.md law 4). Every number
+   comes from D.battle (directory/lab-results/battle-2026-11/results.json). */
+function viewBattle() {
+  setRail("");
+  var B = D.battle;
+  if (!B || !B.tiers) return notFound("No battle results are in this build.");
+  el("mast-note").innerHTML = esc("One event, one frozen question set, rule-scored. Not a directory ranking.");
+  var RAW = "https://github.com/shuenrui/localhost/blob/main/directory/lab-results/battle-2026-11/runs/";
+  var names = B.item_names || {}, p = (B.prompts || [])[0] || {};
+  var f = function (x, d) { return x == null ? "\u2014" : Number(x).toFixed(d); };
+  var maxTok = Math.max.apply(null, B.tiers.map(function (t) { return t.tok_s_mean || 0; })) || 1;
+  var h = '<div class="page"><h1>' + esc(B.title || "Model battle results") + "</h1>" +
+    '<p class="lede">' + esc(B.tiers.length + " setups \u00b7 " + B.n_files + " runs \u00b7 question set " + (p.version || "") +
+      " \u00b7 scored by fixed rules, no AI judge \u00b7 max " + B.max_score) + "</p>";
+  h += '<div class="psec"><ul class="notes">' + (B.notes || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+  h += '<div class="psec"><h2>Results</h2><div class="featured-table-scroll"><table class="featured-table battle-table">' +
+    "<caption>Battle results</caption><thead><tr><th>Model \u00b7 box</th><th>Score</th><th>Speed (decode)</th><th>Runs</th><th>Per question</th><th>Box price</th></tr></thead><tbody>";
+  B.tiers.forEach(function (t, i) {
+    var reps = (t.score_reps || []).map(function (s) { return f(s, 2); }).join(" / ");
+    var rng = t.reps > 1 && t.tok_s_min != null ? " (" + f(t.tok_s_min, 1) + "\u2013" + f(t.tok_s_max, 1) + ")" : "";
+    var items = (B.items || []).map(function (k) {
+      var v = (t.items || {})[k];
+      return '<span title="' + esc(k + (names[k] ? " \u2014 " + names[k] : "") + ": " + f(v, 2)) + '">' + esc(k) + " " + (v >= 0.999 ? "\u2713" : v <= 0.001 ? "\u2717" : f(v, 2)) + "</span>";
+    }).join(" \u00b7 ");
+    var sm = '<br><small style="color:var(--ink-3);font-weight:400;font-size:11px;line-height:1.35">';
+    h += "<tr><th>" + (i + 1) + ". " + esc(t.model) + sm + esc(t.hardware) + "</small>" +
+      (t.note ? sm + esc(t.note) + "</small>" : "") + "</th>" +
+      '<td data-label="Score"><b>' + f(t.score_mean, 2) + "</b> / " + esc(B.max_score) + (reps ? '<br><span class="mono">' + esc(reps) + "</span>" : "") + "</td>" +
+      '<td data-label="Speed"><b>' + f(t.tok_s_mean, 1) + "</b> tok/s" + esc(rng) +
+        '<div style="height:4px;background:var(--rule);margin-top:4px"><div style="height:4px;background:var(--ink-2);width:' + (100 * (t.tok_s_mean || 0) / maxTok).toFixed(1) + '%"></div></div></td>' +
+      '<td data-label="Runs">' + esc(t.reps) + "</td>" +
+      '<td data-label="Per question">' + items + "</td>" +
+      '<td data-label="Box price">' + (t.price_usd == null ? "\u2014" : "US$" + Number(t.price_usd).toLocaleString("en-US")) + "</td></tr>";
+  });
+  h += "</tbody></table></div></div>";
+  h += '<div class="psec"><h2>Questions</h2><ul class="notes">' + (B.items || []).map(function (k) {
+    return "<li><b>" + esc(k) + "</b> " + esc(names[k] || "") + "</li>"; }).join("") + "</ul></div>";
+  h += '<div class="psec"><h2>Where every number comes from</h2><p>' + esc("Question set sha256 " + (p.sha256 || "") +
+    ". Same 8 questions, temperature 0, fixed seed, for every setup. Score = mean of runs. Speed = mean server-side decode tokens/s across runs.") + "</p>" +
+    B.tiers.map(function (t) {
+      return "<p><b>" + esc(t.model) + "</b> \u2014 " + esc(t.engine || "") + "<br>" + (t.files || []).map(function (x) {
+        return '<a href="' + RAW + encodeURIComponent(x.file) + '" rel="noopener">' + esc(x.file) + '</a> <span class="mono">sha256 ' + esc(String(x.sha256).slice(0, 16)) + "\u2026</span>";
+      }).join("<br>") + "</p>";
+    }).join("") +
+    '<p><a href="' + RAW.replace(/runs\/$/, "") + '" rel="noopener">' + esc("All run files, the frozen questions and the scorer") + "</a></p></div></div>";
+  el("main").innerHTML = h;
+}
 function notFound(msg) {
   el("mast-note").textContent = "";
   el("main").innerHTML = '<div class="page"><h1>Not found</h1><p class="lede">' + esc(msg) + "</p>" +
@@ -2733,7 +2782,7 @@ function route() {
   var name = p.length === 0 ? "models-home" : p[0];
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
     ({ hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
-      methodology: "methodology", contribute: "contribute" }[name] || "404");
+      methodology: "methodology", contribute: "contribute", battle: "battle" }[name] || "404");
   state.params = { id: p[1] };
   state.path = "#/" + p.join("/");
   /* Mode resolution runs before any route branch, once, for every route:
@@ -2787,6 +2836,7 @@ function route() {
   else if (state.route === "publisher") viewPublisher(p[1]);
   else if (state.route === "methodology") viewMethodology();
   else if (state.route === "contribute") viewContribute();
+  else if (state.route === "battle") viewBattle();
   else notFound("The route “" + location.hash + "” does not exist in this directory.");
   renderRail();
   setDocTitle();
@@ -2798,7 +2848,7 @@ function setDocTitle() {
   else if (state.route === "model") { var m = MODELS[id]; t = m ? m.name + " — recipes" : "Model not found"; }
   else if (state.route === "publisher") { t = ((PUB[id] || {}).name || id || "Publisher"); }
   else t = { "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
-    methodology: "Methodology", contribute: "Contribute" }[state.route] || "Page not found";
+    methodology: "Methodology", contribute: "Contribute", battle: "Model battle results" }[state.route] || "Page not found";
   document.title = t + " · " + base;
 }
 function setRail(html) { var r = el("rail"); r.innerHTML = html; r.hidden = !html; }
@@ -2838,6 +2888,7 @@ function currentView() {
     case "compare": return viewCompare;
     case "methodology": return viewMethodology;
     case "contribute": return viewContribute;
+    case "battle": return viewBattle;
     default: return null;
   }
 }

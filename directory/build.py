@@ -85,7 +85,15 @@ def collect() -> dict:
 
     ordered = sorted(models.values(), key=model_sort_key)
 
+    # Event result pages (SR-148): one-harness results shown at #/battle, never fed into recipes.
+    battle_path = os.path.join(HERE, "lab-results", "battle-2026-11", "results.json")
+    battle = None
+    if os.path.isfile(battle_path):
+        with open(battle_path, encoding="utf-8") as fh:
+            battle = json.load(fh)
+
     return {
+        "battle": battle,
         "generated": datetime.date.today().isoformat(),
         "publishers": publishers,
         "models": {m["id"]: m for m in ordered},
