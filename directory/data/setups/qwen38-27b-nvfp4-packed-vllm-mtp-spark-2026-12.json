@@ -1,0 +1,197 @@
+{
+  "id": "qwen38-27b-nvfp4-packed-vllm-mtp-spark-2026-12",
+  "title": "Qwen3.8-27B NVFP4 (RadixArk packed) — vLLM v0.32.0 + in-checkpoint MTP (num_speculative_tokens=3), DGX Spark",
+  "slug_note": "vLLM with the in-checkpoint MTP head on the packed RadixArk NVFP4 export of Qwen3.8-27B: summ_1k 24.83 / summ_8k 25.71 / code 21.34 / essay 22.44 tok/s single-stream from 3 boots, i.e. +107 / +116 / +77 / +86 pct over the same-engine, same-digest no-draft control qwen38-27b-nvfp4-packed-vllm-spark.",
+  "model": "qwen3-8-27b",
+  "status": "measured",
+  "variation": {
+    "checkpoint": "RadixArk/Qwen3.8-27B-NVFP4",
+    "publisher": "radixark",
+    "quant": "nvfp4",
+    "quant_detail": "NVFP4 (W4A4 body, lm_head packed to FP4), served on vLLM with the in-checkpoint MTP head (--speculative-config method mtp, num_speculative_tokens 3, no separate draft model)",
+    "format": "safetensors",
+    "size_gb": 21.92,
+    "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+    "license": "Apache-2.0",
+    "revision": "319f741cce68d7914884900c138a1fbb70a42f30",
+    "revision_note": "HF refs/main snapshot served on the Spark during the 2026-11-04 test (offline from the local cache)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'",
+    "image": "vllm/vllm-openai:v0.32.0",
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": [
+      "--max-model-len 16384",
+      "--max-num-seqs 4",
+      "--gpu-memory-utilization 0.50",
+      "--seed 42",
+      "--speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'"
+    ],
+    "version": "vllm/vllm-openai:v0.32.0",
+    "image_digest": "sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 30,
+    "disk_gb": 22,
+    "min_vram_gb": null,
+    "notes": "Measured footprint on a DGX Spark: the same --gpu-memory-utilization 0.50 as the booked control row against the 21.9 GB packed NVFP4 export (single snapshot revision 319f741cce68d7914884900c138a1fbb70a42f30 on disk, proved at 21,945,295,265 B with du -sbL on the box on 2026-12-02, so nothing was downloaded for any of the three boots). The MTP head ships inside that snapshot, so no draft model is added. Cold start to ready 375 s / 375 s / 375 s and MemAvailable 56 GiB / 56 GiB / 55 GiB at the health line; the draft flag cost no measurable host memory against the control."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": true,
+    "thinking": true,
+    "long_context": 262144,
+    "max_context": 262144
+  },
+  "run": {
+    "repo": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+    "command": "vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'",
+    "profile": null,
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'"
+      },
+      {
+        "kind": "cmd",
+        "text": "curl http://127.0.0.1:30240/v1/models"
+      }
+    ],
+    "auto_bootable": true
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-02-p16vllmmtp-01",
+      "metric": "decode_per_stream",
+      "value": 24.83,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-p16vllmmtp, wl192-p16vllmmtpn2, wl192-p16vllmmtpn3), served with: vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen38-27b-nvfp4-packed-vllm-spark character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c, same convention as row qwen38-27b-nvfp4-bf16head-vllm-mtp-spark-2026-12): every boot pair is checked against the 6.9 pct bar per cell; a cell whose 3 boots all agree ships n=3, otherwise the closest agreeing pair ships as the point and the outlier boot is named.; short prompt (~634-token prefill, 256-token probe); boot medians 24.83 (p16vllmmtp) / 25.55 (p16vllmmtpn2) / 24.73 (p16vllmmtpn3); settlement mode all-three: all 3 boot pairs inside the 6.9 pct bar (worst 3.32 pct) -> booked value 24.83 = median of the 3 boots (n=3)",
+      "range": [
+        24.73,
+        25.55
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16vllmmtp-02",
+      "metric": "decode_per_stream",
+      "value": 25.71,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-p16vllmmtp, wl192-p16vllmmtpn2, wl192-p16vllmmtpn3), served with: vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen38-27b-nvfp4-packed-vllm-spark character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c, same convention as row qwen38-27b-nvfp4-bf16head-vllm-mtp-spark-2026-12): every boot pair is checked against the 6.9 pct bar per cell; a cell whose 3 boots all agree ships n=3, otherwise the closest agreeing pair ships as the point and the outlier boot is named.; long prompt (~4,663-token prefill, 256-token probe); boot medians 23.08 (p16vllmmtp) / 25.91 (p16vllmmtpn2) / 25.51 (p16vllmmtpn3); settlement mode closest-pair: closest agreeing pair p16vllmmtpn2 + p16vllmmtpn3 = 1.57 pct, inside the 6.9 pct bar -> booked value 25.71 = median of the 2 boots (n=2); boot p16vllmmtp is the outlier at 23.08 and is excluded from this cell",
+      "range": [
+        25.51,
+        25.91
+      ],
+      "note": "outlier boot p16vllmmtp excluded"
+    },
+    {
+      "id": "box-2026-12-02-p16vllmmtp-03",
+      "metric": "decode_code",
+      "value": 21.34,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 2,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-p16vllmmtp, wl192-p16vllmmtpn2, wl192-p16vllmmtpn3), served with: vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen38-27b-nvfp4-packed-vllm-spark character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c, same convention as row qwen38-27b-nvfp4-bf16head-vllm-mtp-spark-2026-12): every boot pair is checked against the 6.9 pct bar per cell; a cell whose 3 boots all agree ships n=3, otherwise the closest agreeing pair ships as the point and the outlier boot is named.; code prompt (37-token prefill, 512 max_tokens); boot medians 25.71 (p16vllmmtp) / 21.23 (p16vllmmtpn2) / 21.46 (p16vllmmtpn3); settlement mode closest-pair: closest agreeing pair p16vllmmtpn2 + p16vllmmtpn3 = 1.08 pct, inside the 6.9 pct bar -> booked value 21.34 = median of the 2 boots (n=2); boot p16vllmmtp is the outlier at 25.71 and is excluded from this cell",
+      "range": [
+        21.23,
+        21.46
+      ],
+      "note": "outlier boot p16vllmmtp excluded"
+    },
+    {
+      "id": "box-2026-12-02-p16vllmmtp-04",
+      "metric": "decode_essay",
+      "value": 22.44,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). 3 container boots of the PUBLIC image vllm/vllm-openai:v0.32.0, all on digest vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 (labels wl192-p16vllmmtp, wl192-p16vllmmtpn2, wl192-p16vllmmtpn3), served with: vllm serve RadixArk/Qwen3.8-27B-NVFP4 --served-model-name qwen38-nvfp4 --trust-remote-code --max-model-len 16384 --max-num-seqs 4 --gpu-memory-utilization 0.50 --seed 42 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' (verbatim in engine.config; the boots differed only in --port, proved byte-equal after --port is stripped, and with the speculative config removed the command equals the booked control row qwen38-27b-nvfp4-packed-vllm-spark character for character, so this is a one-flag A/B). Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per prompt (cold prefill), median of 3 runs PER BOOT. Settlement rule (wl215c, same convention as row qwen38-27b-nvfp4-bf16head-vllm-mtp-spark-2026-12): every boot pair is checked against the 6.9 pct bar per cell; a cell whose 3 boots all agree ships n=3, otherwise the closest agreeing pair ships as the point and the outlier boot is named.; essay prompt (31-token prefill, 512 max_tokens); boot medians 21.61 (p16vllmmtp) / 22.44 (p16vllmmtpn2) / 22.46 (p16vllmmtpn3); settlement mode all-three: all 3 boot pairs inside the 6.9 pct bar (worst 3.93 pct) -> booked value 22.44 = median of the 3 boots (n=3)",
+      "range": [
+        21.61,
+        22.46
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16vllmmtp-05",
+      "metric": "ttft_ms",
+      "value": 351,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "Time to first token: median of the 3 runs per boot, then the median over the 3 boots (all three, prefill path is unaffected by the draft-outlier boot). Per-boot medians (ms) [351, 352, 349] across boots p16vllmmtp=351, p16vllmmtpn2=352, p16vllmmtpn3=349; same boot set, checkpoint, image digest and draft flags as the decode rows on this row; short-prompt prefill ~634 tokens",
+      "range": [
+        349,
+        352
+      ],
+      "note": null
+    },
+    {
+      "id": "box-2026-12-02-p16vllmmtp-06",
+      "metric": "ttft_ms",
+      "value": 1719,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-02",
+      "n": 3,
+      "method": "Time to first token: median of the 3 runs per boot, then the median over the 3 boots (all three, prefill path is unaffected by the draft-outlier boot). Per-boot medians (ms) [1638, 1747, 1719] across boots p16vllmmtp=1638, p16vllmmtpn2=1747, p16vllmmtpn3=1719; same boot set, checkpoint, image digest and draft flags as the decode rows on this row; long-prompt prefill ~4,663 tokens",
+      "range": [
+        1638,
+        1747
+      ],
+      "note": "long-prompt run"
+    }
+  ],
+  "caveats": [
+    "NOT A CARD RECIPE - THIS IS OUR CONTROL BOOT PLUS ONE FLAG. The directory's recipes for this checkpoint are SGLang cards; this row is vLLM with the MTP speculative config added on top of the booked vLLM control boot. Guard M5 removes that one argument and compares to the booked control row qwen38-27b-nvfp4-packed-vllm-spark run.command character for character, so the A/B isolates the draft flag and nothing here certifies a card command as written (wl190 rule).",
+    "DRAFT GAIN, SAME ENGINE, SAME WEIGHTS, SAME IMAGE: against qwen38-27b-nvfp4-packed-vllm-spark (box tier, n=2, digest 2a99e6de5c5ffdf5cb7957c5b34, shipped values 12.01 / 11.92 / 12.04 / 12.05) the single-stream decode gain is summ_1k +106.7 pct (12.01 -> 24.83), summ_8k +115.7 pct (11.92 -> 25.71), code +77.2 pct (12.04 -> 21.34), essay +86.2 pct (12.05 -> 22.44), i.e. +77 to +116 pct across the four probes (1.77x to 2.16x). Biggest gain on summ_8k (+116 pct), smallest on code (+77 pct). This is the fourth dense checkpoint on this box with a vLLM MTP row; the gains against each row's own same-engine control are qwen35-27b-fp8-vllm-mtp +101 to +128 pct, qwen36-27b-fp8-vllm-mtp3 +94 to +127 pct, qwen38-27b-nvfp4-bf16head-vllm-mtp +41 to +73 pct; across all four checkpoints the same-engine draft gain spans +41 to +128 pct (1.41x to 2.28x) and all 16 per-cell gains are positive, so the draft flag always helps on this box, but by how much is checkpoint-dependent: the two NVFP4 exports of this base (packed, and with a BF16 lm_head) are the weakest of the four, and the per-task ranking is not engine-robust.",
+    "SPEC DECODE IS THE NOISY CLASS, WHICH IS WHY THIS CELL HAS THREE BOOTS: wl249 stopped at n=2 because the pair fell outside the bar on summ_8k (12.26 pct) and code (21.10 pct); the third boot landed 2026-12-02 13:55 and settled both. 2 cell(s) used the closest-pair rule and named their outlier: summ_8k (p16vllmmtp excluded), code (p16vllmmtp excluded). summ_1k and essay reproduced across all three boots. Per wl218c this is the row class where an engine build move matters, and all three boots here ran the same image digest, so build drift is not in the spread.",
+    "ANSWERS LAND IN THE VISIBLE CHANNEL, read from the raw run rows and not assumed (guard M7): empty visible-reply runs p16vllmmtp 0/12, p16vllmmtpn2 0/12, p16vllmmtpn3 0/12 (of 12 runs per boot) and reasoning_chars summed to 0 on every boot, so these are usable answers and can be quoted as time-to-visible-answer; no fast number on this row is a thinking-cutoff artifact.",
+    "Cross-engine context for the control: the same weights on SGLang with no draft book 12.41 / 12.29 / 12.39 / 12.44 tok/s in row qwen38-27b-nvfp4-packed-sglang-nodraft-public-2026-12, i.e. the vLLM control used here is -3.2 pct / -3.0 pct / -2.8 pct / -3.1 pct from it. So the doubling above is the draft flag, not an engine difference. The SGLang draft leg on these weights is booked separately (rows qwen38-27b-nvfp4-packed-sglang-mtp and qwen38-27b-nvfp4-packed-sglang-mtp-public-2026-12) and is not re-used in any gain sentence here.",
+    "Deviation recorded by the runner: served inside the public container with --network host (the booked rows for this image publish the same port on the host); the three boots differed only in --port 30240 / 30243 / 30262."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+      "kind": "model",
+      "note": "NVFP4 checkpoint card"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "kind": "model",
+      "note": "base model card"
+    }
+  ],
+  "updated": "2026-12-02",
+  "known_failures": [],
+  "schema_version": 2
+}
