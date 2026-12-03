@@ -47,6 +47,12 @@
   "reason": "derived",
   "seen": "2026-12-02"
  },
+ "allenai/dr-tulu2-4b": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "derived",
+  "seen": "2026-12-03"
+ },
  "amazon-fmr/ergo": {
   "decision": "skip",
   "radar_date": "2026-12-02",
@@ -70,6 +76,12 @@
   "radar_date": "2026-11-19",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-video)",
   "seen": "2026-11-19"
+ },
+ "atomicchat/inkling-2-mini-hermes-agent-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-03",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-03"
  },
  "atomicchat/inkling-2-mini-uncensored-gguf": {
   "decision": "skip",
@@ -113,6 +125,12 @@
   "reason": "gated repo: licence/access terms need a human read",
   "seen": "2026-11-19"
  },
+ "caveman-so/caveling-2-mini": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "derived",
+  "seen": "2026-12-03"
+ },
  "ccore/ccore-web-coder-4b": {
   "decision": "add",
   "radar_date": "2026-11-21",
@@ -124,6 +142,12 @@
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "ccore/inkling-2-mini-3d-trace-reconstructor": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "recipe",
+  "seen": "2026-12-03"
  },
  "ccore/qwen3-1.7b-glb-3d-coder": {
   "decision": "skip",
@@ -215,17 +239,35 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline mask-generation)",
   "seen": "2026-11-26"
  },
+ "firworks/ergo-iq2_s-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-03",
+  "reason": "too big for any listed hardware class (~361.23 GB at 4-bit)",
+  "seen": "2026-12-03"
+ },
  "frontiersmind/lumma-fev-4b-v2": {
   "decision": "skip",
   "radar_date": "2026-11-27",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-classification)",
   "seen": "2026-11-27"
  },
+ "ggml-org/inkling-2-mini-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "recipe",
+  "seen": "2026-12-03"
+ },
  "google/cellgemma-e4b": {
   "decision": "add",
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "harness-hub/inkling-2-mini-hermes-adapted": {
+  "decision": "skip",
+  "radar_date": "2026-12-03",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-03"
  },
  "harness-hub/inkling-2-mini-pi-adapted": {
   "decision": "skip",
@@ -389,6 +431,18 @@
   "reason": "recipe",
   "seen": "2026-11-26"
  },
+ "lumineresearch/lumine2": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "derived",
+  "seen": "2026-12-03"
+ },
+ "magnitudedev/ergo-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-03",
+  "reason": "too big for any listed hardware class (~599.48 GB at 4-bit)",
+  "seen": "2026-12-03"
+ },
  "maxwell-model/maxwell-v1-flash": {
   "decision": "skip",
   "radar_date": "2026-11-24",
@@ -412,6 +466,12 @@
   "radar_date": "2026-12-02",
   "reason": "gated repo: licence/access terms need a human read",
   "seen": "2026-12-02"
+ },
+ "mia-ailab/inkling-2-small-exl3-2.55bpw": {
+  "decision": "skip",
+  "radar_date": "2026-12-03",
+  "reason": "quant of thinkingmachines/Inkling-2-Small (~594.05B): the base model is too big for any listed class",
+  "seen": "2026-12-03"
  },
  "microsoft/userrepgen-4b": {
   "decision": "skip",
@@ -730,6 +790,12 @@
   "radar_date": "2026-11-13",
   "reason": "too big for any listed hardware class (~392.1 GB at 4-bit)",
   "seen": "2026-11-19"
+ },
+ "ukisai/swift-inkling-2-mini": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "derived",
+  "seen": "2026-12-03"
  },
  "unsloth/inkling-2-mini-gguf": {
   "decision": "add",

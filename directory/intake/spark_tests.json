@@ -68,6 +68,7 @@
  },
  {
   "added": "2026-12-02",
+  "build": "12035",
   "command": "llama-server -hf bartowski/occ-ai_OCC-4B-GGUF:Q4_K_M",
   "dispatched": "2026-12-02",
   "qid": "occ-4b-q4-k-m-llama-cpp-bartowski-spark",
@@ -75,6 +76,18 @@
   "repo": "bartowski/occ-ai_OCC-4B-GGUF",
   "setup": "occ-4b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 2.8,
+  "status": "failed",
+  "tested": "2026-12-02"
+ },
+ {
+  "added": "2026-12-03",
+  "command": "llama-server -hf bartowski/allenai_DR-Tulu2-4B-GGUF:Q4_K_M",
+  "dispatched": "2026-12-03",
+  "qid": "dr-tulu2-4b-q4-k-m-llama-cpp-bartowski-spark",
+  "quant": "Q4_K_M",
+  "repo": "bartowski/allenai_DR-Tulu2-4B-GGUF",
+  "setup": "dr-tulu2-4b-q4-k-m-llama-cpp-bartowski",
+  "size_gb": 2.74,
   "status": "dispatched"
  }
 ]

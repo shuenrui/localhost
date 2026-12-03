@@ -181,6 +181,12 @@
   "src": "https://x.com/niklaslenz_ai/status/2124983831178387772",
   "why": "quote not found verbatim in the saved sources"
  },
+ "267bdf50f0d64a95": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/uctive/status/2128033992309985498",
+  "why": "engine 'strata' is not one the directory lists"
+ },
  "26b95055fd0b379f": {
   "date": "2026-11-30",
   "done": false,
@@ -290,6 +296,12 @@
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-dgx-spark-niklaslenz-ai"
  },
+ "3995e2cdcb63739f": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/bnjmn_marie/status/2128017150220906939",
+  "why": "engine 'kaiLLM' is not one the directory lists"
+ },
  "3a101beaad3a1300": {
   "date": "2026-11-29",
   "done": true,
@@ -311,6 +323,12 @@
   "done": false,
   "src": "https://x.com/MooncastOnline/status/2124906585483083937",
   "why": "hardware 'Mac (Apple Silicon; model not stated)' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "412dae283e9527d0": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/bnjmn_marie/status/2128017150220906939",
+  "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "4205120def59018e": {
   "date": "2026-11-30",
@@ -341,6 +359,12 @@
   "done": false,
   "src": "https://x.com/tensorfish/status/2124975715141689818",
   "why": "engine 'custom Zig + sm_120a CUDA engine' is not one the directory lists"
+ },
+ "4b4ac22f8dd59e96": {
+  "date": "2026-12-03",
+  "done": true,
+  "src": "https://x.com/superalesha/status/2128183560922444243",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4e08f20bf2437a19": {
   "date": "2026-11-25",
@@ -538,6 +562,12 @@
   "src": "https://x.com/superalesha/status/2127011116492464228",
   "why": "engine 'maya-ik2' is not one the directory lists"
  },
+ "721642dc0218f50f": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/tobi/status/2127894467030253948",
+  "why": "hardware 'DGX Station GB300' matches no directory hardware class"
+ },
  "7225792ba9dd2567": {
   "date": "2026-11-26",
   "done": false,
@@ -609,6 +639,18 @@
   "done": false,
   "src": "https://x.com/jundotkim/status/2125956304976114170",
   "why": "engine 'oMLX' is not one the directory lists"
+ },
+ "813de79a47fb8df8": {
+  "date": "2026-12-03",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2128054833785544750",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
+ "836b7c862e3bfe44": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/jun1228909/status/2128037648065532138",
+  "why": "hardware 'RTX PRO 5000 48GB + ~128GB RAM' matches no directory hardware class"
  },
  "836cb9a734d7534b": {
   "date": "2026-12-02",
@@ -788,6 +830,12 @@
   "src": "https://x.com/niklaslenz_ai/status/2126776895987425392",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
+ "9db3800658df88c4": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/lmsysorg/status/2128232226332745953",
+  "why": "hardware 'RTX 5070 Ti 16GB + 62GB RAM + PCIe5 NVMe' matches no directory hardware class"
+ },
  "9df4f47497cb599a": {
   "date": "2026-11-24",
   "done": false,
@@ -921,6 +969,12 @@
   "src": "https://x.com/uctive/status/2125181271936524665",
   "why": "engine 'STRATA' is not one the directory lists"
  },
+ "b07902b2e65ea734": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/ashxhart/status/2128052662851494316",
+  "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
  "b19f3ec1a6fac43a": {
   "date": "2026-11-30",
   "done": true,
@@ -973,6 +1027,12 @@
   "date": "2026-11-26",
   "done": true,
   "setup": "hy4-flash-spark-4bit-fast-llama-cpp-dgx-spark-angelslim"
+ },
+ "b8e3f7c7e14ea231": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/superalesha/status/2128183560922444243",
+  "why": "engine 'llm.asm' is not one the directory lists"
  },
  "b8ebf977807480f8": {
   "date": "2026-12-02",
@@ -1072,9 +1132,9 @@
  },
  "c977bfa7c409743a": {
   "date": "2026-11-27",
-  "done": false,
+  "done": true,
   "src": "https://x.com/iamprestonlogan/status/2125690251309892004",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "ca8716de6a398c38": {
   "date": "2026-12-02",
@@ -1111,6 +1171,12 @@
   "done": false,
   "src": "https://x.com/sahenjpn/status/2125929830718017728",
   "why": "hardware 'Tesla T4 16GB' matches no directory hardware class"
+ },
+ "d6cce7ceca9f8a1b": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/uctive/status/2128033992309985498",
+  "why": "hardware 'Radeon AI PRO R9700' matches no directory hardware class"
  },
  "d7cb05c230bf2e98": {
   "date": "2026-12-01",
@@ -1216,11 +1282,23 @@
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "quote not found verbatim in the saved sources"
  },
+ "ec7f22d9e22620fe": {
+  "date": "2026-12-03",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2128054833785544750",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "ec9823d03e116624": {
   "date": "2026-11-25",
   "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
+ "ee839e8269ff8688": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/lmsysorg/status/2128232226332745953",
+  "why": "hardware 'RTX 5070 Ti 16GB + 62GB RAM' matches no directory hardware class"
  },
  "ef880739cd1fa145": {
   "date": "2026-11-24",
@@ -1268,6 +1346,12 @@
   "done": false,
   "src": "https://x.com/christopherowen/status/2125957886564053046",
   "why": "engine '' is not one the directory lists"
+ },
+ "f94b2b2c70985743": {
+  "date": "2026-12-03",
+  "done": false,
+  "src": "https://x.com/swarogan/status/2128128281228583139",
+  "why": "hardware 'L4 24GB' matches no directory hardware class"
  },
  "fa6729797a5f50e7": {
   "date": "2026-11-24",
