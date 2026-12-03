@@ -325,9 +325,9 @@
  },
  "inclusionai/ling-3.2-air": {
   "decision": "add",
-  "radar_date": "2026-11-24",
+  "radar_date": "2026-12-03",
   "reason": "model",
-  "seen": "2026-11-26"
+  "seen": "2026-12-03"
  },
  "inclusionai/lingsante-3.1-flash": {
   "decision": "skip",
@@ -520,6 +520,12 @@
   "radar_date": "2026-11-19",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-speech)",
   "seen": "2026-11-19"
+ },
+ "nanbeige/nanbeige4.3-33b": {
+  "decision": "add",
+  "radar_date": "2026-12-03",
+  "reason": "model",
+  "seen": "2026-12-03"
  },
  "nari-labs/qwen3.8-27b-nariq-gguf": {
   "decision": "review",
