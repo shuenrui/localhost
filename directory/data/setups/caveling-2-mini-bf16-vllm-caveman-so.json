@@ -1,0 +1,68 @@
+{
+  "id": "caveling-2-mini-bf16-vllm-caveman-so",
+  "title": "caveling-2-mini BF16 on vLLM (caveman-so)",
+  "slug_note": "20.16 GB safetensors from caveman-so/caveling-2-mini; untested.",
+  "model": "caveling-2-mini",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 867,
+    "checkpoint": "caveman-so/caveling-2-mini",
+    "publisher": "caveman-so",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 20.16 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 20.16,
+    "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+    "revision": "742b9ddc9b7150b2f24bceefbed366b21fc9f3ce",
+    "revision_note": "HF main at intake (2026-12-03)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-5090"
+  ],
+  "requirements": {
+    "memory_gb": 24,
+    "disk_gb": 20.16,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/caveman-so/caveling-2-mini",
+    "command": "vllm serve caveman-so/caveling-2-mini --served-model-name caveling-2-mini --tensor-parallel-size 1 --max-model-len 262144 --gpu-memory-utilization 0.9 --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve caveman-so/caveling-2-mini --served-model-name caveling-2-mini --tensor-parallel-size 1 --max-model-len 262144 --gpu-memory-utilization 0.9 --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-03, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet.",
+    "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-03",
+  "schema_version": 2
+}

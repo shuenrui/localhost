@@ -56,7 +56,8 @@
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-11-20, story \"DaisyRose-27B: RL-only agent post-train of Qwen3.8-27B\"). Nothing on this page is measured yet.",
     "Ran as written on our DGX Spark on 2026-11-20: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found). Raw: spark:~/lab/queue/results/daisyrose-27b-q4-k-m-llama-cpp-bartowski-spark.json",
-    "KEPT AS A NEGATIVE RESULT (site law 3): we ran the card command on our DGX Spark on 2026-11-20 and it did not load (build 12035, commit 4e910a86e). Do not read this page as a working recipe."
+    "KEPT AS A NEGATIVE RESULT (site law 3): we ran the card command on our DGX Spark on 2026-11-20 and it did not load (build 12035, commit 4e910a86e). Do not read this page as a working recipe.",
+    "Our DGX Spark scout test, job \"long-horizon terminal / software-engineering task -> agent tool-call trajectory that passes hidden tests\": SKIP: no gain vs base on our frozen terminal suite - substantive 2/5 both arms (official 3/5 only via a basename-vs-fullpath format artifact on T3; checker GT is api-2026-12-01.log.gz and BOTH models found the right file). T1+T4 both empty-content at the 4096 cap on both arms (~13K chars of thinking, answer never emitted). 12.7 vs 13.1 tok/s median. Bonus finding: bartowski/RadixArk_DaisyRose-27B-GGUF Q4_K_M is unloa Evidence: spark:~/lab/scout/daisyrose-official + daisyrose-control."
   ],
   "provenance_tier": null,
   "sources": [
@@ -66,7 +67,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "schema_version": 2,
   "known_failures": [
     {
