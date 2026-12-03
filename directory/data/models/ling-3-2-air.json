@@ -1,0 +1,31 @@
+{
+  "id": "ling-3-2-air",
+  "name": "Ling-3.2-air",
+  "family": "Ling",
+  "generation": "ling",
+  "line": "Ling",
+  "publisher": "inclusionai",
+  "released": "2026-11-23",
+  "released_note": "HF repo created 2026-11-23 (API createdAt).",
+  "license": "MIT",
+  "architecture": {
+    "kind": "moe",
+    "params_total_b": 127.92
+  },
+  "context": {
+    "native": 262144,
+    "max": 262144
+  },
+  "modalities": [
+    "text"
+  ],
+  "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "summary": "inclusionAI's Ling-3.2-air: about 127.92B parameters (mixture of experts), licence MIT. About 84.4 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-03; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-03"
+  },
+  "updated": "2026-12-03"
+}
