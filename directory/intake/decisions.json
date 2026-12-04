@@ -17,6 +17,12 @@
   "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
   "seen": "2026-11-19"
  },
+ "aj-gonzalez/glm54-lfm3-1.7b": {
+  "decision": "skip",
+  "radar_date": "2026-12-04",
+  "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
+  "seen": "2026-12-04"
+ },
  "aj9o9/qwen3.8-27b-dspine-b16-gguf": {
   "decision": "review",
   "radar_date": "2026-11-10",
@@ -59,6 +65,18 @@
   "reason": "too big for any listed hardware class (~729.7 GB at 4-bit)",
   "seen": "2026-12-02"
  },
+ "amazon-fmr/ergo-bf16": {
+  "decision": "skip",
+  "radar_date": "2026-12-04",
+  "reason": "too big for any listed hardware class (~729.7 GB at 4-bit)",
+  "seen": "2026-12-04"
+ },
+ "amazon-fmr/ergo-mxfp8": {
+  "decision": "skip",
+  "radar_date": "2026-12-04",
+  "reason": "too big for any listed hardware class (~752.0 GB at 4-bit)",
+  "seen": "2026-12-04"
+ },
  "angelslim/hy4-flash-gguf": {
   "decision": "skip",
   "radar_date": "2026-11-19",
@@ -88,6 +106,12 @@
   "radar_date": "2026-11-24",
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-11-26"
+ },
+ "atomicchat/minicpm5-15b-a2.5b": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model",
+  "seen": "2026-12-04"
  },
  "baidu/ernie-5.5-flash-preview": {
   "decision": "add",
@@ -191,6 +215,12 @@
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-26"
  },
+ "deepseek-ai/deepseek-v4-flash-0731": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model",
+  "seen": "2026-12-04"
+ },
  "deepseek-ai/deepseek-v4.1-flash-1017": {
   "decision": "skip",
   "radar_date": "2026-11-25",
@@ -257,11 +287,29 @@
   "reason": "recipe",
   "seen": "2026-12-03"
  },
+ "ggml-org/qwen4-35b-a3b-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model+recipe",
+  "seen": "2026-12-04"
+ },
  "google/cellgemma-e4b": {
   "decision": "add",
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "google/medgemma-2-26b-a4b-it": {
+  "decision": "review",
+  "radar_date": "2026-12-04",
+  "reason": "gated repo: licence/access terms need a human read",
+  "seen": "2026-12-04"
+ },
+ "harness-hub/inkling-2-mini-codex-adapted": {
+  "decision": "skip",
+  "radar_date": "2026-12-04",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-04"
  },
  "harness-hub/inkling-2-mini-hermes-adapted": {
   "decision": "skip",
@@ -377,6 +425,12 @@
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-12-02"
  },
+ "kaitchup/inkling-2-mini-chimachima-kaiptq": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "recipe",
+  "seen": "2026-12-04"
+ },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
   "radar_date": "2026-11-27",
@@ -425,6 +479,18 @@
   "reason": "no weights in the repo yet",
   "seen": "2026-11-26"
  },
+ "llmsforall/millie-2-q3": {
+  "decision": "review",
+  "radar_date": "2026-12-04",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-04"
+ },
+ "llmsforall/millie-2-ternary": {
+  "decision": "review",
+  "radar_date": "2026-12-04",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-04"
+ },
  "lucebox/inkling-2-mini-fast-gguf": {
   "decision": "add",
   "radar_date": "2026-11-26",
@@ -436,6 +502,12 @@
   "radar_date": "2026-12-03",
   "reason": "derived",
   "seen": "2026-12-03"
+ },
+ "lumineresearch/lumine2-en": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "derived",
+  "seen": "2026-12-04"
  },
  "magnitudedev/ergo-gguf": {
   "decision": "skip",
@@ -508,6 +580,12 @@
   "radar_date": "2026-11-23",
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-11-23"
+ },
+ "moeru-ai/verre-26b-a3b-preview-1203": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "derived",
+  "seen": "2026-12-04"
  },
  "moonshotai/kimi-k3.1-pro": {
   "decision": "skip",
@@ -593,6 +671,18 @@
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-12-02"
  },
+ "openbmb/minicpm5-15b-a2.5b": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model",
+  "seen": "2026-12-04"
+ },
+ "openuncensored/ergo-uncensored": {
+  "decision": "skip",
+  "radar_date": "2026-12-04",
+  "reason": "too big for any listed hardware class (~729.7 GB at 4-bit)",
+  "seen": "2026-12-04"
+ },
  "oracomputing/inkling-2-mini-ora-gguf": {
   "decision": "review",
   "radar_date": "2026-12-02",
@@ -659,6 +749,18 @@
   "reason": "gated repo: licence/access terms need a human read",
   "seen": "2026-11-26"
  },
+ "qwen/qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model",
+  "seen": "2026-12-04"
+ },
+ "qwen/qwen4-35b-a3b-fp8": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model+recipe",
+  "seen": "2026-12-04"
+ },
  "radixark/daisyrose-27b": {
   "decision": "add",
   "radar_date": "2026-11-20",
@@ -670,6 +772,12 @@
   "radar_date": "2026-11-23",
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-23"
+ },
+ "recursivesi/flint-v1.1": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model",
+  "seen": "2026-12-04"
  },
  "rikiyat/qwen3.5-0.8b-weight-space-programming": {
   "decision": "skip",
@@ -814,6 +922,12 @@
   "radar_date": "2026-11-12",
   "reason": "already in the directory",
   "seen": "2026-11-19"
+ },
+ "unsloth/qwen4-35b-a3b-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-04",
+  "reason": "model+recipe",
+  "seen": "2026-12-04"
  },
  "xingchen-agi/xing4.1-preview-nvfp4": {
   "decision": "add",

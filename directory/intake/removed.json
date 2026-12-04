@@ -4521,5 +4521,128 @@
       "updated": "2026-12-02",
       "schema_version": 2
     }
+  },
+  {
+    "kind": "setup",
+    "id": "dr-tulu2-4b-q4-k-m-llama-cpp-bartowski",
+    "model": "dr-tulu2-4b",
+    "removed": "2026-12-04",
+    "rule": "R3-does-not-run",
+    "why": "ran as written on our DGX Spark on 2026-12-03: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found). Raw: spark:~/lab/queue/results/dr-tulu2-4b-q4-k-m-llama-cpp-bartowski-spark.json",
+    "checkpoint": "bartowski/allenai_DR-Tulu2-4B-GGUF",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "dr-tulu2-4b-q4-k-m-llama-cpp-bartowski",
+      "title": "DR-Tulu2-4B Q4_K_M on llama.cpp (bartowski)",
+      "slug_note": "2.74 GB GGUF from bartowski/allenai_DR-Tulu2-4B-GGUF; untested.",
+      "model": "dr-tulu2-4b",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 3921,
+        "checkpoint": "bartowski/allenai_DR-Tulu2-4B-GGUF",
+        "publisher": "bartowski",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 2.74 GB (also published: BF16, IQ2_M, IQ3_M, IQ3_XS, IQ3_XXS, IQ4_NL)",
+        "format": "gguf",
+        "size_gb": 2.74,
+        "url": "https://huggingface.co/bartowski/allenai_DR-Tulu2-4B-GGUF",
+        "revision": "71847f39f71b2c9efa2eb76676c599f008e8fd22",
+        "revision_note": "HF main at intake (2026-12-03)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-8gb",
+        "mac-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 5,
+        "disk_gb": 2.74,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/bartowski/allenai_DR-Tulu2-4B-GGUF",
+        "command": "llama-server -hf bartowski/allenai_DR-Tulu2-4B-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf bartowski/allenai_DR-Tulu2-4B-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-12-03, Model scout section). Nothing on this page is measured yet."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/bartowski/allenai_DR-Tulu2-4B-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-12-03",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "model",
+    "id": "dr-tulu2-4b",
+    "removed": "2026-12-04",
+    "rule": "R4-no-recipe-left",
+    "why": "its only recipe dr-tulu2-4b-q4-k-m-llama-cpp-bartowski was removed (R3-does-not-run)",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "dr-tulu2-4b",
+      "name": "DR-Tulu2-4B",
+      "family": "DR-Tulu2-4B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "allenai",
+      "released": "2026-11-30",
+      "released_note": "HF repo created 2026-11-30 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 4.54,
+        "params_active_b": 4.54
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "summary": "allenai's DR-Tulu2-4B: about 4.54B parameters, licence Apache-2.0. About 3.0 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-03; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-12-03"
+      },
+      "updated": "2026-12-03",
+      "based_on": {
+        "model": "qwen3-5-4b",
+        "note": "allenai tuned Qwen/Qwen3.5-4B and publishes it under its own name (HF base_model tag)."
+      }
+    }
   }
 ]

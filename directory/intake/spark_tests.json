@@ -81,6 +81,7 @@
  },
  {
   "added": "2026-12-03",
+  "build": "12035",
   "command": "llama-server -hf bartowski/allenai_DR-Tulu2-4B-GGUF:Q4_K_M",
   "dispatched": "2026-12-03",
   "qid": "dr-tulu2-4b-q4-k-m-llama-cpp-bartowski-spark",
@@ -88,24 +89,29 @@
   "repo": "bartowski/allenai_DR-Tulu2-4B-GGUF",
   "setup": "dr-tulu2-4b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 2.74,
-  "status": "dispatched"
+  "status": "failed",
+  "tested": "2026-12-03"
  },
  {
   "added": "2026-12-03",
   "command": "llama-server -hf bartowski/Nanbeige_Nanbeige4.3-33B-GGUF:Q4_K_M",
+  "dispatched": "2026-12-04",
+  "qid": "nanbeige4-3-33b-q4-k-m-llama-cpp-bartowski-spark",
   "quant": "Q4_K_M",
   "repo": "bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
   "setup": "nanbeige4-3-33b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 20.79,
-  "status": "queued"
+  "status": "dispatched"
  },
  {
   "added": "2026-12-03",
   "command": "llama-server -hf bartowski/Ling-3.2-air-GGUF:Q4_K_M",
+  "dispatched": "2026-12-04",
+  "qid": "ling-3-2-air-q4-k-m-llama-cpp-bartowski-spark",
   "quant": "Q4_K_M",
   "repo": "bartowski/Ling-3.2-air-GGUF",
   "setup": "ling-3-2-air-q4-k-m-llama-cpp-bartowski",
   "size_gb": 80.39,
-  "status": "queued"
+  "status": "dispatched"
  }
 ]
