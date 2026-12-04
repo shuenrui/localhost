@@ -1,0 +1,67 @@
+{
+  "id": "verre-26b-a3b-preview-1203-bf16-vllm-moeru-ai",
+  "title": "Verre-26B-A3B-Preview-1203 BF16 on vLLM (moeru-ai)",
+  "slug_note": "20.16 GB safetensors from moeru-ai/Verre-26B-A3B-Preview-1203; untested.",
+  "model": "verre-26b-a3b-preview-1203",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "moeru-ai/Verre-26B-A3B-Preview-1203",
+    "publisher": "moeru-ai",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 20.16 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 20.16,
+    "url": "https://huggingface.co/moeru-ai/Verre-26B-A3B-Preview-1203",
+    "revision": "88c4e5de11d4b857d402661ba1b049c557761d8d",
+    "revision_note": "HF main at intake (2026-12-04)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-5090"
+  ],
+  "requirements": {
+    "memory_gb": 24,
+    "disk_gb": 20.16,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/moeru-ai/Verre-26B-A3B-Preview-1203",
+    "command": "vllm serve moeru-ai/Verre-26B-A3B-Preview-1203 --trust-remote-code --enable-auto-tool-choice --tool-call-parser inkling2 --reasoning-parser inkling2",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve moeru-ai/Verre-26B-A3B-Preview-1203 --trust-remote-code --enable-auto-tool-choice --tool-call-parser inkling2 --reasoning-parser inkling2"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-04, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/moeru-ai/Verre-26B-A3B-Preview-1203",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-04",
+  "schema_version": 2
+}

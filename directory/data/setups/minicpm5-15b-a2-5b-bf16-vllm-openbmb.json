@@ -1,0 +1,75 @@
+{
+  "id": "minicpm5-15b-a2-5b-bf16-vllm-openbmb",
+  "title": "MiniCPM5-15B-A2.5B BF16 on vLLM (openbmb)",
+  "slug_note": "30.01 GB safetensors from openbmb/MiniCPM5-15B-A2.5B; untested.",
+  "model": "minicpm5-15b-a2-5b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 15,
+    "checkpoint": "openbmb/MiniCPM5-15B-A2.5B",
+    "publisher": "openbmb",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 30.01 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 30.01,
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+    "revision_note": "HF main at intake (2026-12-04)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 35,
+    "disk_gb": 30.01,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "command": "vllm serve openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-04, story \"MiniCPM5-15B-A2.5B: ON-DEVICE AGENT MOE, MEASURED ON A 12GB CARD\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-04",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 524288,
+    "max_context": 524288
+  }
+}
