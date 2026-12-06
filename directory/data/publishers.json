@@ -546,6 +546,36 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/moeru-ai"
+    },
+    "strata-engine": {
+      "name": "strata-engine",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/strata-engine"
+    },
+    "black-forest-labs": {
+      "name": "black-forest-labs",
+      "kind": "lab",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/black-forest-labs"
+    },
+    "openuncensored": {
+      "name": "OpenUncensored",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/OpenUncensored"
+    },
+    "blackfrost-ai": {
+      "name": "Blackfrost-AI",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Blackfrost-AI"
+    },
+    "egzakta": {
+      "name": "Egzakta",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Egzakta"
     }
   }
 }
