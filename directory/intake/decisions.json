@@ -113,6 +113,12 @@
   "reason": "model",
   "seen": "2026-12-04"
  },
+ "atomicchat/qwen4-35b-a3b-uncensored-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "model+recipe",
+  "seen": "2026-12-06"
+ },
  "baidu/ernie-5.5-flash-preview": {
   "decision": "add",
   "radar_date": "2026-11-25",
@@ -131,11 +137,23 @@
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-19"
  },
+ "black-forest-labs/flung-8b": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "model",
+  "seen": "2026-12-06"
+ },
  "black-forest-labs/flux-3-image-klein-comfy": {
   "decision": "skip",
   "radar_date": "2026-11-24",
   "reason": "out of scope for an LLM-hosting directory (pipeline image-to-image)",
   "seen": "2026-11-26"
+ },
+ "blackfrost-ai/cyber-frost-35b": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "derived",
+  "seen": "2026-12-06"
  },
  "bottlecapai/thinkingcap-nvidia-nemotron-3.5-lightning-30b-a3b": {
   "decision": "skip",
@@ -245,6 +263,12 @@
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-11-19"
  },
+ "egzakta/kvark-sparkle-2.0-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "derived",
+  "seen": "2026-12-06"
+ },
  "ekam/libra-tts": {
   "decision": "skip",
   "radar_date": "2026-12-02",
@@ -304,6 +328,12 @@
   "radar_date": "2026-12-04",
   "reason": "gated repo: licence/access terms need a human read",
   "seen": "2026-12-04"
+ },
+ "google/medgemma-2-e4b-it": {
+  "decision": "review",
+  "radar_date": "2026-12-06",
+  "reason": "gated repo: licence/access terms need a human read",
+  "seen": "2026-12-06"
  },
  "harness-hub/inkling-2-mini-codex-adapted": {
   "decision": "skip",
@@ -419,6 +449,18 @@
   "reason": "recipe",
   "seen": "2026-11-27"
  },
+ "ista-daslab/qwen4-35b-a3b-gsq-rco-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "model+recipe",
+  "seen": "2026-12-06"
+ },
+ "jamesarslan/qwen4-35b-a3b-pi-agent-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-06",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-06"
+ },
  "jstarks/inkling-2-mini-weight-space-programming": {
   "decision": "skip",
   "radar_date": "2026-12-01",
@@ -491,6 +533,12 @@
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-12-04"
  },
+ "lpfchan/qwen4-35b-a3b-multilingual-fix-lora": {
+  "decision": "review",
+  "radar_date": "2026-12-06",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-06"
+ },
  "lucebox/inkling-2-mini-fast-gguf": {
   "decision": "add",
   "radar_date": "2026-11-26",
@@ -545,6 +593,12 @@
   "reason": "quant of thinkingmachines/Inkling-2-Small (~594.05B): the base model is too big for any listed class",
   "seen": "2026-12-03"
  },
+ "microsoft/sico-gui-4b": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "derived",
+  "seen": "2026-12-06"
+ },
  "microsoft/userrepgen-4b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -562,6 +616,12 @@
   "radar_date": "2026-11-28",
   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
   "seen": "2026-11-28"
+ },
+ "migtissera/tess-4.5-594b-a17b": {
+  "decision": "skip",
+  "radar_date": "2026-12-06",
+  "reason": "too big for any listed hardware class (~252.8 GB at 4-bit)",
+  "seen": "2026-12-06"
  },
  "minimaxai/minimax-h3-image": {
   "decision": "skip",
@@ -683,6 +743,12 @@
   "reason": "too big for any listed hardware class (~729.7 GB at 4-bit)",
   "seen": "2026-12-04"
  },
+ "openuncensored/qwen4-35b-a3b-uncensored": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "derived",
+  "seen": "2026-12-06"
+ },
  "oracomputing/inkling-2-mini-ora-gguf": {
   "decision": "review",
   "radar_date": "2026-12-02",
@@ -694,6 +760,18 @@
   "radar_date": "2026-11-25",
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-11-26"
+ },
+ "orcarouter/qwen4-35b-a3b-abliterated-gguf": {
+  "decision": "review",
+  "radar_date": "2026-12-06",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-06"
+ },
+ "paddlepaddle/paddleocr-vl-1.8": {
+  "decision": "skip",
+  "radar_date": "2026-12-06",
+  "reason": "sub-2B edge model (0.96B), outside the directory's stated scope",
+  "seen": "2026-12-06"
  },
  "peasantsmith/ernie-5.5-flash-preview-maya-gguf": {
   "decision": "add",
@@ -767,6 +845,12 @@
   "reason": "derived",
   "seen": "2026-11-20"
  },
+ "radixark/qwen4-35b-a3b-dflash2": {
+  "decision": "review",
+  "radar_date": "2026-12-06",
+  "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+  "seen": "2026-12-06"
+ },
  "rasyosef/lfm3-1.7b-dspark": {
   "decision": "review",
   "radar_date": "2026-11-23",
@@ -827,6 +911,12 @@
   "reason": "derived",
   "seen": "2026-12-02"
  },
+ "sliderforthewin/looped-qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "derived",
+  "seen": "2026-12-06"
+ },
  "sparset/thinklite-27b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -844,6 +934,12 @@
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
   "seen": "2026-11-26"
+ },
+ "strata-engine/qwen4-35b-a3b-strata": {
+  "decision": "add",
+  "radar_date": "2026-12-06",
+  "reason": "model+recipe",
+  "seen": "2026-12-06"
  },
  "sulphurai/sulphur-3": {
   "decision": "add",

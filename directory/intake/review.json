@@ -523,6 +523,12 @@
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-12-04"
   },
+  "google/medgemma-2-e4b-it": {
+   "decision": "review",
+   "radar_date": "2026-12-06",
+   "reason": "gated repo: licence/access terms need a human read",
+   "seen": "2026-12-06"
+  },
   "incoai/inkling-2-mini-dflash2": {
    "decision": "review",
    "radar_date": "2026-11-25",
@@ -540,6 +546,12 @@
    "radar_date": "2026-12-04",
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-04"
+  },
+  "lpfchan/qwen4-35b-a3b-multilingual-fix-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-06",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-06"
   },
   "meta-llama/llama-3.1-8b": {
    "decision": "review",
@@ -583,11 +595,23 @@
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-11-26"
   },
+  "orcarouter/qwen4-35b-a3b-abliterated-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-06",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-06"
+  },
   "qwen/qwen3.8-flash-next": {
    "decision": "review",
    "radar_date": "2026-11-25",
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-11-26"
+  },
+  "radixark/qwen4-35b-a3b-dflash2": {
+   "decision": "review",
+   "radar_date": "2026-12-06",
+   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+   "seen": "2026-12-06"
   },
   "rasyosef/lfm3-1.7b-dspark": {
    "decision": "review",
@@ -608,5 +632,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-06"
 }

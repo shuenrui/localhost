@@ -862,9 +862,9 @@
  },
  "9388a34cfedce067": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://github.com/ml-explore/mlx/pull/5017",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "94954ccfcf23ad19": {
   "date": "2026-11-30",
