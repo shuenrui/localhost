@@ -1,0 +1,75 @@
+{
+  "id": "qwen4-35b-a3b-q4-k-m-llama-cpp-obliteratus",
+  "title": "Qwen4-35B-A3B Q4_K_M on vLLM (OBLITERATUS)",
+  "slug_note": "35.52 GB GGUF from OBLITERATUS/Qwen4-35B-A3B-OBLITERATED; untested.",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 88533,
+    "checkpoint": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "publisher": "obliteratus",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 35.52 GB (also published: Q8_0)",
+    "format": "gguf",
+    "size_gb": 35.52,
+    "url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "revision": "f0e908ccd78b6138c1282bf95c45c3750c72a148",
+    "revision_note": "HF main at intake (2026-12-07)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 41,
+    "disk_gb": 35.52,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "command": "vllm serve OBLITERATUS/Qwen4-35B-A3B-OBLITERATED --dtype bfloat16 --max-model-len 131072 --trust-remote-code",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve OBLITERATUS/Qwen4-35B-A3B-OBLITERATED --dtype bfloat16 --max-model-len 131072 --trust-remote-code"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-07, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-07",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 1048576,
+    "max_context": 1048576
+  }
+}

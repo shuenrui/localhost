@@ -576,6 +576,18 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/Egzakta"
+    },
+    "obliteratus": {
+      "name": "OBLITERATUS",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/OBLITERATUS"
+    },
+    "sc117": {
+      "name": "SC117",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/SC117"
     }
   }
 }
