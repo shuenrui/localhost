@@ -533,6 +533,12 @@
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-12-04"
  },
+ "lpfchan/qwen3.8-flash-next-multilingual-fix-lora": {
+  "decision": "review",
+  "radar_date": "2026-12-07",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-07"
+ },
  "lpfchan/qwen4-35b-a3b-multilingual-fix-lora": {
   "decision": "review",
   "radar_date": "2026-12-06",
@@ -719,6 +725,12 @@
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-19"
  },
+ "obliteratus/qwen4-35b-a3b-obliterated": {
+  "decision": "add",
+  "radar_date": "2026-12-07",
+  "reason": "model+recipe",
+  "seen": "2026-12-07"
+ },
  "occ-ai/occ-4b": {
   "decision": "add",
   "radar_date": "2026-12-01",
@@ -887,6 +899,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline image-text-to-video)",
   "seen": "2026-11-27"
  },
+ "sc117/qwen4-35b-a3b-abliterated-ud-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-07",
+  "reason": "model+recipe",
+  "seen": "2026-12-07"
+ },
  "scantist/glm-5.3-slim-gguf": {
   "decision": "skip",
   "radar_date": "2026-11-11",
@@ -946,6 +964,12 @@
   "radar_date": "2026-11-24",
   "reason": "derived",
   "seen": "2026-11-26"
+ },
+ "sypher760/qwen4-35b-a3b-antislop-lora": {
+  "decision": "review",
+  "radar_date": "2026-12-07",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-07"
  },
  "tencent/hy-mt3-30b-a3b-gguf": {
   "decision": "skip",

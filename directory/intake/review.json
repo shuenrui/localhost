@@ -29,11 +29,11 @@
    "first_seen": "2026-11-25"
   },
   "Magnitude": {
-   "count": 17,
+   "count": 18,
    "examples": [
+    "https://x.com/tomgreenwald/status/2129388286355660860",
     "https://x.com/tomgreenwald/status/2128582765608312855",
-    "https://x.com/tomgreenwald/status/2127791383868063874",
-    "https://x.com/tomgreenwald/status/2127835084615274738"
+    "https://x.com/tomgreenwald/status/2127791383868063874"
    ],
    "first_seen": "2026-11-25"
   },
@@ -43,6 +43,13 @@
     "https://x.com/ItsmeAjayKV/status/2126726287779926183"
    ],
    "first_seen": "2026-11-29"
+  },
+  "Perence (Rust)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/selzer25/status/2129309824831684940"
+   ],
+   "first_seen": "2026-12-07"
   },
   "PolyStrata": {
    "count": 1,
@@ -57,6 +64,27 @@
     "https://x.com/ItsmeAjayKV/status/2124665734861111767"
    ],
    "first_seen": "2026-11-24"
+  },
+  "Splash-M1 (MLX)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/iamcheyan/status/2129382327008858292"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  "Strata (fork)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2129549226761671163"
+   ],
+   "first_seen": "2026-12-07"
+  },
+  "Tarkh": {
+   "count": 1,
+   "examples": [
+    "https://x.com/RubenTorney/status/2129529418984964412"
+   ],
+   "first_seen": "2026-12-07"
   },
   "arcangel": {
    "count": 1,
@@ -116,29 +144,29 @@
    "first_seen": "2026-11-30"
   },
   "mlx-serve": {
-   "count": 5,
+   "count": 6,
    "examples": [
+    "https://x.com/CerebralCoding_/status/2129573996630839495",
     "https://x.com/pratikg/status/2126746038480535572",
-    "https://x.com/CerebralCoding_/status/2126593935338344826",
-    "https://x.com/CerebralCoding_/status/2125877745158607113"
+    "https://x.com/CerebralCoding_/status/2126593935338344826"
    ],
    "first_seen": "2026-11-27"
   },
   "not stated": {
-   "count": 8,
+   "count": 9,
    "examples": [
+    "https://x.com/MiaAI_lab/status/2129537632572965133",
     "https://x.com/MiaAI_lab/status/2127071029084233985",
-    "https://x.com/christopherowen/status/2125957886564053046",
-    "https://x.com/yume_arasaki/status/2124925408412086607"
+    "https://x.com/christopherowen/status/2125957886564053046"
    ],
    "first_seen": "2026-11-24"
   },
   "oMLX": {
-   "count": 5,
+   "count": 6,
    "examples": [
+    "https://x.com/RealVicHere/status/2129419811830821145",
     "https://x.com/herbertyang/status/2127367286453641444",
-    "https://x.com/jundotkim/status/2125956304976114170",
-    "https://x.com/CerebralCoding_/status/2125973653661561227"
+    "https://x.com/jundotkim/status/2125956304976114170"
    ],
    "first_seen": "2026-11-27"
   },
@@ -168,6 +196,13 @@
  },
  "file_size": {},
  "hardware": {
+  "1x H100 80GB": {
+   "count": 2,
+   "examples": [
+    "https://x.com/QwenAIFans/status/2129234638447194183"
+   ],
+   "first_seen": "2026-12-06"
+  },
   "3090": {
    "count": 1,
    "examples": [
@@ -253,6 +288,20 @@
    ],
    "first_seen": "2026-12-03"
   },
+  "GTX 1650 4GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2129388286355660860"
+   ],
+   "first_seen": "2026-12-07"
+  },
+  "GTX 1650 4GB VRAM": {
+   "count": 1,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2129388286355660860"
+   ],
+   "first_seen": "2026-12-06"
+  },
   "GTX 1660 SUPER 6GB": {
    "count": 1,
    "examples": [
@@ -296,6 +345,13 @@
    ],
    "first_seen": "2026-11-24"
   },
+  "M5 Air 32GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/DogukanUrker/status/2129542368403845427"
+   ],
+   "first_seen": "2026-12-06"
+  },
   "M5 Max": {
    "count": 5,
    "examples": [
@@ -327,6 +383,13 @@
     "https://x.com/MooncastOnline/status/2124906585483083937"
    ],
    "first_seen": "2026-11-24"
+  },
+  "Mac M3 Ultra": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2129180143692525777"
+   ],
+   "first_seen": "2026-12-06"
   },
   "Mac mini M5 Pro (48 GB)": {
    "count": 2,
@@ -434,6 +497,13 @@
     "https://x.com/swarogan/status/2126694778662215927"
    ],
    "first_seen": "2026-11-29"
+  },
+  "Ryzen 7 Zenbook (CPU)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2129388286355660860"
+   ],
+   "first_seen": "2026-12-06"
   },
   "Tesla T4 16GB": {
    "count": 2,
@@ -547,6 +617,12 @@
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-04"
   },
+  "lpfchan/qwen3.8-flash-next-multilingual-fix-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-07",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-07"
+  },
   "lpfchan/qwen4-35b-a3b-multilingual-fix-lora": {
    "decision": "review",
    "radar_date": "2026-12-06",
@@ -625,6 +701,12 @@
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-11-19"
   },
+  "sypher760/qwen4-35b-a3b-antislop-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-07",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-07"
+  },
   "tencent/qwen3.8-27b-dspine-b16": {
    "decision": "review",
    "radar_date": "2026-11-10",
@@ -632,5 +714,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
