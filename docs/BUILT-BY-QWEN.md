@@ -13,3 +13,4 @@ Every Qwen commit message starts with `qwen(max):` or `qwen(flash):`. `git log -
 |---|---|---|---|---|---|
 | 0 | 2026-12-08 | Qwen4-Max | load data/techniques into the site build (9 explainers) | 5d619b8 | ✅ diff + validate 0 errors + 9 in blob |
 | 1 | 2026-12-08 | Qwen3.8-Flash-Next | 14 build fact files (stars, licence, last push, runs-on, quoted pros/cons) | 3730465 | ✅ independent audit: 66 checks vs live GitHub API + verbatim quotes, 0 problems |
+| 2 | 2026-12-08 | Qwen4-Max | wiki ladder #/wiki, 14 build pages, 9 technique pages, Wiki tab, test gate extended | 0b3d317 | ✅ diff read (all data via esc()), verify_browser changes only add routes, validate 0 errors, own screenshots desk+phone, 0 JS errors |
