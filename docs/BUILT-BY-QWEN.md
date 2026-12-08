@@ -1,0 +1,14 @@
+# Built by Qwen
+
+The local AI wiki (DevCon 2026 build, branch `wiki-devcon`) is written by Qwen models served through ModelScope's API-Inference, driven by a Hermes agent harness.
+
+- **Qwen4-Max** (`Qwen-Ambassador/Qwen4-Max`): all code (build.py, app.js, counter server) and every page's prose.
+- **Qwen3.8-Flash-Next** (`Qwen-Ambassador/Qwen3.8-Flash-Next`): bulk fact collection: build fact boxes, ModelScope link checks.
+- **Severus (Claude)**: spec, task briefs, independent review of each commit, publish. Severus does not write product code; any review fix goes back to Qwen as a new job.
+
+Every Qwen commit message starts with `qwen(max):` or `qwen(flash):`. `git log --oneline | grep -c '^.\{7\} qwen('` counts them.
+
+## Job log
+| # | date | model | job | commit | reviewed |
+|---|---|---|---|---|---|
+| 0 | 2026-12-08 | Qwen4-Max | load data/techniques into the site build (9 explainers) | 5d619b8 | ✅ diff + validate 0 errors + 9 in blob |
