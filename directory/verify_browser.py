@@ -1817,6 +1817,25 @@ def main():
                   .filter(t => t.textContent.trim() === word).length""", word)
             check(f"recipe page: {tier} measurements show the '{word}' chip", n >= 1, f"{n} chips")
 
+        # ModelScope link: only checkpoints verified same-files in
+        # data/modelscope.json get "Download on ModelScope" beside the
+        # checkpoint card link, and the href must be the checked URL.
+        ms_repos = ((D.get("modelscope") or {}).get("repos")) or {}
+        ms_case = next((s for s in SET if (
+            ms_repos.get(((s.get("variation") or {}).get("checkpoint") or ""), {})
+            .get("status") == "same-files")), None)
+        if ms_case is None:
+            note("no same-files checkpoint in the dataset; ModelScope link check skipped")
+        else:
+            goto(page, f"#/recipes/{ms_case['id']}")
+            msl = page.evaluate("""() => {
+              var a = document.querySelector('#main a.ms-dl');
+              return a ? { href: a.getAttribute('href'), text: a.textContent.trim() } : null;
+            }""")
+            check("recipe page: same-files checkpoint shows the ModelScope download link",
+                  bool(msl) and str(msl.get("href", "")).startswith("https://modelscope.cn/models/")
+                  and "Download on ModelScope" in str(msl.get("text", "")),
+                  str(msl))
 
         # ---------------------------------------------------------- console
         real = [e for e in console_errors if "favicon" not in e.lower()]

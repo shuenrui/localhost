@@ -8,6 +8,11 @@ var D = JSON.parse(document.getElementById("data").textContent);
 var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;
 var BUILDS = D.builds || {}, TECH = D.techniques || {};
 var SETUPS = D.setups;
+/* ModelScope hosting checks (data/modelscope.json, produced by
+   tools/modelscope_links.py). A repo's url only exists there when the
+   weight files were verified identical to HuggingFace -- never guessed. */
+var MS = (D.modelscope || {}).repos || {};
+var MS_CHECKED = (D.modelscope || {}).checked || "";
 var TODAY = new Date(D.generated + "T00:00:00Z");
 
 /* Hardware references are ids, optionally with a unit count:
@@ -687,6 +692,17 @@ function sourcesHtml(s) {
       '" target="_blank" rel="noopener">' + esc(x.url) + "</a>" + (x.note ? ' <span class="g">' + esc("— " + x.note) + "</span>" : "") + "</div>";
   }).join("") + "</div>";
 }
+/* "Download on ModelScope" beside the checkpoint card link -- shown only for
+   checkpoints whose ModelScope repo was checked same-files (every HF weight
+   file present at the same size). Anything else shows nothing: the claim is
+   the file-match, so no match data means no link (AGENTS.md law 1). */
+function msdlLink(cp) {
+  var info = MS[cp];
+  if (!info || info.status !== "same-files" || !info.url) return "";
+  return ' <a class="ms-dl" href="' + esc(info.url) + '" target="_blank" rel="noopener">' +
+    esc("Download on ModelScope") + "</a>" +
+    ' <span class="g">' + esc("same files as Hugging Face, checked " + MS_CHECKED) + "</span>";
+}
 
 /* the detail body, shared by the in-place expansion and the recipe page.
    Mode-aware: renders ONE semantic tree per the active mode rather than two
@@ -727,7 +743,8 @@ function detailBody(s, opts) {
     "<dt>Model</dt><dd><a href=\"#/models/" + esc(s.model) + '">' + esc(m.name || s.model) + "</a> " +
     '<span class="g">' + esc((m.architecture || {}).kind || "") + "</span></dd>" +
     '<dt>Checkpoint</dt><dd><span class="mono">' + esc(v.checkpoint) + "</span>" +
-    (v.url ? ' <a href="' + esc(v.url) + '" target="_blank" rel="noopener">card</a>' : "") + "</dd>" +
+    (v.url ? ' <a href="' + esc(v.url) + '" target="_blank" rel="noopener">card</a>' : "") +
+    msdlLink(v.checkpoint) + "</dd>" +
     "<dt>Publisher</dt><dd><a href=\"#/publishers/" + esc(v.publisher) + '">' + esc(pubName(v.publisher)) + "</a>" +
     (s.builder ? ' <span class="g">' + esc("· recipe by ") + "</span><a href=\"#/publishers/" + esc(s.builder) + '">' + esc(pubName(s.builder)) + "</a>" : "") + "</dd>" +
     "<dt>Quantization</dt><dd>" + esc(v.quant) + (v.quant_detail ? ' <span class="g">' + esc("— " + v.quant_detail) + "</span>" : "") + "</dd>" +
