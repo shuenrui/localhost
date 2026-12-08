@@ -54,7 +54,8 @@
   "measurements": [],
   "caveats": [
     "Not runnable as written, for two independent reasons, so no box number is claimed: llama.cpp build 12035 cannot load the `inkling2_loop` architecture (our 30 Nov 15:37 run of this exact command died at model load, rc-seen-at-1), and the command loads a Q4_K_M GGUF while this row's checkpoint (nokeepai/Inkling-2-Mini-Prime) is safetensors-only - llama.cpp cannot read safetensors.",
-    "Row hygiene 2026-12-01: this entry duplicates the Q4_K_M llama.cpp recipe (inkling-2-mini-prime-q4-k-m-llama-cpp-nokeepai) apart from `--top-p 1.0` while its title and quant say BF16. Kept as a separate row rather than deleted because the vendor card really does publish this command under the BF16 checkpoint page; a true BF16-on-vLLM recipe still needs sourcing before it can be measured."
+    "Row hygiene 2026-12-01: this entry duplicates the Q4_K_M llama.cpp recipe (inkling-2-mini-prime-q4-k-m-llama-cpp-nokeepai) apart from `--top-p 1.0` while its title and quant say BF16. Kept as a separate row rather than deleted because the vendor card really does publish this command under the BF16 checkpoint page; a true BF16-on-vLLM recipe still needs sourcing before it can be measured.",
+    "Our DGX Spark scout test, job \"multi-step debug/code task -> answer with ~half the thinking tokens, still refuses what base refuses\": TRY: Prime 8/8 debug fixes vs base 8/8, but thinking halved: median 171 vs 334 tok (340 vs 750 chars), 41.7 tok/s ~4s/answer; card claims hold on our prompts Evidence: spark:~/lab/scout/inkprime + inkprime-ctl (paired, prompts 69d38d78)."
   ],
   "provenance_tier": null,
   "sources": [
@@ -64,7 +65,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "schema_version": 2,
   "known_failures": [
     {
