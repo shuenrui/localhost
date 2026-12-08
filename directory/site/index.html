@@ -1329,6 +1329,26 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .mi-more-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .mi-more-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
+/* "Worked on my machine" counter — user reports, never measurements. The
+   block only exists when COUNTER_URL is set and /health answered; the chip
+   keeps the tally out of the provenance tiers. */
+.counter-block{margin-top:18px;padding:12px 14px;background:var(--sunk);border:1px solid var(--rule)}
+.counter-head{font:600 15px/1.3 var(--font-ui);color:var(--ink)}
+.counter-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.counter-row .lbl{flex:none}
+.counter-hw{min-height:var(--ctl-h-sm);max-width:280px;background:transparent;
+  border:1px solid var(--rule-2);border-radius:4px;font:400 13px var(--font-ui);
+  color:var(--ink);padding:0 9px}
+.counter-hw:hover{border-color:var(--rule-3)}
+.counter-counts{margin-top:9px;font-size:13px;color:var(--ink-2)}
+.counter-chip{margin-left:6px}
+.counter-msg{margin-top:6px;font:500 13px/1.4 var(--font-ui);color:var(--sel)}
+.counter-msg:empty{display:none}
+@media (max-width:719px){
+  .counter-row{gap:6px}
+  .counter-hw{max-width:none;flex:1 1 100%}
+}
+
 .js #agent-brief{display:none}
 #agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}
 </style>
@@ -1397,6 +1417,11 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
    See docs/redesign-2026-09-10/ for the design this implements. */
 (function () {
 "use strict";
+
+/* "Worked on my machine" counter backend origin. Empty = the vote block never
+   renders and no request is made. The maintainer sets this after deploying
+   directory/counter/server.py; nothing here deploys it. */
+var COUNTER_URL = "";
 
 var D = JSON.parse(document.getElementById("data").textContent);
 var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;
@@ -3802,6 +3827,103 @@ function detectMachine(cb) {
 }
 
 /* -------------------------------------------------------- other routes */
+/* --------------------------------------- "worked on my machine" counter
+   User reports, never measurements: every tally carries a "user report" chip
+   and stays out of the provenance tiers. The block renders only when
+   COUNTER_URL is set AND /health answers within 3 s; otherwise it stays out
+   of the page entirely and no error is shown. Server text is never inserted
+   as HTML -- counts go through textContent, local labels through esc(). */
+function counterPlaceholder() {
+  return COUNTER_URL ? '<div class="counter-block" id="counter-block" hidden></div>' : "";
+}
+function initCounter(s) {
+  if (!COUNTER_URL || !el("counter-block")) return;
+  var ctl = new AbortController();
+  var timer = setTimeout(function () { ctl.abort(); }, 3000);
+  fetch(COUNTER_URL + "/health", { signal: ctl.signal }).then(function (r) {
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("health " + r.status);
+    return r.json();
+  }).then(function (j) {
+    if (!j || j.ok !== true) return;
+    /* The route may have moved while the probe was in flight. */
+    if (state.route !== "recipe" || state.params.id !== s.id || !el("counter-block")) return;
+    buildCounter(s);
+  }).catch(function () { clearTimeout(timer); /* stay hidden, no error shown */ });
+}
+function counterMsg(msg) {
+  var block = el("counter-block");
+  var m = block && block.querySelector(".counter-msg");
+  if (m) m.textContent = msg;
+}
+function refreshCounterCounts(recipe, hw) {
+  fetch(COUNTER_URL + "/counts?recipe=" + encodeURIComponent(recipe)).then(function (r) {
+    if (!r.ok) throw new Error("counts " + r.status);
+    return r.json();
+  }).then(function (j) {
+    var block = el("counter-block");
+    var sel = el("counter-hw");
+    /* Ignore stale responses: block gone, or the selection moved on. */
+    if (!block || block.hidden || !sel || sel.value !== hw) return;
+    var c = ((j || {}).counts || {})[hw] || { ok: 0, fail: 0 };
+    var line = block.querySelector(".counter-counts-text");
+    if (!line) return;
+    line.textContent = "Worked for " + c.ok + " · didn't work for " + c.fail +
+      " (on " + ((HW[hw] || {}).name || hw) + ")";
+    block.querySelector(".counter-counts").hidden = false;
+  }).catch(function () { /* counts stay as they were; no error shown */ });
+}
+function buildCounter(s) {
+  var block = el("counter-block");
+  if (!block) return;
+  var ids = Object.keys(HW);
+  var own = (s.hwRefs || [])[0];
+  var def = own && HW[own.id] ? own.id : ids[0];
+  var opts = ids.map(function (id) {
+    return '<option value="' + esc(id) + '"' + (id === def ? " selected" : "") +
+      ">" + esc((HW[id] || {}).name || id) + "</option>";
+  }).join("");
+  block.innerHTML =
+    '<h2 class="counter-head">' + esc("Did this work for you?") + "</h2>" +
+    '<div class="counter-row">' +
+    '<label class="lbl" for="counter-hw">' + esc("Your hardware") + "</label>" +
+    '<select id="counter-hw" class="counter-hw">' + opts + "</select>" +
+    '<button type="button" class="btn btn-sm counter-yes">' + esc("✅ Worked") + "</button>" +
+    '<button type="button" class="btn btn-sm counter-no">' + esc("❌ Didn't work") + "</button>" +
+    "</div>" +
+    '<p class="counter-counts" hidden><span class="counter-counts-text"></span>' +
+    ' <span class="mark m-none counter-chip">' + esc("user report") + "</span></p>" +
+    '<p class="counter-msg" role="status"></p>';
+  block.hidden = false;
+  var sel = el("counter-hw");
+  var yes = block.querySelector(".counter-yes");
+  var no = block.querySelector(".counter-no");
+  function refresh() { refreshCounterCounts(s.id, sel.value); }
+  sel.addEventListener("change", refresh);
+  function vote(ok) {
+    yes.disabled = true; no.disabled = true;
+    fetch(COUNTER_URL + "/vote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ recipe: s.id, hw: sel.value, ok: ok })
+    }).then(function (r) {
+      if (r.status === 429) { counterMsg("Already counted today."); return null; }
+      if (!r.ok) throw new Error("vote " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j) return;
+      counterMsg("Thanks — counted.");
+      refresh();
+    }).catch(function () {
+      /* Network/server fault: let the reader try again, show no error. */
+      yes.disabled = false; no.disabled = false;
+    });
+  }
+  yes.addEventListener("click", function () { vote(true); });
+  no.addEventListener("click", function () { vote(false); });
+  refresh();
+}
+
 function viewRecipe(id) {
   var s = SETUPS.filter(function (x) { return x.id === id; })[0];
   setRail("");
@@ -3846,8 +3968,9 @@ function viewRecipe(id) {
      '<span class="mark m-none">' + esc(READY_GLYPH[readiness(s)] + " " + READY_WORD[readiness(s)]) + "</span>" +
      '<span class="mark m-none">' + esc(s.status || "status unrecorded") + "</span>" +
      '<span class="mark m-none">' + esc("updated " + (s.updated || "—") + " · " + freshness(s).word) + "</span></div>";
-  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div></div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div></div>';
+  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div>' + counterPlaceholder() + '</div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div></div>';
   el("main").innerHTML = h;
+  initCounter(s);
 }
 function featuredRecipeTable(m, list) {
   var featured = featuredRecipes(m, list);
