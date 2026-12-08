@@ -139,7 +139,7 @@
  },
  "134a3a10fc0cec14": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/yume_arasaki/status/2124925408412086607",
   "why": "engine 'not stated' is not one the directory lists"
  },
@@ -155,6 +155,12 @@
   "src": "https://x.com/tobi/status/2127474727698448777",
   "why": "hardware 'DGX Station' matches no directory hardware class"
  },
+ "18abbe681793e65b": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "18af643b86d3e4c7": {
   "date": "2026-12-07",
   "done": true,
@@ -163,7 +169,7 @@
  },
  "1933d8e4af4fc5f1": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2124832169939853781",
   "why": "hardware 'M4 Pro' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -199,7 +205,7 @@
  },
  "1b1f0282ef6ba040": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ItsmeAjayKV/status/2124665734861111767",
   "why": "engine 'Project Maya' is not one the directory lists"
  },
@@ -220,7 +226,7 @@
  },
  "1c3efef7a426ae1f": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jifarthing/status/2125007766544617833",
   "why": "engine 'ik_llama.cpp' is not one the directory lists"
  },
@@ -259,6 +265,12 @@
   "src": "https://x.com/niklaslenz_ai/status/2124983831178387772",
   "why": "quote not found verbatim in the saved sources"
  },
+ "232525e257c2cfac": {
+  "date": "2026-12-08",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
+  "why": "engine 'strata' is not one the directory lists"
+ },
  "263eb22d99e66410": {
   "date": "2026-12-04",
   "done": false,
@@ -271,6 +283,12 @@
   "src": "https://x.com/uctive/status/2128033992309985498",
   "why": "engine 'strata' is not one the directory lists"
  },
+ "26abb36f3b6a6a8f": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/CerebralCoding_/status/2129873079400583239",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "26b95055fd0b379f": {
   "date": "2026-11-30",
   "done": false,
@@ -279,7 +297,7 @@
  },
  "27029fe1be4722c1": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/donlee21480/status/2124930812147839441",
   "why": "hardware 'V100 32GB (200W limit)' matches no directory hardware class"
  },
@@ -352,6 +370,12 @@
   "src": "https://x.com/CerebralCoding_/status/2129573996630839495",
   "why": "engine 'mlx-serve' is not one the directory lists"
  },
+ "2d5b6e871a3d3599": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "2dc3c3cfb0129d8e": {
   "date": "2026-12-04",
   "done": true,
@@ -360,7 +384,7 @@
  },
  "2ea967d7206c9901": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bebuu_ai/status/2124743277144670297",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -410,6 +434,12 @@
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-dgx-spark-niklaslenz-ai"
  },
+ "36a419761205f725": {
+  "date": "2026-12-08",
+  "done": false,
+  "src": "https://x.com/vitaly_italy/status/2129975674870116514",
+  "why": "hardware 'RTX 5080 16GB' matches no directory hardware class"
+ },
  "3995e2cdcb63739f": {
   "date": "2026-12-03",
   "done": false,
@@ -440,9 +470,15 @@
  },
  "3e243691d5ac7a25": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/MooncastOnline/status/2124906585483083937",
   "why": "hardware 'Mac (Apple Silicon; model not stated)' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "3e42d19bb02cfcc9": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2130005210692989072",
+  "why": "quote not found verbatim in the saved sources"
  },
  "412dae283e9527d0": {
   "date": "2026-12-03",
@@ -492,6 +528,12 @@
   "src": "https://x.com/tensorfish/status/2124975715141689818",
   "why": "engine 'custom Zig + sm_120a CUDA engine' is not one the directory lists"
  },
+ "4845e8663648abcd": {
+  "date": "2026-12-08",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2129873079400583239",
+  "why": "hardware 'Mac mini M5 Pro 48GB' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
  "4b4ac22f8dd59e96": {
   "date": "2026-12-03",
   "done": true,
@@ -511,7 +553,7 @@
  },
  "50d2faa505ecc66e": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2124832169939853781",
   "why": "hardware 'M2 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -613,7 +655,7 @@
  },
  "5a8c784b86bbd041": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/lotar_vk/status/2124987924370333786",
   "why": "engine 'not stated' is not one the directory lists"
  },
@@ -682,6 +724,12 @@
   "done": true,
   "setup": "inkling-2-mini-q4-unsloth-ud-llama-cpp-gpu-24gb-itsmeajaykv"
  },
+ "65d5a8388be2a66a": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "6666e2e88b9eaf54": {
   "date": "2026-11-27",
   "done": true,
@@ -744,7 +792,7 @@
  },
  "6c6947bfc7a919c1": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2124601310599422302",
   "why": "engine 'Strata' is not one the directory lists"
  },
@@ -826,6 +874,12 @@
   "done": true,
   "src": "https://x.com/TeksEdge/status/2126851638811910328",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "7942dbbdf2450452": {
+  "date": "2026-12-08",
+  "done": false,
+  "src": "https://x.com/BrantsAsphalt/status/2130112472870773081",
+  "why": "engine 'magnitude' is not one the directory lists"
  },
  "7a33ce167f393c6b": {
   "date": "2026-12-04",
@@ -915,6 +969,12 @@
   "src": "https://x.com/pratikg/status/2125743920806293745",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "8504935ee4d76342": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2130005210692989072",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "85a57657dd714b4c": {
   "date": "2026-11-24",
   "done": true,
@@ -939,11 +999,23 @@
   "src": "https://x.com/TeksEdge/status/2126851638811910328",
   "why": "hardware 'Intel i7 gen 11 with 32 Gb of ram' matches no directory hardware class"
  },
+ "88db30a777d62b05": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "88f72fb500a85296": {
   "date": "2026-11-25",
   "done": true,
   "src": "https://x.com/wei_wang/status/2125065880698495103",
   "why": "4-GPU run; the directory's hardware classes are single boxes"
+ },
+ "893879fa5ded902e": {
+  "date": "2026-12-08",
+  "done": false,
+  "src": "https://x.com/coffeecup2020/status/2130065043668537689",
+  "why": "hardware 'RTX 5060 Ti 16 GB' matches no directory hardware class"
  },
  "8b5de9e6914f0bda": {
   "date": "2026-12-06",
@@ -983,7 +1055,7 @@
  },
  "8e755374b9ed5613": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jifarthing/status/2125007766544617833",
   "why": "engine 'ik_llama.cpp' is not one the directory lists"
  },
@@ -1060,13 +1132,13 @@
  },
  "99c5d765a8c2f6fd": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/_ARahim_/status/2124611718039150874",
   "why": "hardware 'M4 Pro' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "99e6f114e713ce9d": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/redStapler_twit/status/2124852518538952709",
   "why": "hardware 'RTX 5060 Ti 16GB + CPU offload (n-cpu-moe 8)' matches no directory hardware class"
  },
@@ -1120,7 +1192,7 @@
  },
  "9df4f47497cb599a": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2124601310599422302",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1154,9 +1226,9 @@
  },
  "a0bda412d67eec59": {
   "date": "2026-12-02",
-  "done": false,
+  "done": true,
   "src": "https://x.com/Cavemtech/status/2127824645915050297",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "a20c5872092d2643": {
   "date": "2026-12-04",
@@ -1176,9 +1248,15 @@
   "src": "https://x.com/MiaAI_lab/status/2126264744289902942",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "a455fbfb55f8132a": {
+  "date": "2026-12-08",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "engine 'magnitude' is not one the directory lists"
+ },
  "a4b81f3ebd0cdfae": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/net_termina/status/2124923558744727666",
   "why": "engine 'Ingine (named in replies; repo not verified)' is not one the directory lists"
  },
@@ -1219,7 +1297,7 @@
  },
  "a9294f5da051360a": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/coffeedev/status/2125020872662773811",
   "why": "engine 'gr8' is not one the directory lists"
  },
@@ -1289,7 +1367,7 @@
  },
  "b3fa0696c37f21b9": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/atomic_chat_hq/status/2124953436055564594",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1360,7 +1438,7 @@
  },
  "bbb191df01d28250": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/donlee21480/status/2124930812147839441",
   "why": "hardware 'V100 32GB' matches no directory hardware class"
  },
@@ -1438,7 +1516,7 @@
  },
  "c6874b97e72d6ac4": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2124601310599422302",
   "why": "engine 'Strata' is not one the directory lists"
  },
@@ -1456,9 +1534,15 @@
  },
  "c83034ecf52f791d": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/Helios_Rises/status/2124935877348708495",
   "why": "engine 'not stated' is not one the directory lists"
+ },
+ "c8bdb91b2c739f08": {
+  "date": "2026-12-08",
+  "done": true,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "quote not found verbatim in the saved sources"
  },
  "c905f96846bc6e4f": {
   "date": "2026-11-30",
@@ -1552,7 +1636,7 @@
  },
  "d7f376369961fb9f": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/_ARahim_/status/2124611718039150874",
   "why": "hardware 'M4 Pro' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1609,7 +1693,7 @@
  },
  "e0b63adb710c098f": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jifarthing/status/2125007766544617833",
   "why": "engine 'ik_llama.cpp' is not one the directory lists"
  },
@@ -1627,7 +1711,7 @@
  },
  "e36fa47ed9cdb40d": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bebuu_ai/status/2124743277144670297",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1710,7 +1794,7 @@
  },
  "ef880739cd1fa145": {
   "date": "2026-11-24",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jifarthing/status/2125007766544617833",
   "why": "engine 'ik_llama.cpp' is not one the directory lists"
  },
