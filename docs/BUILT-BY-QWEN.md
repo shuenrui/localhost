@@ -12,3 +12,4 @@ Every Qwen commit message starts with `qwen(max):` or `qwen(flash):`. `git log -
 | # | date | model | job | commit | reviewed |
 |---|---|---|---|---|---|
 | 0 | 2026-12-08 | Qwen4-Max | load data/techniques into the site build (9 explainers) | 5d619b8 | ✅ diff + validate 0 errors + 9 in blob |
+| 1 | 2026-12-08 | Qwen3.8-Flash-Next | 14 build fact files (stars, licence, last push, runs-on, quoted pros/cons) | 3730465 | ✅ independent audit: 66 checks vs live GitHub API + verbatim quotes, 0 problems |
