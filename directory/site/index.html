@@ -1344,6 +1344,12 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .counter-chip{margin-left:6px}
 .counter-msg{margin-top:6px;font:500 13px/1.4 var(--font-ui);color:var(--sel)}
 .counter-msg:empty{display:none}
+.counter-login-note{font-size:13px;color:var(--ink-3)}
+.counter-foot{margin-top:6px}
+.counter-logout{background:none;border:0;padding:0;font:500 12.5px/1.4 var(--font-ui);
+  color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.counter-logout:hover{color:var(--ink)}
+.counter-logout:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:719px){
   .counter-row{gap:6px}
   .counter-hw{max-width:none;flex:1 1 100%}
@@ -3831,8 +3837,12 @@ function detectMachine(cb) {
    User reports, never measurements: every tally carries a "user report" chip
    and stays out of the provenance tiers. The block renders only when
    COUNTER_URL is set AND /health answers within 3 s; otherwise it stays out
-   of the page entirely and no error is shown. Server text is never inserted
-   as HTML -- counts go through textContent, local labels through esc(). */
+   of the page entirely and no error is shown. Voting requires an account:
+   logged-out visitors see the tally plus login buttons (ModelScope primary,
+   GitHub when the server enables it). The vote token lives in localStorage
+   ("qlr.vt"), never in a cookie -- site and counter are different hosts.
+   Server text is never inserted as HTML -- counts and provider names go
+   through textContent, local labels through esc(). */
 function counterPlaceholder() {
   return COUNTER_URL ? '<div class="counter-block" id="counter-block" hidden></div>' : "";
 }
@@ -3856,15 +3866,24 @@ function counterMsg(msg) {
   var m = block && block.querySelector(".counter-msg");
   if (m) m.textContent = msg;
 }
+function voteToken() { return store("qlr.vt") || ""; }
+function dropVoteToken() { try { localStorage.removeItem("qlr.vt"); } catch (e) { /* storage blocked */ } }
+function counterHere(s) {
+  return !!(el("counter-block") && state.route === "recipe" && state.params.id === s.id);
+}
+function counterDefaultHw(s) {
+  var ids = Object.keys(HW);
+  var own = (s.hwRefs || [])[0];
+  return own && HW[own.id] ? own.id : ids[0];
+}
 function refreshCounterCounts(recipe, hw) {
   fetch(COUNTER_URL + "/counts?recipe=" + encodeURIComponent(recipe)).then(function (r) {
     if (!r.ok) throw new Error("counts " + r.status);
     return r.json();
   }).then(function (j) {
     var block = el("counter-block");
-    var sel = el("counter-hw");
-    /* Ignore stale responses: block gone, or the selection moved on. */
-    if (!block || block.hidden || !sel || sel.value !== hw) return;
+    /* Ignore stale responses: block gone, hidden, or the selection moved on. */
+    if (!block || block.hidden || block.getAttribute("data-hw") !== hw) return;
     var c = ((j || {}).counts || {})[hw] || { ok: 0, fail: 0 };
     var line = block.querySelector(".counter-counts-text");
     if (!line) return;
@@ -3873,47 +3892,137 @@ function refreshCounterCounts(recipe, hw) {
     block.querySelector(".counter-counts").hidden = false;
   }).catch(function () { /* counts stay as they were; no error shown */ });
 }
+function counterHeadHtml() {
+  return '<h2 class="counter-head">' + esc("Did this work for you?") + "</h2>";
+}
+function counterCountsHtml() {
+  return '<p class="counter-counts" hidden><span class="counter-counts-text"></span>' +
+    ' <span class="mark m-none counter-chip">' + esc("user report") + "</span></p>";
+}
 function buildCounter(s) {
   var block = el("counter-block");
   if (!block) return;
+  block.hidden = false;
+  renderCounter(s);
+}
+function renderCounter(s) {
+  if (!counterHere(s)) return;
+  if (voteToken()) renderCounterIn(s); else renderCounterOut(s);
+}
+/* Logged out: the tally plus one login button per enabled provider. */
+function renderCounterOut(s) {
+  var block = el("counter-block");
+  var hw = counterDefaultHw(s);
+  block.setAttribute("data-hw", hw);
+  block.innerHTML = counterHeadHtml() +
+    '<div class="counter-row counter-login"></div>' +
+    counterCountsHtml() +
+    '<p class="counter-msg" role="status"></p>';
+  refreshCounterCounts(s.id, hw);
+  function loginNote(text) {
+    var row = block.querySelector(".counter-login");
+    if (!row || row.childNodes.length) return;
+    var note = document.createElement("span");
+    note.className = "counter-login-note";
+    note.textContent = text;
+    row.appendChild(note);
+  }
+  fetch(COUNTER_URL + "/auth/providers").then(function (r) {
+    if (!r.ok) throw new Error("providers " + r.status);
+    return r.json();
+  }).then(function (j) {
+    if (!counterHere(s)) return;
+    var row = block.querySelector(".counter-login");
+    if (!row) return;
+    var provs = (j && j.providers) || [];
+    if (!provs.length) {
+      loginNote("Voting needs an account; no login provider is configured yet.");
+      return;
+    }
+    provs.forEach(function (p) {
+      var name = p === "modelscope" ? "ModelScope" : p === "github" ? "GitHub" : p;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-sm counter-login-btn";
+      b.textContent = "Log in with " + name + " to vote";
+      b.addEventListener("click", function () {
+        window.location.href = COUNTER_URL + "/auth/login/" + encodeURIComponent(p) +
+          "?return=" + encodeURIComponent(window.location.href);
+      });
+      row.appendChild(b);
+    });
+  }).catch(function () {
+    if (counterHere(s)) loginNote("Login is unreachable right now; the tally still updates.");
+  });
+}
+/* Logged in: hardware select + vote buttons + the visitor's own answer. */
+function renderCounterIn(s) {
+  var block = el("counter-block");
+  var tok = voteToken();
   var ids = Object.keys(HW);
-  var own = (s.hwRefs || [])[0];
-  var def = own && HW[own.id] ? own.id : ids[0];
+  var def = counterDefaultHw(s);
   var opts = ids.map(function (id) {
     return '<option value="' + esc(id) + '"' + (id === def ? " selected" : "") +
       ">" + esc((HW[id] || {}).name || id) + "</option>";
   }).join("");
-  block.innerHTML =
-    '<h2 class="counter-head">' + esc("Did this work for you?") + "</h2>" +
+  block.setAttribute("data-hw", def);
+  block.innerHTML = counterHeadHtml() +
     '<div class="counter-row">' +
     '<label class="lbl" for="counter-hw">' + esc("Your hardware") + "</label>" +
     '<select id="counter-hw" class="counter-hw">' + opts + "</select>" +
     '<button type="button" class="btn btn-sm counter-yes">' + esc("✅ Worked") + "</button>" +
     '<button type="button" class="btn btn-sm counter-no">' + esc("❌ Didn't work") + "</button>" +
     "</div>" +
-    '<p class="counter-counts" hidden><span class="counter-counts-text"></span>' +
-    ' <span class="mark m-none counter-chip">' + esc("user report") + "</span></p>" +
-    '<p class="counter-msg" role="status"></p>';
-  block.hidden = false;
+    counterCountsHtml() +
+    '<p class="counter-msg" role="status"></p>' +
+    '<p class="counter-foot"><button type="button" class="counter-logout">' + esc("Log out") + "</button></p>";
   var sel = el("counter-hw");
   var yes = block.querySelector(".counter-yes");
   var no = block.querySelector(".counter-no");
-  function refresh() { refreshCounterCounts(s.id, sel.value); }
-  sel.addEventListener("change", refresh);
+  var mine = {};        /* "<recipe>|<hw>" -> bool, from /me */
+  var justVoted = false;
+  function hwName(id) { return (HW[id] || {}).name || id; }
+  function showMine() {
+    if (justVoted) return;
+    var k = s.id + "|" + sel.value;
+    if (Object.prototype.hasOwnProperty.call(mine, k)) {
+      counterMsg("Your current answer on " + hwName(sel.value) + ": " +
+        (mine[k] ? "✅ Worked" : "❌ Didn't work") + ". You can change it any time.");
+    }
+  }
+  function refresh() {
+    block.setAttribute("data-hw", sel.value);
+    refreshCounterCounts(s.id, sel.value);
+  }
+  sel.addEventListener("change", function () { justVoted = false; refresh(); showMine(); });
   function vote(ok) {
     yes.disabled = true; no.disabled = true;
     fetch(COUNTER_URL + "/vote", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
       body: JSON.stringify({ recipe: s.id, hw: sel.value, ok: ok })
     }).then(function (r) {
-      if (r.status === 429) { counterMsg("Already counted today."); return null; }
+      if (r.status === 401) {
+        /* Token expired or revoked: drop it and show the login view. */
+        dropVoteToken();
+        renderCounter(s);
+        counterMsg("Your login expired — log in again to vote.");
+        return null;
+      }
+      if (r.status === 429) {
+        counterMsg("The daily vote limit is reached — try again tomorrow.");
+        yes.disabled = false; no.disabled = false;
+        return null;
+      }
       if (!r.ok) throw new Error("vote " + r.status);
       return r.json();
     }).then(function (j) {
       if (!j) return;
-      counterMsg("Thanks — counted.");
+      yes.disabled = false; no.disabled = false;
+      mine[s.id + "|" + sel.value] = ok;
+      justVoted = true;
       refresh();
+      counterMsg("Thanks — counted. You can change your answer any time.");
     }).catch(function () {
       /* Network/server fault: let the reader try again, show no error. */
       yes.disabled = false; no.disabled = false;
@@ -3921,7 +4030,23 @@ function buildCounter(s) {
   }
   yes.addEventListener("click", function () { vote(true); });
   no.addEventListener("click", function () { vote(false); });
+  block.querySelector(".counter-logout").addEventListener("click", function () {
+    dropVoteToken();
+    renderCounter(s);
+  });
   refresh();
+  /* The visitor's own current answer, so the page can show it. */
+  fetch(COUNTER_URL + "/me?recipe=" + encodeURIComponent(s.id), {
+    headers: { "Authorization": "Bearer " + tok }
+  }).then(function (r) {
+    if (r.status === 401) { dropVoteToken(); renderCounter(s); return null; }
+    if (!r.ok) throw new Error("me " + r.status);
+    return r.json();
+  }).then(function (j) {
+    if (!j || !counterHere(s)) return;
+    mine = j.voted || {};
+    showMine();
+  }).catch(function () { /* no own-answer line; voting still works */ });
 }
 
 function viewRecipe(id) {
@@ -4950,6 +5075,20 @@ function spy() {
 
 /* ------------------------------------------------------------------ boot */
 (function boot() {
+  /* A vote token arrives as ?vt= BEFORE the hash (the counter appends it on
+     the login redirect). Move it into localStorage and scrub it from the
+     address bar; the hash route is preserved. */
+  try {
+    var vtm = /[?&]vt=([^&#]+)/.exec(location.search);
+    if (vtm) {
+      store("qlr.vt", decodeURIComponent(vtm[1]));
+      var kept = location.search.replace(/^\?/, "").split("&").filter(function (kv) {
+        return kv && kv.split("=")[0] !== "vt";
+      });
+      history.replaceState(null, "", location.pathname +
+        (kept.length ? "?" + kept.join("&") : "") + location.hash);
+    }
+  } catch (e) { /* storage blocked: the visitor stays logged out */ }
   var th = store("qlr.theme");
   if (th) document.documentElement.setAttribute("data-theme", th);
   syncThemeLabel();

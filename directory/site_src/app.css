@@ -1320,6 +1320,12 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .counter-chip{margin-left:6px}
 .counter-msg{margin-top:6px;font:500 13px/1.4 var(--font-ui);color:var(--sel)}
 .counter-msg:empty{display:none}
+.counter-login-note{font-size:13px;color:var(--ink-3)}
+.counter-foot{margin-top:6px}
+.counter-logout{background:none;border:0;padding:0;font:500 12.5px/1.4 var(--font-ui);
+  color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.counter-logout:hover{color:var(--ink)}
+.counter-logout:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:719px){
   .counter-row{gap:6px}
   .counter-hw{max-width:none;flex:1 1 100%}
