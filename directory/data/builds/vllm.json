@@ -1,0 +1,55 @@
+{
+  "id": "vllm",
+  "name": "vLLM",
+  "kind": "engine",
+  "engine_id": "vllm",
+  "url": "https://github.com/vllm-project/vllm",
+  "summary": "High-throughput, memory-efficient inference and serving engine for LLMs, with an OpenAI-compatible server.",
+  "summary_source": "https://api.github.com/repos/vllm-project/vllm",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 98434,
+      "source": "https://api.github.com/repos/vllm-project/vllm",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/vllm-project/vllm",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/vllm-project/vllm",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA, AMD, Intel GPUs; x86/ARM/PowerPC CPUs; plugins for TPU, Gaudi, Ascend, Apple Silicon",
+      "source": "https://raw.githubusercontent.com/vllm-project/vllm/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Broad hardware coverage including plugins",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/vllm-project/vllm/HEAD/README.md",
+      "quote": "Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs. Additionally, diverse hardware plugins such as Google TPUs, Intel Gaudi, IBM Spyre, Huawei Ascend, Rebellions NPU, Apple Silicon, MetaX GPU, Iluvatar CoreX GPU, and more."
+    },
+    {
+      "text": "PagedAttention and continuous batching for throughput",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/vllm-project/vllm/HEAD/README.md",
+      "quote": "Efficient management of attention key and value memory with [**PagedAttention**](https://blog.vllm.ai/2023/06/20/vllm.html)"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}

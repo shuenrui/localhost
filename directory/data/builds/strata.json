@@ -1,0 +1,62 @@
+{
+  "id": "strata",
+  "name": "Strata",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/Niko1221/Strata",
+  "summary": "Inference engine and desktop app to run big open models on consumer hardware, one-click on Windows, Linux and Mac.",
+  "summary_source": "https://api.github.com/repos/Niko1221/Strata",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 56468,
+      "source": "https://api.github.com/repos/Niko1221/Strata",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/Niko1221/Strata",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/Niko1221/Strata",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA RTX 20-50, AMD Radeon, Intel Arc, Apple Silicon, Ryzen AI Max, DGX Spark; Windows/Linux/Mac",
+      "source": "https://raw.githubusercontent.com/Niko1221/Strata/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One-click install across vendor hardware",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/Niko1221/Strata",
+      "quote": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
+    },
+    {
+      "text": "Free, open source, no account needed",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Niko1221/Strata/HEAD/README.md",
+      "quote": "**Free, open source, and yours to run.** Use Strata on your desktop or with your favorite coding tools. No account needed."
+    }
+  ],
+  "cons": [
+    {
+      "text": "AMD RX 6800/6900 support is experimental only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Niko1221/Strata/HEAD/README.md",
+      "quote": "| **AMD Radeon RX 6800 / 6900 · experimental** | [RX 6000 setup](docs/AMD_HIP.md#rdna2-gfx1030) |"
+    }
+  ],
+  "checked": "2026-12-08"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "purple-book",
+  "name": "ModelScope Cookbook (紫皮书)",
+  "kind": "guide",
+  "engine_id": null,
+  "url": "https://github.com/modelscope/ms-cookbook",
+  "summary": "ModelScope's open cookbook for developers: pick, run, fine-tune and evaluate open models, and build RAG, Agent, AIGC and on-device apps.",
+  "summary_source": "https://api.github.com/repos/modelscope/ms-cookbook",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 553,
+      "source": "https://api.github.com/repos/modelscope/ms-cookbook",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/modelscope/ms-cookbook",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-06",
+      "source": "https://api.github.com/repos/modelscope/ms-cookbook",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Practical guide for open-model application",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/modelscope/ms-cookbook/HEAD/README.md",
+      "quote": "**魔搭紫皮书是面向开发者的开源模型应用实战指南。**"
+    },
+    {
+      "text": "Ties lessons to real tools and evals",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/modelscope/ms-cookbook/HEAD/README.md",
+      "quote": "本书结合魔搭社区的模型与开发资源，以及 **EvalScope、ms-swift、DiffSynth、Ollama** 等工具，帮助你理解每一步为什么这样做、需要哪些条件，以及如何判断结果。"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "custom-fork",
+  "name": "Custom / forked engine",
+  "kind": "category",
+  "engine_id": "custom-fork",
+  "url": null,
+  "summary": "Engine forks built for one model or one machine; see each recipe for its fork.",
+  "summary_source": null,
+  "facts": [],
+  "pros": [],
+  "cons": [],
+  "checked": "2026-12-08"
+}

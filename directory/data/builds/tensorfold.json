@@ -1,0 +1,62 @@
+{
+  "id": "tensorfold",
+  "name": "TensorFold (tensorfold-native)",
+  "kind": "engine",
+  "engine_id": "tensorfold",
+  "url": "https://github.com/jschmied/TensorFold",
+  "summary": "Zig binary that serves LLMs on Apple Silicon and NVIDIA GPUs with Metal or CUDA kernels, no Python needed.",
+  "summary_source": "https://raw.githubusercontent.com/jschmied/TensorFold/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 1,
+      "source": "https://api.github.com/repos/jschmied/TensorFold",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/jschmied/TensorFold",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/jschmied/TensorFold",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Apple Silicon (Metal), NVIDIA GPUs (CUDA)",
+      "source": "https://raw.githubusercontent.com/jschmied/TensorFold/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "No Python or MLX install to serve",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/jschmied/TensorFold/HEAD/README.md",
+      "quote": "The engine reads checkpoints, tokenizes requests and runs Metal or CUDA kernels directly."
+    },
+    {
+      "text": "Serving needs no Python or MLX installation",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/jschmied/TensorFold/HEAD/README.md",
+      "quote": "Serving needs no Python or MLX installation."
+    }
+  ],
+  "cons": [
+    {
+      "text": "CUDA path needs glibc 2.28+ and NVIDIA driver R580+",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/jschmied/TensorFold/HEAD/README.md",
+      "quote": "It needs glibc 2.28 or newer and NVIDIA driver R580 or newer (CUDA 13.0), providing `libcuda.so.1`."
+    }
+  ],
+  "checked": "2026-12-08"
+}

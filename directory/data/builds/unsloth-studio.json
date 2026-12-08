@@ -1,0 +1,55 @@
+{
+  "id": "unsloth-studio",
+  "name": "Unsloth Desktop (Studio)",
+  "kind": "engine",
+  "engine_id": "unsloth-studio",
+  "url": "https://github.com/unslothai/unsloth",
+  "summary": "Native desktop app and local UI to run and train LLMs and diffusion models, with an OpenAI-compatible API.",
+  "summary_source": "https://api.github.com/repos/unslothai/unsloth",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 82171,
+      "source": "https://api.github.com/repos/unslothai/unsloth",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/unslothai/unsloth",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/unslothai/unsloth",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows (x64/ARM64), macOS, Linux/Ubuntu, WSL; NVIDIA, AMD, Intel GPUs, CPUs, Vulkan",
+      "source": "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Runs and trains on many backends",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/README.md",
+      "quote": "Unsloth works on **Windows, Linux, WSL** and **macOS**. We support **Multi GPU setups, NVIDIA, AMD, Intel GPUs, CPUs** and the **Vulkan** backend."
+    },
+    {
+      "text": "Positions itself as the first run-and-train desktop app",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/README.md",
+      "quote": "Unsloth is the first desktop app to run and train models."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}

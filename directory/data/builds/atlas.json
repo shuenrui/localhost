@@ -1,0 +1,62 @@
+{
+  "id": "atlas",
+  "name": "Atlas Inference",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/Atlas-Inf/atlas",
+  "summary": "Dependency-free pure Rust inference engine for NVIDIA GB10 and AMD Strix Halo, one binary, OpenAI and Anthropic compatible APIs.",
+  "summary_source": "https://raw.githubusercontent.com/Atlas-Inf/atlas/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 51,
+      "source": "https://api.github.com/repos/Atlas-Inf/atlas",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/Atlas-Inf/atlas",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/Atlas-Inf/atlas",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA DGX Spark (GB10) and AMD Strix Halo (gfx1151)",
+      "source": "https://raw.githubusercontent.com/Atlas-Inf/atlas/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Single compact binary, no Python or PyTorch",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Atlas-Inf/atlas/HEAD/README.md",
+      "quote": "It ships as a single compact binary (~75 MB) with precompiled kernels, zero Python, and zero PyTorch."
+    },
+    {
+      "text": "OpenAI, Anthropic and Responses APIs on one port",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Atlas-Inf/atlas/HEAD/README.md",
+      "quote": "**Drop-In Local API**: OpenAI, Anthropic, and Responses APIs on the same port with streaming, vision, tool calling, and reasoning traces."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only GB10 and Strix Halo supported for now",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/Atlas-Inf/atlas",
+      "quote": "Supports GB10 and Strix Halo at the moment, hoping to expand to more!"
+    }
+  ],
+  "checked": "2026-12-08"
+}

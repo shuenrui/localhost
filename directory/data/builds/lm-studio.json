@@ -1,0 +1,26 @@
+{
+  "id": "lm-studio",
+  "name": "LM Studio",
+  "kind": "engine",
+  "engine_id": "lm-studio",
+  "url": "https://lmstudio.ai/",
+  "summary": "Desktop app to run local open models, powered by the LM Studio runtime with MLX and llama.cpp under the hood.",
+  "summary_source": "https://lmstudio.ai/",
+  "facts": [],
+  "pros": [
+    {
+      "text": "MLX and llama.cpp runtimes built in",
+      "tag": "their-docs",
+      "source": "https://lmstudio.ai/",
+      "quote": "Powered by the LM Studio runtime, with MLX and llama.cpp under the hood."
+    },
+    {
+      "text": "Download models inside the app, chat or agentic tasks",
+      "tag": "their-docs",
+      "source": "https://lmstudio.ai/",
+      "quote": "Download the latest local LLMs directly within the app and use them for simple chats or advanced agentic tasks."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}

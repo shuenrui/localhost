@@ -1,0 +1,62 @@
+{
+  "id": "atomic-chat",
+  "name": "Atomic Chat",
+  "kind": "engine",
+  "engine_id": "atomic-chat",
+  "url": "https://atomic.chat/",
+  "summary": "Local AI chat app and inference engine for agents; runs open-weight LLMs offline with an OpenAI-compatible API.",
+  "summary_source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 2373,
+      "source": "https://api.github.com/repos/AtomicBot-ai/Atomic-Chat",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/HEAD/LICENSE",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/AtomicBot-ai/Atomic-Chat",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS (universal), Windows x64, Linux (AppImage, apt/dnf/AUR), iOS, Android",
+      "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Runs open-weight LLMs privately, 100% offline",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/HEAD/README.md",
+      "quote": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, on your machine."
+    },
+    {
+      "text": "OpenAI-compatible server, drop-in for any agent or IDE",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/HEAD/README.md",
+      "quote": "Atomic Chat runs an OpenAI-compatible server at `http://localhost:1337/v1`, so **any agent, CLI, IDE plugin, or app that speaks the OpenAI API can run on top of your local models** — no extra glue needed."
+    }
+  ],
+  "cons": [
+    {
+      "text": "On Linux only GGUF models run",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/HEAD/README.md",
+      "quote": "GPU acceleration (Vulkan) is auto-detected on first launch; only GGUF models run on Linux."
+    }
+  ],
+  "checked": "2026-12-08"
+}

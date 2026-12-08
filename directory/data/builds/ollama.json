@@ -1,0 +1,49 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "kind": "engine",
+  "engine_id": "ollama",
+  "url": "https://github.com/ollama/ollama",
+  "summary": "Tool to get up and running with open models locally or in the cloud with complete privacy.",
+  "summary_source": "https://api.github.com/repos/ollama/ollama",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 189533,
+      "source": "https://api.github.com/repos/ollama/ollama",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/ollama/ollama",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/ollama/ollama",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS, Windows, Linux",
+      "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One-command local or cloud access to open models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
+      "quote": "Start building with open models. Access the latest releases locally or in the cloud with complete privacy."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}

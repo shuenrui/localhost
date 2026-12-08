@@ -1,0 +1,55 @@
+{
+  "id": "sglang",
+  "name": "SGLang",
+  "kind": "engine",
+  "engine_id": "sglang",
+  "url": "https://github.com/sgl-project/sglang",
+  "summary": "Open-source inference framework for LLMs, vision-language and diffusion models, optimized for agents and large-scale serving.",
+  "summary_source": "https://raw.githubusercontent.com/sgl-project/sglang/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 39544,
+      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA and AMD GPUs, Google TPU, Intel GPU/CPU, Apple Silicon, NPUs, CPUs",
+      "source": "https://raw.githubusercontent.com/sgl-project/sglang/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Very broad hardware support",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/sgl-project/sglang/HEAD/README.md",
+      "quote": "SGLang supports a wide range of GPUs, TPUs, NPUs, CPUs, and Apple Silicon platforms."
+    },
+    {
+      "text": "Built for agentic workloads and RL rollouts",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/sgl-project/sglang/HEAD/README.md",
+      "quote": "SGLang is an open-source inference framework for large language, vision-language, and diffusion models, optimized for agentic workloads, large-scale serving, and RL rollouts."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}

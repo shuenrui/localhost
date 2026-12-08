@@ -1,0 +1,62 @@
+{
+  "id": "mlx-lm",
+  "name": "MLX / mlx-lm",
+  "kind": "engine",
+  "engine_id": "mlx-lm",
+  "url": "https://github.com/ml-explore/mlx-lm",
+  "summary": "Python package for generating text and fine-tuning large language models on Apple silicon with MLX.",
+  "summary_source": "https://raw.githubusercontent.com/ml-explore/mlx-lm/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7882,
+      "source": "https://api.github.com/repos/ml-explore/mlx-lm",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/ml-explore/mlx-lm",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-04",
+      "source": "https://api.github.com/repos/ml-explore/mlx-lm",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Apple silicon (Mac)",
+      "source": "https://raw.githubusercontent.com/ml-explore/mlx-lm/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Thousands of HF models with one command",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ml-explore/mlx-lm/HEAD/README.md",
+      "quote": "Integration with the Hugging Face Hub to easily use thousands of LLMs with a\n  single command."
+    },
+    {
+      "text": "Quantize and fine-tune locally",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ml-explore/mlx-lm/HEAD/README.md",
+      "quote": "Support for quantizing and uploading models to the Hugging Face Hub."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Apple silicon only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ml-explore/mlx-lm/HEAD/README.md",
+      "quote": "MLX LM is a Python package for generating text and fine-tuning large language\nmodels on Apple silicon with MLX."
+    }
+  ],
+  "checked": "2026-12-08"
+}

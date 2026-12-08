@@ -1,0 +1,62 @@
+{
+  "id": "club-3090",
+  "name": "club-3090",
+  "kind": "community-build",
+  "engine_id": null,
+  "url": "https://github.com/noonghunna/club-3090",
+  "summary": "Community recipes, patches and measured numbers for serving LLMs on one to eight RTX 3090/4090/5090 cards with one command.",
+  "summary_source": "https://raw.githubusercontent.com/noonghunna/club-3090/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 2544,
+      "source": "https://api.github.com/repos/noonghunna/club-3090",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/noonghunna/club-3090",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/noonghunna/club-3090",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA RTX 3090/4090/5090 CUDA GPUs",
+      "source": "https://api.github.com/repos/noonghunna/club-3090",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One command to launch, OpenAI-compatible API out",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/noonghunna/club-3090/HEAD/README.md",
+      "quote": "Pick a model for your card count, launch it with\none command, and get an OpenAI-compatible API."
+    },
+    {
+      "text": "Recipes span multiple engines, model-agnostic",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/noonghunna/club-3090",
+      "quote": "Community recipes for serving LLMs on RTX 3090/4090/5090 CUDA gpus. Multi-engine (vLLM, sglang, llama.cpp and other custom engines) and model-agnostic."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Needs Linux (or WSL2), Docker and NVIDIA Container Toolkit",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/noonghunna/club-3090/HEAD/README.md",
+      "quote": "Needs Linux (on Windows, set up [WSL2](docs/WSL_SETUP.md) first), Docker with the NVIDIA Container\nToolkit, and room on disk for the weights."
+    }
+  ],
+  "checked": "2026-12-08"
+}

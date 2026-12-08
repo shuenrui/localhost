@@ -1,0 +1,49 @@
+{
+  "id": "llama-cpp",
+  "name": "llama.cpp",
+  "kind": "engine",
+  "engine_id": "llama-cpp",
+  "url": "https://github.com/ggml-org/llama.cpp",
+  "summary": "LLM inference in C/C++, built for minimal setup and state-of-the-art performance on a wide range of hardware.",
+  "summary_source": "https://api.github.com/repos/ggml-org/llama.cpp",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 138087,
+      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Wide range of hardware, locally and in the cloud (per README)",
+      "source": "https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/README.md",
+      "date": "2026-12-08",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Minimal setup, wide hardware reach",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/README.md",
+      "quote": "The main goal of `llama.cpp` is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-08"
+}
