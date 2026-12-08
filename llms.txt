@@ -34,6 +34,13 @@ Rules:
 - Engines and install steps: directory/data/engines/<id>.json (`install` comes from each engine's official docs)
 - Field reference: https://github.com/shuenrui/localhost/blob/main/directory/SCHEMA.md
 
+## Site pages (hash routes)
+
+- Wiki ladder (what is local AI -> which machine -> which build -> which command): https://local.innstance.app/#/wiki
+- Build pages (what a tool/build is, from its own docs): `#/builds/<id>`
+- Concept pages (the techniques recipes keep naming): `#/techniques/<id>`
+- The data blob embedded in the page (`<script id="data">`) now also has `builds` and `techniques` keys.
+
 ## Docs
 
 - [CLI README](https://github.com/shuenrui/localhost/blob/main/cli/README.md)

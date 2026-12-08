@@ -1172,6 +1172,22 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .pop dt{font:620 10.5px/1.45 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .pop dd{margin:0}
 
+/* ---------- page actions + QR dialog ---------- */
+/* The suggest/QR row closes every content page; the QR veil sits above the
+   popover (z 60) and the compare rail (z 40). The code itself is always black
+   on white regardless of theme -- scanners need the contrast. */
+.page-foot{display:flex;gap:14px;align-items:center;margin-top:22px;
+  padding-top:12px;border-top:1px solid var(--rule)}
+.qr-veil{position:fixed;inset:0;z-index:80;background:rgb(0 0 0 / .45);
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.qr-card{background:var(--surface);border:1px solid var(--rule-3);padding:14px 16px;
+  max-width:340px;box-shadow:0 2px 8px rgb(0 0 0 / .10)}
+.qr-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.qr-hd b{font:620 13px/1.4 var(--font-ui);color:var(--ink)}
+.qr-code{background:#fff;padding:8px;line-height:0}
+.qr-code svg{width:100%;height:auto;max-width:280px}
+.qr-url{margin:10px 0 0;font-size:11.5px;word-break:break-all}
+
 .foot{border-top:1px solid var(--rule);margin-top:20px;padding:16px 20px 90px}
 .foot p{max-width:var(--maxw);margin:0 auto;font-size:12px;color:var(--ink-3)}
 

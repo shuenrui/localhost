@@ -8,9 +8,10 @@ after load.
 
 The page source lives in site_src/ so it can be diffed and reviewed:
 
-    site_src/shell.html   skeleton with __CSS__, __DATA__ and __APP__ slots
+    site_src/shell.html   skeleton with __CSS__, __DATA__, __QR__ and __APP__ slots
     site_src/app.css      design system, layouts, breakpoints, both themes
     site_src/app.js       router, state, views, filters, compare, hardware
+    site_src/qrcode.js    vendored MIT QR generator (see its header), inlined
 
 Usage:
     python3 directory/build.py                 # validate + build
@@ -200,13 +201,16 @@ def render(data: dict) -> str:
     shell = read(os.path.join(SRC, "shell.html"))
     css = font_faces() + read(os.path.join(SRC, "app.css"))
     app = read(os.path.join(SRC, "app.js"))
+    # Vendored QR generator, inlined like app.js so the page stays
+    # self-contained: QR codes are drawn locally, with no network call.
+    qr = read(os.path.join(SRC, "qrcode.js"))
 
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # The dataset sits in a <script type="application/json"> block, so the only
     # sequence that can break out of it is a literal closing script tag.
     blob = blob.replace("</", "<\\/")
 
-    for token, value in (("__CSS__", css), ("__AGENT__", agent_brief(data)), ("__DATA__", blob), ("__APP__", app)):
+    for token, value in (("__CSS__", css), ("__AGENT__", agent_brief(data)), ("__DATA__", blob), ("__QR__", qr), ("__APP__", app)):
         if token not in shell:
             raise SystemExit(f"site_src/shell.html is missing the {token} slot")
         shell = shell.replace(token, value)

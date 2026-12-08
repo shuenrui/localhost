@@ -664,7 +664,7 @@ function measurementTable(s) {
      if (ev.level) method += (method ? " · " : "") + "evidence: " + ev.level;
      if (ev.method_note) method += (method ? " — " : "") + ev.method_note;
      out += "<tr><td>" + esc(metricWord(m.metric)) + '</td><td class="v">' + esc(m.value) +
-       ' <span class="g">' + esc(m.unit) + "</span></td><td>" + (cond.length ? esc(cond.join(" · ")) : na("unstated")) +
+       ' <span class="g">' + esc(m.unit) + "</span> " + tagChip(m.provenance) + "</td><td>" + (cond.length ? esc(cond.join(" · ")) : na("unstated")) +
        "</td><td>" + (method ? esc(method) : na("unstated")) +
        "</td><td>" + (m.date ? esc(m.date) : na("undated")) + '</td><td><span class="tier t-' + esc(m.provenance) + '">' +
        esc(m.provenance) + "</span>" + (m.source ? ' <a href="' + esc(m.source) + '" target="_blank" rel="noopener">link</a>' : "") + "</td></tr>";
@@ -679,7 +679,7 @@ function aggNote(s) {
   var ps = perStreamAtLoad(s, a.concurrency);
   var t = a.value + " tok/s across " + (a.concurrency != null ? a.concurrency + " streams" : "an unstated number of streams");
   if (ps) t += " — " + ps.value + " tok/s each at that load";
-  return '<p class="prose" style="margin-top:6px">' + esc(t + ".") + "</p>";
+  return '<p class="prose" style="margin-top:6px">' + esc(t + ".") + " " + tagChip(a.provenance) + "</p>";
 }
 function sourcesHtml(s) {
   return '<div class="srcs">' + (s.sources || []).map(function (x) {
@@ -774,12 +774,12 @@ function detailBody(s, opts) {
              : '<p class="prose">' + esc("No speed measurement for this exact recipe. This is a sourced runnable lane, not a measured result.") + "</p>";
   } else {
     var phrase = evidencePhraseFor(rep);
-    s4 = '<p class="prose"><span class="v num">' + esc(rep.value + " " + rep.unit) + "</span> " + esc("(" + metricWord(rep.metric) + ")") +
+    s4 = '<p class="prose"><span class="v num">' + esc(rep.value + " " + rep.unit) + "</span> " + tagChip(rep.provenance) + " " + esc("(" + metricWord(rep.metric) + ")") +
       (rep.concurrency != null ? esc(" at " + (rep.concurrency === 1 ? "1 stream" : rep.concurrency + " streams")) : esc(" — streams unstated")) +
       (rep.n != null ? esc(", n=" + rep.n) : "") + (rep.stat ? esc(", " + rep.stat) : "") + "." +
       (rep.source ? ' <a href="' + esc(rep.source) + '" target="_blank" rel="noopener">' + esc("source") + "</a>" : "") + "</p>" +
       (phrase ? '<p class="coll-phrase">' + esc(phrase) + "</p>" : "") + aggNote(s);
-    if (pre) s4 += '<p class="prose tight">' + esc("Prefill recorded separately: " + pre.value + " " + pre.unit + ", not combined with decode.") + "</p>";
+    if (pre) s4 += '<p class="prose tight">' + esc("Prefill recorded separately: " + pre.value + " " + pre.unit) + " " + tagChip(pre.provenance) + esc(", not combined with decode.") + "</p>";
   }
   h += sec("What was observed", s4);
 
@@ -2348,7 +2348,7 @@ function viewHardware() {
   });
   finishHardware(h);
 }
-function finishHardware(h) { el("main").innerHTML = h + "</section></div></div>"; }
+function finishHardware(h) { el("main").innerHTML = h + "</section></div>" + pageFoot("hardware", "") + "</div>"; }
 
 /* ------------------------------------------------------------- detection */
 function detectMachine(cb) {
@@ -2452,7 +2452,7 @@ function viewRecipe(id) {
      '<span class="mark m-none">' + esc(READY_GLYPH[readiness(s)] + " " + READY_WORD[readiness(s)]) + "</span>" +
      '<span class="mark m-none">' + esc(s.status || "status unrecorded") + "</span>" +
      '<span class="mark m-none">' + esc("updated " + (s.updated || "—") + " · " + freshness(s).word) + "</span></div>";
-  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div></div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div></div>';
+  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div></div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div>' + pageFoot("recipe", id) + '</div>';
   el("main").innerHTML = h;
 }
 function featuredRecipeTable(m, list) {
@@ -2528,7 +2528,7 @@ function viewModel(id) {
   el("mast-note").innerHTML = "";
   var h = '<div class="page wide model-family-page"><p class="crumb"><a href="#/">Models</a> ' +
     esc("→ model family") + "</p><h1>" + esc(m.name) + "</h1>" + featuredRecipeTable(m, list) +
-    modelBaselineQuickStart(m) + modelDetails(m) + "</div>";
+    modelBaselineQuickStart(m) + modelDetails(m) + pageFoot("model", id) + "</div>";
   el("main").innerHTML = h;
 }
 function viewPublisher(id) {
@@ -2603,13 +2603,63 @@ function viewBattle() {
    L3 which model -> L4 exact command -> L5 measured speed and what broke.
    Build facts are the publisher's own claims and carry the "their docs"
    chip; the "In this wiki" block is computed at build time from the recorded
-   setups (build.py) and carries "we tested". The two are never blended. */
-var TAG_WORDS = { "their-docs": "their docs", "we-tested": "we tested" };
+   setups (build.py) and carries "we tested". The two are never blended.
+   tagChip is the one mapping shared by build and recipe pages: build facts
+   pass their tag key, recipe measurements pass their provenance tier
+   (box -> "we tested", vendor -> "their docs", forum -> "user report").
+   The tiers themselves are never renamed or blended -- only labelled. */
+var TAG_WORDS = { "their-docs": "their docs", "we-tested": "we tested",
+  box: "we tested", vendor: "their docs", forum: "user report" };
 function tagChip(t) {
   return t ? '<span class="tag">' + esc(TAG_WORDS[t] || t) + "</span>" : "";
 }
 function srcLink(url, word) {
   return url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(word || "source") + "</a>" : "";
+}
+/* ------------------------------------------------ page actions (suggest + QR) */
+/* Every content page (model, recipe, hardware, build, technique, wiki) ends
+   with the same two actions. "Suggest an edit" opens a prefilled GitHub issue
+   in a new tab -- the maintainer reviews every suggestion before anything
+   changes. "QR" draws the current URL with the vendored MIT qrcode-generator
+   (site_src/qrcode.js, inlined by build.py): no network call, same contract
+   as the rest of the page. */
+function suggestHref(type, id) {
+  var title = "Suggestion: " + type + (id ? " " + id : "");
+  var body = "Page: " + location.href +
+    "\nWhat is wrong or missing:\n\nSource (link) for the correction:\n\n" +
+    "(Suggestions are reviewed by the maintainer before anything changes.)";
+  return "https://github.com/shuenrui/localhost/issues/new?labels=suggestion&title=" +
+    encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+}
+function pageFoot(type, id) {
+  return '<div class="page-foot"><a class="ulink" href="' + esc(suggestHref(type, id)) +
+    '" target="_blank" rel="noopener">' + esc("Suggest an edit") + "</a>" +
+    '<button type="button" class="btn btn-sm" data-qr>' + esc("QR") + "</button></div>";
+}
+function showQr() {
+  hideQr();
+  var url = location.href;
+  var qr = qrcode(0, "M");
+  qr.addData(url);
+  qr.make();
+  var veil = document.createElement("div");
+  veil.id = "qr-veil";
+  veil.className = "qr-veil";
+  veil.innerHTML = '<div class="qr-card" role="dialog" aria-modal="true" aria-label="QR code for this page">' +
+    '<div class="qr-hd"><b>' + esc("Scan this page") + '</b>' +
+    '<button type="button" class="btn btn-sm" data-qr-close>' + esc("Close") + "</button></div>" +
+    '<div class="qr-code">' + qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true, alt: "QR code for " + url }) + "</div>" +
+    '<p class="g qr-url">' + esc(url) + "</p></div>";
+  document.body.appendChild(veil);
+  var b = veil.querySelector("[data-qr-close]");
+  if (b) b.focus();
+}
+function hideQr() {
+  var v = el("qr-veil");
+  if (!v) return;
+  v.parentNode.removeChild(v);
+  var b = document.querySelector("#main [data-qr]");
+  if (b) b.focus();
 }
 function viewWiki() {
   setRail("");
@@ -2646,7 +2696,7 @@ function viewWiki() {
       return '<li><a href="#/techniques/' + esc(id) + '">' + esc(t.name || id) + "</a> " +
         '<span class="g">' + esc(t.category || "") + "</span></li>";
     }).join("") + "</ul></section>";
-  el("main").innerHTML = h + "</div>";
+  el("main").innerHTML = h + pageFoot("wiki", "") + "</div>";
 }
 function viewBuild(id) {
   var b = BUILDS[id];
@@ -2692,7 +2742,7 @@ function viewBuild(id) {
       "</div></div>";
   }
   if (b.checked) h += '<p class="g" style="margin-top:18px">' + esc("Docs checked " + b.checked + ".") + "</p>";
-  el("main").innerHTML = h + "</div>";
+  el("main").innerHTML = h + pageFoot("build", id) + "</div>";
 }
 function viewTechnique(id) {
   var t = TECH[id];
@@ -2721,7 +2771,7 @@ function viewTechnique(id) {
         (s.note ? '<span class="g">' + esc(s.note) + "</span>" : "") + "</li>";
     }).join("") + "</ul></div>";
   }
-  el("main").innerHTML = h + "</div>";
+  el("main").innerHTML = h + pageFoot("technique", id) + "</div>";
 }
 function notFound(msg) {
   el("mast-note").textContent = "";
@@ -3148,7 +3198,7 @@ document.addEventListener("change", function (e) {
   }
 });
 document.addEventListener("click", function (e) {
-  var t = e.target.closest ? e.target.closest("[data-hero-gen],[data-exp],[data-copy],[data-clear],[data-rail-f],[data-rail-clear],[data-jump],[data-cmp],[data-ev],[data-grp],[data-goal],[data-load],[data-model-select],[data-mode-jump],[data-mopen],[data-smore],[data-hwchip],[data-hwmemory],#model-clear,#clear-all,#adv-toggle,#cmp-clear,#theme,#mode-lite,#mode-pro,#hw-detect,#hw-save,#hw-clear,#hw-export,#hw-import,#mi-open-all,#mi-close-all,#mi-compare-clear,#mi-compare-go") : null;
+  var t = e.target.closest ? e.target.closest("[data-hero-gen],[data-exp],[data-copy],[data-clear],[data-rail-f],[data-rail-clear],[data-jump],[data-cmp],[data-ev],[data-grp],[data-goal],[data-load],[data-model-select],[data-mode-jump],[data-mopen],[data-smore],[data-hwchip],[data-hwmemory],[data-qr],[data-qr-close],#model-clear,#clear-all,#adv-toggle,#cmp-clear,#theme,#mode-lite,#mode-pro,#hw-detect,#hw-save,#hw-clear,#hw-export,#hw-import,#mi-open-all,#mi-close-all,#mi-compare-clear,#mi-compare-go") : null;
   if (!t) {
     hidePop();
     /* Clicking the non-interactive part of a recipe row opens its full page.
@@ -3174,6 +3224,8 @@ document.addEventListener("click", function (e) {
   if (t.id === "mode-pro") { setMode("pro"); return; }
   var mj = t.getAttribute("data-mode-jump");
   if (mj) { setMode(mj); return; }
+  if (t.getAttribute("data-qr") != null) { showQr(); return; }
+  if (t.getAttribute("data-qr-close") != null) { hideQr(); return; }
   var modelSelect = t.getAttribute("data-model-select");
   if (modelSelect) {
     if (e.preventDefault) e.preventDefault();
@@ -3349,8 +3401,13 @@ document.addEventListener("click", function (e) {
     announce("Profile imported.");
   } catch (err) { announce("That is not valid profile JSON."); }
 });
+/* Clicking the QR veil outside the card closes the dialog. */
+document.addEventListener("click", function (e) {
+  if (e.target.id === "qr-veil") hideQr();
+});
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
+    if (el("qr-veil")) { hideQr(); return; }
     if (!el("pop").hidden) { hidePop(); return; }
     var open = e.target.closest && e.target.closest(".det-in");
     if (open) {

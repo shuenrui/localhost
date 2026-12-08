@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+from urllib.parse import parse_qs, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -1739,6 +1740,82 @@ def main():
               str(faces))
         check("no page errors loading the embedded fonts", not p10_errors, str(p10_errors[:2]))
         ctx10.close()
+
+        # ------------------------------------------- trust + reach features
+        # Every content page type ends with a prefilled "Suggest an edit"
+        # GitHub issue link and a QR button. The QR is drawn by the vendored
+        # MIT qrcode-generator inlined in the page: no network call.
+        reach_routes = [("#/wiki", "wiki", ""), ("#/hardware", "hardware", ""),
+                        (f"#/recipes/{SET[0]['id']}", "recipe", SET[0]["id"]),
+                        (f"#/models/{SET[0]['model']}", "model", SET[0]["model"])]
+        if D.get("builds"):
+            bid = sorted(D["builds"])[0]
+            reach_routes.append((f"#/builds/{bid}", "build", bid))
+        if D.get("techniques"):
+            tid = sorted(D["techniques"])[0]
+            reach_routes.append((f"#/techniques/{tid}", "technique", tid))
+        for h, kind, pid in reach_routes:
+            goto(page, h)
+            sug = page.evaluate("""() => {
+              var a = Array.from(document.querySelectorAll('#main a'))
+                .filter(n => n.textContent.trim() === 'Suggest an edit')[0];
+              return a ? { href: a.getAttribute('href'), blank: a.target === '_blank' } : null;
+            }""")
+            ok = bool(sug) and sug["href"].startswith("https://github.com/shuenrui/localhost/issues/new")
+            detail = str(sug)[:110]
+            if ok:
+                q = parse_qs(urlparse(sug["href"]).query)
+                want_title = "Suggestion: " + kind + (" " + pid if pid else "")
+                body = (q.get("body") or [""])[0]
+                ok = (q.get("labels") == ["suggestion"]
+                      and q.get("title") == [want_title]
+                      and sug["blank"]
+                      and body.startswith("Page: " + BASE + h + "\n")
+                      and "What is wrong or missing:" in body
+                      and "Source (link) for the correction:" in body
+                      and "(Suggestions are reviewed by the maintainer before anything changes.)" in body)
+                detail = want_title
+            check(f"{kind} page: Suggest an edit opens a prefilled GitHub issue in a new tab", ok, detail)
+
+        goto(page, "#/wiki")
+        page.click("#main [data-qr]")
+        page.wait_for_timeout(150)
+        qr = page.evaluate("""() => {
+          var v = document.getElementById('qr-veil');
+          if (!v) return null;
+          var art = v.querySelector('canvas,svg,img');
+          return { art: !!art, tag: art ? art.tagName.toLowerCase() : null,
+                   src: art ? art.getAttribute('src') : null,
+                   close: !!v.querySelector('[data-qr-close]'),
+                   url: (v.querySelector('.qr-url') || {}).textContent || '' };
+        }""")
+        check("QR button opens a dialog containing a canvas/svg/img and a close button",
+              bool(qr) and qr["art"] and qr["close"], str(qr))
+        check("QR art is local (no external src) and names the current page URL",
+              bool(qr) and qr["url"] == page.url and not qr["src"], str(qr))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(120)
+        check("Esc closes the QR dialog",
+              page.evaluate("document.getElementById('qr-veil') === null"))
+        page.click("#main [data-qr]")
+        page.wait_for_timeout(120)
+        page.click("#qr-veil [data-qr-close]")
+        page.wait_for_timeout(120)
+        check("the QR dialog close button closes it",
+              page.evaluate("document.getElementById('qr-veil') === null"))
+
+        # Recipe numbers carry the same chip as build pages, mapped from the
+        # measurement's provenance tier by the one shared tagChip mapping.
+        for tier, word in (("box", "we tested"), ("vendor", "their docs"), ("forum", "user report")):
+            s = next((x for x in SET if any(m.get("provenance") == tier
+                                           for m in x.get("measurements") or [])), None)
+            if s is None:
+                note(f"no {tier}-tier measurement in the dataset; chip check skipped")
+                continue
+            goto(page, f"#/recipes/{s['id']}?mode=pro")
+            n = page.evaluate("""(word) => Array.from(document.querySelectorAll('.mtab .tag'))
+                  .filter(t => t.textContent.trim() === word).length""", word)
+            check(f"recipe page: {tier} measurements show the '{word}' chip", n >= 1, f"{n} chips")
 
 
         # ---------------------------------------------------------- console
