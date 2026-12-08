@@ -232,12 +232,26 @@ def main() -> int:
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(html)
 
+    # Known-ids allow-list for the vote counter (directory/counter/server.py).
+    # Regenerated on every build so the server only accepts ids that exist.
+    ids = {
+        "recipes": sorted(s["id"] for s in data["setups"]),
+        "hardware": sorted(data["hardware"]),
+    }
+    ids_path = os.path.join(HERE, "counter", "ids.json")
+    os.makedirs(os.path.dirname(ids_path), exist_ok=True)
+    with open(ids_path, "w", encoding="utf-8") as fh:
+        json.dump(ids, fh, indent=2)
+        fh.write("\n")
+
     c = data["counts"]
     print(
         f"wrote {args.out}  ({len(html):,} bytes)\n"
         f"  {c['setups']} setups, {c['models']} model families, "
         f"{c['hardware']} hardware classes, {c['engines']} engines, "
-        f"{c['builds']} builds, {c['publishers']} publishers"
+        f"{c['builds']} builds, {c['publishers']} publishers\n"
+        f"wrote {ids_path}  ({len(ids['recipes'])} recipe ids, "
+        f"{len(ids['hardware'])} hardware ids)"
     )
     return 0
 

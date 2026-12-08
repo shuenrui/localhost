@@ -11,15 +11,31 @@ Privacy: only (recipe, hw, ok, day) rows are stored. No free text is ever
 accepted into storage, and IP addresses live in memory only — they are used
 for rate limiting and never written to disk.
 
-Rate limits: 20 votes per IP per hour, and 1 vote per IP per (recipe, hw) per
-day (UTC). The client IP is the first X-Forwarded-For address when present,
-otherwise the socket address.
+Only ids listed in the ids file (written by directory/build.py) are accepted;
+an unknown recipe or hardware id on /vote is a 404.
+
+Rate limits (all 429):
+  * 20 votes per IP per hour
+  * 1 vote per IP per (recipe, hw) per UTC day
+  * COUNTER_DAILY_MAX accepted votes per UTC day in total (default 3000)
+  * 200 accepted votes per recipe per UTC day
+  * at most 100000 tracked IPs; new IPs beyond that are rejected
+
+Client IP: with COUNTER_TRUSTED_HOPS=0 (the default) X-Forwarded-For is
+ignored completely and the socket address is used — a visitor cannot spoof
+it. With N > 0 the Nth X-Forwarded-For entry counting from the RIGHT is used
+(the one appended by our own proxy); if the header has fewer than N entries,
+the socket address is used. Set to 1 when running behind one reverse proxy.
 
 Env:
-    COUNTER_DB       SQLite path (default ./counter.db)
-    COUNTER_ORIGINS  comma-separated CORS allow-list
-                     (default https://local.innstance.app,http://127.0.0.1:8848)
-    PORT             listen port (default 3000), binds 0.0.0.0
+    COUNTER_DB            SQLite path (default ./counter.db)
+    COUNTER_ORIGINS       comma-separated CORS allow-list
+                          (default https://local.innstance.app,http://127.0.0.1:8848)
+    COUNTER_TRUSTED_HOPS  trusted reverse-proxy hops (integer, default 0)
+    COUNTER_DAILY_MAX     global accepted votes per UTC day (default 3000)
+    COUNTER_IDS           ids file path (default ids.json next to server.py);
+                          the server refuses to start if it is missing
+    PORT                  listen port (default 3000), binds 0.0.0.0
 
 Run locally:  python3 directory/counter/server.py
 Tests:        python3 directory/counter/test_server.py
@@ -30,6 +46,7 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import threading
 import time
 from collections import deque
@@ -43,11 +60,35 @@ HW_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
 MAX_BODY = 512
 HOURLY_MAX = 20
 HOUR_SECS = 3600
+RECIPE_DAILY_MAX = 200
+MAX_TRACKED_IPS = 100000
+DEFAULT_DAILY_MAX = 3000
 DEFAULT_ORIGINS = "https://local.innstance.app,http://127.0.0.1:8848"
+DEFAULT_IDS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ids.json")
 
 
 def utc_day() -> str:
     return datetime.now(timezone.utc).date().isoformat()
+
+
+def load_ids(path: str) -> tuple[set, set]:
+    """Load the known-ids allow-list written by build.py. Missing file is fatal."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        raise FileNotFoundError(
+            f"counter ids file not found: {path} — run 'python3 directory/build.py' "
+            "to generate it, or point COUNTER_IDS at a valid ids file"
+        ) from None
+    if (not isinstance(data, dict)
+            or not isinstance(data.get("recipes"), list)
+            or not isinstance(data.get("hardware"), list)):
+        raise ValueError(
+            f"counter ids file {path} must be a JSON object "
+            '{"recipes": [...], "hardware": [...]}'
+        )
+    return set(data["recipes"]), set(data["hardware"])
 
 
 class CounterServer(ThreadingHTTPServer):
@@ -56,7 +97,24 @@ class CounterServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, addr, db_path=None, origins=None):
+    def __init__(self, addr, db_path=None, origins=None, ids_path=None,
+                 trusted_hops=None, daily_max=None):
+        # Known ids first: a missing/bad ids file must refuse startup before
+        # any socket is bound.
+        if ids_path is None:
+            ids_path = os.environ.get("COUNTER_IDS", DEFAULT_IDS_PATH)
+        self.ids_path = ids_path
+        self.recipe_ids, self.hw_ids = load_ids(ids_path)
+
+        if trusted_hops is None:
+            trusted_hops = int(os.environ.get("COUNTER_TRUSTED_HOPS", "0"))
+        self.trusted_hops = max(0, int(trusted_hops))
+        if daily_max is None:
+            daily_max = int(os.environ.get("COUNTER_DAILY_MAX", str(DEFAULT_DAILY_MAX)))
+        self.daily_max = int(daily_max)
+        self.recipe_daily_max = RECIPE_DAILY_MAX
+        self.max_tracked_ips = MAX_TRACKED_IPS
+
         self.db_path = db_path or os.environ.get("COUNTER_DB", "./counter.db")
         if origins is None:
             origins = os.environ.get("COUNTER_ORIGINS", DEFAULT_ORIGINS)
@@ -72,7 +130,23 @@ class CounterServer(ThreadingHTTPServer):
             self.db.execute(
                 "CREATE INDEX IF NOT EXISTS votes_recipe_hw ON votes (recipe, hw)"
             )
+            self.db.execute(
+                "CREATE INDEX IF NOT EXISTS votes_day ON votes (day)"
+            )
             self.db.commit()
+            # Global daily caps are counted in memory, initialised from the DB
+            # so a restart mid-day does not reset the day's budget.
+            day = utc_day()
+            self.day_total = self.db.execute(
+                "SELECT COUNT(*) FROM votes WHERE day = ?", (day,)
+            ).fetchone()[0]
+            self.day_recipe = {
+                recipe: n for recipe, n in self.db.execute(
+                    "SELECT recipe, COUNT(*) FROM votes WHERE day = ? GROUP BY recipe",
+                    (day,),
+                ).fetchall()
+            }
+        self.day_counts_day = day
         # Rate-limit state: memory only, never persisted.
         self.rate_lock = threading.Lock()
         self.hour_hits: dict[str, deque] = {}   # ip -> accepted-vote timestamps
@@ -81,12 +155,18 @@ class CounterServer(ThreadingHTTPServer):
         super().__init__(addr, CounterHandler)
 
     def client_ip(self, handler) -> str:
+        socket_ip = handler.client_address[0]
+        if self.trusted_hops <= 0:
+            # No trusted proxy: the header is attacker-controlled, ignore it.
+            return socket_ip
         xff = handler.headers.get("X-Forwarded-For")
-        if xff:
-            first = xff.split(",")[0].strip()
-            if first:
-                return first
-        return handler.client_address[0]
+        if not xff:
+            return socket_ip
+        parts = [p.strip() for p in xff.split(",")]
+        if len(parts) < self.trusted_hops:
+            return socket_ip
+        # The Nth entry from the right is the one our own proxy appended.
+        return parts[-self.trusted_hops] or socket_ip
 
     def rate_check(self, ip: str, recipe: str, hw: str) -> bool:
         """True when the vote is allowed. Prunes stale state as it goes."""
@@ -96,17 +176,35 @@ class CounterServer(ThreadingHTTPServer):
             if day != self.day_seen_day:
                 self.day_seen.clear()
                 self.day_seen_day = day
+            if day != self.day_counts_day:
+                self.day_total = 0
+                self.day_recipe = {}
+                self.day_counts_day = day
             hits = self.hour_hits.get(ip)
-            if hits is None:
-                hits = self.hour_hits[ip] = deque()
-            while hits and now - hits[0] > HOUR_SECS:
-                hits.popleft()
-            if len(hits) >= HOURLY_MAX:
-                return False
+            if hits is not None:
+                while hits and now - hits[0] > HOUR_SECS:
+                    hits.popleft()
+                if not hits:
+                    # Empty deque: drop the entry so spoofed or churned IPs
+                    # cannot grow memory without bound.
+                    del self.hour_hits[ip]
+                    hits = None
+                elif len(hits) >= HOURLY_MAX:
+                    return False
             if (ip, recipe, hw, day) in self.day_seen:
                 return False
+            if self.day_total >= self.daily_max:
+                return False
+            if self.day_recipe.get(recipe, 0) >= self.recipe_daily_max:
+                return False
+            if hits is None:
+                if len(self.hour_hits) >= self.max_tracked_ips:
+                    return False
+                hits = self.hour_hits[ip] = deque()
             hits.append(now)
             self.day_seen.add((ip, recipe, hw, day))
+            self.day_total += 1
+            self.day_recipe[recipe] = self.day_recipe.get(recipe, 0) + 1
             return True
 
     def record_vote(self, recipe: str, hw: str, ok: bool) -> None:
@@ -225,6 +323,9 @@ class CounterHandler(BaseHTTPRequestHandler):
         if not isinstance(ok, bool):
             self._send(400, {"error": "ok must be a boolean"})
             return
+        if recipe not in self.srv.recipe_ids or hw not in self.srv.hw_ids:
+            self._send(404, {"error": "unknown recipe or hardware id"})
+            return
         ip = self.srv.client_ip(self)
         if not self.srv.rate_check(ip, recipe, hw):
             self._send(429, {"error": "rate limited"})
@@ -236,9 +337,14 @@ class CounterHandler(BaseHTTPRequestHandler):
 
 def main() -> int:
     port = int(os.environ.get("PORT", "3000"))
-    srv = CounterServer(("0.0.0.0", port))
+    try:
+        srv = CounterServer(("0.0.0.0", port))
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"counter: refusing to start: {exc}", file=sys.stderr, flush=True)
+        return 1
     print(f"counter listening on 0.0.0.0:{port}  db={srv.db_path}  "
-          f"origins={sorted(srv.origins)}", flush=True)
+          f"origins={sorted(srv.origins)}  trusted_hops={srv.trusted_hops}  "
+          f"daily_max={srv.daily_max}  ids={srv.ids_path}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
