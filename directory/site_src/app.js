@@ -6,6 +6,7 @@
 
 var D = JSON.parse(document.getElementById("data").textContent);
 var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;
+var BUILDS = D.builds || {}, TECH = D.techniques || {};
 var SETUPS = D.setups;
 var TODAY = new Date(D.generated + "T00:00:00Z");
 
@@ -2597,6 +2598,131 @@ function viewBattle() {
     '<p><a href="' + RAW.replace(/runs\/$/, "") + '" rel="noopener">' + esc("All run files, the frozen questions and the scorer") + "</a></p></div></div>";
   el("main").innerHTML = h;
 }
+/* ------------------------------------------------------------------- wiki */
+/* The ladder: L0 what is local AI -> L1 which machine -> L2 which build ->
+   L3 which model -> L4 exact command -> L5 measured speed and what broke.
+   Build facts are the publisher's own claims and carry the "their docs"
+   chip; the "In this wiki" block is computed at build time from the recorded
+   setups (build.py) and carries "we tested". The two are never blended. */
+var TAG_WORDS = { "their-docs": "their docs", "we-tested": "we tested" };
+function tagChip(t) {
+  return t ? '<span class="tag">' + esc(TAG_WORDS[t] || t) + "</span>" : "";
+}
+function srcLink(url, word) {
+  return url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(word || "source") + "</a>" : "";
+}
+function viewWiki() {
+  setRail("");
+  el("mast-note").innerHTML = esc("From “what is local AI?” to a measured command. Every rung links to the pages that answer it.");
+  function rung(n, q, why, body) {
+    return '<section class="psec"><h2><span class="g">L' + n + " ·</span> " + esc(q) + "</h2>" +
+      "<p>" + esc(why) + "</p>" + body + "</section>";
+  }
+  var h = '<div class="page"><h1>The local AI wiki</h1>' +
+    '<p class="lede">' + esc("Six questions, in the order a newcomer actually asks them. Each rung links to the part of this directory that answers it.") + "</p>";
+  h += rung(0, "What is local AI?", "Running open models on a machine you own, instead of renting them through an API.",
+    '<p class="na">' + esc("Coming soon") + "</p>");
+  h += rung(1, "Which machine?", "Memory and bandwidth decide what fits and how fast it goes — check the directory against your box.",
+    '<p><a class="btn" href="#/hardware">' + esc("Check my hardware") + "</a></p>");
+  h += rung(2, "Which tool or build?", "Engines, one-click apps and community builds — what each one is, according to its own docs.",
+    '<ul class="notes">' + Object.keys(BUILDS).sort().map(function (id) {
+      var b = BUILDS[id];
+      return '<li><a href="#/builds/' + esc(id) + '">' + esc(b.name || id) + "</a> " +
+        '<span class="g">' + esc(b.kind || "") + "</span></li>";
+    }).join("") + "</ul>");
+  h += rung(3, "Which model?", "Open model families, their practical hardware floor, and the recipes that run them.",
+    '<p><a class="btn" href="#/">' + esc("Browse models") + "</a></p>");
+  h += rung(4, "Which exact command?", "Every recorded recipe: hardware, memory, sources, and the copyable command.",
+    '<p><a class="btn" href="#/recipes">' + esc("Open the recipe directory") + "</a></p>");
+  h += rung(5, "How fast, and what broke?", "Speed measured on our own machine, and the negative results kept beside it.",
+    "<p>" + esc(D.counts.measured + " of " + D.counts.setups + " recipes measured on our own machine") +
+    ' <a href="#/recipes?evid=box">' + esc("See them") + "</a></p>");
+  h += '<section class="psec"><h2>' + esc("Concepts") + "</h2>" +
+    '<p class="g">' + esc("The techniques the recipes keep naming, one page each.") + '</p><ul class="notes">' +
+    Object.keys(TECH).sort(function (a, b) {
+      return String(TECH[a].name || a).localeCompare(String(TECH[b].name || b));
+    }).map(function (id) {
+      var t = TECH[id];
+      return '<li><a href="#/techniques/' + esc(id) + '">' + esc(t.name || id) + "</a> " +
+        '<span class="g">' + esc(t.category || "") + "</span></li>";
+    }).join("") + "</ul></section>";
+  el("main").innerHTML = h + "</div>";
+}
+function viewBuild(id) {
+  var b = BUILDS[id];
+  setRail("");
+  if (!b) return notFound("No build with the id " + id + " is in this dataset.");
+  el("mast-note").innerHTML = esc(b.ours
+    ? "What this build is, from its own docs. The “In this wiki” block is computed from our recorded recipes."
+    : "What this build is, from its own docs. No engine lane in this directory is linked to it, so no recipe counts are shown.");
+  var h = '<div class="page"><p class="crumb"><a href="#/wiki">' + esc("Wiki") + "</a> " + esc("→ build") + "</p>" +
+    "<h1>" + esc(b.name || id) + "</h1>" +
+    '<p class="g">' + esc(b.kind || "kind not recorded") + srcLink(b.url, "project home") + "</p>";
+  h += b.summary
+    ? '<p class="lede">' + esc(b.summary) + srcLink(b.summary_source) + "</p>"
+    : '<p class="na">' + esc("No summary recorded.") + "</p>";
+  h += '<div class="psec"><h2>' + esc("Facts") + "</h2>";
+  h += (b.facts || []).length
+    ? '<div class="kv">' + b.facts.map(function (f) {
+        var v = typeof f.value === "number" ? f.value.toLocaleString("en-US") : f.value;
+        return "<dt>" + esc(f.label || "") + "</dt><dd>" + esc(v == null ? "not recorded" : v) + " " + tagChip(f.tag) +
+          srcLink(f.source) + (f.date ? ' <span class="g">' + esc(f.date) + "</span>" : "") + "</dd>";
+      }).join("") + "</div>"
+    : '<p class="na">' + esc("Nothing recorded yet.") + "</p>";
+  h += "</div>";
+  function proCon(title, items, cls) {
+    var s = '<div class="psec"><h2>' + esc(title) + "</h2>";
+    s += (items || []).length
+      ? '<ul class="notes' + (cls ? " " + cls : "") + '">' + items.map(function (x) {
+          return "<li" + (x.quote ? ' title="' + esc(x.quote) + '"' : "") + ">" + esc(x.text || "") + " " + tagChip(x.tag) +
+            srcLink(x.source) + "</li>";
+        }).join("") + "</ul>"
+      : '<p class="na">' + esc("Nothing recorded yet.") + "</p>";
+    return s + "</div>";
+  }
+  h += proCon("Pros", b.pros, "");
+  h += proCon("Cons", b.cons, "warn");
+  if (b.ours) {
+    var o = b.ours, eq = "#/recipes?engine=" + encodeURIComponent(b.engine_id);
+    h += '<div class="psec"><h2>' + esc("In this wiki") + "</h2>" +
+      '<p class="g">' + esc("Computed from the recorded recipes, not from the build’s own docs.") + '</p><div class="kv">' +
+      "<dt>" + esc("Recipes") + '</dt><dd><a href="' + esc(eq) + '">' + esc(plural(o.recipes, "recipe")) + "</a></dd>" +
+      "<dt>" + esc("Measured by us") + '</dt><dd><a href="' + esc(eq) + '">' + esc(o.measured) + "</a> " + tagChip("we-tested") + "</dd>" +
+      "<dt>" + esc("Broken") + '</dt><dd><a href="' + esc(eq) + '">' + esc(o.broken) + "</a> " + tagChip("we-tested") + "</dd>" +
+      "</div></div>";
+  }
+  if (b.checked) h += '<p class="g" style="margin-top:18px">' + esc("Docs checked " + b.checked + ".") + "</p>";
+  el("main").innerHTML = h + "</div>";
+}
+function viewTechnique(id) {
+  var t = TECH[id];
+  setRail("");
+  if (!t) return notFound("No technique with the id " + id + " is in this dataset.");
+  el("mast-note").innerHTML = esc("Canonical identity of a technique. A setup-specific claim still carries its own source on each recipe.");
+  var h = '<div class="page"><p class="crumb"><a href="#/wiki">' + esc("Wiki") + "</a> " + esc("→ concept") + "</p>" +
+    "<h1>" + esc(t.name || id) + "</h1>" +
+    '<p class="g">' + esc(t.category || "category not recorded") +
+    (t.updated ? " · " + esc("updated " + t.updated) : "") + "</p>";
+  if (t.canonical_description) h += '<p class="lede">' + esc(t.canonical_description) + "</p>";
+  function block(title, v) {
+    if (v == null || v === "" || (Array.isArray(v) && !v.length)) return "";
+    var body = Array.isArray(v)
+      ? '<ul class="notes">' + v.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      : "<p>" + esc(v) + "</p>";
+    return '<div class="psec"><h2>' + esc(title) + "</h2>" + body + "</div>";
+  }
+  h += block("Mechanism", t.mechanism);
+  h += block("Constraints", t.constraints);
+  h += block("Tradeoffs", t.tradeoffs);
+  if ((t.canonical_sources || []).length) {
+    h += '<div class="psec"><h2>' + esc("Canonical sources") + '</h2><ul class="notes">' + t.canonical_sources.map(function (s) {
+      if (typeof s === "string") return "<li>" + srcLink(s, s) + "</li>";
+      return "<li>" + srcLink(s.url, s.url) + " " + (s.kind ? '<span class="tag">' + esc(s.kind) + "</span> " : "") +
+        (s.note ? '<span class="g">' + esc(s.note) + "</span>" : "") + "</li>";
+    }).join("") + "</ul></div>";
+  }
+  el("main").innerHTML = h + "</div>";
+}
 function notFound(msg) {
   el("mast-note").textContent = "";
   el("main").innerHTML = '<div class="page"><h1>Not found</h1><p class="lede">' + esc(msg) + "</p>" +
@@ -2782,7 +2908,8 @@ function route() {
   var name = p.length === 0 ? "models-home" : p[0];
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
     ({ hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
-      methodology: "methodology", contribute: "contribute", battle: "battle" }[name] || "404");
+      methodology: "methodology", contribute: "contribute", battle: "battle",
+      wiki: "wiki", builds: "build", techniques: "technique" }[name] || "404");
   state.params = { id: p[1] };
   state.path = "#/" + p.join("/");
   /* Mode resolution runs before any route branch, once, for every route:
@@ -2818,7 +2945,8 @@ function route() {
   }
   document.querySelectorAll(".tab").forEach(function (t) {
     var active = state.route === "model" || state.route === "models-home" ? "models-home" :
-      state.route === "recipe" || state.route === "directory" ? "directory" : state.route;
+      state.route === "recipe" || state.route === "directory" ? "directory" :
+      state.route === "build" || state.route === "technique" ? "wiki" : state.route;
     var on = t.getAttribute("data-route") === active;
     if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   });
@@ -2837,6 +2965,9 @@ function route() {
   else if (state.route === "methodology") viewMethodology();
   else if (state.route === "contribute") viewContribute();
   else if (state.route === "battle") viewBattle();
+  else if (state.route === "wiki") viewWiki();
+  else if (state.route === "build") viewBuild(p[1]);
+  else if (state.route === "technique") viewTechnique(p[1]);
   else notFound("The route “" + location.hash + "” does not exist in this directory.");
   renderRail();
   setDocTitle();
@@ -2847,8 +2978,10 @@ function setDocTitle() {
   if (state.route === "recipe") { var s = SETUPS.filter(function (x) { return x.id === id; })[0]; t = s ? s.title : "Recipe not found"; }
   else if (state.route === "model") { var m = MODELS[id]; t = m ? m.name + " — recipes" : "Model not found"; }
   else if (state.route === "publisher") { t = ((PUB[id] || {}).name || id || "Publisher"); }
+  else if (state.route === "build") { var b = BUILDS[id]; t = b ? b.name + " — build" : "Build not found"; }
+  else if (state.route === "technique") { var te = TECH[id]; t = te ? te.name + " — concept" : "Concept not found"; }
   else t = { "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
-    methodology: "Methodology", contribute: "Contribute", battle: "Model battle results" }[state.route] || "Page not found";
+    methodology: "Methodology", contribute: "Contribute", battle: "Model battle results", wiki: "The local AI wiki" }[state.route] || "Page not found";
   document.title = t + " · " + base;
 }
 function setRail(html) { var r = el("rail"); r.innerHTML = html; r.hidden = !html; }
@@ -2889,6 +3022,9 @@ function currentView() {
     case "methodology": return viewMethodology;
     case "contribute": return viewContribute;
     case "battle": return viewBattle;
+    case "wiki": return viewWiki;
+    case "build": return function () { viewBuild(state.params.id); };
+    case "technique": return function () { viewTechnique(state.params.id); };
     default: return null;
   }
 }

@@ -159,7 +159,12 @@ def main():
             (f"#/models/{SET[0]['model']}", "model"),
             (f"#/recipes/{SET[0]['id']}", "recipe"),
             (f"#/publishers/{SET[0]['variation']['publisher']}", "publisher"),
+            ("#/wiki", "wiki"),
         ]
+        if D.get("builds"):
+            ROUTES.append((f"#/builds/{sorted(D['builds'])[0]}", "build"))
+        if D.get("techniques"):
+            ROUTES.append((f"#/techniques/{sorted(D['techniques'])[0]}", "technique"))
         bad_routes = []
         for h, name in ROUTES:
             goto(page, h)
@@ -202,7 +207,7 @@ def main():
                            ("first generation chapter", "sections")]:
             check(f"first viewport: {label} is above the fold",
                   fv[key] is not None and fv[key] < 1000, str(fv[key]))
-        check("first viewport: four primary tabs", fv["tabs"] == 4, str(fv["tabs"]))
+        check("first viewport: five primary tabs", fv["tabs"] == 5, str(fv["tabs"]))
         check("homepage lists every model once", fv["models"] == len(MODELS), str(fv["models"]))
         check("homepage does not render the advanced recipe table", fv["recipeRows"] == 0, str(fv["recipeRows"]))
         banned = [w for w in ("How local hosting works", "First: what are you running this on",
@@ -1274,8 +1279,13 @@ def main():
               page.evaluate("document.querySelectorAll('#counts').length") == 0)
 
         # ---------------------------------------------------- accessibility
-        for h in ("#/", "#/recipes", "#/hardware", "#/compare", "#/methodology",
-                  f"#/models/{SET[0]['model']}", f"#/recipes/{SET[0]['id']}"):
+        a11y_routes = ["#/", "#/recipes", "#/hardware", "#/compare", "#/methodology",
+                       f"#/models/{SET[0]['model']}", f"#/recipes/{SET[0]['id']}", "#/wiki"]
+        if D.get("builds"):
+            a11y_routes.append(f"#/builds/{sorted(D['builds'])[0]}")
+        if D.get("techniques"):
+            a11y_routes.append(f"#/techniques/{sorted(D['techniques'])[0]}")
+        for h in a11y_routes:
             goto(page, h)
             a11y = page.evaluate("""() => {
               var hs = Array.from(document.querySelectorAll('h1,h2,h3,h4'))
@@ -1308,7 +1318,8 @@ def main():
             check(f"{label}: every interactive element has an accessible name",
                   a11y["unnamed"] == 0, str(a11y["unnamed"]))
             check(f"{label}: a polite live region exists", a11y["live"] >= 1, "")
-            if h in ("#/", "#/recipes", "#/hardware", "#/compare"):
+            if h in ("#/", "#/recipes", "#/hardware", "#/compare", "#/wiki") or \
+                    h.startswith(("#/builds/", "#/techniques/")):
                 check(f"{label}: the active tab is marked aria-current",
                       a11y["current"] == 1, str(a11y["current"]))
             if h in ("#/", "#/recipes"):

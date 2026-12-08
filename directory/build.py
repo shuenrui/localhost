@@ -74,7 +74,23 @@ def collect() -> dict:
     hardware = {h["id"]: h for h in load_dir("hardware")}
     engines = {e["id"]: e for e in load_dir("engines")}
     techniques = {t["id"]: t for t in load_dir("techniques")}
+    builds = {b["id"]: b for b in load_dir("builds")}
     setups = load_dir("setups")
+
+    # Wiki build pages: the "In this wiki" block is derived here, at build
+    # time, from the recorded setups -- never typed into a build fact file.
+    # A build without an engine_id has no recipe lane, so ours stays null.
+    for b in builds.values():
+        eid = b.get("engine_id")
+        if not eid:
+            b["ours"] = None
+            continue
+        mine = [s for s in setups if (s.get("engine") or {}).get("id") == eid]
+        b["ours"] = {
+            "recipes": len(mine),
+            "measured": sum(1 for s in mine if s.get("provenance_tier") == "box"),
+            "broken": sum(1 for s in mine if s.get("status") == "broken"),
+        }
 
     # Newest generation first, then biggest model, so shelves read top-down.
     def model_sort_key(m: dict):
@@ -102,6 +118,7 @@ def collect() -> dict:
         "hardware": hardware,
         "engines": engines,
         "techniques": techniques,
+        "builds": builds,
         "setups": setups,
         "counts": {
             "setups": len(setups),
@@ -109,6 +126,7 @@ def collect() -> dict:
             "hardware": len(hardware),
             "engines": len(engines),
             "techniques": len(techniques),
+            "builds": len(builds),
             "publishers": len(publishers),
             "measured": sum(1 for s in setups if s.get("provenance_tier") == "box"),
         },
@@ -219,7 +237,7 @@ def main() -> int:
         f"wrote {args.out}  ({len(html):,} bytes)\n"
         f"  {c['setups']} setups, {c['models']} model families, "
         f"{c['hardware']} hardware classes, {c['engines']} engines, "
-        f"{c['publishers']} publishers"
+        f"{c['builds']} builds, {c['publishers']} publishers"
     )
     return 0
 
