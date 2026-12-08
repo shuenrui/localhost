@@ -73,6 +73,7 @@ def collect() -> dict:
     models = {m["id"]: m for m in load_dir("models")}
     hardware = {h["id"]: h for h in load_dir("hardware")}
     engines = {e["id"]: e for e in load_dir("engines")}
+    techniques = {t["id"]: t for t in load_dir("techniques")}
     setups = load_dir("setups")
 
     # Newest generation first, then biggest model, so shelves read top-down.
@@ -100,12 +101,14 @@ def collect() -> dict:
         "model_order": [m["id"] for m in ordered],
         "hardware": hardware,
         "engines": engines,
+        "techniques": techniques,
         "setups": setups,
         "counts": {
             "setups": len(setups),
             "models": len(models),
             "hardware": len(hardware),
             "engines": len(engines),
+            "techniques": len(techniques),
             "publishers": len(publishers),
             "measured": sum(1 for s in setups if s.get("provenance_tier") == "box"),
         },
