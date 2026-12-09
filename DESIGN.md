@@ -25,3 +25,11 @@ Crumb chip (section colour) > title + tabs (Article, Sources, History, Suggest a
 > lead (2 sentences) > 3 key numbers with source tags > one figure > Good for / Watch out
 > Try it (recipes we measured) > Sources. Infobox on the right (phone: on top) with see-also.
 Stub pages show a stub banner and the same parts that have data.
+
+## Front page = folder-tree table of contents (approved 2026-12-09, "yeah this is great")
+Reference: `~/work/wiki-ui-mockups/src/tree.html` + `tree.py`, screenshots in `out/tree/`.
+Root folder "localhost wiki" -> bus line -> 8 chapter folders in one row -> open chapter shows indented
+sub-folders (elbow lines) -> numbered items "01 Name" -> the open item's pages in a right column joined by
+a bracket line. Folders open on click; pages link to their wiki page. Long lists collapse to "+ N more".
+Mostly ink on paper inside a double-rule frame; colour only on the open chapter folder and on source tags.
+Phone: vertical outline with the same icons and lines.
