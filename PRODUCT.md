@@ -29,8 +29,10 @@ that produced it; missing evidence remains visible instead of being estimated.
 
 Visitors browse models, inspect a curated practical baseline, open all recipes
 for one model, check compatibility against their own machine, and compare two
-to four exact recipes. The output is one self-contained, hash-routed HTML file
-that also works from `file://` and makes no network requests after loading.
+to four exact recipes. From v3 (decided 2026-12-09) the output is a multi-page
+static site: one URL per page plus a JSON file per page for agents; old `#/`
+links redirect to their page. Pages make no network requests except the vote
+counter.
 
 ## Capabilities and Constraints
 
@@ -69,3 +71,19 @@ the interface must not fabricate missing minimums or performance.
 The web interface must remain keyboard operable, visibly focused, semantic,
 usable at 400% zoom, responsive from 320px upward, compatible with reduced
 motion, and understandable without relying on colour alone.
+
+
+## v3 direction (confirmed by the owner 2026-12-09)
+
+- Scope: the wiki for local AI. Text models plus the apps and agents that run
+  on them. Every model, recipe, machine, engine, build and person gets its own
+  page; ideas get articles. Stubs are allowed; every number still has a source.
+- Pages are short and impactful, in a Wikipedia shape: lead of two sentences,
+  key numbers, at most one figure, good-for / watch-out, try-it links, numbered
+  citations, sources tab, infobox, see also. No long filler.
+- People appear only from public posts or repos, by public handle with a link,
+  removed on request, no personal details.
+- Writers: Qwen models. Every page passes the source checker (links open,
+  quotes present) and a Severus read before publish. Publication still requires
+  explicit approval.
+- Look: see DESIGN.md.
