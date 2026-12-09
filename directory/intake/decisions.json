@@ -1,4 +1,16 @@
 {
+ "0xhgageface/qwen4-35b-a3b-russian-fix-lora": {
+  "decision": "review",
+  "radar_date": "2026-12-09",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-09"
+ },
+ "abhisheke203/cadence-9b": {
+  "decision": "add",
+  "radar_date": "2026-12-09",
+  "reason": "derived",
+  "seen": "2026-12-09"
+ },
  "abiray/minimax-h3-image-gguf": {
   "decision": "skip",
   "radar_date": "2026-11-18",
@@ -112,6 +124,12 @@
   "radar_date": "2026-12-04",
   "reason": "model",
   "seen": "2026-12-04"
+ },
+ "atomicchat/qwen4-35b-a3b-pi-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-09",
+  "reason": "out of scope for an LLM-hosting directory (pipeline reinforcement-learning)",
+  "seen": "2026-12-09"
  },
  "atomicchat/qwen4-35b-a3b-uncensored-gguf": {
   "decision": "add",
@@ -334,6 +352,12 @@
   "radar_date": "2026-11-27",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-classification)",
   "seen": "2026-11-27"
+ },
+ "genspi/vidu-s3": {
+  "decision": "skip",
+  "radar_date": "2026-12-09",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-video)",
+  "seen": "2026-12-09"
  },
  "ggml-org/inkling-2-mini-gguf": {
   "decision": "add",
@@ -635,6 +659,12 @@
   "reason": "quant of thinkingmachines/Inkling-2-Small (~594.05B): the base model is too big for any listed class",
   "seen": "2026-12-03"
  },
+ "microsoft/sico-gui-0.8b": {
+  "decision": "skip",
+  "radar_date": "2026-12-09",
+  "reason": "sub-2B edge model (0.85B), outside the directory's stated scope",
+  "seen": "2026-12-09"
+ },
  "microsoft/sico-gui-4b": {
   "decision": "add",
   "radar_date": "2026-12-06",
@@ -712,6 +742,12 @@
   "radar_date": "2026-11-25",
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-11-26"
+ },
+ "nchapman/qwen3.8-flash-next-swift-1.5-lora": {
+  "decision": "review",
+  "radar_date": "2026-12-09",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-09"
  },
  "nokeepai/inkling-2-mini-prime": {
   "decision": "add",
@@ -983,6 +1019,12 @@
   "reason": "model",
   "seen": "2026-11-26"
  },
+ "sergiogmn/qwen4-35b-a3b-cyber": {
+  "decision": "add",
+  "radar_date": "2026-12-09",
+  "reason": "derived",
+  "seen": "2026-12-09"
+ },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
   "radar_date": "2026-12-01",
@@ -1108,6 +1150,12 @@
   "radar_date": "2026-12-04",
   "reason": "model+recipe",
   "seen": "2026-12-04"
+ },
+ "wolfiesch/qwen4-35b-a3b-omp-v3-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-09",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-09"
  },
  "xingchen-agi/xing4.1-preview-nvfp4": {
   "decision": "add",

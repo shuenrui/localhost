@@ -128,5 +128,16 @@
   "setup": "qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org",
   "size_gb": 36.01,
   "status": "orphan"
+ },
+ {
+  "added": "2026-12-09",
+  "command": "llama-server -hf bartowski/abhisheke203_cadence-9b-GGUF:Q4_K_M",
+  "dispatched": "2026-12-09",
+  "qid": "cadence-9b-q4-k-m-llama-cpp-bartowski-spark",
+  "quant": "Q4_K_M",
+  "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+  "setup": "cadence-9b-q4-k-m-llama-cpp-bartowski",
+  "size_gb": 5.8,
+  "status": "dispatched"
  }
 ]

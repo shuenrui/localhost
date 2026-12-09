@@ -24,7 +24,7 @@
  },
  "056b78ff565f72bf": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tensorfish/status/2124975715141689818",
   "why": "engine 'custom Zig + sm_120a CUDA engine' is not one the directory lists"
  },
@@ -32,6 +32,12 @@
   "date": "2026-11-28",
   "done": true,
   "setup": "inkling-2-mini-tensorfold-v3-miaai"
+ },
+ "064cabbd1e531573": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
+  "why": "engine 'strata' is not one the directory lists"
  },
  "074404d10474a5a7": {
   "date": "2026-11-28",
@@ -66,6 +72,12 @@
   "done": false,
   "src": "https://x.com/tobi/status/2127894467030253948",
   "why": "hardware 'DGX Station' matches no directory hardware class"
+ },
+ "0a17205eaa0f8732": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/Picomoorhead/status/2130026724750671913",
+  "why": "engine 'not stated (unofficial NVIDIA research build)' is not one the directory lists"
  },
  "0a3cd3935438d955": {
   "date": "2026-12-07",
@@ -130,6 +142,12 @@
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
   "why": "hardware 'GTX 1650 4GB VRAM' matches no directory hardware class"
+ },
+ "1248bf4bc57dde4f": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/sudoingX/status/2130354118468538589",
+  "why": "hardware '24GB VRAM laptop' matches no directory hardware class"
  },
  "12804137d040ec7d": {
   "date": "2026-11-27",
@@ -247,6 +265,12 @@
   "src": "https://x.com/tomgreenwald/status/2126387304541339827",
   "why": "engine 'magnitude' is not one the directory lists"
  },
+ "1e5677f366457d24": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/atomic_chat_hq/status/2130041532032102627",
+  "why": "engine 'not stated' is not one the directory lists"
+ },
  "1f415a69cbdafcf7": {
   "date": "2026-11-27",
   "done": false,
@@ -270,6 +294,12 @@
   "done": false,
   "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
   "why": "engine 'strata' is not one the directory lists"
+ },
+ "2331c13951f2295b": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "engine 'magnitude' is not one the directory lists"
  },
  "263eb22d99e66410": {
   "date": "2026-12-04",
@@ -330,11 +360,23 @@
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
  },
+ "29ed2aaae0e8dadf": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/sudoingX/status/2130354118468538589",
+  "why": "hardware '24GB VRAM laptop' matches no directory hardware class"
+ },
  "2a1c4dbe5adb85c4": {
   "date": "2026-11-28",
   "done": true,
   "src": "https://x.com/CerebralCoding_/status/2126230441187213370",
   "why": "the number is not in the quote"
+ },
+ "2b0f2a28101331e6": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "hardware 'Mac mini M5 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "2beb8b3cb0728181": {
   "date": "2026-11-24",
@@ -349,7 +391,7 @@
  },
  "2cb6c4db7f9c590c": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
@@ -381,6 +423,12 @@
   "done": true,
   "src": "https://x.com/fullctx/status/2128234287182798952",
   "why": "the number is not in the quote"
+ },
+ "2e5211f62d551d52": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
+  "why": "engine 'Atomic Chat engine (polystrata fork)' is not one the directory lists"
  },
  "2ea967d7206c9901": {
   "date": "2026-11-24",
@@ -456,6 +504,12 @@
   "done": true,
   "setup": "inkling-2-mini-tensorfold-v3-miaai"
  },
+ "3c77fd7a382c9814": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/atomic_chat_hq/status/2130041532032102627",
+  "why": "engine 'not stated' is not one the directory lists"
+ },
  "3d13662f810f45ff": {
   "date": "2026-11-30",
   "done": false,
@@ -500,7 +554,7 @@
  },
  "42fbd7be57d9a523": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
@@ -524,7 +578,7 @@
  },
  "472cd17a630bbd09": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tensorfish/status/2124975715141689818",
   "why": "engine 'custom Zig + sm_120a CUDA engine' is not one the directory lists"
  },
@@ -539,6 +593,18 @@
   "done": true,
   "src": "https://x.com/superalesha/status/2128183560922444243",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "4bd1ef75ff8b3df4": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "4d82605c4510a1d9": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/cha0tik/status/2130287109231784041",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "4e08f20bf2437a19": {
   "date": "2026-11-25",
@@ -581,6 +647,12 @@
   "src": "https://x.com/MiaAI_lab/status/2125539171443892321",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "545b850f57bea50b": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130430893898743856",
+  "why": "hardware 'GTX 1080 Ti' matches no directory hardware class"
+ },
  "54956cd9cdf00d48": {
   "date": "2026-12-04",
   "done": false,
@@ -613,7 +685,7 @@
  },
  "5835f9301c1acea8": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/uctive/status/2125181271936524665",
   "why": "engine 'STRATA' is not one the directory lists"
  },
@@ -667,7 +739,7 @@
  },
  "5d3561be8ad1338b": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "hardware 'Mac mini M5 Pro 48GB' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -701,6 +773,12 @@
   "src": "https://x.com/pjain/status/2125982238894628992",
   "why": "hardware 'M3 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "60f03ea8ef4cb49f": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
+  "why": "engine 'strata' is not one the directory lists"
+ },
  "614119e7004211cf": {
   "date": "2026-12-06",
   "done": false,
@@ -713,16 +791,34 @@
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
   "why": "hardware 'GTX 1650 4GB' matches no directory hardware class"
  },
+ "638cb0f7db29a254": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/atomic_chat_hq/status/2130041532032102627",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "63e3e42630c914e5": {
   "date": "2026-11-28",
   "done": false,
   "src": "https://x.com/mmastrac/status/2126366441087922318",
   "why": "engine 'gr8' is not one the directory lists"
  },
+ "64b782f6b0e0f868": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/cha0tik/status/2130287109231784041",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "64c81de179ac0446": {
   "date": "2026-11-24",
   "done": true,
   "setup": "inkling-2-mini-q4-unsloth-ud-llama-cpp-gpu-24gb-itsmeajaykv"
+ },
+ "65c057807770d708": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/atomic_chat_hq/status/2130041532032102627",
+  "why": "engine 'Atomic Chat engine (polystrata fork)' is not one the directory lists"
  },
  "65d5a8388be2a66a": {
   "date": "2026-12-08",
@@ -808,6 +904,12 @@
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
+ "702e91e2f3d34527": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/MiaAI_lab/status/2130430702164254944",
+  "why": "engine 'not stated' is not one the directory lists"
+ },
  "715da296bbcf9067": {
   "date": "2026-11-30",
   "done": false,
@@ -836,6 +938,12 @@
   "date": "2026-11-26",
   "done": true,
   "setup": "hy4-flash-q4-k-m-llama-cpp-mac-128gb-angelslim"
+ },
+ "7386cd4f94fa2f08": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/sudoingX/status/2130354118468538589",
+  "why": "hardware '24GB VRAM laptop' matches no directory hardware class"
  },
  "743905342bde8125": {
   "date": "2026-12-02",
@@ -927,6 +1035,12 @@
   "done": true,
   "src": "https://x.com/MiaAI_lab/status/2128054833785544750",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
+ "82146820fb261433": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/coffeecup2020/status/2130065043668537689",
+  "why": "hardware 'RTX 5060 Ti 16GB' matches no directory hardware class"
  },
  "82de6c93577e026f": {
   "date": "2026-12-06",
@@ -1029,11 +1143,23 @@
   "src": "https://x.com/ItsmeAjayKV/status/2126726287779926183",
   "why": "engine 'Maya' is not one the directory lists"
  },
+ "8bdcb00db87f0590": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/cha0tik/status/2130287109231784041",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "8c3d8c90704760e3": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/crazyMLguy/status/2125003225288032408",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "8d4562cb87f19612": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/MiaAI_lab/status/2130430702164254944",
+  "why": "engine 'not stated' is not one the directory lists"
  },
  "8d5d3031d2529b75": {
   "date": "2026-11-26",
@@ -1118,11 +1244,23 @@
   "src": "https://x.com/ashxhart/status/2126056575710188011",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "953d47ba8a36da2e": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
+  "why": "engine 'strata' is not one the directory lists"
+ },
  "974a31a08838881f": {
   "date": "2026-12-02",
   "done": false,
   "src": "https://x.com/ctrl_stack/status/2127797285392204084",
   "why": "hardware 'RTX 2060 6GB' matches no directory hardware class"
+ },
+ "97bcd563f6468b80": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/nawariokra/status/2130294906438795336",
+  "why": "quote not found verbatim in the saved sources"
  },
  "97cc363284ad4d07": {
   "date": "2026-11-28",
@@ -1214,7 +1352,7 @@
  },
  "9fb26ce7369798b8": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/uctive/status/2125181271936524665",
   "why": "engine 'STRATA' is not one the directory lists"
  },
@@ -1229,6 +1367,12 @@
   "done": true,
   "src": "https://x.com/Cavemtech/status/2127824645915050297",
   "why": "its model never got a directory page"
+ },
+ "a167047821f06efc": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "hardware 'Mac mini M4 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "a20c5872092d2643": {
   "date": "2026-12-04",
@@ -1271,6 +1415,12 @@
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
   "why": "engine 'magnitude' is not one the directory lists"
+ },
+ "a627bf89efbfad23": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/MiaAI_lab/status/2130430702164254944",
+  "why": "engine 'not stated' is not one the directory lists"
  },
  "a6d83120d49650b2": {
   "date": "2026-12-07",
@@ -1349,7 +1499,7 @@
  },
  "afb3c064b4487436": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/uctive/status/2125181271936524665",
   "why": "engine 'STRATA' is not one the directory lists"
  },
@@ -1379,7 +1529,7 @@
  },
  "b69c538819ad89b9": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "hardware 'One RTX 5060 Ti 16GB' matches no directory hardware class"
  },
@@ -1502,6 +1652,12 @@
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
   "why": "hardware 'RTX 3050 6GB (PCIe x4, DDR4)' matches no directory hardware class"
  },
+ "c5477e2806b61f0d": {
+  "date": "2026-12-09",
+  "done": true,
+  "src": "https://x.com/cha0tik/status/2130287109231784041",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "c57c3e5dfb665253": {
   "date": "2026-11-28",
   "done": true,
@@ -1510,7 +1666,7 @@
  },
  "c619569e2b1d783c": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/uctive/status/2125181271936524665",
   "why": "engine 'STRATA' is not one the directory lists"
  },
@@ -1570,7 +1726,7 @@
  },
  "cbb30724d6579916": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
@@ -1628,6 +1784,12 @@
   "src": "https://x.com/axellabsinc/status/2128582141072351693",
   "why": "engine 'Axel Engine' is not one the directory lists"
  },
+ "d768d9e8b8d51b61": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
+  "why": "engine 'strata' is not one the directory lists"
+ },
  "d7cb05c230bf2e98": {
   "date": "2026-12-01",
   "done": false,
@@ -1645,6 +1807,18 @@
   "done": false,
   "src": "https://x.com/selzer25/status/2129309824831684940",
   "why": "engine 'Perence (Rust)' is not one the directory lists"
+ },
+ "d9b930a1dbb4c7b2": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/Picomoorhead/status/2130026724750671913",
+  "why": "engine 'not stated (unofficial NVIDIA research build)' is not one the directory lists"
+ },
+ "d9c5643739f9aebc": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/superalesha/status/2130255494497329484",
+  "why": "engine 'not stated' is not one the directory lists"
  },
  "dbf59452d430ad83": {
   "date": "2026-11-25",
@@ -1723,7 +1897,7 @@
  },
  "e4dec246159c3934": {
   "date": "2026-11-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tensorfish/status/2124975715141689818",
   "why": "engine 'InklingEngine' is not one the directory lists"
  },
@@ -1786,6 +1960,12 @@
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
+ "ee3e936f3f332ad2": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/sudoingX/status/2130354118468538589",
+  "why": "hardware '24GB VRAM laptop' matches no directory hardware class"
+ },
  "ee839e8269ff8688": {
   "date": "2026-12-03",
   "done": false,
@@ -1798,11 +1978,23 @@
   "src": "https://x.com/jifarthing/status/2125007766544617833",
   "why": "engine 'ik_llama.cpp' is not one the directory lists"
  },
+ "efd07bdf4001f08e": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/MiaAI_lab/status/2130430702164254944",
+  "why": "engine 'not stated' is not one the directory lists"
+ },
  "efd2dbd86935de2f": {
   "date": "2026-11-25",
   "done": true,
   "src": "https://x.com/MiaAI_lab/status/2125175069693407565",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "f051b5a8041d22eb": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/coffeecup2020/status/2130316924387029383",
+  "why": "engine 'tqLLM' is not one the directory lists"
  },
  "f0549a3b24262cf2": {
   "date": "2026-11-29",
@@ -1851,6 +2043,12 @@
   "src": "https://x.com/christopherowen/status/2125957886564053046",
   "why": "engine '' is not one the directory lists"
  },
+ "f8ca780e19d6650b": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130096388117795168",
+  "why": "hardware 'RTX 5060 Ti 16GB' matches no directory hardware class"
+ },
  "f8ed202ce3176786": {
   "date": "2026-12-04",
   "done": true,
@@ -1874,5 +2072,11 @@
   "done": true,
   "src": "https://x.com/wei_wang/status/2125065880698495103",
   "why": "4-GPU run; the directory's hardware classes are single boxes"
+ },
+ "fde98e67bf481397": {
+  "date": "2026-12-09",
+  "done": false,
+  "src": "https://x.com/coffeecup2020/status/2130316924387029383",
+  "why": "engine 'tqLLM' is not one the directory lists"
  }
 }
