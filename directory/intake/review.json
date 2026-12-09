@@ -1,5 +1,13 @@
 {
  "engines": {
+  "Atomic Chat engine (polystrata fork)": {
+   "count": 2,
+   "examples": [
+    "https://x.com/atomic_chat_hq/status/2130041532032102627",
+    "https://x.com/DogukanUrker/status/2130286285990625316"
+   ],
+   "first_seen": "2026-12-09"
+  },
   "Axel Engine": {
    "count": 3,
    "examples": [
@@ -25,15 +33,6 @@
    "count": 1,
    "examples": [
     "https://x.com/tensorfish/status/2124975715141689818"
-   ],
-   "first_seen": "2026-11-25"
-  },
-  "Magnitude": {
-   "count": 18,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2129388286355660860",
-    "https://x.com/tomgreenwald/status/2128582765608312855",
-    "https://x.com/tomgreenwald/status/2127791383868063874"
    ],
    "first_seen": "2026-11-25"
   },
@@ -136,6 +135,15 @@
    ],
    "first_seen": "2026-12-03"
   },
+  "magnitude": {
+   "count": 22,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2130096388117795168",
+    "https://x.com/BrantsAsphalt/status/2130112472870773081",
+    "https://x.com/tomgreenwald/status/2129388286355660860"
+   ],
+   "first_seen": "2026-11-25"
+  },
   "maya-ik2": {
    "count": 3,
    "examples": [
@@ -153,13 +161,20 @@
    "first_seen": "2026-11-27"
   },
   "not stated": {
-   "count": 9,
+   "count": 15,
    "examples": [
-    "https://x.com/MiaAI_lab/status/2129537632572965133",
-    "https://x.com/MiaAI_lab/status/2127071029084233985",
-    "https://x.com/christopherowen/status/2125957886564053046"
+    "https://x.com/MiaAI_lab/status/2130430702164254944",
+    "https://x.com/atomic_chat_hq/status/2130041532032102627",
+    "https://x.com/superalesha/status/2130255494497329484"
    ],
    "first_seen": "2026-11-24"
+  },
+  "not stated (unofficial NVIDIA research build)": {
+   "count": 2,
+   "examples": [
+    "https://x.com/Picomoorhead/status/2130026724750671913"
+   ],
+   "first_seen": "2026-12-09"
   },
   "oMLX": {
    "count": 6,
@@ -178,13 +193,20 @@
    "first_seen": "2026-12-02"
   },
   "strata": {
-   "count": 11,
+   "count": 17,
    "examples": [
-    "https://x.com/uctive/status/2128033992309985498",
-    "https://x.com/superalesha/status/2127869749828710842",
-    "https://x.com/TeksEdge/status/2127281471933276614"
+    "https://x.com/DogukanUrker/status/2130286285990625316",
+    "https://x.com/ItsmeAjayKV/status/2130055458203537613",
+    "https://x.com/uctive/status/2128033992309985498"
    ],
    "first_seen": "2026-11-24"
+  },
+  "tqLLM": {
+   "count": 2,
+   "examples": [
+    "https://x.com/coffeecup2020/status/2130316924387029383"
+   ],
+   "first_seen": "2026-12-09"
   },
   "vulkan_tf": {
    "count": 4,
@@ -202,6 +224,13 @@
     "https://x.com/QwenAIFans/status/2129234638447194183"
    ],
    "first_seen": "2026-12-06"
+  },
+  "24GB VRAM laptop": {
+   "count": 4,
+   "examples": [
+    "https://x.com/sudoingX/status/2130354118468538589"
+   ],
+   "first_seen": "2026-12-09"
   },
   "3090": {
    "count": 1,
@@ -287,6 +316,13 @@
     "https://x.com/tobi/status/2127894467030253948"
    ],
    "first_seen": "2026-12-03"
+  },
+  "GTX 1080 Ti": {
+   "count": 1,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2130430893898743856"
+   ],
+   "first_seen": "2026-12-09"
   },
   "GTX 1650 4GB": {
    "count": 1,
@@ -391,16 +427,25 @@
    ],
    "first_seen": "2026-12-06"
   },
-  "Mac mini M5 Pro (48 GB)": {
-   "count": 2,
+  "Mac mini M4 Pro (48 GB)": {
+   "count": 1,
    "examples": [
+    "https://x.com/tomgreenwald/status/2130096388117795168"
+   ],
+   "first_seen": "2026-12-09"
+  },
+  "Mac mini M5 Pro (48 GB)": {
+   "count": 3,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2130096388117795168",
     "https://x.com/JRB_AI/status/2126943493645869348"
    ],
    "first_seen": "2026-11-30"
   },
   "Mac mini M5 Pro 48GB": {
-   "count": 2,
+   "count": 3,
    "examples": [
+    "https://x.com/CerebralCoding_/status/2129873079400583239",
     "https://x.com/tomgreenwald/status/2127791383868063874",
     "https://x.com/tomgreenwald/status/2125348896805175791"
    ],
@@ -448,9 +493,18 @@
    ],
    "first_seen": "2026-11-26"
   },
-  "RTX 5060 Ti 16GB": {
+  "RTX 5060 Ti 16 GB": {
    "count": 1,
    "examples": [
+    "https://x.com/coffeecup2020/status/2130065043668537689"
+   ],
+   "first_seen": "2026-12-08"
+  },
+  "RTX 5060 Ti 16GB": {
+   "count": 3,
+   "examples": [
+    "https://x.com/coffeecup2020/status/2130065043668537689",
+    "https://x.com/tomgreenwald/status/2130096388117795168",
     "https://x.com/TeksEdge/status/2127281471933276614"
    ],
    "first_seen": "2026-12-01"
@@ -475,6 +529,13 @@
     "https://x.com/lmsysorg/status/2128232226332745953"
    ],
    "first_seen": "2026-12-03"
+  },
+  "RTX 5080 16GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/vitaly_italy/status/2129975674870116514"
+   ],
+   "first_seen": "2026-12-08"
   },
   "RTX PRO 5000 48GB + ~128GB RAM": {
    "count": 1,
@@ -551,6 +612,12 @@
  "hold_days": 14,
  "not_on_hf": {},
  "repos_needing_a_call": {
+  "0xhgageface/qwen4-35b-a3b-russian-fix-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-09",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-09"
+  },
   "aj9o9/qwen3.8-27b-dspine-b16-gguf": {
    "decision": "review",
    "radar_date": "2026-11-10",
@@ -568,6 +635,12 @@
    "radar_date": "2026-11-13",
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-11-19"
+  },
+  "cudecnik/qwen4-35b-a3b-steering-matrix": {
+   "decision": "review",
+   "radar_date": "2026-12-08",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-08"
   },
   "davidau/qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
    "decision": "review",
@@ -647,6 +720,12 @@
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-11-26"
   },
+  "nchapman/qwen3.8-flash-next-swift-1.5-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-09",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-09"
+  },
   "nvidia/qwen3.5-0.8b-qwen3.8-27b-draft": {
    "decision": "review",
    "radar_date": "2026-11-26",
@@ -714,5 +793,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-09"
 }

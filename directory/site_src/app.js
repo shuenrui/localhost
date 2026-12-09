@@ -1,13 +1,15 @@
 /* localhost (formerly the Qwen Local-Run Directory) — application.
-   Hash-routed, no dependencies, no network requests after load.
+   Hash-routed, no dependencies; the only network requests after load are the
+   optional vote-counter probes (see COUNTER_URL below).
    See docs/redesign-2026-09-10/ for the design this implements. */
 (function () {
 "use strict";
 
-/* "Worked on my machine" counter backend origin. Empty = the vote block never
-   renders and no request is made. The maintainer sets this after deploying
-   directory/counter/server.py; nothing here deploys it. */
-var COUNTER_URL = "";
+/* "Worked on my machine" counter backend origin -- the deployed instance of
+   directory/counter/server.py. Empty = the vote block never renders and no
+   request is made. Even when set, the block stays hidden unless /health
+   answers within 3 s, so an unreachable counter never shows an error. */
+var COUNTER_URL = "https://local-counter.innstance.app";
 
 var D = JSON.parse(document.getElementById("data").textContent);
 var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;

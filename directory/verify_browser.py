@@ -41,6 +41,18 @@ BASE = URL.split("#")[0]
 fails: list[str] = []
 console_errors: list[str] = []
 page_errors: list[str] = []
+# Set when the counter check proves COUNTER_URL's host unreachable from the
+# page; the console gate then ignores that host's failed-probe noise only.
+counter_dead_host = ""
+
+
+def _console_error(m):
+    if m.type != "error":
+        return
+    # Keep the source URL so a failed resource load can be attributed to its
+    # host (the counter's silent /health probe is allowed to fail offline).
+    url = (m.location or {}).get("url") or ""
+    console_errors.append(m.text + (f" [{url}]" if url else ""))
 
 
 def hw_ids(s):
@@ -122,6 +134,7 @@ def widest(page):
 
 
 def main():
+    global counter_dead_host
     with sync_playwright() as pw:
         _exe = os.environ.get("PLAYWRIGHT_CHROMIUM") or None
         _args = ["--no-sandbox", "--disable-dev-shm-usage"] if os.environ.get("CHROME_FLAGS") else []
@@ -129,7 +142,7 @@ def main():
         ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = ctx.new_page()
         page.on("pageerror", lambda e: page_errors.append(str(e)))
-        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+        page.on("console", _console_error)
 
         # ---------------------------------------------------------- delivery
         resp = page.goto(URL)
@@ -899,20 +912,49 @@ def main():
         check("the recipe page carries a crumb back to the list", rp["back"])
 
         # ------------------------------------- "worked on my machine" counter
-        # While COUNTER_URL is empty there is no backend, so the vote block
-        # must be absent from the DOM entirely -- no heading, no buttons, no
-        # request. The constant is read from the served app source so this
-        # check stays honest if the maintainer ever sets it.
+        # The vote block renders only when COUNTER_URL is set AND /health
+        # answers within 3 s. With no network in tests the probe fails and the
+        # block must stay hidden -- no heading, no buttons, no error shown.
+        # The constant is read from the served app source so this check stays
+        # honest whatever the maintainer sets it to.
         cm = re.search(r'var COUNTER_URL = "([^"]*)";', page.content())
         check("counter base URL constant is declared in app.js", cm is not None)
         counter_url = cm.group(1) if cm else ""
-        cb = page.evaluate("""() => ({
-          blocks: document.querySelectorAll('.counter-block, #counter-block').length,
-          heading: document.body.innerText.indexOf('Did this work for you?') >= 0
-        })""")
         if not counter_url:
+            cb = page.evaluate("""() => ({
+              blocks: document.querySelectorAll('.counter-block, #counter-block').length,
+              heading: document.body.innerText.indexOf('Did this work for you?') >= 0
+            })""")
             check("counter block absent while COUNTER_URL is empty",
                   cb["blocks"] == 0 and not cb["heading"], str(cb))
+        else:
+            # Probe /health exactly like the app does -- same origin, same 3 s
+            # abort -- so CORS and network reachability are judged the same
+            # way, then hold the UI to the matching behaviour.
+            probe = page.evaluate("""async (url) => {
+              const ctl = new AbortController();
+              const t = setTimeout(() => ctl.abort(), 3000);
+              try {
+                const r = await fetch(url + '/health', {signal: ctl.signal});
+                clearTimeout(t);
+                if (!r.ok) return {ok: false};
+                const j = await r.json();
+                return {ok: !!(j && j.ok === true)};
+              } catch (e) { clearTimeout(t); return {ok: false}; }
+            }""", counter_url)
+            page.wait_for_timeout(400)  # let the app's own probe settle
+            cb = page.evaluate("""() => {
+              var b = document.getElementById('counter-block');
+              return { present: !!b, hidden: !b || b.hidden,
+                       heading: document.body.innerText.indexOf('Did this work for you?') >= 0 };
+            }""")
+            if probe["ok"]:
+                check("counter block visible when /health answers",
+                      cb["present"] and not cb["hidden"] and cb["heading"], str(cb))
+            else:
+                counter_dead_host = urlparse(counter_url).hostname or ""
+                check("counter block stays hidden when /health does not answer",
+                      cb["hidden"] and not cb["heading"], str(cb))
         goto(page, "#/recipes")
         page.wait_for_selector("tr[data-row] .exp-btn", timeout=8000)
         page.focus(f'tr[data-row="{target}"] .exp-btn')
@@ -1881,6 +1923,11 @@ def main():
 
         # ---------------------------------------------------------- console
         real = [e for e in console_errors if "favicon" not in e.lower()]
+        if counter_dead_host:
+            # The counter's silent /health probe (and the check's own probe)
+            # are allowed to fail offline; that is not an app error. Drop only
+            # console errors attributed to the unreachable counter host.
+            real = [e for e in real if counter_dead_host not in e]
         check("no page errors", not page_errors, json.dumps(page_errors)[:400])
         check("no console errors", not real, json.dumps(real)[:400])
 
