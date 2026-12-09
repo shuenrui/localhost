@@ -2416,14 +2416,20 @@ function detectMachine(cb) {
 /* --------------------------------------- "worked on my machine" counter
    User reports, never measurements: every tally carries a "user report" chip
    and stays out of the provenance tiers. The block renders only when
-   COUNTER_URL is set AND /health answers within 3 s; otherwise it stays out
-   of the page entirely and no error is shown. Voting requires an account:
+   COUNTER_URL is set AND /health answers within 3 s AND /auth/providers
+   lists at least one enabled provider. A failed health probe leaves the
+   placeholder hidden; an empty or unreachable provider list removes the
+   block entirely -- unfinished-backend states never ship visible.
+   Voting requires an account:
    logged-out visitors see the tally plus "Log in to vote:" and one button
    per enabled provider (ModelScope 中国 .cn, ModelScope Global .ai, GitHub).
    The vote token lives in localStorage
    ("qlr.vt"), never in a cookie -- site and counter are different hosts.
    Server text is never inserted as HTML -- counts and provider names go
    through textContent, local labels through esc(). */
+/* Enabled login providers, fetched once after /health passes; the block
+   exists only while this list is non-empty. */
+var counterProviders = null;
 function counterPlaceholder() {
   return COUNTER_URL ? '<div class="counter-block" id="counter-block" hidden></div>' : "";
 }
@@ -2438,9 +2444,27 @@ function initCounter(s) {
   }).then(function (j) {
     if (!j || j.ok !== true) return;
     /* The route may have moved while the probe was in flight. */
-    if (state.route !== "recipe" || state.params.id !== s.id || !el("counter-block")) return;
-    buildCounter(s);
+    if (!counterHere(s)) return;
+    /* Providers gate both views: fetch them before anything renders. An
+       empty list or any fault removes the block; a late response for a
+       page we have left is ignored. */
+    fetch(COUNTER_URL + "/auth/providers").then(function (r) {
+      if (!r.ok) throw new Error("providers " + r.status);
+      return r.json();
+    }).then(function (pj) {
+      if (!counterHere(s)) return;
+      var provs = (pj && pj.providers) || [];
+      if (!provs.length) { removeCounterBlock(); return; }
+      counterProviders = provs;
+      buildCounter(s);
+    }).catch(function () {
+      if (counterHere(s)) removeCounterBlock();
+    });
   }).catch(function () { clearTimeout(timer); /* stay hidden, no error shown */ });
+}
+function removeCounterBlock() {
+  var block = el("counter-block");
+  if (block) block.remove();
 }
 function counterMsg(msg) {
   var block = el("counter-block");
@@ -2490,9 +2514,14 @@ function renderCounter(s) {
   if (!counterHere(s)) return;
   if (voteToken()) renderCounterIn(s); else renderCounterOut(s);
 }
-/* Logged out: the tally plus one login button per enabled provider. */
+/* Logged out: the tally plus one login button per enabled provider.
+   Providers were fetched and gated in initCounter before this renders;
+   an empty cache here means the block must not exist at all. */
 function renderCounterOut(s) {
   var block = el("counter-block");
+  if (!block) return;
+  var provs = counterProviders || [];
+  if (!provs.length) { block.remove(); return; }
   var hw = counterDefaultHw(s);
   block.setAttribute("data-hw", hw);
   block.innerHTML = counterHeadHtml() +
@@ -2500,54 +2529,32 @@ function renderCounterOut(s) {
     counterCountsHtml() +
     '<p class="counter-msg" role="status"></p>';
   refreshCounterCounts(s.id, hw);
-  function loginNote(text) {
-    var row = block.querySelector(".counter-login");
-    if (!row || row.childNodes.length) return;
-    var note = document.createElement("span");
-    note.className = "counter-login-note";
-    note.textContent = text;
-    row.appendChild(note);
-  }
-  fetch(COUNTER_URL + "/auth/providers").then(function (r) {
-    if (!r.ok) throw new Error("providers " + r.status);
-    return r.json();
-  }).then(function (j) {
-    if (!counterHere(s)) return;
-    var row = block.querySelector(".counter-login");
-    if (!row) return;
-    var provs = (j && j.providers) || [];
-    if (!provs.length) {
-      loginNote("Voting needs an account; no login provider is configured yet.");
-      return;
-    }
-    /* Fixed order: ModelScope China, ModelScope Global, GitHub; any other
-       enabled provider follows. ModelScope .cn and .ai are separate login
-       systems, so they get separate buttons. Labels are local text. */
-    var order = ["modelscope-cn", "modelscope-ai", "github"];
-    var labels = {
-      "modelscope-cn": "ModelScope 中国 (.cn)",
-      "modelscope-ai": "ModelScope Global (.ai)",
-      "github": "GitHub"
-    };
-    provs = order.filter(function (p) { return provs.indexOf(p) >= 0; })
-      .concat(provs.filter(function (p) { return order.indexOf(p) < 0; }));
-    var label = document.createElement("span");
-    label.className = "counter-login-label";
-    label.textContent = "Log in to vote:";
-    row.appendChild(label);
-    provs.forEach(function (p) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn btn-sm counter-login-btn";
-      b.textContent = labels[p] || p;
-      b.addEventListener("click", function () {
-        window.location.href = COUNTER_URL + "/auth/login/" + encodeURIComponent(p) +
-          "?return=" + encodeURIComponent(window.location.href);
-      });
-      row.appendChild(b);
+  var row = block.querySelector(".counter-login");
+  /* Fixed order: ModelScope China, ModelScope Global, GitHub; any other
+     enabled provider follows. ModelScope .cn and .ai are separate login
+     systems, so they get separate buttons. Labels are local text. */
+  var order = ["modelscope-cn", "modelscope-ai", "github"];
+  var labels = {
+    "modelscope-cn": "ModelScope 中国 (.cn)",
+    "modelscope-ai": "ModelScope Global (.ai)",
+    "github": "GitHub"
+  };
+  provs = order.filter(function (p) { return provs.indexOf(p) >= 0; })
+    .concat(provs.filter(function (p) { return order.indexOf(p) < 0; }));
+  var label = document.createElement("span");
+  label.className = "counter-login-label";
+  label.textContent = "Log in to vote:";
+  row.appendChild(label);
+  provs.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-sm counter-login-btn";
+    b.textContent = labels[p] || p;
+    b.addEventListener("click", function () {
+      window.location.href = COUNTER_URL + "/auth/login/" + encodeURIComponent(p) +
+        "?return=" + encodeURIComponent(window.location.href);
     });
-  }).catch(function () {
-    if (counterHere(s)) loginNote("Login is unreachable right now; the tally still updates.");
+    row.appendChild(b);
   });
 }
 /* Logged in: hardware select + vote buttons + the visitor's own answer. */
