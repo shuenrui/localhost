@@ -2418,8 +2418,9 @@ function detectMachine(cb) {
    and stays out of the provenance tiers. The block renders only when
    COUNTER_URL is set AND /health answers within 3 s; otherwise it stays out
    of the page entirely and no error is shown. Voting requires an account:
-   logged-out visitors see the tally plus login buttons (ModelScope primary,
-   GitHub when the server enables it). The vote token lives in localStorage
+   logged-out visitors see the tally plus "Log in to vote:" and one button
+   per enabled provider (ModelScope 中国 .cn, ModelScope Global .ai, GitHub).
+   The vote token lives in localStorage
    ("qlr.vt"), never in a cookie -- site and counter are different hosts.
    Server text is never inserted as HTML -- counts and provider names go
    through textContent, local labels through esc(). */
@@ -2519,12 +2520,26 @@ function renderCounterOut(s) {
       loginNote("Voting needs an account; no login provider is configured yet.");
       return;
     }
+    /* Fixed order: ModelScope China, ModelScope Global, GitHub; any other
+       enabled provider follows. ModelScope .cn and .ai are separate login
+       systems, so they get separate buttons. Labels are local text. */
+    var order = ["modelscope-cn", "modelscope-ai", "github"];
+    var labels = {
+      "modelscope-cn": "ModelScope 中国 (.cn)",
+      "modelscope-ai": "ModelScope Global (.ai)",
+      "github": "GitHub"
+    };
+    provs = order.filter(function (p) { return provs.indexOf(p) >= 0; })
+      .concat(provs.filter(function (p) { return order.indexOf(p) < 0; }));
+    var label = document.createElement("span");
+    label.className = "counter-login-label";
+    label.textContent = "Log in to vote:";
+    row.appendChild(label);
     provs.forEach(function (p) {
-      var name = p === "modelscope" ? "ModelScope" : p === "github" ? "GitHub" : p;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn btn-sm counter-login-btn";
-      b.textContent = "Log in with " + name + " to vote";
+      b.textContent = labels[p] || p;
       b.addEventListener("click", function () {
         window.location.href = COUNTER_URL + "/auth/login/" + encodeURIComponent(p) +
           "?return=" + encodeURIComponent(window.location.href);

@@ -5,11 +5,19 @@ Python 3 standard library only (http.server + json + sqlite3 + urllib).
 No pip installs.
 
 Voting requires an account. The hosting gateway hides visitor IPs, so
-identity comes from an OAuth login (ModelScope primary, GitHub optional),
+identity comes from an OAuth login (ModelScope .cn / .ai, GitHub optional),
 never from the socket address. One account = one vote per (recipe, hw);
 voting again UPDATES the existing row so people can change their answer.
 
-    GET  /auth/providers           -> {"providers": ["modelscope", ...enabled]}
+ModelScope runs TWO separate login systems: modelscope.cn (China) and
+modelscope.ai (global). Their OpenID configurations have different issuers
+(https://www.modelscope.cn and https://www.modelscope.ai) and an app
+registered on one site does not work on the other, so they are two
+providers here: "modelscope-cn" and "modelscope-ai", each with its own
+client id/secret. Voter ids are per provider, so the two sites' accounts
+are separate voters.
+
+    GET  /auth/providers           -> {"providers": ["modelscope-cn", ...enabled]}
     GET  /auth/login/<p>?return=   -> 302 to the provider authorize URL
     GET  /auth/callback/<p>?code&state -> 302 back to return with ?vt=<token>
     POST /vote    Authorization: Bearer <vote token>
@@ -46,10 +54,15 @@ Env:
     COUNTER_PUBLIC_URL    this server's public origin, e.g.
                           https://local-counter.innstance.app — used to build
                           the OAuth redirect_uri. Login answers 503 without it.
-    MS_CLIENT_ID / MS_CLIENT_SECRET    enable the ModelScope provider
+    MS_CN_CLIENT_ID / MS_CN_CLIENT_SECRET  enable modelscope-cn (modelscope.cn)
+    MS_AI_CLIENT_ID / MS_AI_CLIENT_SECRET  enable modelscope-ai (modelscope.ai)
     GH_CLIENT_ID / GH_CLIENT_SECRET    enable the GitHub provider
-    MS_AUTHORIZE_URL / MS_TOKEN_URL / MS_USERINFO_URL   (test hooks only)
-    GH_AUTHORIZE_URL / GH_TOKEN_URL / GH_USERINFO_URL   override provider URLs
+    MS_CLIENT_ID / MS_CLIENT_SECRET    deprecated: when set and MS_CN_* are
+                                       not, they enable modelscope-cn and the
+                                       server prints a deprecation note
+    MS_CN_AUTHORIZE_URL / MS_CN_TOKEN_URL / MS_CN_USERINFO_URL  (test hooks
+    MS_AI_AUTHORIZE_URL / MS_AI_TOKEN_URL / MS_AI_USERINFO_URL   only) override
+    GH_AUTHORIZE_URL / GH_TOKEN_URL / GH_USERINFO_URL   provider URLs
     COUNTER_DB            SQLite path (default ./counter.db)
     COUNTER_ORIGINS       comma-separated allow-list of site origins; used for
                           CORS AND to validate the login return URL
@@ -102,20 +115,37 @@ PROVIDER_TIMEOUT = 10      # seconds for token/userinfo calls
 # Generic OAuth 2.0 / OIDC provider table. A provider is enabled only when
 # BOTH of its env vars are set. url_env entries are test hooks: the test
 # harness points them at a fake provider on localhost; production uses the
-# defaults. ModelScope: https://www.modelscope.cn/docs/accounts/oauth
+# defaults. ModelScope runs two separate login systems — modelscope.cn
+# (China) and modelscope.ai (global) — with different issuers and per-site
+# app registrations, so they are two providers, not one.
+# Docs: https://www.modelscope.cn/docs/accounts/oauth
 PROVIDERS = {
-    "modelscope": {
-        "client_id_env": "MS_CLIENT_ID",
-        "client_secret_env": "MS_CLIENT_SECRET",
+    "modelscope-cn": {
+        "client_id_env": "MS_CN_CLIENT_ID",
+        "client_secret_env": "MS_CN_CLIENT_SECRET",
         "authorize_url": "https://www.modelscope.cn/oauth/authorize",
         "token_url": "https://www.modelscope.cn/oauth/token",
         "userinfo_url": "https://www.modelscope.cn/oauth/userinfo",
         "scope": "openid profile",
         "id_field": "sub",
         "url_env": {
-            "authorize_url": "MS_AUTHORIZE_URL",
-            "token_url": "MS_TOKEN_URL",
-            "userinfo_url": "MS_USERINFO_URL",
+            "authorize_url": "MS_CN_AUTHORIZE_URL",
+            "token_url": "MS_CN_TOKEN_URL",
+            "userinfo_url": "MS_CN_USERINFO_URL",
+        },
+    },
+    "modelscope-ai": {
+        "client_id_env": "MS_AI_CLIENT_ID",
+        "client_secret_env": "MS_AI_CLIENT_SECRET",
+        "authorize_url": "https://www.modelscope.ai/oauth/authorize",
+        "token_url": "https://www.modelscope.ai/oauth/token",
+        "userinfo_url": "https://www.modelscope.ai/oauth/userinfo",
+        "scope": "openid profile",
+        "id_field": "sub",
+        "url_env": {
+            "authorize_url": "MS_AI_AUTHORIZE_URL",
+            "token_url": "MS_AI_TOKEN_URL",
+            "userinfo_url": "MS_AI_USERINFO_URL",
         },
     },
     "github": {
@@ -249,15 +279,30 @@ class CounterServer(ThreadingHTTPServer):
 
         # Providers: enabled only when both env vars are set. URLs may be
         # overridden via the url_env hooks (used by the test harness only).
+        # Back-compat: MS_CLIENT_ID / MS_CLIENT_SECRET used to enable a single
+        # "modelscope" provider aimed at modelscope.cn. When they are set and
+        # MS_CN_* are not, treat them as modelscope-cn and say so once.
+        env = os.environ
+        legacy_id = env.get("MS_CLIENT_ID", "").strip()
+        legacy_secret = env.get("MS_CLIENT_SECRET", "").strip()
+        if (legacy_id and legacy_secret
+                and not env.get("MS_CN_CLIENT_ID", "").strip()
+                and not env.get("MS_CN_CLIENT_SECRET", "").strip()):
+            env = dict(env)
+            env["MS_CN_CLIENT_ID"] = legacy_id
+            env["MS_CN_CLIENT_SECRET"] = legacy_secret
+            print("counter: deprecation: MS_CLIENT_ID/MS_CLIENT_SECRET enable "
+                  "modelscope-cn; rename them to MS_CN_CLIENT_ID/MS_CN_CLIENT_SECRET",
+                  file=sys.stderr, flush=True)
         self.providers: dict[str, dict] = {}
         for name, cfg in PROVIDERS.items():
-            cid = os.environ.get(cfg["client_id_env"], "").strip()
-            sec = os.environ.get(cfg["client_secret_env"], "").strip()
+            cid = env.get(cfg["client_id_env"], "").strip()
+            sec = env.get(cfg["client_secret_env"], "").strip()
             if not cid or not sec:
                 continue
             p = dict(cfg)
             for field, env_name in cfg["url_env"].items():
-                p[field] = os.environ.get(env_name, cfg[field])
+                p[field] = env.get(env_name, cfg[field])
             p["client_id"], p["client_secret"] = cid, sec
             self.providers[name] = p
 

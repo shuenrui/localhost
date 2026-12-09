@@ -5,7 +5,7 @@ their hardware. Python 3 stdlib only — no pip installs, no framework.
 
 **Voting requires an account.** The hosting gateway hides visitor IPs, so
 per-IP limits are meaningless; identity comes from an OAuth login instead
-(ModelScope primary, GitHub optional). One account = one vote per
+(ModelScope .cn / .ai, GitHub optional). One account = one vote per
 (recipe, hw); voting again updates the existing row, so people can change
 their answer. There are no cookies — the site and the counter live on
 different hosts, so the login redirect carries a signed vote token in `?vt=`
@@ -36,24 +36,49 @@ and the page keeps it in localStorage.
 
 ## Login providers
 
+ModelScope runs **two separate login systems**: modelscope.cn (China) and
+modelscope.ai (global). Their OpenID configurations
+(`/.well-known/openid-configuration`) have different issuers —
+`https://www.modelscope.cn` and `https://www.modelscope.ai` — each with its
+own `/oauth/authorize`, `/oauth/token` and `/oauth/userinfo`. An app
+registered on one site has its own client id/secret and does not work on
+the other, so the counter ships two providers.
+
 A provider is enabled only when BOTH of its env vars are set:
 
-- ModelScope: `MS_CLIENT_ID` / `MS_CLIENT_SECRET`
+- ModelScope China (`modelscope-cn`): `MS_CN_CLIENT_ID` / `MS_CN_CLIENT_SECRET`
   (OAuth guide: https://modelscope.cn/learn/6670 ,
   docs: https://www.modelscope.cn/docs/accounts/oauth).
-  Register the redirect URI `<COUNTER_PUBLIC_URL>/auth/callback/modelscope`.
+  Register the redirect URI `<COUNTER_PUBLIC_URL>/auth/callback/modelscope-cn`.
+- ModelScope Global (`modelscope-ai`): `MS_AI_CLIENT_ID` / `MS_AI_CLIENT_SECRET`
+  (register the app on modelscope.ai).
+  Register the redirect URI `<COUNTER_PUBLIC_URL>/auth/callback/modelscope-ai`.
 - GitHub: `GH_CLIENT_ID` / `GH_CLIENT_SECRET`.
   Register the redirect URI `<COUNTER_PUBLIC_URL>/auth/callback/github`.
 
+Backward compatibility: if the old `MS_CLIENT_ID` / `MS_CLIENT_SECRET` are
+set and `MS_CN_CLIENT_ID` / `MS_CN_CLIENT_SECRET` are not, they enable
+`modelscope-cn` and the server prints a one-line deprecation note at
+startup. If either `MS_CN_*` var is set, the new pair wins and the legacy
+vars are ignored.
+
 The provider table in `server.py` is generic; adding a provider is one dict
-entry. `MS_AUTHORIZE_URL` / `MS_TOKEN_URL` / `MS_USERINFO_URL` (and the `GH_`
-equivalents) override the provider URLs — **test hooks only**, used by
-`test_server.py` to point at a fake provider on localhost.
+entry. `MS_CN_AUTHORIZE_URL` / `MS_CN_TOKEN_URL` / `MS_CN_USERINFO_URL` (and
+the `MS_AI_` / `GH_` equivalents) override the provider URLs — **test hooks
+only**, used by `test_server.py` to point at a fake provider on localhost.
 
 Vote tokens are `base64url(json {v, exp}) + "." + base64url(HMAC-SHA256)`,
 valid for 7 days. The voter identity is
 `hex HMAC-SHA256(COUNTER_SIGNING_KEY, "<provider>:<provider user id>")` —
 the same account on two providers is two different voters.
+
+**Accepted trade-off:** because .cn and .ai are separate account systems,
+one person holding both a .cn and a .ai account can vote once per site
+(two rows). The counter cannot link accounts across the two sites, and
+per-provider voter ids keep the privacy guarantee (no raw ids stored).
+Note also that voter ids include the provider name: votes recorded under
+the pre-split `modelscope` name keep their old voter HMAC, so a returning
+.cn user votes as a new voter after the rename.
 
 ## Limits
 
@@ -76,8 +101,10 @@ the same account on two providers is two different voters.
 - `COUNTER_PUBLIC_URL` — this server's public origin, e.g.
   `https://local-counter.innstance.app`; used to build the OAuth
   `redirect_uri`. Login answers 503 without it.
-- `MS_CLIENT_ID` / `MS_CLIENT_SECRET`, `GH_CLIENT_ID` / `GH_CLIENT_SECRET` —
-  enable the providers (see above).
+- `MS_CN_CLIENT_ID` / `MS_CN_CLIENT_SECRET`, `MS_AI_CLIENT_ID` /
+  `MS_AI_CLIENT_SECRET`, `GH_CLIENT_ID` / `GH_CLIENT_SECRET` — enable the
+  providers (see above). `MS_CLIENT_ID` / `MS_CLIENT_SECRET` are a
+  deprecated alias for the `MS_CN_*` pair, used only when `MS_CN_*` are unset.
 - `COUNTER_DB` — SQLite path (default `./counter.db`)
 - `COUNTER_ORIGINS` — comma-separated allow-list of site origins, used for
   CORS **and** to validate the login return URL

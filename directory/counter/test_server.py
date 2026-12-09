@@ -3,11 +3,13 @@
 
 Each test gets a fresh server on a random port with a temp SQLite DB and a
 temp ids file, plus a FAKE OAuth provider on another port. The provider URLs
-are pointed at the fake through the MS_*_URL / GH_*_URL test hooks, so no
-test ever touches modelscope.cn or github.com.
+are pointed at the fake through the MS_CN_*_URL / MS_AI_*_URL / GH_*_URL test
+hooks, so no test ever touches modelscope.cn, modelscope.ai or github.com.
 
 Run: python3 directory/counter/test_server.py
 """
+import contextlib
+import io
 import json
 import os
 import secrets
@@ -35,7 +37,8 @@ RECIPE = "qwen3-8b-q4-llama-cpp-spark"
 HW = "dgx-spark"
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEY = "test-" + "signing-key-" + "0123456789abcdef"   # 33 chars, >= 32
-MS_ID, MS_SECRET = "***", "ms-test-secret"
+MS_ID, MS_SECRET = "***", "ms-cn-test-secret"
+MS_AI_ID, MS_AI_SECRET = "***", "ms-ai-test-secret"
 GH_ID, GH_SECRET = "***", "gh-test-secret"
 
 
@@ -157,7 +160,7 @@ class CounterTest(unittest.TestCase):
         with open(self.ids_path, "w", encoding="utf-8") as fh:
             json.dump(ids, fh)
 
-        self.fake = FakeOAuth([MS_SECRET, GH_SECRET])
+        self.fake = FakeOAuth([MS_SECRET, MS_AI_SECRET, GH_SECRET])
         thread = threading.Thread(target=self.fake.serve_forever, daemon=True)
         thread.start()
 
@@ -168,25 +171,41 @@ class CounterTest(unittest.TestCase):
 
         self.addCleanup(stop_fake)
 
-        # ModelScope enabled, pointed at the fake; GitHub disabled unless a
-        # test opts in. No real provider is ever contacted.
+        # modelscope-cn enabled, pointed at the fake; modelscope-ai and
+        # GitHub disabled unless a test opts in. No real provider is ever
+        # contacted.
         env = {
-            "MS_CLIENT_ID": MS_ID,
-            "MS_CLIENT_SECRET": MS_SECRET,
-            "MS_AUTHORIZE_URL": self.fake.base() + "/authorize",
-            "MS_TOKEN_URL": self.fake.base() + "/token",
-            "MS_USERINFO_URL": self.fake.base() + "/userinfo",
+            "MS_CN_CLIENT_ID": MS_ID,
+            "MS_CN_CLIENT_SECRET": MS_SECRET,
+            "MS_CN_AUTHORIZE_URL": self.fake.base() + "/authorize",
+            "MS_CN_TOKEN_URL": self.fake.base() + "/token",
+            "MS_CN_USERINFO_URL": self.fake.base() + "/userinfo",
         }
         patcher = mock.patch.dict(os.environ, env)
         patcher.start()
         self.addCleanup(patcher.stop)
         for k in ("GH_CLIENT_ID", "GH_CLIENT_SECRET", "GH_AUTHORIZE_URL",
-                  "GH_TOKEN_URL", "GH_USERINFO_URL", "COUNTER_PUBLIC_URL",
-                  "COUNTER_SIGNING_KEY"):
+                  "GH_TOKEN_URL", "GH_USERINFO_URL",
+                  "MS_AI_CLIENT_ID", "MS_AI_CLIENT_SECRET",
+                  "MS_AI_AUTHORIZE_URL", "MS_AI_TOKEN_URL", "MS_AI_USERINFO_URL",
+                  "MS_CLIENT_ID", "MS_CLIENT_SECRET",
+                  "MS_AUTHORIZE_URL", "MS_TOKEN_URL", "MS_USERINFO_URL",
+                  "COUNTER_PUBLIC_URL", "COUNTER_SIGNING_KEY"):
             os.environ.pop(k, None)
 
         self.srv = self.start_server()
         self.tok, _, _ = self.full_login()
+
+    def enable_modelscope_ai(self):
+        patcher = mock.patch.dict(os.environ, {
+            "MS_AI_CLIENT_ID": MS_AI_ID,
+            "MS_AI_CLIENT_SECRET": MS_AI_SECRET,
+            "MS_AI_AUTHORIZE_URL": self.fake.base() + "/authorize",
+            "MS_AI_TOKEN_URL": self.fake.base() + "/token",
+            "MS_AI_USERINFO_URL": self.fake.base() + "/userinfo",
+        })
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def enable_github(self):
         patcher = mock.patch.dict(os.environ, {
@@ -252,14 +271,14 @@ class CounterTest(unittest.TestCase):
         return self.request("POST", "/vote",
                             {"recipe": recipe, "hw": hw, "ok": ok}, h, srv=srv)
 
-    def login(self, provider="modelscope", ret=None, srv=None):
+    def login(self, provider="modelscope-cn", ret=None, srv=None):
         if ret is None:
             ret = ALLOWED + "/#/recipes/" + RECIPE
         return self.request(
             "GET", "/auth/login/" + provider + "?return="
             + urllib.parse.quote(ret, safe=""), srv=srv)
 
-    def full_login(self, user="ms-alice", provider="modelscope", ret=None, srv=None):
+    def full_login(self, user="ms-alice", provider="modelscope-cn", ret=None, srv=None):
         """Drive login -> provider authorize -> callback; return (vt, final, cb)."""
         status, _, hdrs = self.login(provider, ret, srv)
         self.assertEqual(status, 302)
@@ -274,7 +293,7 @@ class CounterTest(unittest.TestCase):
         self.assertTrue(vt)
         return vt, final, cb
 
-    def mint(self, uid, provider="modelscope"):
+    def mint(self, uid, provider="modelscope-cn"):
         """A valid vote token without the OAuth dance (for cap tests)."""
         return make_vote_token(KEY.encode(), voter_id(KEY.encode(), provider, uid))
 
@@ -316,14 +335,29 @@ class CounterTest(unittest.TestCase):
     def test_providers_lists_only_enabled(self):
         status, body, _ = self.request("GET", "/auth/providers")
         self.assertEqual(status, 200)
-        self.assertEqual(body, {"providers": ["modelscope"]})
+        self.assertEqual(body, {"providers": ["modelscope-cn"]})
+        self.enable_modelscope_ai()
         self.enable_github()
         srv = self.start_server()
         status, body, _ = self.request("GET", "/auth/providers", srv=srv)
-        self.assertEqual(body, {"providers": ["modelscope", "github"]})
+        self.assertEqual(body, {"providers": ["modelscope-cn", "modelscope-ai", "github"]})
+
+    def test_providers_hide_disabled(self):
+        self.enable_modelscope_ai()
+        self.enable_github()
+        srv = self.start_server()
+        status, body, _ = self.request("GET", "/auth/providers", srv=srv)
+        self.assertEqual(body, {"providers": ["modelscope-cn", "modelscope-ai", "github"]})
+        # Disabling modelscope-ai hides it from /auth/providers and its login.
+        with mock.patch.dict(os.environ, {"MS_AI_CLIENT_ID": "", "MS_AI_CLIENT_SECRET": ""}):
+            srv2 = self.start_server()
+        status, body, _ = self.request("GET", "/auth/providers", srv=srv2)
+        self.assertEqual(body, {"providers": ["modelscope-cn", "github"]})
+        status, _, _ = self.login(provider="modelscope-ai", srv=srv2)
+        self.assertEqual(status, 404)
 
     def test_providers_empty_when_no_env(self):
-        with mock.patch.dict(os.environ, {"MS_CLIENT_ID": "", "MS_CLIENT_SECRET": ""}):
+        with mock.patch.dict(os.environ, {"MS_CN_CLIENT_ID": "", "MS_CN_CLIENT_SECRET": ""}):
             srv = self.start_server()
         status, body, _ = self.request("GET", "/auth/providers", srv=srv)
         self.assertEqual(body, {"providers": []})
@@ -341,7 +375,7 @@ class CounterTest(unittest.TestCase):
         self.assertEqual(q["response_type"], ["code"])
         self.assertEqual(q["scope"], ["openid profile"])
         self.assertEqual(q["redirect_uri"],
-                         [self.srv.public_url + "/auth/callback/modelscope"])
+                         [self.srv.public_url + "/auth/callback/modelscope-cn"])
         self.assertTrue(q["state"][0])
         self.assertIn(q["state"][0], self.srv.states)
 
@@ -353,7 +387,7 @@ class CounterTest(unittest.TestCase):
             "",                                    # missing return
         ]
         for ret in bad:
-            path = "/auth/login/modelscope"
+            path = "/auth/login/modelscope-cn"
             if ret:
                 path += "?return=" + urllib.parse.quote(ret, safe="")
             status, _, _ = self.request("GET", path)
@@ -365,8 +399,13 @@ class CounterTest(unittest.TestCase):
     def test_login_unknown_provider_404(self):
         status, _, _ = self.login(provider="nope")
         self.assertEqual(status, 404)
-        # GitHub is disabled in the default test env.
+        # The pre-split "modelscope" name is gone.
+        status, _, _ = self.login(provider="modelscope")
+        self.assertEqual(status, 404)
+        # GitHub and modelscope-ai are disabled in the default test env.
         status, _, _ = self.login(provider="github")
+        self.assertEqual(status, 404)
+        status, _, _ = self.login(provider="modelscope-ai")
         self.assertEqual(status, 404)
 
     def test_login_without_public_url_503(self):
@@ -376,9 +415,9 @@ class CounterTest(unittest.TestCase):
 
     def test_callback_unknown_state_400(self):
         status, body, _ = self.request(
-            "GET", "/auth/callback/modelscope?code=x&state=nope")
+            "GET", "/auth/callback/modelscope-cn?code=x&state=nope")
         self.assertEqual(status, 400)
-        status, _, _ = self.request("GET", "/auth/callback/modelscope?code=x")
+        status, _, _ = self.request("GET", "/auth/callback/modelscope-cn?code=x")
         self.assertEqual(status, 400)
 
     def test_callback_reused_state_400(self):
@@ -391,7 +430,7 @@ class CounterTest(unittest.TestCase):
         state = urllib.parse.parse_qs(
             urllib.parse.urlparse(hdrs["Location"]).query)["state"][0]
         status, _, _ = self.request(
-            "GET", "/auth/callback/modelscope?state=" + state)
+            "GET", "/auth/callback/modelscope-cn?state=" + state)
         self.assertEqual(status, 400)
 
     def test_callback_expired_state_400(self):
@@ -400,19 +439,24 @@ class CounterTest(unittest.TestCase):
             urllib.parse.urlparse(hdrs["Location"]).query)["state"][0]
         self.srv.states[state]["exp"] = time.time() - 1
         status, _, _ = self.request(
-            "GET", "/auth/callback/modelscope?code=x&state=" + state)
+            "GET", "/auth/callback/modelscope-cn?code=x&state=" + state)
         self.assertEqual(status, 400)
         self.assertNotIn(state, self.srv.states)
 
     def test_callback_state_provider_mismatch_400(self):
+        self.enable_modelscope_ai()
         self.enable_github()
         srv = self.start_server()
-        status, _, hdrs = self.login(srv=srv)
-        state = urllib.parse.parse_qs(
-            urllib.parse.urlparse(hdrs["Location"]).query)["state"][0]
-        status, _, _ = self.request(
-            "GET", "/auth/callback/github?code=x&state=" + state, srv=srv)
-        self.assertEqual(status, 400)
+        # A state created for modelscope-cn must not work on another
+        # provider's callback — including the other ModelScope site.
+        for wrong in ("modelscope-ai", "github"):
+            status, _, hdrs = self.login(srv=srv)
+            state = urllib.parse.parse_qs(
+                urllib.parse.urlparse(hdrs["Location"]).query)["state"][0]
+            status, body, _ = self.request(
+                "GET", "/auth/callback/" + wrong + "?code=x&state=" + state, srv=srv)
+            self.assertEqual(status, 400)
+            self.assertEqual(body, {"error": "state provider mismatch"})
 
     def test_callback_issues_token_and_preserves_hash(self):
         ret = ALLOWED + "/?mode=pro#/recipes/" + RECIPE
@@ -424,7 +468,7 @@ class CounterTest(unittest.TestCase):
         self.assertEqual(q["vt"], [vt])
         self.assertLess(final.index("vt="), final.index("#"))
         # The token verifies and carries the HMAC of the provider account.
-        want = voter_id(KEY.encode(), "modelscope", "ms-alice")
+        want = voter_id(KEY.encode(), "modelscope-cn", "ms-alice")
         self.assertEqual(verify_vote_token(KEY.encode(), vt), want)
         # The token exchange sent the right form, server-side.
         form = self.fake.last_token_form
@@ -432,7 +476,7 @@ class CounterTest(unittest.TestCase):
         self.assertEqual(form["client_id"], MS_ID)
         self.assertEqual(form["client_secret"], MS_SECRET)
         self.assertEqual(form["redirect_uri"],
-                         self.srv.public_url + "/auth/callback/modelscope")
+                         self.srv.public_url + "/auth/callback/modelscope-cn")
 
     def test_github_login_and_vote(self):
         self.enable_github()
@@ -445,8 +489,68 @@ class CounterTest(unittest.TestCase):
         rows = self.db_rows(srv)
         self.assertEqual(rows[0][0], want)
         # Same account name on two providers = two different voters.
-        vt2, _, _ = self.full_login(user="gh-bob", provider="modelscope", srv=srv)
+        vt2, _, _ = self.full_login(user="gh-bob", provider="modelscope-cn", srv=srv)
         self.assertNotEqual(verify_vote_token(KEY.encode(), vt2), want)
+
+    def test_modelscope_ai_login_and_vote(self):
+        self.enable_modelscope_ai()
+        srv = self.start_server()
+        vt, _, _ = self.full_login(user="ai-carol", provider="modelscope-ai", srv=srv)
+        # ModelScope providers read the "sub" field (the username string).
+        want = voter_id(KEY.encode(), "modelscope-ai", "ai-carol")
+        self.assertEqual(verify_vote_token(KEY.encode(), vt), want)
+        form = self.fake.last_token_form
+        assert form is not None
+        self.assertEqual(form["client_id"], MS_AI_ID)
+        self.assertEqual(form["client_secret"], MS_AI_SECRET)
+        self.assertEqual(form["redirect_uri"],
+                         srv.public_url + "/auth/callback/modelscope-ai")
+        self.assertEqual(self.vote(token=vt, srv=srv)[0], 200)
+        # .cn and .ai are separate account systems: the same username on
+        # both sites is two voters, one row each (accepted trade-off).
+        vt2, _, _ = self.full_login(user="ai-carol", provider="modelscope-cn", srv=srv)
+        self.assertNotEqual(verify_vote_token(KEY.encode(), vt2), want)
+        self.assertEqual(self.vote(token=vt2, srv=srv)[0], 200)
+        rows = self.db_rows(srv)
+        self.assertEqual(len(rows), 2)
+        self.assertNotEqual(rows[0][0], rows[1][0])
+
+    # ------------------------------------------------- legacy env fallback
+    def test_legacy_ms_env_falls_back_to_cn(self):
+        env = {"MS_CLIENT_ID": MS_ID, "MS_CLIENT_SECRET": MS_SECRET,
+               "MS_CN_CLIENT_ID": "", "MS_CN_CLIENT_SECRET": ""}
+        with mock.patch.dict(os.environ, env):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                srv = self.start_server()
+        note = err.getvalue()
+        self.assertIn("deprecation", note)
+        self.assertIn("MS_CN_CLIENT_ID", note)
+        self.assertEqual(len(note.strip().splitlines()), 1)
+        status, body, _ = self.request("GET", "/auth/providers", srv=srv)
+        self.assertEqual(body, {"providers": ["modelscope-cn"]})
+        vt, _, _ = self.full_login(srv=srv)
+        self.assertEqual(verify_vote_token(KEY.encode(), vt),
+                         voter_id(KEY.encode(), "modelscope-cn", "ms-alice"))
+        form = self.fake.last_token_form
+        assert form is not None
+        self.assertEqual(form["client_id"], MS_ID)
+        self.assertEqual(self.vote(token=vt, srv=srv)[0], 200)
+
+    def test_legacy_ms_env_ignored_when_cn_set(self):
+        # MS_CN_* wins; the legacy secret is not even valid at the fake
+        # provider, so a wrong fallback would fail the token exchange.
+        env = {"MS_CLIENT_ID": "legacy-id", "MS_CLIENT_SECRET": "***",
+               "MS_CN_CLIENT_ID": MS_ID, "MS_CN_CLIENT_SECRET": MS_SECRET}
+        with mock.patch.dict(os.environ, env):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                srv = self.start_server()
+        self.assertEqual(err.getvalue(), "")
+        self.full_login(srv=srv)
+        form = self.fake.last_token_form
+        assert form is not None
+        self.assertEqual(form["client_id"], MS_ID)
 
     # ------------------------------------------------------------- vote auth
     def test_vote_without_token_401(self):
@@ -463,13 +567,13 @@ class CounterTest(unittest.TestCase):
         for bad in (flipped + "." + sig,
                     payload + "." + ("A" if sig[0] != "A" else "B") + sig[1:],
                     make_vote_token(b"a-completely-different-key-0123456789",
-                                    voter_id(KEY.encode(), "modelscope", "ms-alice"))):
+                                    voter_id(KEY.encode(), "modelscope-cn", "ms-alice"))):
             status, _, _ = self.vote(token=bad)
             self.assertEqual(status, 401, f"token {bad[:20]!r}... should be 401")
 
     def test_expired_token_401(self):
         tok = make_vote_token(KEY.encode(),
-                              voter_id(KEY.encode(), "modelscope", "ms-alice"),
+                              voter_id(KEY.encode(), "modelscope-cn", "ms-alice"),
                               ttl=-10)
         status, _, _ = self.vote(token=tok)
         self.assertEqual(status, 401)
@@ -720,7 +824,7 @@ class CounterTest(unittest.TestCase):
         ):
             self.assertNotIn(secret, blob, f"{secret!r} must never be stored")
         rows = self.db_rows()
-        self.assertEqual(rows[0][0], voter_id(KEY.encode(), "modelscope", "ms-alice"))
+        self.assertEqual(rows[0][0], voter_id(KEY.encode(), "modelscope-cn", "ms-alice"))
         db = sqlite3.connect(self.srv.db_path)
         try:
             tables = {r[0] for r in db.execute(
