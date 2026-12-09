@@ -2450,6 +2450,9 @@ function detectMachine(cb) {
    of the page entirely and no error is shown. Voting requires an account:
    logged-out visitors see the tally plus "Log in to vote:" and one button
    per enabled provider (ModelScope 中国 .cn, ModelScope Global .ai, GitHub).
+   With zero enabled providers (or /auth/providers failing) a logged-out
+   visitor gets no block at all -- an unfinished login is not advertised;
+   a visitor holding a vote token keeps the block regardless.
    The vote token lives in localStorage
    ("qlr.vt"), never in a cookie -- site and counter are different hosts.
    Server text is never inserted as HTML -- counts and provider names go
@@ -2481,6 +2484,13 @@ function voteToken() { return store("qlr.vt") || ""; }
 function dropVoteToken() { try { localStorage.removeItem("qlr.vt"); } catch (e) { /* storage blocked */ } }
 function counterHere(s) {
   return !!(el("counter-block") && state.route === "recipe" && state.params.id === s.id);
+}
+/* Same end state as an unreachable counter: out of the page, no error. */
+function hideCounter() {
+  var block = el("counter-block");
+  if (!block) return;
+  block.hidden = true;
+  block.innerHTML = "";
 }
 function counterDefaultHw(s) {
   var ids = Object.keys(HW);
@@ -2520,7 +2530,9 @@ function renderCounter(s) {
   if (!counterHere(s)) return;
   if (voteToken()) renderCounterIn(s); else renderCounterOut(s);
 }
-/* Logged out: the tally plus one login button per enabled provider. */
+/* Logged out: the tally plus one login button per enabled provider. With no
+   provider enabled (or the list unreachable) the whole block hides instead;
+   token holders never reach this view, so they keep the block. */
 function renderCounterOut(s) {
   var block = el("counter-block");
   var hw = counterDefaultHw(s);
@@ -2530,14 +2542,6 @@ function renderCounterOut(s) {
     counterCountsHtml() +
     '<p class="counter-msg" role="status"></p>';
   refreshCounterCounts(s.id, hw);
-  function loginNote(text) {
-    var row = block.querySelector(".counter-login");
-    if (!row || row.childNodes.length) return;
-    var note = document.createElement("span");
-    note.className = "counter-login-note";
-    note.textContent = text;
-    row.appendChild(note);
-  }
   fetch(COUNTER_URL + "/auth/providers").then(function (r) {
     if (!r.ok) throw new Error("providers " + r.status);
     return r.json();
@@ -2547,7 +2551,7 @@ function renderCounterOut(s) {
     if (!row) return;
     var provs = (j && j.providers) || [];
     if (!provs.length) {
-      loginNote("Voting needs an account; no login provider is configured yet.");
+      hideCounter();
       return;
     }
     /* Fixed order: ModelScope China, ModelScope Global, GitHub; any other
@@ -2577,7 +2581,8 @@ function renderCounterOut(s) {
       row.appendChild(b);
     });
   }).catch(function () {
-    if (counterHere(s)) loginNote("Login is unreachable right now; the tally still updates.");
+    /* Provider list unreachable: hide the block, same as zero providers. */
+    if (counterHere(s)) hideCounter();
   });
 }
 /* Logged in: hardware select + vote buttons + the visitor's own answer. */

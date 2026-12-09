@@ -12,6 +12,9 @@ Serve the built site, then run:
     python3 -m http.server 8848 --bind 127.0.0.1 --directory site &
     /tmp/pwenv/bin/python directory/verify_browser.py [URL]
 
+With no URL given and nothing listening on 127.0.0.1:8848, the suite
+self-serves directory/site on an ephemeral loopback port instead.
+
 Exits non-zero if any check fails.
 
 This suite replaces the one written for the single-page architecture. The
@@ -29,13 +32,18 @@ rules it defends are the project's, not the layout's:
 import json
 import os
 import re
+import socket
 import sys
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from playwright.sync_api import sync_playwright
 
+DEFAULT_URL = "http://127.0.0.1:8848/index.html"
 URL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get(
-    "DIRECTORY_URL", "http://127.0.0.1:8848/index.html")
+    "DIRECTORY_URL", DEFAULT_URL)
 BASE = URL.split("#")[0]
 
 fails: list[str] = []
@@ -44,6 +52,16 @@ page_errors: list[str] = []
 # Set when the counter check proves COUNTER_URL's host unreachable from the
 # page; the console gate then ignores that host's failed-probe noise only.
 counter_dead_host = ""
+# /auth/providers URLs the mocked-counter check aborts on purpose; the
+# console gate ignores exactly those failed loads, nothing else.
+counter_mock_fail_urls: list[str] = []
+
+
+class _QuietHandler(SimpleHTTPRequestHandler):
+    """Static handler for the self-served fallback; no per-request stderr."""
+
+    def log_message(self, format, *args):
+        pass
 
 
 def _console_error(m):
@@ -134,7 +152,24 @@ def widest(page):
 
 
 def main():
-    global counter_dead_host
+    global counter_dead_host, URL, BASE
+    # Self-served fallback: with no explicit URL and nothing listening on the
+    # default port, serve directory/site from an ephemeral loopback port so
+    # the suite runs standalone (the counter itself is mocked via page.route).
+    httpd = None
+    if URL == DEFAULT_URL:
+        p = urlparse(URL)
+        try:
+            with socket.create_connection((p.hostname, p.port or 80), timeout=1):
+                pass
+        except OSError:
+            site_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+            httpd = ThreadingHTTPServer(
+                ("127.0.0.1", 0), partial(_QuietHandler, directory=site_dir))
+            threading.Thread(target=httpd.serve_forever, daemon=True).start()
+            URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
+            BASE = URL.split("#")[0]
+            note(f"nothing on {p.hostname}:{p.port}; self-serving {site_dir} at {URL}")
     with sync_playwright() as pw:
         _exe = os.environ.get("PLAYWRIGHT_CHROMIUM") or None
         _args = ["--no-sandbox", "--disable-dev-shm-usage"] if os.environ.get("CHROME_FLAGS") else []
@@ -930,31 +965,133 @@ def main():
         else:
             # Probe /health exactly like the app does -- same origin, same 3 s
             # abort -- so CORS and network reachability are judged the same
-            # way, then hold the UI to the matching behaviour.
+            # way, then hold the UI to the matching behaviour. Since the
+            # zero-provider hide rule, a healthy counter with no enabled
+            # provider also keeps the block hidden for logged-out visitors.
             probe = page.evaluate("""async (url) => {
               const ctl = new AbortController();
               const t = setTimeout(() => ctl.abort(), 3000);
               try {
                 const r = await fetch(url + '/health', {signal: ctl.signal});
                 clearTimeout(t);
-                if (!r.ok) return {ok: false};
+                if (!r.ok) return {ok: false, providers: 0};
                 const j = await r.json();
-                return {ok: !!(j && j.ok === true)};
-              } catch (e) { clearTimeout(t); return {ok: false}; }
+                if (!(j && j.ok === true)) return {ok: false, providers: 0};
+                const pr = await fetch(url + '/auth/providers');
+                if (!pr.ok) return {ok: true, providers: 0};
+                const pj = await pr.json();
+                return {ok: true, providers: ((pj && pj.providers) || []).length};
+              } catch (e) { clearTimeout(t); return {ok: false, providers: 0}; }
             }""", counter_url)
             page.wait_for_timeout(400)  # let the app's own probe settle
             cb = page.evaluate("""() => {
               var b = document.getElementById('counter-block');
-              return { present: !!b, hidden: !b || b.hidden,
+              var tok = '';
+              try { tok = JSON.parse(localStorage.getItem('qlr.vt')) || ''; } catch (e) {}
+              return { present: !!b, hidden: !b || b.hidden, token: !!tok,
                        heading: document.body.innerText.indexOf('Did this work for you?') >= 0 };
             }""")
-            if probe["ok"]:
-                check("counter block visible when /health answers",
+            if probe["ok"] and (probe["providers"] > 0 or cb["token"]):
+                check("counter block visible when /health answers and login is possible",
                       cb["present"] and not cb["hidden"] and cb["heading"], str(cb))
             else:
-                counter_dead_host = urlparse(counter_url).hostname or ""
-                check("counter block stays hidden when /health does not answer",
+                if not probe["ok"]:
+                    counter_dead_host = urlparse(counter_url).hostname or ""
+                check("counter block stays hidden when /health does not answer or no provider is enabled",
                       cb["hidden"] and not cb["heading"], str(cb))
+
+        # ------------------------ counter with a mocked backend (page.route)
+        # Deterministic provider states, no real network: zero providers (or
+        # a failed /auth/providers) hides the whole block for a logged-out
+        # visitor; enabled providers show the tally + "Log in to vote:" +
+        # buttons in the fixed order; a vote token keeps the block regardless.
+        if counter_url:
+            def mock_counter(providers, fail_providers=False):
+                def handler(route):
+                    u = route.request.url
+                    if fail_providers and u.endswith("/auth/providers"):
+                        counter_mock_fail_urls.append(u)
+                        route.abort("failed")
+                        return
+                    if u.endswith("/health"):
+                        body = {"ok": True}
+                    elif "/auth/providers" in u:
+                        body = {"providers": providers}
+                    elif "/counts" in u:
+                        body = {"counts": {}}
+                    elif "/me" in u:
+                        body = {"voted": {}}
+                    else:
+                        body = {}
+                    route.fulfill(
+                        status=200, content_type="application/json",
+                        headers={"Access-Control-Allow-Origin": "*",
+                                 "Access-Control-Allow-Headers": "Content-Type, Authorization",
+                                 "Access-Control-Allow-Methods": "GET, POST, OPTIONS"},
+                        body=json.dumps(body))
+                return handler
+
+            mock_pattern = counter_url + "/**"
+            recipe_hash = "#/recipes/" + target
+            mock_cb = """() => {
+              var b = document.getElementById('counter-block');
+              return { present: !!b, hidden: !b || b.hidden,
+                       heading: document.body.innerText.indexOf('Did this work for you?') >= 0,
+                       staleNote: document.body.innerText.indexOf('no login provider') >= 0,
+                       login: document.body.innerText.indexOf('Log in to vote:') >= 0,
+                       btns: b ? Array.from(b.querySelectorAll('.counter-login-btn'))
+                                     .map(x => x.textContent) : [],
+                       vote: !!(b && b.querySelector('.counter-yes') && b.querySelector('.counter-no')) };
+            }"""
+
+            # (a) zero providers, no token -> the whole block hides
+            page.route(mock_pattern, mock_counter([]))
+            page.evaluate("localStorage.removeItem('qlr.vt')")
+            # A goto to the same #/recipes/<id> URL is a same-document no-op
+            # (hash router, no reload), so re-enter via the list every time
+            # to make the app actually re-render and re-probe.
+            goto(page, "#/recipes")
+            goto(page, recipe_hash)
+            page.wait_for_timeout(600)
+            cb = page.evaluate(mock_cb)
+            check("mocked counter: zero providers hides the vote block",
+                  cb["hidden"] and not cb["heading"] and not cb["staleNote"], str(cb))
+            page.unroute(mock_pattern)
+
+            # (a2) /auth/providers fails, no token -> same hidden end state
+            page.route(mock_pattern, mock_counter([], fail_providers=True))
+            goto(page, "#/recipes")
+            goto(page, recipe_hash)
+            page.wait_for_timeout(600)
+            cb = page.evaluate(mock_cb)
+            check("mocked counter: failed /auth/providers hides the vote block",
+                  cb["hidden"] and not cb["heading"] and not cb["staleNote"], str(cb))
+            page.unroute(mock_pattern)
+
+            # (b) two enabled providers -> visible, ordered login buttons
+            page.route(mock_pattern, mock_counter(["modelscope-cn", "modelscope-ai"]))
+            goto(page, "#/recipes")
+            goto(page, recipe_hash)
+            page.wait_for_timeout(600)
+            cb = page.evaluate(mock_cb)
+            check("mocked counter: enabled providers show the block with ordered login buttons",
+                  cb["present"] and not cb["hidden"] and cb["heading"] and cb["login"]
+                  and cb["btns"] == ["ModelScope 中国 (.cn)", "ModelScope Global (.ai)"],
+                  str(cb))
+            page.unroute(mock_pattern)
+
+            # (c) a visitor holding a vote token keeps the block even with
+            # zero providers (renderCounterIn never asks /auth/providers)
+            page.route(mock_pattern, mock_counter([]))
+            page.evaluate("localStorage.setItem('qlr.vt', JSON.stringify('mock-vote-token'))")
+            goto(page, "#/recipes")
+            goto(page, recipe_hash)
+            page.wait_for_timeout(600)
+            cb = page.evaluate(mock_cb)
+            check("mocked counter: a vote token keeps the block with zero providers",
+                  cb["present"] and not cb["hidden"] and cb["vote"], str(cb))
+            page.evaluate("localStorage.removeItem('qlr.vt')")
+            page.unroute(mock_pattern)
         goto(page, "#/recipes")
         page.wait_for_selector("tr[data-row] .exp-btn", timeout=8000)
         page.focus(f'tr[data-row="{target}"] .exp-btn')
@@ -1928,10 +2065,19 @@ def main():
             # are allowed to fail offline; that is not an app error. Drop only
             # console errors attributed to the unreachable counter host.
             real = [e for e in real if counter_dead_host not in e]
+        if counter_mock_fail_urls:
+            # The mocked-counter check aborts /auth/providers on purpose to
+            # prove the hide-on-failure path; drop exactly those failed loads.
+            real = [e for e in real
+                    if not any(u in e for u in counter_mock_fail_urls)]
         check("no page errors", not page_errors, json.dumps(page_errors)[:400])
         check("no console errors", not real, json.dumps(real)[:400])
 
         browser.close()
+
+    if httpd is not None:
+        httpd.shutdown()
+        httpd.server_close()
 
     print()
     if fails:
