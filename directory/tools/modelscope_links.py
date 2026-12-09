@@ -1,29 +1,46 @@
 #!/usr/bin/env python3
-"""Check which recipe checkpoints ModelScope hosts with the SAME files as HF.
+"""Check which recipe checkpoints ModelScope hosts with the SAME files as HF,
+on BOTH ModelScope sites, separately.
+
+ModelScope runs two catalogues with two separate sites:
+  cn -- modelscope.cn     (China)  https://modelscope.cn/models/<repo>
+  ai -- www.modelscope.ai (Global) https://www.modelscope.ai/models/<repo>
+A repo verified same-files on one site is NOT assumed to exist, let alone
+match, on the other: a 2026-12-09 review found only 7 of 12 cn same-files
+repos exist on .ai at all. Each site gets its own status and its own URL.
 
 Reads every setup in directory/data/setups/*.json, collects the unique
 HuggingFace repo ids from variation.checkpoint (only owner/name shapes;
-anything else -- ollama tags, prose -- is skipped), and for each id:
+anything else -- ollama tags, prose -- is skipped), and for each repo:
 
-  1. GET  https://modelscope.cn/api/v1/models/<owner>/<name>
-      200 -> ModelScope hosts the repo; 404 -> it does not.
-  2. If hosted, compare weight files (.safetensors / .gguf) by path and size:
-        ModelScope: GET .../api/v1/models/<owner>/<name>/repo/files?Recursive=true
-            entries live at Data.Files[] with Path / Size / Type ("blob").
-        HuggingFace: GET https://huggingface.co/api/models/<owner>/<name>/tree/main?recursive=true
-            entries are a top-level list with path / size / type ("file");
-            pagination, if any, is announced by a Link rel="next" header.
-     (Field names verified against live responses on 2026-12-08; re-check with
-     --sample <owner>/<name>, which prints one raw payload of each kind.)
+  1. HuggingFace weights (once per repo, shared by both site comparisons):
+       GET https://huggingface.co/api/models/<owner>/<name>/tree/main?recursive=true
+           entries are a top-level list with path / size / type ("file");
+           pagination, if any, is announced by a Link rel="next" header.
+  2. Per site (cn then ai):
+       GET <base>/api/v1/models/<owner>/<name>/repo/files?Recursive=true
+           200 -> site hosts the repo; 404 -> it does not.
+           entries live at Data.Files[] with Path / Size / Type ("blob").
+       Every HF weight file (.safetensors / .gguf) present with the same
+       size on that site -> same-files for that site.
 
-Statuses written to directory/data/modelscope.json:
-  same-files       every HF weight file exists on ModelScope with the same size
-  different-files  ModelScope hosts the repo but the weights do not match
-  not-on-modelscope ModelScope returns 404 for the repo
-  error            fetch/shape problem, or nothing to compare (0 HF weights)
+(Field names and the 404-on-missing behaviour verified against live
+responses on 2026-12-09; re-check with --sample <owner>/<name>, which prints
+one raw payload per endpoint.)
 
-A modelscope.cn URL is recorded ONLY for same-files -- never by guessing; this
-is the gate for the "Download on ModelScope" link on recipe pages (law 1:
+JSON shape written to directory/data/modelscope.json:
+  {"checked": "<ISO date>", "repos": {"<repo>": {
+      "hf_weight_files": n,
+      "cn": {"status": ..., "url": ... or null, "matched": n},
+      "ai": {"status": ..., "url": ... or null, "matched": n}}}}
+Per-site status is one of:
+  same-files        every HF weight file exists on that site with the same size
+  different-files   that site hosts the repo but the weights do not match
+  not-on-modelscope that site returns 404 for the repo
+  error             fetch/shape problem, or nothing to compare (0 HF weights)
+
+A page URL is recorded ONLY when that site's status is same-files -- never by
+guessing; this is the gate for the ModelScope links on recipe pages (law 1:
 no claim without a checked source). Sleeps 0.3 s between requests; retries a
 network error once. Stdlib only.
 
@@ -52,6 +69,14 @@ UA = {"User-Agent": "Mozilla/5.0 (localhost-directory modelscope-links-check)"}
 SLEEP = 0.3
 REPO_RE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
 WEIGHT_EXT = (".safetensors", ".gguf")
+
+# The two ModelScope catalogues. Separate inventories, separate verification.
+SITES = {
+    "cn": {"api": "https://modelscope.cn/api/v1",
+           "page": "https://modelscope.cn/models/"},
+    "ai": {"api": "https://www.modelscope.ai/api/v1",
+           "page": "https://www.modelscope.ai/models/"},
+}
 
 
 def fetch(url: str):
@@ -109,38 +134,39 @@ def hf_weight_sizes(repo: str):
     return out, True
 
 
-def ms_weight_sizes(owner: str, name: str):
-    """ModelScope repo file list. Returns (dict path->size, ok)."""
-    url = (f"https://modelscope.cn/api/v1/models/{owner}/{name}"
-           f"/repo/files?Recursive=true")
+def ms_weight_sizes(site: str, owner: str, name: str):
+    """One ModelScope site's repo file list.
+
+    Returns (dict path->size, ok, missing). missing=True means HTTP 404
+    (that site does not host the repo); ok=False covers missing plus any
+    fetch/shape problem.
+    """
+    url = f"{SITES[site]['api']}/models/{owner}/{name}/repo/files?Recursive=true"
     status, _, body = get(url)
+    if status == 404:
+        return {}, False, True          # missing, not an error
     if status != 200 or not isinstance(body, dict):
-        return {}, False
+        return {}, False, False
     files = (body.get("Data") or {}).get("Files")
     if files is None:
-        return {}, False
+        return {}, False, False
     out = {}
     for f in files:
         path = f.get("Path") or f.get("Name") or ""
         if f.get("Type") == "blob" and path.endswith(WEIGHT_EXT):
             out[path] = f.get("Size")
-    return out, True
+    return out, True, False
 
 
-def check_repo(repo: str):
-    """-> dict with status/url/hf_weight_files/matched."""
+def check_site(site: str, repo: str, hf_files: dict, hf_ok: bool):
+    """-> {"status", "url", "matched"} for one site, never raises."""
     owner, name = repo.split("/", 1)
-    rec = {"status": "error", "url": None, "hf_weight_files": 0, "matched": 0}
+    rec = {"status": "error", "url": None, "matched": 0}
     try:
-        status, _, _ = get(f"https://modelscope.cn/api/v1/models/{owner}/{name}")
-        if status == 404:
+        ms_files, ms_ok, missing = ms_weight_sizes(site, owner, name)
+        if missing:
             rec["status"] = "not-on-modelscope"
             return rec
-        if status != 200:
-            return rec
-        ms_files, ms_ok = ms_weight_sizes(owner, name)
-        hf_files, hf_ok = hf_weight_sizes(repo)
-        rec["hf_weight_files"] = len(hf_files)
         if not (ms_ok and hf_ok):
             return rec
         if not hf_files:
@@ -152,13 +178,23 @@ def check_repo(repo: str):
             and int(ms_files[p]) == int(sz))
         if rec["matched"] == len(hf_files):
             rec["status"] = "same-files"
-            rec["url"] = f"https://modelscope.cn/models/{repo}"
+            rec["url"] = SITES[site]["page"] + repo
         else:
             rec["status"] = "different-files"
         return rec
     except RuntimeError:
         rec["status"] = "error"
         return rec
+
+
+def check_repo(repo: str):
+    """-> dict with hf_weight_files and a cn/ai record each (same-files rule)."""
+    owner, name = repo.split("/", 1)
+    hf_files, hf_ok = hf_weight_sizes(repo)
+    rec = {"hf_weight_files": len(hf_files),
+           "cn": check_site("cn", repo, hf_files, hf_ok),
+           "ai": check_site("ai", repo, hf_files, hf_ok)}
+    return rec
 
 
 def collect_repos():
@@ -176,11 +212,11 @@ def collect_repos():
 
 def sample(repo: str):
     owner, name = repo.split("/", 1)
-    for label, url in (
-        ("MS info", f"https://modelscope.cn/api/v1/models/{owner}/{name}"),
-        ("MS files", f"https://modelscope.cn/api/v1/models/{owner}/{name}/repo/files?Recursive=true"),
-        ("HF tree", f"https://huggingface.co/api/models/{repo}/tree/main?recursive=true"),
-    ):
+    endpoints = [("HF tree", f"https://huggingface.co/api/models/{repo}/tree/main?recursive=true")]
+    for site in ("cn", "ai"):
+        endpoints.append((f"{site} files",
+                          f"{SITES[site]['api']}/models/{owner}/{name}/repo/files?Recursive=true"))
+    for label, url in endpoints:
         status, headers, body = get(url)
         text = json.dumps(body, ensure_ascii=False) if body is not None else ""
         print(f"--- {label} {url} -> HTTP {status}\n{text[:1200]}\n")
@@ -200,25 +236,41 @@ def main() -> int:
     repos, skipped = collect_repos()
     print(f"{len(repos)} unique owner/name checkpoints "
           f"({len(skipped)} non-HF shapes skipped)", flush=True)
-    repos_out, counts = {}, {}
+    repos_out = {}
+    counts = {site: {} for site in SITES}
+    cross = {"both": 0, "cn_only": 0, "ai_only": 0, "neither": 0}
     for i, repo in enumerate(repos, 1):
         rec = check_repo(repo)
         repos_out[repo] = rec
-        counts[rec["status"]] = counts.get(rec["status"], 0) + 1
-        print(f"[{i}/{len(repos)}] {repo}: {rec['status']} "
-              f"(matched {rec['matched']}/{rec['hf_weight_files']})", flush=True)
+        for site in SITES:
+            st = rec[site]["status"]
+            counts[site][st] = counts[site].get(st, 0) + 1
+        cn_same = rec["cn"]["status"] == "same-files"
+        ai_same = rec["ai"]["status"] == "same-files"
+        cross["both" if cn_same and ai_same else
+              "cn_only" if cn_same else
+              "ai_only" if ai_same else "neither"] += 1
+        print(f"[{i}/{len(repos)}] {repo}: cn={rec['cn']['status']} "
+              f"({rec['cn']['matched']}/{rec['hf_weight_files']}) "
+              f"ai={rec['ai']['status']} ({rec['ai']['matched']}/{rec['hf_weight_files']})",
+              flush=True)
 
     data = {"checked": datetime.date.today().isoformat(), "repos": repos_out}
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")
     print(f"\nwrote {args.out}")
-    for status in ("same-files", "different-files", "not-on-modelscope", "error"):
-        print(f"  {status}: {counts.get(status, 0)}")
-    for status in ("same-files", "different-files", "error"):
-        ex = [r for r in repos_out if repos_out[r]["status"] == status][:3]
-        if ex:
-            print(f"  examples[{status}]: " + ", ".join(ex))
+    for site in SITES:
+        print(f"  site {site}:")
+        for status in ("same-files", "different-files", "not-on-modelscope", "error"):
+            print(f"    {status}: {counts[site].get(status, 0)}")
+    print(f"  same-files: both={cross['both']} cn_only={cross['cn_only']} "
+          f"ai_only={cross['ai_only']} neither={cross['neither']}")
+    for site in SITES:
+        for status in ("same-files", "different-files", "not-on-modelscope", "error"):
+            ex = [r for r in repos_out if repos_out[r][site]["status"] == status][:3]
+            if ex:
+                print(f"  examples[{site}.{status}]: " + ", ".join(ex))
     return 0
 
 

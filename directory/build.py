@@ -110,8 +110,9 @@ def collect() -> dict:
         with open(battle_path, encoding="utf-8") as fh:
             battle = json.load(fh)
 
-    # ModelScope host checks (tools/modelscope_links.py): per-repo status and a
-    # URL only where the weight files were checked to match HuggingFace.
+    # ModelScope hosting checks (tools/modelscope_links.py): per-repo, per-site
+    # (modelscope.cn / www.modelscope.ai) status and a URL only where THAT
+    # site's weight files were checked to match HuggingFace.
     # Absent file -> null -> the site shows no ModelScope link anywhere.
     modelscope = None
     ms_path = os.path.join(DATA, "modelscope.json")

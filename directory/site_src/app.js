@@ -9,8 +9,9 @@ var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;
 var BUILDS = D.builds || {}, TECH = D.techniques || {};
 var SETUPS = D.setups;
 /* ModelScope hosting checks (data/modelscope.json, produced by
-   tools/modelscope_links.py). A repo's url only exists there when the
-   weight files were verified identical to HuggingFace -- never guessed. */
+   tools/modelscope_links.py). modelscope.cn and modelscope.ai are separate
+   catalogues; each site's url only exists there when that site's weight
+   files were verified identical to HuggingFace -- never guessed. */
 var MS = (D.modelscope || {}).repos || {};
 var MS_CHECKED = (D.modelscope || {}).checked || "";
 var TODAY = new Date(D.generated + "T00:00:00Z");
@@ -692,15 +693,25 @@ function sourcesHtml(s) {
       '" target="_blank" rel="noopener">' + esc(x.url) + "</a>" + (x.note ? ' <span class="g">' + esc("— " + x.note) + "</span>" : "") + "</div>";
   }).join("") + "</div>";
 }
-/* "Download on ModelScope" beside the checkpoint card link -- shown only for
-   checkpoints whose ModelScope repo was checked same-files (every HF weight
-   file present at the same size). Anything else shows nothing: the claim is
-   the file-match, so no match data means no link (AGENTS.md law 1). */
+/* ModelScope links beside the checkpoint card link -- ModelScope.cn (China)
+   and ModelScope.ai (Global) are separate catalogues, so each link shows only
+   when THAT site was checked same-files (every HF weight file present at the
+   same size) in data/modelscope.json. Anything else shows nothing: the claim
+   is the per-site file-match, so no match data means no link (AGENTS.md
+   law 1). Up to two links; the grey note states what was verified. */
 function msdlLink(cp) {
   var info = MS[cp];
-  if (!info || info.status !== "same-files" || !info.url) return "";
-  return ' <a class="ms-dl" href="' + esc(info.url) + '" target="_blank" rel="noopener">' +
-    esc("Download on ModelScope") + "</a>" +
+  if (!info) return "";
+  var links = "";
+  [["cn", "ModelScope 中国 (.cn)"], ["ai", "ModelScope Global (.ai)"]].forEach(function (p) {
+    var site = info[p[0]];
+    if (site && site.status === "same-files" && site.url) {
+      links += ' <a class="ms-dl" href="' + esc(site.url) + '" target="_blank" rel="noopener">' +
+        esc(p[1]) + "</a>";
+    }
+  });
+  if (!links) return "";
+  return links +
     ' <span class="g">' + esc("same files as Hugging Face, checked " + MS_CHECKED) + "</span>";
 }
 

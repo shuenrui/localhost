@@ -1817,25 +1817,51 @@ def main():
                   .filter(t => t.textContent.trim() === word).length""", word)
             check(f"recipe page: {tier} measurements show the '{word}' chip", n >= 1, f"{n} chips")
 
-        # ModelScope link: only checkpoints verified same-files in
-        # data/modelscope.json get "Download on ModelScope" beside the
-        # checkpoint card link, and the href must be the checked URL.
+        # ModelScope links: modelscope.cn (China) and www.modelscope.ai
+        # (Global) are separate catalogues, each verified independently in
+        # data/modelscope.json. A link appears only for a site whose status
+        # is same-files, and the href must be that site's checked URL.
         ms_repos = ((D.get("modelscope") or {}).get("repos")) or {}
-        ms_case = next((s for s in SET if (
-            ms_repos.get(((s.get("variation") or {}).get("checkpoint") or ""), {})
-            .get("status") == "same-files")), None)
-        if ms_case is None:
-            note("no same-files checkpoint in the dataset; ModelScope link check skipped")
+        def ms_site(cp, site):
+            return ((ms_repos.get(cp) or {}).get(site) or {})
+        def ms_same(cp, site):
+            return ms_site(cp, site).get("status") == "same-files"
+        # A checkpoint verified same-files on BOTH sites -> two links.
+        ms_both = next((s for s in SET if ms_same(
+            (s.get("variation") or {}).get("checkpoint") or "", "cn")
+            and ms_same((s.get("variation") or {}).get("checkpoint") or "", "ai")), None)
+        # A checkpoint whose .ai site was checked and is NOT same-files -> the
+        # .ai link must be absent there even if .cn is same-files.
+        ms_nofn = next((s for s in SET
+                        if ((s.get("variation") or {}).get("checkpoint") or "") in ms_repos
+                        and not ms_same((s.get("variation") or {}).get("checkpoint") or "", "ai")), None)
+        if ms_both is None and ms_nofn is None:
+            note("no checkpoint with ModelScope data in the dataset; link checks skipped")
+        if ms_both is not None:
+            goto(page, f"#/recipes/{ms_both['id']}")
+            msl = page.evaluate("""() => Array.from(document.querySelectorAll('#main a.ms-dl'))
+                  .map(a => a.getAttribute('href'))""")
+            check("recipe page: same-files on both sites shows both ModelScope links",
+                  any(str(h).startswith("https://modelscope.cn/models/") for h in msl)
+                  and any(str(h).startswith("https://www.modelscope.ai/models/") for h in msl)
+                  and len(msl) == 2, str(msl))
         else:
-            goto(page, f"#/recipes/{ms_case['id']}")
-            msl = page.evaluate("""() => {
-              var a = document.querySelector('#main a.ms-dl');
-              return a ? { href: a.getAttribute('href'), text: a.textContent.trim() } : null;
-            }""")
-            check("recipe page: same-files checkpoint shows the ModelScope download link",
-                  bool(msl) and str(msl.get("href", "")).startswith("https://modelscope.cn/models/")
-                  and "Download on ModelScope" in str(msl.get("text", "")),
-                  str(msl))
+            note("no checkpoint same-files on both sites; two-link check skipped")
+        if ms_nofn is not None:
+            cp = (ms_nofn.get("variation") or {}).get("checkpoint") or ""
+            goto(page, f"#/recipes/{ms_nofn['id']}")
+            msl = page.evaluate("""() => Array.from(document.querySelectorAll('#main a.ms-dl'))
+                  .map(a => a.getAttribute('href'))""")
+            check("recipe page: not same-files on .ai shows no .ai link",
+                  not any(str(h).startswith("https://www.modelscope.ai/models/") for h in msl),
+                  f"{cp}: {str(msl)}")
+            check("recipe page: every ModelScope link belongs to a verified site",
+                  all(str(h).startswith("https://modelscope.cn/models/") == ms_same(cp, "cn")
+                      and str(h).startswith("https://www.modelscope.ai/models/") == ms_same(cp, "ai")
+                      for h in msl),
+                  f"{cp}: {str(msl)}")
+        else:
+            note("every checkpoint is same-files on .ai; no-ai-link check skipped")
 
         # ---------------------------------------------------------- console
         real = [e for e in console_errors if "favicon" not in e.lower()]
