@@ -3,8 +3,9 @@
   "name": "Qwen3.6-35B-A3B",
   "family": "Qwen3.6",
   "generation": "3.6",
+  "line": "Qwen",
   "publisher": "qwen",
-  "released": "2026-04",
+  "released": "2026-04-15",
   "license": "Apache-2.0",
   "architecture": {
     "kind": "moe",
@@ -37,6 +38,6 @@
     "rationale": "The most accessible reported 4-bit lane: a 32-64 GB Apple Silicon class with its SSD-streaming dependency stated.",
     "reviewed": "2026-09-12"
   },
-  "updated": "2026-09-12",
-  "released_note": "Month of the Hugging Face repo's creation date (retrieved 2026-10-13); the publisher's exact launch day is not recorded here."
+  "updated": "2026-12-09",
+  "released_note": "HF repo created 2026-04-15 (API createdAt, recorded in the 2026-11-26 radar intake); the month was previously retrieved 2026-10-13. The publisher's exact launch day is not recorded here."
 }

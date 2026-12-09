@@ -2,7 +2,7 @@
   "id": "qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark",
   "title": "Qwen3.6-35B-A3B UD-Q4_K_XL on llama.cpp (unsloth) — measured on DGX Spark",
   "slug_note": "Our DGX Spark run of the same command (2026-11-29).",
-  "model": "qwen-qwen3-6-35b-a3b",
+  "model": "qwen3-6-35b-a3b",
   "status": "measured",
   "variation": {
     "license": "Apache-2.0",
