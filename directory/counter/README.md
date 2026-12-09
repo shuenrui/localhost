@@ -88,6 +88,7 @@ the pre-split `modelscope` name keep their old voter HMAC, so a returning
   existing answer is never capped. Counted in memory, initialised from the DB
   at start, reset on a new UTC day.
 - At most 4096 pending login states in memory.
+- Keep-alive never desyncs: POST bodies are read before routing/auth, and any response that may leave body bytes unread closes the connection (request-smuggling fix, 2026-12-09).
 - Per-IP limits and `COUNTER_TRUSTED_HOPS` are **gone**: behind the hosting
   gateway every visitor shares one socket address, so IP-based limits punished
   everyone and protected nothing.

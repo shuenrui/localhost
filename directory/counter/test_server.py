@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the "worked on my machine" counter (stdlib unittest + urllib).
+"""Tests for the "worked on my machine" counter (stdlib unittest + urllib,
+plus raw-socket keep-alive tests for request framing).
 
 Each test gets a fresh server on a random port with a temp SQLite DB and a
 temp ids file, plus a FAKE OAuth provider on another port. The provider URLs
@@ -13,6 +14,7 @@ import io
 import json
 import os
 import secrets
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -868,6 +870,203 @@ class CounterTest(unittest.TestCase):
             "OPTIONS", "/vote", headers={"Origin": "https://evil.example"})
         self.assertIn(status, (200, 204))
         self.assertIsNone(hdrs.get("Access-Control-Allow-Origin"))
+
+
+# ------------------------------------------------- keep-alive / raw sockets
+class KeepAliveTest(unittest.TestCase):
+    """Request-desync regression tests on RAW sockets (not urllib).
+
+    The hosting gateway reuses one keep-alive connection to the counter. A
+    response that leaves body bytes unread makes those bytes the next
+    request — which behind the gateway can belong to a different visitor
+    (request smuggling). Each test drives one connection by hand and checks
+    framing, not just status codes. No login is needed: every vote here is
+    unauthenticated on purpose.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        ids_path = os.path.join(self.tmp.name, "ids.json")
+        with open(ids_path, "w", encoding="utf-8") as fh:
+            json.dump({"recipes": [RECIPE], "hardware": [HW]}, fh)
+        self.srv = CounterServer(
+            ("127.0.0.1", 0),
+            db_path=os.path.join(self.tmp.name, "counter.db"),
+            origins=ALLOWED, ids_path=ids_path, signing_key=KEY)
+        thread = threading.Thread(target=self.srv.serve_forever, daemon=True)
+        thread.start()
+
+        def stop():
+            self.srv.shutdown()
+            self.srv.server_close()
+            thread.join(timeout=5)
+
+        self.addCleanup(stop)
+
+    def connect(self):
+        sock = socket.create_connection(
+            ("127.0.0.1", self.srv.server_address[1]), timeout=5)
+        self.addCleanup(sock.close)
+        return sock
+
+    @staticmethod
+    def request_bytes(method, path, headers=(), body=b""):
+        lines = [f"{method} {path} HTTP/1.1", "Host: 127.0.0.1"]
+        lines += [f"{k}: {v}" for k, v in headers]
+        return ("\r\n".join(lines) + "\r\n\r\n").encode("iso-8859-1") + body
+
+    @staticmethod
+    def read_response(sock):
+        """Read exactly one HTTP response: (status, headers dict, body)."""
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise AssertionError("connection closed before headers ended")
+            buf += chunk
+        head, _, rest = buf.partition(b"\r\n\r\n")
+        lines = head.decode("iso-8859-1").split("\r\n")
+        status = int(lines[0].split()[1])
+        headers = {}
+        for line in lines[1:]:
+            k, _, v = line.partition(":")
+            headers[k.strip().lower()] = v.strip()
+        length = int(headers.get("content-length", "0"))
+        body = rest
+        while len(body) < length:
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise AssertionError("connection closed mid-body")
+            body += chunk
+        return status, headers, body[:length]
+
+    def assert_closed(self, sock):
+        """After Connection: close the server must hang up (EOF)."""
+        sock.settimeout(2)
+        try:
+            extra = sock.recv(4096)
+        except socket.timeout:
+            self.fail("server kept the connection open; expected it to close")
+        self.assertEqual(extra, b"", "expected EOF after Connection: close")
+
+    def vote_body(self):
+        return json.dumps({"recipe": RECIPE, "hw": HW, "ok": True}).encode()
+
+    # a. 401 must consume the body: the next request on the same socket works.
+    def test_unauthenticated_vote_then_health_same_socket(self):
+        sock = self.connect()
+        body = self.vote_body()
+        sock.sendall(self.request_bytes(
+            "POST", "/vote", [("Content-Length", str(len(body)))], body))
+        status, headers, payload = self.read_response(sock)
+        self.assertEqual(status, 401)
+        self.assertEqual(json.loads(payload), {"error": "login required"})
+        self.assertNotEqual(headers.get("connection"), "close")
+        sock.sendall(self.request_bytes("GET", "/health"))
+        status, _, payload = self.read_response(sock)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(payload), {"ok": True})
+
+    # b. 404 (wrong path) must consume the body too.
+    def test_wrong_path_then_health_same_socket(self):
+        sock = self.connect()
+        body = self.vote_body()
+        sock.sendall(self.request_bytes(
+            "POST", "/nope", [("Content-Length", str(len(body)))], body))
+        status, _, payload = self.read_response(sock)
+        self.assertEqual(status, 404)
+        self.assertEqual(json.loads(payload), {"error": "not found"})
+        sock.sendall(self.request_bytes("GET", "/health"))
+        status, _, payload = self.read_response(sock)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(payload), {"ok": True})
+
+    # c. Invalid Content-Length: 400 and the server closes the connection.
+    def test_bad_content_length_closes(self):
+        sock = self.connect()
+        body = self.vote_body()
+        sock.sendall(self.request_bytes(
+            "POST", "/vote", [("Content-Length", "abc")], body))
+        status, headers, payload = self.read_response(sock)
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(payload), {"error": "bad Content-Length"})
+        self.assertEqual(headers.get("connection"), "close")
+        self.assert_closed(sock)
+
+    # d. Transfer-Encoding is not implemented: 4xx/501 and the connection closes.
+    def test_transfer_encoding_rejected_and_closes(self):
+        sock = self.connect()
+        sock.sendall(self.request_bytes(
+            "POST", "/vote", [("Transfer-Encoding", "chunked")], b"0\r\n\r\n"))
+        status, headers, _ = self.read_response(sock)
+        self.assertTrue(400 <= status < 500 or status == 501,
+                        f"expected 4xx/501, got {status}")
+        self.assertEqual(headers.get("connection"), "close")
+        self.assert_closed(sock)
+
+    # e. Smuggle attempt: the body is a request prefix. Exactly ONE response
+    #    (401) comes back; the body never becomes a second request.
+    def test_smuggled_request_prefix_stays_a_body(self):
+        sock = self.connect()
+        smuggle = b"GET /auth/providers HTTP/1.1\r\nHost: x\r\n\r\n"
+        sock.sendall(self.request_bytes(
+            "POST", "/vote", [("Content-Length", str(len(smuggle)))], smuggle))
+        status, headers, payload = self.read_response(sock)
+        self.assertEqual(status, 401)
+        self.assertEqual(json.loads(payload), {"error": "login required"})
+        self.assertNotEqual(headers.get("connection"), "close")
+        # Nothing else may arrive: a desynced server would answer the
+        # smuggled GET /auth/providers here.
+        sock.settimeout(0.5)
+        try:
+            extra = sock.recv(4096)
+        except socket.timeout:
+            extra = None
+        self.assertIsNone(extra, f"body produced extra bytes: {extra!r}")
+        # The connection is still synced: a real request gets its answer.
+        sock.settimeout(5)
+        sock.sendall(self.request_bytes("GET", "/health"))
+        status, _, payload = self.read_response(sock)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(payload), {"ok": True})
+
+    # Rule 2: methods whose body we never read must close the connection.
+    def test_get_with_body_closes(self):
+        sock = self.connect()
+        sock.sendall(self.request_bytes(
+            "GET", "/health", [("Content-Length", "5")], b"hello"))
+        status, headers, payload = self.read_response(sock)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(payload), {"ok": True})
+        self.assertEqual(headers.get("connection"), "close")
+        self.assert_closed(sock)
+
+    def test_options_with_body_closes(self):
+        sock = self.connect()
+        sock.sendall(self.request_bytes(
+            "OPTIONS", "/vote", [("Content-Length", "5")], b"hello"))
+        status, headers, _ = self.read_response(sock)
+        self.assertEqual(status, 204)
+        self.assertEqual(headers.get("connection"), "close")
+        self.assert_closed(sock)
+
+    # Missing / negative / duplicate Content-Length: 400 and close.
+    def test_missing_negative_duplicate_content_length_close(self):
+        body = self.vote_body()
+        variants = [
+            [],                                        # missing
+            [("Content-Length", "-5")],                # negative
+            [("Content-Length", str(len(body))),
+             ("Content-Length", str(len(body)))],      # duplicate
+        ]
+        for headers in variants:
+            sock = self.connect()
+            sock.sendall(self.request_bytes("POST", "/vote", headers, body))
+            status, hdrs, _ = self.read_response(sock)
+            self.assertEqual(status, 400, f"headers {headers!r}")
+            self.assertEqual(hdrs.get("connection"), "close")
+            self.assert_closed(sock)
 
 
 if __name__ == "__main__":

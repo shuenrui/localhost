@@ -48,6 +48,12 @@ Limits:
   * 512-byte body cap on /vote (413)
   * at most 4096 pending login states in memory
 
+Keep-alive safety: a POST body is read (or rejected with Connection: close)
+before any routing/auth decision, and any response that may leave body bytes
+unread closes the connection. Leftover bytes must never become the next
+request on a reused connection — behind the shared gateway that next request
+can belong to a different visitor (request smuggling).
+
 Env:
     COUNTER_SIGNING_KEY   REQUIRED, >= 32 chars; HMAC key for voter ids and
                           vote tokens. The server refuses to start without it.
@@ -498,6 +504,34 @@ class CounterHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     server_version = "localhost-counter/2.0"
 
+    # Keep-alive body accounting. A response sent while request body bytes
+    # may still be unread MUST close the connection: on HTTP/1.1 keep-alive
+    # the leftover bytes would be parsed as the next request, which behind
+    # the shared gateway can belong to a different visitor (request
+    # smuggling). Set per request in parse_request; cleared by do_POST once
+    # it has consumed the body.
+    _body_left = False
+
+    def parse_request(self):
+        ok = super().parse_request()
+        if ok:
+            self._body_left = self._has_unread_body()
+        return ok
+
+    def _has_unread_body(self) -> bool:
+        """True when this request may carry body bytes we have not read."""
+        if self.headers.get("Transfer-Encoding"):
+            return True
+        cls = self.headers.get_all("Content-Length") or []
+        if len(cls) > 1:          # duplicate lengths: a smuggling vector
+            return True
+        if not cls:
+            return False
+        try:
+            return int(cls[0]) != 0
+        except ValueError:
+            return True
+
     # Quiet by default: request lines carry codes, states and vote tokens,
     # and none of them may ever reach a log.
     def log_message(self, format, *args):
@@ -513,6 +547,15 @@ class CounterHandler(BaseHTTPRequestHandler):
             return {"Access-Control-Allow-Origin": origin, "Vary": "Origin"}
         return {}
 
+    def _close_headers(self, close: bool) -> None:
+        """Connection: close when asked, or when body bytes may be unread.
+
+        One rule for every response path: never leave body bytes in the
+        stream on a connection we keep alive."""
+        if close or self._body_left:
+            self.send_header("Connection", "close")
+            self.close_connection = True
+
     def _send(self, code: int, obj, extra=None, close=False):
         body = json.dumps(obj, separators=(",", ":")).encode("utf-8")
         self.send_response(code)
@@ -522,9 +565,7 @@ class CounterHandler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         for k, v in (extra or {}).items():
             self.send_header(k, v)
-        if close:
-            self.send_header("Connection", "close")
-            self.close_connection = True
+        self._close_headers(close)
         self.end_headers()
         self.wfile.write(body)
 
@@ -532,6 +573,7 @@ class CounterHandler(BaseHTTPRequestHandler):
         self.send_response(302)
         self.send_header("Location", location)
         self.send_header("Content-Length", "0")
+        self._close_headers(False)
         self.end_headers()
 
     def _auth_voter(self) -> str | None:
@@ -556,6 +598,7 @@ class CounterHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Max-Age", "600")
         for k, v in self._cors_headers().items():
             self.send_header(k, v)
+        self._close_headers(False)
         self.end_headers()
 
     def do_GET(self):
@@ -653,6 +696,39 @@ class CounterHandler(BaseHTTPRequestHandler):
         self._redirect(append_vt(entry["return"], vt))
 
     def do_POST(self):
+        # Body FIRST, before any routing/auth decision. An early 404/401
+        # that leaves the body unread desyncs the next request on this
+        # keep-alive connection; behind the shared gateway that next
+        # request can belong to a different visitor (request smuggling).
+        if self.headers.get("Transfer-Encoding"):
+            # Any transfer coding means an unknown body length: refuse and
+            # close. 501: chunked transfer coding is not implemented.
+            self._send(501, {"error": "Transfer-Encoding not supported"},
+                       close=True)
+            return
+        cls = self.headers.get_all("Content-Length") or []
+        if len(cls) != 1:
+            # Missing or duplicated Content-Length: cannot frame the body.
+            self._send(400, {"error": "bad Content-Length"}, close=True)
+            return
+        try:
+            length = int(cls[0])
+        except ValueError:
+            length = -1
+        if length < 0:
+            self._send(400, {"error": "bad Content-Length"}, close=True)
+            return
+        if length > MAX_BODY:
+            # Do not read the oversize body; close the connection instead.
+            self._send(413, {"error": "body too large"}, close=True)
+            return
+        raw = self.rfile.read(length) if length > 0 else b""
+        if len(raw) != length:
+            # Peer hung up mid-body: the stream is broken, never reuse it.
+            self._send(400, {"error": "incomplete body"}, close=True)
+            return
+        self._body_left = False   # body consumed: keep-alive is safe now
+
         u = urlparse(self.path)
         if u.path != "/vote":
             self._send(404, {"error": "not found"})
@@ -660,16 +736,6 @@ class CounterHandler(BaseHTTPRequestHandler):
         voter = self._auth_voter()
         if voter is None:
             return
-        try:
-            length = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            self._send(400, {"error": "bad Content-Length"})
-            return
-        if length > MAX_BODY:
-            # Do not read the oversize body; close the connection instead.
-            self._send(413, {"error": "body too large"}, close=True)
-            return
-        raw = self.rfile.read(length) if length > 0 else b""
         try:
             data = json.loads(raw.decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
