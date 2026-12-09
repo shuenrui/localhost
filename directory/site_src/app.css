@@ -1320,3 +1320,30 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
   font:500 13px/1.3 var(--font-ui);color:var(--ink-3);cursor:pointer}
 .mi-more-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .mi-more-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* "Worked on my machine" counter — user reports, never measurements. The
+   block only exists when COUNTER_URL is set and /health answered; the chip
+   keeps the tally out of the provenance tiers. */
+.counter-block{margin-top:18px;padding:12px 14px;background:var(--sunk);border:1px solid var(--rule)}
+.counter-head{font:600 15px/1.3 var(--font-ui);color:var(--ink)}
+.counter-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.counter-row .lbl{flex:none}
+.counter-hw{min-height:var(--ctl-h-sm);max-width:280px;background:transparent;
+  border:1px solid var(--rule-2);border-radius:4px;font:400 13px var(--font-ui);
+  color:var(--ink);padding:0 9px}
+.counter-hw:hover{border-color:var(--rule-3)}
+.counter-counts{margin-top:9px;font-size:13px;color:var(--ink-2)}
+.counter-chip{margin-left:6px}
+.counter-msg{margin-top:6px;font:500 13px/1.4 var(--font-ui);color:var(--sel)}
+.counter-msg:empty{display:none}
+.counter-login-note{font-size:13px;color:var(--ink-3)}
+.counter-login-label{font-size:13px;color:var(--ink-3)}
+.counter-foot{margin-top:6px}
+.counter-logout{background:none;border:0;padding:0;font:500 12.5px/1.4 var(--font-ui);
+  color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.counter-logout:hover{color:var(--ink)}
+.counter-logout:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:719px){
+  .counter-row{gap:6px}
+  .counter-hw{max-width:none;flex:1 1 100%}
+}

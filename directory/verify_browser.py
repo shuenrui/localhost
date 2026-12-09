@@ -897,6 +897,22 @@ def main():
         check("the recipe page carries the full section set", rp["secs"] >= 6, str(rp["secs"]))
         check("the recipe page lists sources", rp["srcs"] > 0, str(rp["srcs"]))
         check("the recipe page carries a crumb back to the list", rp["back"])
+
+        # ------------------------------------- "worked on my machine" counter
+        # While COUNTER_URL is empty there is no backend, so the vote block
+        # must be absent from the DOM entirely -- no heading, no buttons, no
+        # request. The constant is read from the served app source so this
+        # check stays honest if the maintainer ever sets it.
+        cm = re.search(r'var COUNTER_URL = "([^"]*)";', page.content())
+        check("counter base URL constant is declared in app.js", cm is not None)
+        counter_url = cm.group(1) if cm else ""
+        cb = page.evaluate("""() => ({
+          blocks: document.querySelectorAll('.counter-block, #counter-block').length,
+          heading: document.body.innerText.indexOf('Did this work for you?') >= 0
+        })""")
+        if not counter_url:
+            check("counter block absent while COUNTER_URL is empty",
+                  cb["blocks"] == 0 and not cb["heading"], str(cb))
         goto(page, "#/recipes")
         page.wait_for_selector("tr[data-row] .exp-btn", timeout=8000)
         page.focus(f'tr[data-row="{target}"] .exp-btn')

@@ -4,6 +4,11 @@
 (function () {
 "use strict";
 
+/* "Worked on my machine" counter backend origin. Empty = the vote block never
+   renders and no request is made. The maintainer sets this after deploying
+   directory/counter/server.py; nothing here deploys it. */
+var COUNTER_URL = "";
+
 var D = JSON.parse(document.getElementById("data").textContent);
 var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;
 var BUILDS = D.builds || {}, TECH = D.techniques || {};
@@ -2436,6 +2441,237 @@ function detectMachine(cb) {
 }
 
 /* -------------------------------------------------------- other routes */
+/* --------------------------------------- "worked on my machine" counter
+   User reports, never measurements: every tally carries a "user report" chip
+   and stays out of the provenance tiers. The block renders only when
+   COUNTER_URL is set AND /health answers within 3 s; otherwise it stays out
+   of the page entirely and no error is shown. Voting requires an account:
+   logged-out visitors see the tally plus "Log in to vote:" and one button
+   per enabled provider (ModelScope 中国 .cn, ModelScope Global .ai, GitHub).
+   The vote token lives in localStorage
+   ("qlr.vt"), never in a cookie -- site and counter are different hosts.
+   Server text is never inserted as HTML -- counts and provider names go
+   through textContent, local labels through esc(). */
+function counterPlaceholder() {
+  return COUNTER_URL ? '<div class="counter-block" id="counter-block" hidden></div>' : "";
+}
+function initCounter(s) {
+  if (!COUNTER_URL || !el("counter-block")) return;
+  var ctl = new AbortController();
+  var timer = setTimeout(function () { ctl.abort(); }, 3000);
+  fetch(COUNTER_URL + "/health", { signal: ctl.signal }).then(function (r) {
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("health " + r.status);
+    return r.json();
+  }).then(function (j) {
+    if (!j || j.ok !== true) return;
+    /* The route may have moved while the probe was in flight. */
+    if (state.route !== "recipe" || state.params.id !== s.id || !el("counter-block")) return;
+    buildCounter(s);
+  }).catch(function () { clearTimeout(timer); /* stay hidden, no error shown */ });
+}
+function counterMsg(msg) {
+  var block = el("counter-block");
+  var m = block && block.querySelector(".counter-msg");
+  if (m) m.textContent = msg;
+}
+function voteToken() { return store("qlr.vt") || ""; }
+function dropVoteToken() { try { localStorage.removeItem("qlr.vt"); } catch (e) { /* storage blocked */ } }
+function counterHere(s) {
+  return !!(el("counter-block") && state.route === "recipe" && state.params.id === s.id);
+}
+function counterDefaultHw(s) {
+  var ids = Object.keys(HW);
+  var own = (s.hwRefs || [])[0];
+  return own && HW[own.id] ? own.id : ids[0];
+}
+function refreshCounterCounts(recipe, hw) {
+  fetch(COUNTER_URL + "/counts?recipe=" + encodeURIComponent(recipe)).then(function (r) {
+    if (!r.ok) throw new Error("counts " + r.status);
+    return r.json();
+  }).then(function (j) {
+    var block = el("counter-block");
+    /* Ignore stale responses: block gone, hidden, or the selection moved on. */
+    if (!block || block.hidden || block.getAttribute("data-hw") !== hw) return;
+    var c = ((j || {}).counts || {})[hw] || { ok: 0, fail: 0 };
+    var line = block.querySelector(".counter-counts-text");
+    if (!line) return;
+    line.textContent = "Worked for " + c.ok + " · didn't work for " + c.fail +
+      " (on " + ((HW[hw] || {}).name || hw) + ")";
+    block.querySelector(".counter-counts").hidden = false;
+  }).catch(function () { /* counts stay as they were; no error shown */ });
+}
+function counterHeadHtml() {
+  return '<h2 class="counter-head">' + esc("Did this work for you?") + "</h2>";
+}
+function counterCountsHtml() {
+  return '<p class="counter-counts" hidden><span class="counter-counts-text"></span>' +
+    ' <span class="mark m-none counter-chip">' + esc("user report") + "</span></p>";
+}
+function buildCounter(s) {
+  var block = el("counter-block");
+  if (!block) return;
+  block.hidden = false;
+  renderCounter(s);
+}
+function renderCounter(s) {
+  if (!counterHere(s)) return;
+  if (voteToken()) renderCounterIn(s); else renderCounterOut(s);
+}
+/* Logged out: the tally plus one login button per enabled provider. */
+function renderCounterOut(s) {
+  var block = el("counter-block");
+  var hw = counterDefaultHw(s);
+  block.setAttribute("data-hw", hw);
+  block.innerHTML = counterHeadHtml() +
+    '<div class="counter-row counter-login"></div>' +
+    counterCountsHtml() +
+    '<p class="counter-msg" role="status"></p>';
+  refreshCounterCounts(s.id, hw);
+  function loginNote(text) {
+    var row = block.querySelector(".counter-login");
+    if (!row || row.childNodes.length) return;
+    var note = document.createElement("span");
+    note.className = "counter-login-note";
+    note.textContent = text;
+    row.appendChild(note);
+  }
+  fetch(COUNTER_URL + "/auth/providers").then(function (r) {
+    if (!r.ok) throw new Error("providers " + r.status);
+    return r.json();
+  }).then(function (j) {
+    if (!counterHere(s)) return;
+    var row = block.querySelector(".counter-login");
+    if (!row) return;
+    var provs = (j && j.providers) || [];
+    if (!provs.length) {
+      loginNote("Voting needs an account; no login provider is configured yet.");
+      return;
+    }
+    /* Fixed order: ModelScope China, ModelScope Global, GitHub; any other
+       enabled provider follows. ModelScope .cn and .ai are separate login
+       systems, so they get separate buttons. Labels are local text. */
+    var order = ["modelscope-cn", "modelscope-ai", "github"];
+    var labels = {
+      "modelscope-cn": "ModelScope 中国 (.cn)",
+      "modelscope-ai": "ModelScope Global (.ai)",
+      "github": "GitHub"
+    };
+    provs = order.filter(function (p) { return provs.indexOf(p) >= 0; })
+      .concat(provs.filter(function (p) { return order.indexOf(p) < 0; }));
+    var label = document.createElement("span");
+    label.className = "counter-login-label";
+    label.textContent = "Log in to vote:";
+    row.appendChild(label);
+    provs.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-sm counter-login-btn";
+      b.textContent = labels[p] || p;
+      b.addEventListener("click", function () {
+        window.location.href = COUNTER_URL + "/auth/login/" + encodeURIComponent(p) +
+          "?return=" + encodeURIComponent(window.location.href);
+      });
+      row.appendChild(b);
+    });
+  }).catch(function () {
+    if (counterHere(s)) loginNote("Login is unreachable right now; the tally still updates.");
+  });
+}
+/* Logged in: hardware select + vote buttons + the visitor's own answer. */
+function renderCounterIn(s) {
+  var block = el("counter-block");
+  var tok = voteToken();
+  var ids = Object.keys(HW);
+  var def = counterDefaultHw(s);
+  var opts = ids.map(function (id) {
+    return '<option value="' + esc(id) + '"' + (id === def ? " selected" : "") +
+      ">" + esc((HW[id] || {}).name || id) + "</option>";
+  }).join("");
+  block.setAttribute("data-hw", def);
+  block.innerHTML = counterHeadHtml() +
+    '<div class="counter-row">' +
+    '<label class="lbl" for="counter-hw">' + esc("Your hardware") + "</label>" +
+    '<select id="counter-hw" class="counter-hw">' + opts + "</select>" +
+    '<button type="button" class="btn btn-sm counter-yes">' + esc("✅ Worked") + "</button>" +
+    '<button type="button" class="btn btn-sm counter-no">' + esc("❌ Didn't work") + "</button>" +
+    "</div>" +
+    counterCountsHtml() +
+    '<p class="counter-msg" role="status"></p>' +
+    '<p class="counter-foot"><button type="button" class="counter-logout">' + esc("Log out") + "</button></p>";
+  var sel = el("counter-hw");
+  var yes = block.querySelector(".counter-yes");
+  var no = block.querySelector(".counter-no");
+  var mine = {};        /* "<recipe>|<hw>" -> bool, from /me */
+  var justVoted = false;
+  function hwName(id) { return (HW[id] || {}).name || id; }
+  function showMine() {
+    if (justVoted) return;
+    var k = s.id + "|" + sel.value;
+    if (Object.prototype.hasOwnProperty.call(mine, k)) {
+      counterMsg("Your current answer on " + hwName(sel.value) + ": " +
+        (mine[k] ? "✅ Worked" : "❌ Didn't work") + ". You can change it any time.");
+    }
+  }
+  function refresh() {
+    block.setAttribute("data-hw", sel.value);
+    refreshCounterCounts(s.id, sel.value);
+  }
+  sel.addEventListener("change", function () { justVoted = false; refresh(); showMine(); });
+  function vote(ok) {
+    yes.disabled = true; no.disabled = true;
+    fetch(COUNTER_URL + "/vote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
+      body: JSON.stringify({ recipe: s.id, hw: sel.value, ok: ok })
+    }).then(function (r) {
+      if (r.status === 401) {
+        /* Token expired or revoked: drop it and show the login view. */
+        dropVoteToken();
+        renderCounter(s);
+        counterMsg("Your login expired — log in again to vote.");
+        return null;
+      }
+      if (r.status === 429) {
+        counterMsg("The daily vote limit is reached — try again tomorrow.");
+        yes.disabled = false; no.disabled = false;
+        return null;
+      }
+      if (!r.ok) throw new Error("vote " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j) return;
+      yes.disabled = false; no.disabled = false;
+      mine[s.id + "|" + sel.value] = ok;
+      justVoted = true;
+      refresh();
+      counterMsg("Thanks — counted. You can change your answer any time.");
+    }).catch(function () {
+      /* Network/server fault: let the reader try again, show no error. */
+      yes.disabled = false; no.disabled = false;
+    });
+  }
+  yes.addEventListener("click", function () { vote(true); });
+  no.addEventListener("click", function () { vote(false); });
+  block.querySelector(".counter-logout").addEventListener("click", function () {
+    dropVoteToken();
+    renderCounter(s);
+  });
+  refresh();
+  /* The visitor's own current answer, so the page can show it. */
+  fetch(COUNTER_URL + "/me?recipe=" + encodeURIComponent(s.id), {
+    headers: { "Authorization": "Bearer " + tok }
+  }).then(function (r) {
+    if (r.status === 401) { dropVoteToken(); renderCounter(s); return null; }
+    if (!r.ok) throw new Error("me " + r.status);
+    return r.json();
+  }).then(function (j) {
+    if (!j || !counterHere(s)) return;
+    mine = j.voted || {};
+    showMine();
+  }).catch(function () { /* no own-answer line; voting still works */ });
+}
+
 function viewRecipe(id) {
   var s = SETUPS.filter(function (x) { return x.id === id; })[0];
   setRail("");
@@ -2480,8 +2716,9 @@ function viewRecipe(id) {
      '<span class="mark m-none">' + esc(READY_GLYPH[readiness(s)] + " " + READY_WORD[readiness(s)]) + "</span>" +
      '<span class="mark m-none">' + esc(s.status || "status unrecorded") + "</span>" +
      '<span class="mark m-none">' + esc("updated " + (s.updated || "—") + " · " + freshness(s).word) + "</span></div>";
-  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div></div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div>' + pageFoot("recipe", id) + '</div>';
+  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div>' + counterPlaceholder() + '</div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div>' + pageFoot("recipe", id) + '</div>';
   el("main").innerHTML = h;
+  initCounter(s);
 }
 function featuredRecipeTable(m, list) {
   var featured = featuredRecipes(m, list);
@@ -3518,6 +3755,20 @@ function spy() {
 
 /* ------------------------------------------------------------------ boot */
 (function boot() {
+  /* A vote token arrives as ?vt= BEFORE the hash (the counter appends it on
+     the login redirect). Move it into localStorage and scrub it from the
+     address bar; the hash route is preserved. */
+  try {
+    var vtm = /[?&]vt=([^&#]+)/.exec(location.search);
+    if (vtm) {
+      store("qlr.vt", decodeURIComponent(vtm[1]));
+      var kept = location.search.replace(/^\?/, "").split("&").filter(function (kv) {
+        return kv && kv.split("=")[0] !== "vt";
+      });
+      history.replaceState(null, "", location.pathname +
+        (kept.length ? "?" + kept.join("&") : "") + location.hash);
+    }
+  } catch (e) { /* storage blocked: the visitor stays logged out */ }
   var th = store("qlr.theme");
   if (th) document.documentElement.setAttribute("data-theme", th);
   syncThemeLabel();
