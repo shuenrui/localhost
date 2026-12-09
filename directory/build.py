@@ -40,6 +40,8 @@ import os
 import subprocess
 import sys
 
+import build_pages
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 SRC = os.path.join(HERE, "site_src")
@@ -267,6 +269,18 @@ def main() -> int:
         f"{c['builds']} builds, {c['publishers']} publishers\n"
         f"wrote {ids_path}  ({len(ids['recipes'])} recipe ids, "
         f"{len(ids['hardware'])} hardware ids)"
+    )
+
+    # Multi-page static build (SR-628): one folder per route with index.html
+    # + index.json, shared /assets/, per-page data slices, path routing.
+    # The single file above is untouched and keeps today's hash routing.
+    pages_out = os.path.join(HERE, "site_pages")
+    stats = build_pages.generate(data, pages_out)
+    by_type = ", ".join(f"{n} {t}" for t, n in sorted(stats["by_type"].items()))
+    print(
+        f"wrote {pages_out}/  ({stats['pages']} pages, {stats['bytes']:,} bytes of page html+json)\n"
+        f"  {by_type}\n"
+        f"  largest page: {stats['largest'][1]} ({stats['largest'][0]:,} bytes)"
     )
     return 0
 

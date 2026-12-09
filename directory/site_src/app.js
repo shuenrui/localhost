@@ -23,6 +23,22 @@ var MS = (D.modelscope || {}).repos || {};
 var MS_CHECKED = (D.modelscope || {}).checked || "";
 var TODAY = new Date(D.generated + "T00:00:00Z");
 
+/* Multi-page build (site_pages/, SR-628): the shell carries data-mp="1" and
+   the router reads real paths instead of hashes. The single-file build has
+   no such attribute, so every MP branch below is inert there and today's
+   hash routing is preserved exactly. */
+var MP = document.documentElement.getAttribute("data-mp") === "1";
+/* "#/recipes/x?y=1" -> "/recipes/x/?y=1"; "#/" -> "/". The one mapper used
+   by the router, the link rewriter and the old-hash redirect. */
+function hashToPath(h) {
+  var s = String(h || "").replace(/^#/, "");
+  var qi = s.indexOf("?");
+  var p = qi < 0 ? s : s.slice(0, qi);
+  var q = qi < 0 ? "" : s.slice(qi);
+  var parts = p.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+  return "/" + (parts.length ? parts.join("/") + "/" : "") + q;
+}
+
 /* Hardware references are ids, optionally with a unit count:
    "dgx-spark" or {"id":"dgx-spark","count":2}. Normalize to ids for all
    downstream logic, and keep the ref list for count-aware labels. */
@@ -1791,12 +1807,41 @@ function renderRail() {
     '<span class="crail-cmp mark ' + sum.cls + '">' + esc(sum.t) + "</span>" +
     "</div></div>";
 }
+/* Multi-page builds slice the dataset per page, so a compare selection made
+   on one page must carry its own records to the next: the bundle lives in
+   sessionStorage and boot() hydrates any record the new page does not have.
+   Inert in the single-file build, which always holds the whole dataset. */
+function mpRememberCompare() {
+  if (!MP) return;
+  var data = sess("qlr.compare.data") || {};
+  state.compare.forEach(function (id) {
+    if (data[id]) return;
+    var s = setupById(id);
+    if (!s) return;
+    function pick(dict, key) { var o = {}; if (key && dict[key]) o[key] = dict[key]; return o; }
+    var hs = {};
+    (s.hwRefs || []).forEach(function (r) { if (HW[r.id]) hs[r.id] = HW[r.id]; });
+    var ps = pick(PUB, (s.variation || {}).publisher);
+    if (s.builder && PUB[s.builder]) ps[s.builder] = PUB[s.builder];
+    data[id] = { s: s, m: pick(MODELS, s.model), e: pick(ENG, (s.engine || {}).id), h: hs, p: ps };
+  });
+  sess("qlr.compare.data", data);
+}
+/* The shared views emit #/ links; in a multi-page build every one of them is
+   rewritten to a real path after each render (and by the observer in boot). */
+function mpFixLinks() {
+  if (!MP) return;
+  document.querySelectorAll('a[href^="#/"]').forEach(function (a) {
+    a.setAttribute("href", hashToPath(a.getAttribute("href")));
+  });
+}
 function toggleCompare(id) {
   var i = state.compare.indexOf(id);
   if (i >= 0) state.compare.splice(i, 1);
   else if (state.compare.length >= CMP_MAX) { announce("Compare holds " + CMP_MAX + " recipes — remove one first."); return false; }
   else state.compare.push(id);
   sess("qlr.compare", state.compare);
+  mpRememberCompare();
   renderRail();
   return true;
 }
@@ -2945,7 +2990,10 @@ function viewWiki() {
   h += rung(0, "What is local AI?", "Running open models on a machine you own, instead of renting them through an API.",
     '<p class="na">' + esc("Coming soon") + "</p>");
   h += rung(1, "Which machine?", "Memory and bandwidth decide what fits and how fast it goes — check the directory against your box.",
-    '<p><a class="btn" href="#/hardware">' + esc("Check my hardware") + "</a></p>");
+    '<p><a class="btn" href="#/hardware">' + esc("Check my hardware") + "</a></p>" +
+    '<ul class="notes">' + Object.keys(HW).sort().map(function (id) {
+      return '<li><a href="#/hardware/' + esc(id) + '">' + esc(HW[id].name || id) + "</a></li>";
+    }).join("") + "</ul>");
   h += rung(2, "Which tool or build?", "Engines, one-click apps and community builds — what each one is, according to its own docs.",
     '<ul class="notes">' + Object.keys(BUILDS).sort().map(function (id) {
       var b = BUILDS[id];
@@ -3015,6 +3063,40 @@ function viewBuild(id) {
   }
   if (b.checked) h += '<p class="g" style="margin-top:18px">' + esc("Docs checked " + b.checked + ".") + "</p>";
   el("main").innerHTML = h + pageFoot("build", id) + "</div>";
+}
+/* /hardware/<id> (SR-628): one recorded machine class — its sourced specs and
+   every recipe run on it. The fit verdicts stay on /hardware/ (My Hardware);
+   this page asserts no fits claim. */
+function viewMachine(id) {
+  var hw = HW[id];
+  setRail("");
+  if (!hw) return notFound("No hardware class with the id " + id + " is in this dataset.");
+  el("mast-note").innerHTML = esc("One recorded machine class: what it is, and every recipe run on it.");
+  var mine = SETUPS.filter(function (s) {
+    return (s.hwRefs || []).some(function (r) { return r.id === id; });
+  });
+  var h = '<div class="page wide"><p class="crumb"><a href="#/wiki">' + esc("Wiki") + "</a> " + esc("→") +
+    ' <a href="#/hardware">' + esc("My Hardware") + "</a> " + esc("→ machine") + "</p>" +
+    "<h1>" + esc(hw.name || id) + "</h1>" +
+    '<p class="lede">' + esc([hw.vendor, hw.chip || hw.arch].filter(Boolean).join(" · ") || "A recorded hardware class.") + "</p>";
+  h += '<div class="psec"><h2>Recorded specs</h2><div class="kv two">' +
+    "<dt>" + esc("Memory") + "</dt><dd>" + (hw.memory_gb != null ? esc(gb(hw.memory_gb)) +
+      (hw.memory_usable_gb != null ? ' <span class="g">' + esc("(" + gb(hw.memory_usable_gb) + " usable)") + "</span>" : "") : na()) + "</dd>" +
+    "<dt>" + esc("Memory type") + "</dt><dd>" + esc(hw.memory_type || "not recorded") + "</dd>" +
+    "<dt>" + esc("Bandwidth") + "</dt><dd>" + (hw.bandwidth_gbs != null ? esc(hw.bandwidth_gbs + " GB/s") : na()) + "</dd>" +
+    "<dt>" + esc("Architecture") + "</dt><dd>" + esc(hw.arch || "not recorded") + "</dd>" +
+    "<dt>" + esc("Form factor") + "</dt><dd>" + esc(hw.form_factor || "not recorded") + "</dd>" +
+    "<dt>" + esc("Measured by us") + "</dt><dd>" + (hw.measured_by_us ? tagChip("we-tested") : esc("no")) + "</dd>" +
+    "</div>" + (hw.url ? '<p class="g">' + esc("Specs source:") + srcLink(hw.url) + "</p>" : "") + "</div>";
+  if ((hw.notes || []).length) {
+    h += '<div class="psec"><h2>Notes</h2><ul class="notes">' +
+      hw.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+  }
+  h += '<div class="psec"><h2>' + esc("Recipes run on this machine") + " (" + mine.length + ")</h2>" +
+    (mine.length ? rowsHtml(sorted(mine), (hw.name || id) + " recipes")
+      : '<p class="na">' + esc("No recipe records this machine yet.") + "</p>") + "</div>";
+  h += '<div class="psec"><a class="btn" href="#/hardware">' + esc("Check against my hardware") + "</a></div>";
+  el("main").innerHTML = h + pageFoot("machine", id) + "</div>";
 }
 function viewTechnique(id) {
   var t = TECH[id];
@@ -3168,7 +3250,9 @@ function viewContribute() {
 
 /* ---------------------------------------------------------------- router */
 function parseHash() {
-  var h = location.hash.replace(/^#/, "") || "/";
+  var h = MP
+    ? location.pathname.replace(/\/index\.html$/, "/") + location.search
+    : (location.hash.replace(/^#/, "") || "/");
   var qi = h.indexOf("?");
   var path = qi < 0 ? h : h.slice(0, qi);
   var qs = qi < 0 ? "" : h.slice(qi + 1);
@@ -3202,8 +3286,9 @@ function serializeQuery(params) {
 }
 function writeQuery(path, params) {
   var qs = serializeQuery(params);
-  var next = path + (qs ? "?" + qs : "");
-  if (location.hash !== next) history.replaceState(null, "", next);
+  var next = (MP ? hashToPath(path) : path) + (qs ? "?" + qs : "");
+  var cur = MP ? location.pathname + location.search : location.hash;
+  if (cur !== next) history.replaceState(null, "", next);
   syncRouteLine();
 }
 function patchQuery(path, patch) {
@@ -3229,6 +3314,7 @@ function route() {
   var r = parseHash(), p = r.parts;
   var name = p.length === 0 ? "models-home" : p[0];
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
+    name === "hardware" && p[1] ? "machine" :
     ({ hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
       methodology: "methodology", contribute: "contribute", battle: "battle",
       wiki: "wiki", builds: "build", techniques: "technique" }[name] || "404");
@@ -3264,10 +3350,12 @@ function route() {
       return SETUPS.some(function (s) { return s.id === id; });
     }).slice(0, CMP_MAX);
     sess("qlr.compare", state.compare);
+    mpRememberCompare();
   }
   document.querySelectorAll(".tab").forEach(function (t) {
     var active = state.route === "model" || state.route === "models-home" ? "models-home" :
       state.route === "recipe" || state.route === "directory" ? "directory" :
+      state.route === "machine" ? "hardware" :
       state.route === "build" || state.route === "technique" ? "wiki" : state.route;
     var on = t.getAttribute("data-route") === active;
     if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
@@ -3280,6 +3368,7 @@ function route() {
   if (state.route === "models-home") viewModelsHome();
   else if (state.route === "directory") { viewDirectory(); writeHash(); }
   else if (state.route === "hardware") viewHardware();
+  else if (state.route === "machine") viewMachine(p[1]);
   else if (state.route === "compare") viewCompare();
   else if (state.route === "recipe") viewRecipe(p[1]);
   else if (state.route === "model") viewModel(p[1]);
@@ -3290,9 +3379,10 @@ function route() {
   else if (state.route === "wiki") viewWiki();
   else if (state.route === "build") viewBuild(p[1]);
   else if (state.route === "technique") viewTechnique(p[1]);
-  else notFound("The route “" + location.hash + "” does not exist in this directory.");
+  else notFound("The route “" + (MP ? location.pathname : location.hash) + "” does not exist in this directory.");
   renderRail();
   setDocTitle();
+  mpFixLinks();
   window.scrollTo(0, 0);
 }
 function setDocTitle() {
@@ -3300,6 +3390,7 @@ function setDocTitle() {
   if (state.route === "recipe") { var s = SETUPS.filter(function (x) { return x.id === id; })[0]; t = s ? s.title : "Recipe not found"; }
   else if (state.route === "model") { var m = MODELS[id]; t = m ? m.name + " — recipes" : "Model not found"; }
   else if (state.route === "publisher") { t = ((PUB[id] || {}).name || id || "Publisher"); }
+  else if (state.route === "machine") { var hw = HW[id]; t = hw ? hw.name + " — machine" : "Machine not found"; }
   else if (state.route === "build") { var b = BUILDS[id]; t = b ? b.name + " — build" : "Build not found"; }
   else if (state.route === "technique") { var te = TECH[id]; t = te ? te.name + " — concept" : "Concept not found"; }
   else t = { "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
@@ -3318,7 +3409,7 @@ function announce(msg) { var l = el("live"); if (l) l.textContent = msg; }
    a reader can pick a mode before expanding. On every other route the control
    would be a visible, focusable, announced widget that changes nothing, so it is
    taken out of the accessibility tree instead of being left inert. */
-var MODE_ROUTES = { recipe: 1, directory: 1, model: 1, publisher: 1 };
+var MODE_ROUTES = { recipe: 1, directory: 1, model: 1, publisher: 1, machine: 1 };
 function updateModeControl() {
   var ctl = document.querySelector(".mode-ctl");
   if (ctl) ctl.hidden = !MODE_ROUTES[state.route];
@@ -3340,6 +3431,7 @@ function currentView() {
     case "model": return function () { viewModel(state.params.id); };
     case "publisher": return function () { viewPublisher(state.params.id); };
     case "hardware": return viewHardware;
+    case "machine": return function () { viewMachine(state.params.id); };
     case "compare": return viewCompare;
     case "methodology": return viewMethodology;
     case "contribute": return viewContribute;
@@ -3389,9 +3481,17 @@ function syncThemeLabel() {
    query state, so a route can be lifted straight out of the page and shared. */
 function syncRouteLine() {
   var r = el("mast-route");
-  if (r) r.textContent = "#" + (location.hash.replace(/^#/, "") || "/");
+  if (r) r.textContent = MP ? location.pathname + location.search
+    : "#" + (location.hash.replace(/^#/, "") || "/");
 }
-function nav(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+function nav(hash) {
+  if (MP) {
+    var p = hashToPath(hash);
+    if (location.pathname + location.search === p) route(); else location.assign(p);
+    return;
+  }
+  if (location.hash === hash) route(); else location.hash = hash;
+}
 function setFilter(k, v) {
   if (v) state.f[k] = v; else delete state.f[k];
   writeHash(); viewDirectory();
@@ -3478,7 +3578,7 @@ document.addEventListener("click", function (e) {
     var rowEl = e.target.closest ? e.target.closest("[data-row]") : null;
     if (rowEl && !e.target.closest("input,button,a,select,textarea,label,.det-in")) {
       var rid = rowEl.getAttribute("data-row");
-      if (rid) location.hash = "#/recipes/" + encodeURIComponent(rid);
+      if (rid) nav("#/recipes/" + encodeURIComponent(rid));
     }
     return;
   }
@@ -3776,17 +3876,46 @@ function spy() {
         (kept.length ? "?" + kept.join("&") : "") + location.hash);
     }
   } catch (e) { /* storage blocked: the visitor stays logged out */ }
+  /* Multi-page build: old #/ links (bookmarks, the DevCon QR code pointing at
+     /#/wiki) land on their real path. The single-file build never carries
+     data-mp, so its hash routing is untouched. */
+  if (MP && location.hash.indexOf("#/") === 0) {
+    var dest = hashToPath(location.hash);
+    if (location.search) {
+      var extra = location.search.replace(/^\?/, "").split("&").filter(function (kv) {
+        return kv && dest.indexOf(kv.split("=")[0] + "=") < 0;
+      });
+      if (extra.length) dest += (dest.indexOf("?") < 0 ? "?" : "&") + extra.join("&");
+    }
+    location.replace(dest);
+    return;
+  }
   var th = store("qlr.theme");
   if (th) document.documentElement.setAttribute("data-theme", th);
   syncThemeLabel();
   var saved = sess("qlr.compare");
   if (Array.isArray(saved)) state.compare = saved.filter(function (id) { return SETUPS.some(function (s) { return s.id === id; }); }).slice(0, CMP_MAX);
+  /* Multi-page: restore the records behind a selection made on another page
+     (the per-page blob may not contain them). Single-file: inert. */
+  if (MP && state.compare.length) {
+    var bundles = sess("qlr.compare.data") || {};
+    state.compare.forEach(function (cid) {
+      var b = bundles[cid];
+      if (!b || !b.s) return;
+      if (!SETUPS.some(function (s) { return s.id === cid; })) SETUPS.push(b.s);
+      [["m", MODELS], ["e", ENG], ["h", HW], ["p", PUB]].forEach(function (pair) {
+        var src = b[pair[0]] || {}, dst = pair[1];
+        Object.keys(src).forEach(function (k) { if (!dst[k]) dst[k] = src[k]; });
+      });
+    });
+  }
   var prof = store("qlr.profile.current");
   if (prof) state.profile = prof;
 
   // Path shim: keep the documented paths working if the site ever moves to a
   // host with directory rewrites. ifhost serves exactly one file at /.
-  if (/^https?:$/.test(location.protocol)) {
+  // Multi-page builds serve those paths for real, so the shim is inert there.
+  if (!MP && /^https?:$/.test(location.protocol)) {
     var pn = location.pathname.replace(/\/index\.html$/, "");
     var m = pn.match(/\/(hardware|compare|methodology|contribute|models\/[^/]+|recipes(?:\/[^/]+)?|publishers\/[^/]+)\/?$/);
     if (m && !location.hash) { location.replace(location.origin + "/#/" + m[1]); return; }
@@ -3801,6 +3930,27 @@ function spy() {
     if (mob !== state.mobile) { state.mobile = mob; route(); }
   });
   route();
+  if (MP) {
+    window.addEventListener("popstate", route);
+    /* Safety net: any #/ link a click reaches before the post-render rewrite
+       navigates to its real path. Anchors the app handles in place (model
+       preview, shelf jumps, hero filters) keep their own handlers. */
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+      if (a && !a.hasAttribute("data-model-select") && !a.hasAttribute("data-jump") &&
+          !a.hasAttribute("data-hero-gen") && !a.hasAttribute("data-mode-jump") &&
+          !a.hasAttribute("data-rail-f")) {
+        e.preventDefault();
+        location.assign(hashToPath(a.getAttribute("href")));
+      }
+    }, true);
+    var mpT = null;
+    new MutationObserver(function () {
+      if (mpT) return;
+      mpT = setTimeout(function () { mpT = null; mpFixLinks(); }, 0);
+    }).observe(document.body, { childList: true, subtree: true });
+    mpFixLinks();
+  }
 })();
 
 })();

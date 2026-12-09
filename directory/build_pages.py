@@ -1,0 +1,439 @@
+#!/usr/bin/env python3
+"""Generate directory/site_pages/ — the multi-page static build (SR-628).
+
+Called from build.py after the single-file build. Same data, same app, same
+look; the differences are structural:
+
+  * one folder per route with index.html + index.json (agent-readable),
+  * shared assets under /assets/ (css, js, the vendored QR lib, OFL woff2
+    fonts) referenced by path instead of inlined per page,
+  * per-page data slices instead of the whole dataset blob,
+  * a real <title>, <meta name="description">, <link rel="canonical"> and a
+    static h1 per page, so the page reads without JavaScript,
+  * data-mp="1" on <html> switches app.js to path routing and turns old #/
+    links (bookmarks, the DevCon QR code) into redirects to their real path,
+  * 404.html.
+
+The single-file site/index.html is produced by build.py itself and is not
+touched by this module. No restyling: the CSS and the views are today's.
+
+Page inventory comes from the app.js router (route() / currentView()):
+  /                     models-home (today's #/ view)
+  /recipes/             directory
+  /recipes/<id>/        recipe
+  /models/<id>/         model family
+  /hardware/            hardware (the fit tool)
+  /hardware/<id>/       machine (one recorded hardware class)
+  /builds/<id>/         build
+  /techniques/<id>/     technique
+  /publishers/<id>/     publisher
+  /compare/             compare
+  /methodology/         methodology
+  /contribute/          contribute
+  /battle/              battle (only when lab results are in the build)
+  /wiki/                wiki
+  /404.html             not found
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "site_src")
+SITE_ORIGIN = "https://local.innstance.app"
+
+esc = html.escape
+
+
+def read(path: str) -> str:
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def font_faces_paths() -> str:
+    """Same faces as build.font_faces(), but referenced by path: the woff2
+    files are emitted once under /assets/fonts/ and shared by every page."""
+    manifest = json.loads(read(os.path.join(SRC, "fonts", "manifest.json")))
+    rules = []
+    for face in manifest["faces"]:
+        rules.append(
+            "@font-face{font-family:'%s';font-style:%s;font-weight:%s;"
+            "font-display:swap;src:url(/assets/fonts/%s) format('woff2')}"
+            % (face["family"], face["style"], face["weight"], face["file"])
+        )
+    return "\n".join(rules) + "\n"
+
+
+def clip(text: str, n: int = 155) -> str:
+    """Meta-description helper: one line, cut on a word boundary."""
+    text = " ".join((text or "").split())
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0]
+    return cut + "…"
+
+
+# ---------------------------------------------------------------- data slices
+
+def base_blob(data: dict) -> dict:
+    """The shape app.js expects, emptied. Counts stay global: they describe
+    the directory, not the slice, and are derived from the same data."""
+    return {
+        "battle": None,
+        "modelscope": None,
+        "generated": data["generated"],
+        "publishers": {},
+        "models": {},
+        "model_order": data["model_order"],
+        "hardware": {},
+        "engines": {},
+        "techniques": {},
+        "builds": {},
+        "setups": [],
+        "counts": data["counts"],
+    }
+
+
+def full_blob(data: dict) -> dict:
+    """Whole dataset for the views that scan everything: models-home, the
+    recipe directory, the fit tool, compare (its empty state ranks every
+    family by recipe count) and methodology (its coverage stats)."""
+    b = base_blob(data)
+    b.update({
+        "publishers": data["publishers"],
+        "models": data["models"],
+        "hardware": data["hardware"],
+        "engines": data["engines"],
+        "setups": data["setups"],
+        "modelscope": data["modelscope"],
+    })
+    return b
+
+
+def ms_slice(data: dict, checkpoints: set) -> dict | None:
+    ms = data.get("modelscope")
+    if not ms:
+        return None
+    repos = {k: v for k, v in (ms.get("repos") or {}).items() if k in checkpoints}
+    return {"checked": ms.get("checked", ""), "repos": repos}
+
+
+def setup_refs(setups: list, data: dict):
+    """Every record the given setups render against: their model (plus the
+    based_on chain, which modelDetails links), engine, hardware classes,
+    publisher/builder, and the ModelScope entries for their checkpoints."""
+    models, engines, hardware, publishers = {}, {}, {}, {}
+    checkpoints = set()
+    for s in setups:
+        mid = s.get("model")
+        if mid in data["models"]:
+            models[mid] = data["models"][mid]
+            seen = {mid}
+            cur = data["models"][mid]
+            while True:
+                bid = (cur.get("based_on") or {}).get("model")
+                if not bid or bid in seen or bid not in data["models"]:
+                    break
+                seen.add(bid)
+                models[bid] = data["models"][bid]
+                cur = models[bid]
+        eid = (s.get("engine") or {}).get("id")
+        if eid in data["engines"]:
+            engines[eid] = data["engines"][eid]
+        for h in s.get("hardware") or []:
+            hid = h if isinstance(h, str) else (h or {}).get("id")
+            if hid in data["hardware"]:
+                hardware[hid] = data["hardware"][hid]
+        for pid in [(s.get("variation") or {}).get("publisher"), s.get("builder")]:
+            if pid and pid in data["publishers"]:
+                publishers[pid] = data["publishers"][pid]
+        cp = (s.get("variation") or {}).get("checkpoint")
+        if cp:
+            checkpoints.add(cp)
+    return models, engines, hardware, publishers, checkpoints
+
+
+def slice_blob(setups: list, data: dict, extra_models=(), extra_hw=(), extra_pub=()) -> dict:
+    b = base_blob(data)
+    ms_, es, hs, ps, cps = setup_refs(setups, data)
+    for mid in extra_models:
+        if mid in data["models"]:
+            ms_[mid] = data["models"][mid]
+    for hid in extra_hw:
+        if hid in data["hardware"]:
+            hs[hid] = data["hardware"][hid]
+    for pid in extra_pub:
+        if pid in data["publishers"]:
+            ps[pid] = data["publishers"][pid]
+    b["setups"] = setups
+    b["models"], b["engines"], b["hardware"], b["publishers"] = ms_, es, hs, ps
+    b["modelscope"] = ms_slice(data, cps)
+    return b
+
+
+# ---------------------------------------------------------------- page specs
+
+def page_specs(data: dict) -> list:
+    specs = []
+
+    def add(path, route, h1, doc_title, desc, blob, ident=None, fallback_links=()):
+        url_path = "/" + (path + "/" if path else "")
+        specs.append({
+            "path": path,
+            "url_path": url_path,
+            "route": route,
+            "id": ident,
+            "h1": h1,
+            "doc_title": doc_title + " · localhost",
+            "desc": desc,
+            "canonical": SITE_ORIGIN + url_path,
+            "blob": blob,
+            "fallback_links": list(fallback_links),
+        })
+
+    home_desc = ("localhost: pick an open model, see its practical hardware floor, then follow "
+                 "a source-backed recipe to run it on your own machine. Agent-friendly CLI and JSON data.")
+    add("", "models-home", "Models", "Models", home_desc, full_blob(data),
+        fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/"), ("Wiki", "/wiki/")])
+
+    add("recipes", "directory",
+        "Every recorded recipe for running open models on hardware you own", "All recipes",
+        "Every recorded recipe for running open models on hardware you own, with sources, "
+        "evidence and exact launch commands.", full_blob(data),
+        fallback_links=[("Models", "/"), ("Check my hardware", "/hardware/")])
+
+    add("hardware", "hardware", "Check against my machine", "Check my hardware",
+        "Check which recorded recipes fit your machine. Fit verdicts are conditional on "
+        "recorded memory and context, never unconditional.", full_blob(data),
+        fallback_links=[("All recipes", "/recipes/"), ("Wiki", "/wiki/")])
+
+    add("compare", "compare", "Read the differences", "Compare recipes",
+        "Read up to four recorded recipes side by side. Comparable rows only; no ranking "
+        "and no overall winner.", full_blob(data),
+        fallback_links=[("All recipes", "/recipes/")])
+
+    add("methodology", "methodology", "Methodology", "Methodology",
+        "How this directory records evidence: provenance tiers, four confidence dimensions, "
+        "and what is not measured.", full_blob(data),
+        fallback_links=[("All recipes", "/recipes/"), ("Contribute", "/contribute/")])
+
+    add("contribute", "contribute", "Contribute a recipe", "Contribute",
+        "Contribute a recipe: what an entry needs, what a measurement needs, and why a "
+        "number without a source is deleted.", base_blob(data),
+        fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")])
+
+    add("wiki", "wiki", "The local AI wiki", "The local AI wiki",
+        "The local AI wiki: what local AI is, which machine, which build, which model, "
+        "which recipe — and how the evidence is graded.",
+        dict(base_blob(data), builds=data["builds"], techniques=data["techniques"],
+             hardware=data["hardware"]),
+        fallback_links=[("Models", "/"), ("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
+
+    if data.get("battle"):
+        b = data["battle"]
+        add("battle", "battle", b.get("title") or "Model battle results", "Model battle results",
+            clip(b.get("title") or "Model battle results") + " Measured results, shown by tier; "
+            "never fed into the recipes.", dict(base_blob(data), battle=b),
+            fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")])
+
+    for s in data["setups"]:
+        sid = s["id"]
+        m = data["models"].get(s.get("model")) or {}
+        desc = clip(s.get("slug_note") or
+                    (s.get("title", sid) + " — a recorded recipe: checkpoint, engine, hardware class, "
+                     "sources and the exact command."))
+        links = [("All recipes", "/recipes/")]
+        if s.get("model"):
+            links.append((m.get("name") or s["model"], "/models/%s/" % s["model"]))
+        links.append(("Check my hardware", "/hardware/"))
+        add("recipes/" + sid, "recipe", s.get("title") or sid, s.get("title") or sid,
+            desc, slice_blob([s], data), ident=sid, fallback_links=links)
+
+    for mid in data["model_order"]:
+        m = data["models"][mid]
+        mine = [s for s in data["setups"] if s.get("model") == mid]
+        add("models/" + mid, "model", m.get("name") or mid,
+            (m.get("name") or mid) + " — recipes",
+            clip(m.get("summary") or (m.get("name") or mid) + " — recorded recipes for running it locally."),
+            slice_blob(mine, data, extra_models=[mid]), ident=mid,
+            fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
+
+    for hid, hw in data["hardware"].items():
+        mine = [s for s in data["setups"]
+                if any((r if isinstance(r, str) else (r or {}).get("id")) == hid
+                       for r in (s.get("hardware") or []))]
+        name = hw.get("name") or hid
+        add("hardware/" + hid, "machine", name, name + " — machine",
+            clip(name + ": recorded specs and every recipe run on it. " +
+                 " ".join(str(hw.get(k)) for k in ("vendor", "chip") if hw.get(k))),
+            slice_blob(mine, data, extra_hw=[hid]), ident=hid,
+            fallback_links=[("Check my hardware", "/hardware/"), ("Wiki", "/wiki/"), ("All recipes", "/recipes/")])
+
+    for bid, b in data["builds"].items():
+        name = b.get("name") or bid
+        add("builds/" + bid, "build", name, name + " — build",
+            clip(b.get("summary") or name + " — what it is, according to its own docs."),
+            dict(base_blob(data), builds={bid: b}), ident=bid,
+            fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")])
+
+    for tid, t in data["techniques"].items():
+        name = t.get("name") or tid
+        add("techniques/" + tid, "technique", name, name + " — concept",
+            clip(t.get("canonical_description") or name + " — a recorded concept."),
+            dict(base_blob(data), techniques={tid: t}), ident=tid,
+            fallback_links=[("Wiki", "/wiki/"), ("Methodology", "/methodology/")])
+
+    for pid, p in data["publishers"].items():
+        name = p.get("name") or pid
+        mine = [s for s in data["setups"]
+                if (s.get("variation") or {}).get("publisher") == pid or s.get("builder") == pid]
+        add("publishers/" + pid, "publisher", name, name,
+            clip(name + ": recorded artifacts and the recipes that use them."),
+            slice_blob(mine, data, extra_pub=[pid]), ident=pid,
+            fallback_links=[("All recipes", "/recipes/"), ("Models", "/")])
+
+    return specs
+
+
+# ---------------------------------------------------------------- rendering
+
+SHELL_TITLE = "<title>localhost: run open AI models on your own machine</title>"
+SHELL_DESC = ('<meta name="description" content="localhost: pick an open model, see its practical '
+              'hardware floor, then follow a source-backed recipe to run it on your own machine. '
+              'Agent-friendly CLI and JSON data.">')
+SHELL_OG_URL = '<meta property="og:url" content="https://local.innstance.app/">'
+SHELL_OG_TITLE = '<meta property="og:title" content="localhost: run open AI models on your own machine">'
+SHELL_OG_DESC = ('<meta property="og:description" content="Pick a model, see what hardware it needs, '
+                 'and copy a source-backed recipe to run it locally. Agents can use the localhost CLI.">')
+SHELL_STYLE = ("<style>\n__CSS__\n.js #agent-brief{display:none}\n"
+               "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}\n</style>")
+SHELL_SCRIPTS = "<script>\n__QR__\n__APP__\n</script>"
+MAST_LINKS = [
+    ('href="#/"', 'href="/"'),
+    ('href="#/recipes"', 'href="/recipes/"'),
+    ('href="#/hardware"', 'href="/hardware/"'),
+    ('href="#/compare"', 'href="/compare/"'),
+    ('href="#/wiki"', 'href="/wiki/"'),
+    ('href="#/methodology"', 'href="/methodology/"'),
+    ('href="#/contribute"', 'href="/contribute/"'),
+]
+
+
+def fallback_html(spec: dict) -> str:
+    """Static, no-JS content: the page's own h1, its description and a few
+    path links. Browsers with JS hide it (.js #agent-brief) and the app
+    renders over it; the h1 text is the same string the app renders."""
+    links = "".join('<li><a href="%s">%s</a></li>' % (esc(href), esc(label))
+                    for label, href in spec["fallback_links"])
+    return (
+        '<section id="agent-brief">\n'
+        "<h1>%s</h1>\n<p>%s</p>\n<ul>%s</ul>\n"
+        '<p><a href="index.json">Machine-readable page data (JSON)</a></p>\n'
+        "</section>" % (esc(spec["h1"]), esc(spec["desc"]), links)
+    )
+
+
+def render_page(spec: dict, shell: str) -> str:
+    s = shell
+    pairs = [
+        ('<html lang="en" class="no-js">', '<html lang="en" class="no-js" data-mp="1">'),
+        (SHELL_TITLE, "<title>%s</title>" % esc(spec["doc_title"])),
+        (SHELL_DESC, '<meta name="description" content="%s">' % esc(spec["desc"])),
+        (SHELL_OG_TITLE, '<meta property="og:title" content="%s">' % esc(spec["doc_title"])),
+        (SHELL_OG_DESC, '<meta property="og:description" content="%s">' % esc(spec["desc"])),
+        (SHELL_STYLE,
+         '<link rel="stylesheet" href="/assets/app.css">\n'
+         "<style>.js #agent-brief{display:none}\n"
+         "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}</style>"),
+        ("__AGENT__", fallback_html(spec)),
+        (SHELL_SCRIPTS,
+         '<script src="/assets/qrcode.js"></script>\n<script src="/assets/app.js"></script>'),
+    ]
+    if spec["route"] == "404":
+        pairs.append((SHELL_OG_URL, '<meta property="og:url" content="%s/">' % SITE_ORIGIN))
+    else:
+        pairs.append((SHELL_OG_URL, '<meta property="og:url" content="%s">' % esc(spec["canonical"])))
+    for old, new in pairs:
+        if old not in s:
+            raise SystemExit("site_src/shell.html changed: missing %r" % old[:60])
+        s = s.replace(old, new)
+    if spec["route"] != "404":
+        s = s.replace('<meta name="description"',
+                      '<link rel="canonical" href="%s">\n<meta name="description"' % esc(spec["canonical"]), 1)
+    for old, new in MAST_LINKS:
+        s = s.replace(old, new)
+    blob = json.dumps(spec["blob"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    if "__DATA__" not in s:
+        raise SystemExit("site_src/shell.html is missing the __DATA__ slot")
+    s = s.replace("__DATA__", blob)
+    return s
+
+
+def not_found_spec(data: dict) -> dict:
+    return {
+        "path": "404.html", "url_path": "/404.html", "route": "404", "id": None,
+        "h1": "Not found", "doc_title": "Page not found · localhost",
+        "desc": "This route does not exist in the directory.",
+        "canonical": None,
+        "blob": base_blob(data),
+        "fallback_links": [("Models", "/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+    }
+
+
+def write_assets(data: dict, out: str) -> None:
+    os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
+    with open(os.path.join(out, "assets", "app.css"), "w", encoding="utf-8") as fh:
+        fh.write(font_faces_paths() + read(os.path.join(SRC, "app.css")))
+    for name in ("app.js", "qrcode.js"):
+        shutil.copyfile(os.path.join(SRC, name), os.path.join(out, "assets", name))
+    manifest = json.loads(read(os.path.join(SRC, "fonts", "manifest.json")))
+    for face in manifest["faces"]:
+        shutil.copyfile(os.path.join(SRC, "fonts", face["file"]),
+                        os.path.join(out, "assets", "fonts", face["file"]))
+
+
+def generate(data: dict, out: str) -> dict:
+    """Write the whole multi-page site. Generated output: rebuilt from
+    scratch each time so pages for deleted records cannot linger."""
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    write_assets(data, out)
+    shell = read(os.path.join(SRC, "shell.html"))
+
+    specs = page_specs(data) + [not_found_spec(data)]
+    by_type = {}
+    total = 0
+    largest = (0, "")
+    for spec in specs:
+        page_html = render_page(spec, shell)
+        doc = {"title": spec["h1"], "path": spec["url_path"], "route": spec["route"]}
+        if spec["id"]:
+            doc["id"] = spec["id"]
+        if spec["canonical"]:
+            doc["canonical"] = spec["canonical"]
+        doc.update(spec["blob"])
+        page_json = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+        if spec["route"] == "404":
+            rel = "404.html"
+            os.makedirs(out, exist_ok=True)
+            with open(os.path.join(out, rel), "w", encoding="utf-8") as fh:
+                fh.write(page_html)
+        else:
+            rel = (spec["path"] + "/" if spec["path"] else "") + "index.html"
+            d = os.path.join(out, spec["path"]) if spec["path"] else out
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+                fh.write(page_html)
+            with open(os.path.join(d, "index.json"), "w", encoding="utf-8") as fh:
+                fh.write(page_json)
+        by_type[spec["route"]] = by_type.get(spec["route"], 0) + 1
+        size = len(page_html.encode("utf-8")) + len(page_json.encode("utf-8"))
+        total += size
+        if size > largest[0]:
+            largest = (size, spec["url_path"])
+    return {"pages": len(specs), "by_type": by_type, "bytes": total, "largest": largest}
