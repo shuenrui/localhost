@@ -155,11 +155,23 @@
   "reason": "derived",
   "seen": "2026-12-06"
  },
+ "blackfrost-ai/dark-frost-35b": {
+  "decision": "add",
+  "radar_date": "2026-12-08",
+  "reason": "derived",
+  "seen": "2026-12-08"
+ },
  "bottlecapai/thinkingcap-nvidia-nemotron-3.5-lightning-30b-a3b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
   "reason": "already in the directory",
   "seen": "2026-11-23"
+ },
+ "cactus-compute/mirage": {
+  "decision": "add",
+  "radar_date": "2026-12-08",
+  "reason": "model",
+  "seen": "2026-12-08"
  },
  "cactus-compute/nemotron-3.5-120b-cq": {
   "decision": "review",
@@ -221,11 +233,29 @@
   "reason": "derived",
   "seen": "2026-11-20"
  },
+ "coherelabs/cohere-transcribe-2.0": {
+  "decision": "skip",
+  "radar_date": "2026-12-08",
+  "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
+  "seen": "2026-12-08"
+ },
+ "coherelabs/cohere-transcribe-2.0-nano": {
+  "decision": "skip",
+  "radar_date": "2026-12-08",
+  "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
+  "seen": "2026-12-08"
+ },
  "comfy-org/minimax-h3-image": {
   "decision": "skip",
   "radar_date": "2026-11-12",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-image)",
   "seen": "2026-11-19"
+ },
+ "cudecnik/qwen4-35b-a3b-steering-matrix": {
+  "decision": "review",
+  "radar_date": "2026-12-08",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-08"
  },
  "davidau/qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
   "decision": "review",
@@ -394,6 +424,12 @@
   "radar_date": "2026-11-15",
   "reason": "out of scope for an LLM-hosting directory (pipeline audio-to-audio)",
   "seen": "2026-11-19"
+ },
+ "iapp/openthai2.2-qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-08",
+  "reason": "derived",
+  "seen": "2026-12-08"
  },
  "ibm-granite/granite-docling-v2-2b": {
   "decision": "add",
@@ -683,6 +719,18 @@
   "reason": "derived",
   "seen": "2026-11-29"
  },
+ "nokeepai/qwen4-35b-a3b-unbound": {
+  "decision": "add",
+  "radar_date": "2026-12-08",
+  "reason": "derived",
+  "seen": "2026-12-08"
+ },
+ "nokeepai/qwen4-35b-a3b-unbound-strata": {
+  "decision": "add",
+  "radar_date": "2026-12-08",
+  "reason": "model+recipe",
+  "seen": "2026-12-08"
+ },
  "numind/nuextract3": {
   "decision": "add",
   "radar_date": "2026-11-23",
@@ -875,11 +923,23 @@
   "reason": "model",
   "seen": "2026-12-04"
  },
+ "rheinindustries/qwen4-35b-a3b-europolyglot-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-08",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-08"
+ },
  "rikiyat/qwen3.5-0.8b-weight-space-programming": {
   "decision": "skip",
   "radar_date": "2026-11-23",
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-11-23"
+ },
+ "safasfly/swiftfly-qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-08",
+  "reason": "derived",
+  "seen": "2026-12-08"
  },
  "sahenjp/ternary-bonsai-2.5-27b-qsa-gguf": {
   "decision": "add",
