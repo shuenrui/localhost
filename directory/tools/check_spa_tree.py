@@ -4,11 +4,13 @@
 Serves directory/site on a free port (never 8848/8850, which the other
 suites use) and drives the real page in headless Chromium:
 
-  * "#/" shows the eight approved chapter folders, in order, and clicking
-    Models then the model's maker folder reveals the merged model,
-  * every chapter that has leaf links gives up one leaf; at least six
-    different leaves are clicked for real and each must open a view whose
-    heading is not the notFound text,
+  * "#/" shows the chapter folders the front page carries (seven since the
+    owner's 2026-12-10 call to keep "Results & what broke" off the front
+    pages), in order, and clicking Models then the model's maker folder
+    reveals the merged model,
+  * every chapter that has leaf links gives up one leaf, and each of those
+    leaves is clicked for real and must open a view whose heading is not the
+    notFound text,
   * "#/wiki" still renders the wiki view and "#/models" the models list,
   * 390x844 has no horizontal scroll (closed, and with a chapter open),
   * the dark toggle switches the palette and the choice survives a reload,
@@ -43,9 +45,11 @@ INDEX = os.path.join(SITE, "index.html")
 COUNTER_URL = "https://local-counter.innstance.app"
 SIZE_LIMIT = int(2.8 * 1024 * 1024)
 
-# The approved chapter list, in order (DESIGN.md / the tree reference).
+# The chapters the front page shows, in order (DESIGN.md / the tree reference).
+# "Results & what broke" is built but kept off the front pages by the owner's
+# switch in tools/build_tree.py (HIDDEN_CHAPTERS, 2026-12-10).
 CHAPTERS = ["Start here", "Machines", "Builds & people", "Models",
-            "Recipes", "Results & what broke", "Techniques", "Trust & contribute"]
+            "Recipes", "Techniques", "Trust & contribute"]
 # The model the merge left behind (SR-628 step 0); its name and maker folder
 # are read from the dataset, never typed.
 MODEL_ID = "qwen3-6-35b-a3b"
@@ -120,8 +124,12 @@ def static_checks(html: str) -> dict:
            ", ".join(bad_path[:3]))
     report("every leaf id exists in directory/data", not dead, ", ".join(dead[:3]))
     per_chapter = {c["name"]: len(leaves(c, [])) for c in tree["children"]}
-    report("at least 6 chapters have leaf links",
-           sum(1 for v in per_chapter.values() if v) >= 6,
+    # Seven chapters ship; the single file can only link the routes its own
+    # router serves, so five of them carry leaf links (Start here and Trust &
+    # contribute hold no leaf this build can serve). The floor keeps the check
+    # from passing on an empty tree.
+    report("at least 5 chapters have leaf links",
+           sum(1 for v in per_chapter.values() if v) >= 5,
            "; ".join("%s %d" % (k, v) for k, v in per_chapter.items()))
     return {"tree": tree, "data": data, "per_chapter": per_chapter}
 
@@ -246,10 +254,16 @@ def main() -> int:
             page.goto(base + "/#/", wait_until="domcontentloaded")
             page.wait_for_selector(".chap", timeout=10000)
             names = page.eval_on_selector_all(".chap b", "els => els.map(e => e.textContent.trim())")
-            report('"#/" shows the 8 chapter folders in order', names == CHAPTERS,
+            report('"#/" shows the 7 chapter folders in order', names == CHAPTERS,
                    "" if names == CHAPTERS else "got %r" % names)
             report("home route is the tree", page.evaluate(
                 "() => document.body.getAttribute('data-route')") == "tree")
+            report('"#/" with no query stays the tree (no redirect)',
+                   page.evaluate("() => location.hash") == "#/",
+                   page.evaluate("() => location.hash"))
+            report("front page hides the raw-address breadcrumb",
+                   page.evaluate("""() => { const r = document.getElementById('mast-route');
+                     return !!r && getComputedStyle(r).display === 'none'; }"""))
 
             leaf_visible = ("(name) => [...document.querySelectorAll('#tw-br .t3 .row b')]"
                             ".some(b => b.textContent.trim() === name)")
@@ -303,10 +317,11 @@ def main() -> int:
                 opened.append((chapter, href, route, h1, ok))
                 report("leaf %s (%s) opens a real view" % (href, chapter), ok,
                        "" if ok else "route=%r h1=%r" % (route, h1))
-            report("at least 6 different leaves clicked",
-                   len({h for _, h, _, _, _ in opened}) >= 6,
-                   "%d distinct leaves from %d chapters" % (len({h for _, h, _, _, _ in opened}),
-                                                            len({c for c, _, _, _, _ in opened})))
+            clicked_hrefs = {h for _, h, _, _, _ in opened}
+            report("every chapter with leaf links gives up a clicked leaf",
+                   len(clicked_hrefs) == len(chapters_with_leaves) and len(clicked_hrefs) >= 5,
+                   "%d distinct leaves from %d chapters" % (len(clicked_hrefs),
+                                                            len(chapters_with_leaves)))
 
             # ------------------------------------------------ unchanged routes
             page.goto(base + "/#/wiki", wait_until="domcontentloaded")
@@ -323,6 +338,24 @@ def main() -> int:
             report('"#/models" still renders the models list',
                    route == "models-home" and n_models > 0,
                    "route=%r model rows=%d" % (route, n_models))
+
+            # --------------------------------------- old shared model links
+            # SR-629 part 1c: "#/?model=<id>" was the v2 address for a selected
+            # model. "#/" is the tree now, so the router redirects that address
+            # to "#/models?<query>" and keeps the query; "#/" with no query
+            # stays the tree (asserted above).
+            page.goto(base + "/#/?model=" + MODEL_ID, wait_until="domcontentloaded")
+            page.wait_for_selector("#main .models-home", timeout=10000)
+            old = page.evaluate("""() => ({
+              hash: location.hash,
+              route: document.body.getAttribute('data-route'),
+              selected: (document.querySelector('[data-toc-selected="true"]') || {})
+                          .getAttribute('data-model-select') || null
+            })""")
+            report('old link "#/?model=<id>" redirects to "#/models?model=<id>" and keeps the selection',
+                   old["hash"] == "#/models?model=" + MODEL_ID and old["route"] == "models-home"
+                   and old["selected"] == MODEL_ID,
+                   "hash=%r route=%r selected=%r" % (old["hash"], old["route"], old["selected"]))
 
             # ------------------------------------------------------ 390x844
             phone = browser.new_page(viewport={"width": 390, "height": 844})

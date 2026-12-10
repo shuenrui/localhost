@@ -18,7 +18,7 @@ Redirect pages (index.json route "redirect") are NOT checked by the generic
 h1-vs-title rule: the check follows the redirect and asserts the landing URL
 is the recorded target with HTTP 200.
 
-SR-629 adds front-page checks: the 8 chapter folders are visible, clicking
+SR-629 adds front-page checks: the 7 chapter folders are visible, clicking
 Models then Qwen reveals Qwen3.6-35B-A3B, that leaf link resolves to a 200
 page, the 390px phone view has no horizontal scroll, and the dark toggle
 switches the palette and survives a reload (localStorage). It also checks
@@ -222,15 +222,21 @@ def main() -> int:
                     report("old link %s -> %s" % (frag, want_path), False, str(exc).splitlines()[0])
 
             # -------------------------------- SR-629 front-page (tree) checks
+            # Seven chapters: the owner asked on 2026-12-10 to keep "Results &
+            # what broke" off the front pages (tools/build_tree.py
+            # HIDDEN_CHAPTERS); the chapter and its data stay in the repo.
             chapters_want = ["Start here", "Machines", "Builds & people", "Models",
-                             "Recipes", "Results & what broke", "Techniques", "Trust & contribute"]
+                             "Recipes", "Techniques", "Trust & contribute"]
             js_errors.clear()
             page.goto(BASE + "/", wait_until="domcontentloaded")
             page.wait_for_selector(".chap", timeout=10000)
             opened += 1
             names = page.eval_on_selector_all(".chap b", "els => els.map(e => e.textContent.trim())")
-            report("home: 8 chapter folders", names == chapters_want,
+            report("home: 7 chapter folders", names == chapters_want,
                    "" if names == chapters_want else "got %r" % names)
+            report("home: raw-address breadcrumb is hidden",
+                   page.evaluate("""() => { const r = document.getElementById('mast-route');
+                     return !!r && getComputedStyle(r).display === 'none'; }"""))
 
             # Click Models then Qwen: the merged model must appear. The model
             # name and folder come from the shared dataset, never typed.
@@ -306,6 +312,45 @@ def main() -> int:
             page.wait_for_selector(".chap", timeout=10000)
             attr2 = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
             report("home: dark choice survives reload", attr2 == "dark", "data-theme=%r" % attr2)
+
+            # ------------------------- SR-629 part 1c: old selected-model link
+            # "#/?<query>" was the v2 address for a selected model and "/" is
+            # the tree now, so the home page must send it to "/models/?<query>"
+            # with the query kept. The bare "#/" stays the tree (checked above).
+            query = "model=" + model_id
+            want_url = "/models/?" + query
+
+            def land_on_models():
+                try:
+                    page.wait_for_function(
+                        "want => location.pathname + location.search === want",
+                        arg=want_url, timeout=8000)
+                except Exception:
+                    pass
+                got = urllib.parse.urlparse(page.url)
+                return got.path == "/models/" and got.query == query
+
+            # (a) arriving on "/" for real: a full page load from elsewhere.
+            js_errors.clear()
+            page.goto(BASE + "/wiki/", wait_until="domcontentloaded")
+            page.goto(BASE + "/#/?" + query, wait_until="domcontentloaded")
+            opened += 1
+            ok = land_on_models()
+            report("old link #/?%s arriving on / -> %s" % (query, want_url), ok,
+                   "" if ok else "landed on %s" % page.url)
+            if js_errors:
+                report("old link #/?%s: no JS errors" % query, False,
+                       "; ".join(js_errors[:3]))
+
+            # (b) the same address typed in place on the loaded home page.
+            js_errors.clear()
+            page.goto(BASE + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".chap", timeout=10000)
+            page.goto(BASE + "/#/?" + query, wait_until="domcontentloaded")
+            opened += 1
+            ok = land_on_models()
+            report("old link #/?%s on the loaded home page -> %s" % (query, want_url), ok,
+                   "" if ok else "landed on %s" % page.url)
 
             # -------------------------------- SR-629 section index checks
             tops = sorted(d for d in os.listdir(SITE)

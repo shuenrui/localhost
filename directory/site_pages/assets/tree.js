@@ -52,9 +52,21 @@ function hashToPath(h) {
   var parts = p.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
   return "/" + (parts.length ? parts.join("/") + "/" : "") + q;
 }
-/* Multi-page only: the single file routes hashes itself (app.js route()). */
-if (MP && location.hash.indexOf("#/") === 0) {
-  var dest = hashToPath(location.hash);
+/* Multi-page only: the single file routes hashes itself (app.js route()).
+   Runs at load AND on every hashchange, so a "#/..." address arriving on the
+   home page -- a fresh visit or an in-place hash edit -- always lands on its
+   real path. Returns true when it navigated. */
+function mpRedirect() {
+  if (!MP || location.hash.indexOf("#/") !== 0) return false;
+  var raw = location.hash.replace(/^#/, "");
+  var qi = raw.indexOf("?");
+  var hashPath = (qi < 0 ? raw : raw.slice(0, qi)).replace(/^\/+|\/+$/g, "");
+  var hashQuery = qi < 0 ? "" : raw.slice(qi + 1);
+  /* Old shared link (SR-629 part 1c): "#/?model=<id>" was the v2 address for
+     a selected model and "/" is the tree now, so a bare path carrying a query
+     must land on "/models/?<query>" with the query kept. "#/" with no query
+     stays the tree. */
+  var dest = (!hashPath && hashQuery) ? "/models/?" + hashQuery : hashToPath(location.hash);
   if (location.search) {
     var extra = location.search.replace(/^\?/, "").split("&").filter(function (kv) {
       return kv && dest.indexOf(kv.split("=")[0] + "=") < 0;
@@ -62,8 +74,9 @@ if (MP && location.hash.indexOf("#/") === 0) {
     if (extra.length) dest += (dest.indexOf("?") < 0 ? "?" : "&") + extra.join("&");
   }
   location.replace(dest);
-  return;
+  return true;
 }
+if (mpRedirect()) return;
 
 /* ------------------------------------------------------------- theme */
 function store(k, v) {
@@ -362,10 +375,13 @@ function mount(main) {
 /* ------------------------------------------------------------- boot */
 if (MP) {
   document.body.classList.add("tree-home");
+  window.addEventListener("hashchange", mpRedirect);
   var modeCtl = document.querySelector(".mode-ctl");
   if (modeCtl) modeCtl.hidden = true;
   var routeLine = document.getElementById("mast-route");
-  if (routeLine) routeLine.textContent = location.pathname + location.search;
+  /* The front page carries no breadcrumb: the raw address ("/") under the
+     masthead is noise on the tree (owner note 2026-12-10). */
+  if (routeLine) { routeLine.textContent = location.pathname + location.search; routeLine.hidden = true; }
   var gen = document.getElementById("gen");
   if (gen) gen.textContent = BLOB.generated;
   mount(document.getElementById("main"));

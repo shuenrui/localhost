@@ -202,7 +202,7 @@ def main():
 
         # ------------------------------------------------------------ routes
         ROUTES = [
-            ("#/", "models-home"), ("#/recipes", "directory"),
+            ("#/models", "models-home"), ("#/recipes", "directory"),
             ("#/hardware", "hardware"), ("#/compare", "compare"),
             ("#/methodology", "methodology"), ("#/contribute", "contribute"),
             (f"#/models/{SET[0]['model']}", "model"),
@@ -227,8 +227,8 @@ def main():
         check("unknown route renders the 404 view, not a blank page",
               nf == "404" and "Not found" in text(page) and "Models" in text(page), nf)
 
-        goto(page, "#/")
-        check("bare hash is the model-first homepage",
+        goto(page, "#/models")
+        check("the models route is the model-first homepage",
               page.evaluate("document.body.getAttribute('data-route')") == "models-home")
 
         goto(page, "#/hardware")
@@ -237,8 +237,19 @@ def main():
         check("browser back returns to Models",
               page.evaluate("document.body.getAttribute('data-route')") == "models-home")
 
-        # ------------------------------------------ model-first landing page
+        # SR-629 part 1b/1c: "#/" is the folder-tree front page, carrying the
+        # seven chapters the owner's 2026-12-10 call left on it.
         goto(page, "#/")
+        tree_chapters = page.evaluate(
+            "Array.from(document.querySelectorAll('.chap b')).map(n => n.textContent.trim())")
+        check('"#/" is the tree front page with the 7 chapter names',
+              page.evaluate("document.body.getAttribute('data-route')") == "tree"
+              and tree_chapters == ["Start here", "Machines", "Builds & people", "Models",
+                                    "Recipes", "Techniques", "Trust & contribute"],
+              str(tree_chapters))
+
+        # ------------------------------------------ model-first landing page
+        goto(page, "#/models")
         expand_folds(page)  # family A: unfold the LIMIT-3 series folds before counting
         fv = page.evaluate("""() => {
           function top(sel){ var n=document.querySelector(sel); return n ? n.getBoundingClientRect().top : null; }
@@ -353,7 +364,7 @@ def main():
         # selection still writing the URL is asserted below (and passes).
         ctx_def = browser.new_context(viewport={"width": 1440, "height": 1000})
         p_def = ctx_def.new_page()
-        p_def.goto(URL)
+        p_def.goto(BASE + "#/models")
         p_def.wait_for_timeout(320)
         default_sel = p_def.evaluate("""() => {
           var f = document.querySelector('[data-model-select]');
@@ -367,7 +378,7 @@ def main():
               default_sel["selected"] is None and default_sel["first"] is not None
               and default_sel["route"] == "models-home",
               str(default_sel))
-        check("fresh load seeds no #/?model= in the URL",
+        check("fresh load seeds no #/models?model= in the URL",
               "model=" not in (default_sel["hash"] or ""), str(default_sel["hash"]))
         ctx_def.close()
 
@@ -375,14 +386,14 @@ def main():
 
         # Any model is directly addressable, and the chosen entry is marked selected.
         addr_id = model_order[-1]
-        goto(page, "#/?model=" + addr_id)
+        goto(page, "#/models?model=" + addr_id)
         addr = page.evaluate("""() => {
           var s = document.querySelector('[data-toc-selected="true"]');
           return { selected: s && s.getAttribute('data-model-select'),
                    route: document.body.getAttribute('data-route'),
                    sel: s && s.getAttribute('data-model-select') };
         }""")
-        check("#/?model=<id> selects that model in the index",
+        check("#/models?model=<id> selects that model in the index",
               addr["selected"] == addr_id and addr["route"] == "models-home", str(addr))
         check("the selected index entry carries data-toc-selected",
               addr["sel"] == addr_id, str(addr["sel"]))
@@ -400,7 +411,7 @@ def main():
         }""")
         check("desktop selection updates the index in place",
               clicked["selected"] == click_id and clicked["route"] == "models-home", str(clicked))
-        check("desktop selection rewrites the URL to #/?model=<id>",
+        check("desktop selection rewrites the URL to #/models?model=<id>",
               ("model=" + click_id) in (clicked["hash"] or ""), str(clicked["hash"]))
 
         # Design sign-off (Shuenrui, 2 Dec): when a filter hides the selected
@@ -412,7 +423,7 @@ def main():
         target_gen = gens[0]
         first_in_gen = next(mid for mid in model_order if gen_of.get(mid) == target_gen)
         outside = next(mid for mid in model_order if gen_of.get(mid) != target_gen)
-        goto(page, "#/?model=" + outside + "&gen=" + target_gen)
+        goto(page, "#/models?model=" + outside + "&gen=" + target_gen)
         re_sel = page.evaluate("""() => {
           var s = document.querySelector('[data-toc-selected="true"]');
           var f = document.querySelector('[data-model-select]');
@@ -428,7 +439,7 @@ def main():
               str(re_sel) + " outside=" + outside + " want gen=" + target_gen)
 
         # Selecting a model announces it in the polite live region.
-        goto(page, "#/")
+        goto(page, "#/models")
         ann_id = model_order[2]
         page.click('[data-model-select="' + ann_id + '"]')
         page.wait_for_timeout(220)
@@ -439,7 +450,7 @@ def main():
         # Signed-off Models interactions: expand evidence in place, bulk-open/
         # close the family strips, and select a family without confusing it with
         # the recipe-level comparison storage.
-        goto(page, "#/")
+        goto(page, "#/models")
         page.click("#mi-open-all")
         opened = page.locator('.kept:not([hidden])').count()
         check("Models Open all reveals every kept-by strip",
@@ -507,7 +518,7 @@ def main():
             check("Flash-Next speed states exact-baseline conditions and provenance",
                   "1 stream" in preview and "forum" in preview,
                   preview[:220])
-        goto(page, "#/")
+        goto(page, "#/models")
 
         page.fill("#model-q", "vision")
         page.wait_for_timeout(350)
@@ -590,7 +601,7 @@ def main():
 
         # ---- homepage family rows: every model appears once, selected baselines
         # have a kept-by strip, and unverified families remain explicitly empty.
-        goto(page, "#/")
+        goto(page, "#/models")
         page.click("#mi-open-all")
         index_rows = page.evaluate("""() => Array.from(document.querySelectorAll('.mi-fam')).map(li => ({
           id: li.getAttribute('data-fam'),
@@ -1475,7 +1486,7 @@ def main():
               page.evaluate("document.querySelectorAll('#counts').length") == 0)
 
         # ---------------------------------------------------- accessibility
-        a11y_routes = ["#/", "#/recipes", "#/hardware", "#/compare", "#/methodology",
+        a11y_routes = ["#/models", "#/recipes", "#/hardware", "#/compare", "#/methodology",
                        f"#/models/{SET[0]['model']}", f"#/recipes/{SET[0]['id']}", "#/wiki"]
         if D.get("builds"):
             a11y_routes.append(f"#/builds/{sorted(D['builds'])[0]}")
@@ -1514,11 +1525,11 @@ def main():
             check(f"{label}: every interactive element has an accessible name",
                   a11y["unnamed"] == 0, str(a11y["unnamed"]))
             check(f"{label}: a polite live region exists", a11y["live"] >= 1, "")
-            if h in ("#/", "#/recipes", "#/hardware", "#/compare", "#/wiki") or \
+            if h in ("#/models", "#/recipes", "#/hardware", "#/compare", "#/wiki") or \
                     h.startswith(("#/builds/", "#/techniques/")):
                 check(f"{label}: the active tab is marked aria-current",
                       a11y["current"] == 1, str(a11y["current"]))
-            if h in ("#/", "#/recipes"):
+            if h in ("#/models", "#/recipes"):
                 check(f"{h} has exactly one h1-level page heading",
                       a11y["h1"] <= 1, str(a11y["h1"]))
 
@@ -1553,7 +1564,7 @@ def main():
 
         # ---------------------------------------------------- entity leakage
         leaks = {}
-        for h in ("#/", "#/hardware", "#/compare", "#/methodology", "#/contribute",
+        for h in ("#/models", "#/hardware", "#/compare", "#/methodology", "#/contribute",
                   f"#/models/{SET[0]['model']}", f"#/recipes/{SET[0]['id']}"):
             goto(page, h)
             found = page.evaluate(r"""() => {
@@ -1567,13 +1578,13 @@ def main():
         # ---------------------------------------------------------- reflow
         for w, hgt in ((390, 844), (834, 1112), (1440, 1000), (1920, 1080)):
             page.set_viewport_size({"width": w, "height": hgt})
-            for h in ("#/", "#/recipes", "#/compare", "#/hardware", f"#/recipes/{SET[0]['id']}"):
+            for h in ("#/models", "#/recipes", "#/compare", "#/hardware", f"#/recipes/{SET[0]['id']}"):
                 goto(page, h)
                 check(f"no horizontal page overflow at {w}px on {h}", not overflow(page),
                       str(widest(page)))
 
         page.set_viewport_size({"width": 390, "height": 844})
-        goto(page, "#/")
+        goto(page, "#/models")
         expand_folds(page)  # family A: same LIMIT-3 unfold before the mobile DOM count
         # Family A adaptation (Shuenrui, 2 Dec): the mobile card renders the model
         # id on two [data-model-select] elements (row link + 'Show featured recipes'
@@ -1593,7 +1604,7 @@ def main():
         # Family A/B adaptation (Shuenrui, 2 Dec): the current design keeps mobile
         # selection IN PLACE (handler preventDefaults and opens the featured-recipe
         # strip; miReading states this promise). "Opens the model page" was the old
-        # navigation design; model pages stay asserted via routes + #/?model= checks.
+        # navigation design; model pages stay asserted via routes + #/models?model= checks.
         mob_sel = page.evaluate("""() => {
           var s = document.querySelector('[data-toc-selected="true"]');
           return { route: document.body.getAttribute('data-route'),
@@ -1632,7 +1643,7 @@ def main():
         p6 = ctx6.new_page()
         p6_errors = []
         p6.on("pageerror", lambda e: p6_errors.append(str(e)))
-        p6.goto(URL)
+        p6.goto(BASE + "#/models")
         p6.wait_for_timeout(300)
         expand_folds(p6)  # family A: unfold the series folds before the dark-mode DOM count
         dark = p6.evaluate("""() => {
@@ -1842,7 +1853,7 @@ def main():
             return mode_ctl(p9)
 
         # discover a model route rather than hardcoding an id that data can change
-        p9.goto(BASE + "#/")
+        p9.goto(BASE + "#/models")
         p9.wait_for_timeout(250)
         model_href = p9.evaluate("""() => {
           var a = document.querySelector('a[href^="#/models/"]');
@@ -1851,7 +1862,7 @@ def main():
         check("a model route is discoverable for the mode-control scoping test",
               bool(model_href), str(model_href))
 
-        for h in ["#/", "#/hardware", "#/compare", "#/methodology", "#/contribute"]:
+        for h in ["#/models", "#/hardware", "#/compare", "#/methodology", "#/contribute"]:
             c = ctl_at(h)
             check("mode control is not rendered on a mode-blind route: " + h,
                   bool(c) and c["hidden"] and not c["shown"] and c["display"] == "none",
@@ -1864,7 +1875,7 @@ def main():
 
         # a control removed from render must also leave the tab order, or it is
         # still an inert stop for a keyboard reader
-        ctl_at("#/")
+        ctl_at("#/models")
         reached = []
         for _ in range(12):
             p9.keyboard.press("Tab")
@@ -1879,7 +1890,7 @@ def main():
         p9.wait_for_timeout(200)
         p9.click("#mode-pro")
         p9.wait_for_timeout(250)
-        on_blind = ctl_at("#/")
+        on_blind = ctl_at("#/models")
         ctl_at("#/recipes/" + fail_id)
         back = p9.evaluate("""() => ({
               pro: document.getElementById('mode-pro').getAttribute('aria-pressed'),

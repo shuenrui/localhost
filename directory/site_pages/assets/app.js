@@ -3406,6 +3406,15 @@ function writeHash() {
 }
 function route() {
   var r = parseHash(), p = r.parts;
+  /* Old shared links (SR-629 part 1c): "#/?model=<id>" was the v2 address for
+     a selected model, and "#/" is the folder tree now, so a bare path carrying
+     a query would silently drop the selection. Send it to "#/models?<query>"
+     and keep the query; "#/" with no query stays the tree. */
+  var hq = location.hash.indexOf("?");
+  if (!MP && p.length === 0 && hq > 0 && location.hash.slice(hq + 1)) {
+    location.replace("#/models" + location.hash.slice(hq));
+    return;
+  }
   /* "#/" in the single file is the folder-tree front page (SR-629 part 1b);
      in the multi-page build "/" belongs to that page, which never loads
      app.js, so an empty path there is still the model-family index. */
@@ -3472,6 +3481,11 @@ function route() {
   /* The tree front page owns the whole viewport width (body.tree-home in
      app.css drops the shell padding, the rail and the mode control). */
   document.body.classList.toggle("tree-home", state.route === "tree");
+  /* The front page carries no breadcrumb: under the masthead the raw address
+     ("#/") is noise on the tree, so it is hidden there and nowhere else
+     (owner note 2026-12-10). */
+  var crumb = el("mast-route");
+  if (crumb) crumb.hidden = state.route === "tree";
   syncRouteLine();
   el("shell").style.gridTemplateColumns = state.route === "directory" && !state.mobile && window.innerWidth >= 1180
     ? "var(--rail-w) minmax(0,1fr)" : "minmax(0,1fr)";

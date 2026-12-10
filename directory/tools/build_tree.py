@@ -5,7 +5,8 @@ Ported from the owner-approved reference ~/work/wiki-ui-mockups/tree.py
 (approved 2026-12-09, "yeah this is great"; see DESIGN.md). Same eight
 chapters, same order, same names, same counts logic — built from THIS
 repo's directory/data via build.collect(), not the mockup's snapshot of
-the old repo. Differences from the reference:
+the old repo. HIDDEN_CHAPTERS (below) is the owner's switch for the ones
+that must stay off the front pages for now. Differences from the reference:
 
   * leaf links are the multi-page path routes (/recipes/<id>/, /models/<id>/,
     /builds/<id>/, /techniques/<id>/, /publishers/<id>/, /hardware/,
@@ -59,6 +60,16 @@ SOURCE_LEGEND = [
     ("untested", "exists, no measurement", "untested"),
     ("broke", "ran it, did not work", "broke"),
 ]
+
+# Chapters the owner asked to keep OFF the front pages for now. Owner call,
+# 2026-12-10: "For results and what broke, i think we can avoid that for now.
+# just focus on what we have for the facts." Nothing is deleted: the chapter's
+# code below and its data (intake/removed.json, the broken recipes) stay in the
+# repo, and removing a name from this set brings the chapter back on both front
+# pages. Everything else about the tree is unchanged -- recipe pages keep their
+# status tags, broken recipes stay listed under Recipes, and "Where numbers
+# come from" stays under Trust & contribute.
+HIDDEN_CHAPTERS = {"Results & what broke"}
 
 # The article plan approved with the tree reference (2026-12-09): 30 articles
 # by 31 Dec. What exists is computed from these leaves, never typed: today one
@@ -233,6 +244,11 @@ def build_tree(data: dict) -> dict:
             dict(name="Worked / didn't", meta="ModelScope login"),
             dict(name="Agents: llms.txt", meta="same data as JSON", url="/llms.txt")])]))
 
+    # The owner's switch (HIDDEN_CHAPTERS above): a hidden chapter is built and
+    # then left off the front pages. Delete the name from the set to bring it
+    # back; the code that builds it is untouched.
+    chapters = [c for c in chapters if c["name"] not in HIDDEN_CHAPTERS]
+
     return node("localhost wiki", children=chapters,
                 meta=f"{len(models)} models · {len(setups)} recipes · {len(hw)} machines · {len(builds)} builds")
 
@@ -330,11 +346,12 @@ def fallback_html(root: dict) -> str:
         '<section id="agent-brief">\n'
         "<h1>localhost wiki</h1>\n"
         "<p>%s · local.innstance.app</p>\n"
-        "<p>Table of contents: eight chapters, every folder opens into the pages inside it. "
+        "<p>Table of contents: %d chapters, every folder opens into the pages inside it. "
         'The interactive tree needs JavaScript; this list is the same contents. '
         'Machine-readable page data: <a href="index.json">index.json</a>.</p>\n'
         "<ul>%s</ul>\n"
-        "</section>" % (esc(root["meta"]), "".join(li(c) for c in root["children"]))
+        "</section>" % (esc(root["meta"]), len(root["children"]),
+                        "".join(li(c) for c in root["children"]))
     )
 
 
