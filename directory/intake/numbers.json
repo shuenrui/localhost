@@ -47,7 +47,7 @@
  },
  "0749b342a841879d": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2125349154507641143",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
@@ -271,11 +271,23 @@
   "src": "https://x.com/atomic_chat_hq/status/2130041532032102627",
   "why": "engine 'not stated' is not one the directory lists"
  },
+ "1ed1fe43c39480a4": {
+  "date": "2026-12-10",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2130608161543303515",
+  "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
  "1f415a69cbdafcf7": {
   "date": "2026-11-27",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2125877745158607113",
   "why": "engine 'mlx-serve' is not one the directory lists"
+ },
+ "1f67daadc0d31342": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/CerebralCoding_/status/2130656485143458081",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "207dc6bd537f457a": {
   "date": "2026-12-04",
@@ -436,6 +448,12 @@
   "src": "https://x.com/bebuu_ai/status/2124743277144670297",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "2f031c2be2c3cee7": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2130662140130287770",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "30e9b54cc452b844": {
   "date": "2026-12-02",
   "done": false,
@@ -488,6 +506,12 @@
   "src": "https://x.com/vitaly_italy/status/2129975674870116514",
   "why": "hardware 'RTX 5080 16GB' matches no directory hardware class"
  },
+ "36ede28401e73ce6": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2130662140130287770",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "3995e2cdcb63739f": {
   "date": "2026-12-03",
   "done": false,
@@ -533,6 +557,12 @@
   "done": true,
   "src": "https://x.com/DogukanUrker/status/2130005210692989072",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "3ef9d459306100a9": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/sudoingX/status/2130716976398184942",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "412dae283e9527d0": {
   "date": "2026-12-03",
@@ -661,7 +691,7 @@
  },
  "550c9d09f7d7369d": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/akshay_pachaar/status/2125573832039891119",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
@@ -679,7 +709,7 @@
  },
  "570af91ead24e8ab": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2125590555124211835",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -742,6 +772,12 @@
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "hardware 'Mac mini M5 Pro 48GB' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "5dbcccde96dbf62e": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/JoeGuglielmucci/status/2130524118864757206",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "5e05053a8fcd61a4": {
   "date": "2026-12-02",
@@ -864,7 +900,7 @@
  },
  "6a9024153eddf1c3": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://huggingface.co/Lucebox/Inkling-2-Mini-Fast-GGUF",
   "why": "hardware 'AMD Radeon AI PRO R9700 32GB' matches no directory hardware class"
  },
@@ -930,7 +966,7 @@
  },
  "7225792ba9dd2567": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2125682626056839259",
   "why": "hardware 'AMD EPYC 7642 (CPU-only)' matches no directory hardware class"
  },
@@ -944,6 +980,12 @@
   "done": false,
   "src": "https://x.com/sudoingX/status/2130354118468538589",
   "why": "hardware '24GB VRAM laptop' matches no directory hardware class"
+ },
+ "741d555216f398ff": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2130662140130287770",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "743905342bde8125": {
   "date": "2026-12-02",
@@ -1008,7 +1050,7 @@
  },
  "7db898d8f9d7eb0f": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/Lucaslobosarq/status/2125555480550617486",
   "why": "hardware 'RTX 4060 Ti 16GB' matches no directory hardware class"
  },
@@ -1163,7 +1205,7 @@
  },
  "8d5d3031d2529b75": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
   "why": "engine 'Strata' is not one the directory lists"
  },
@@ -1294,7 +1336,7 @@
  },
  "9b5cee573c7e5081": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2125682626056839259",
   "why": "hardware 'AMD EPYC 7642 (CPU-only)' matches no directory hardware class"
  },
@@ -1441,7 +1483,7 @@
  },
  "a8e67224172a2765": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/WillSeettzz/status/2125540948192948513",
   "why": "engine 'Basalt' is not one the directory lists"
  },
@@ -1467,6 +1509,12 @@
   "done": true,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "ab65fc2a1fa44b39": {
+  "date": "2026-12-10",
+  "done": false,
+  "src": "https://x.com/tomgreenwald/status/2130430893898743856",
+  "why": "hardware 'GTX 1080 Ti 11GB' matches no directory hardware class"
  },
  "ab9baa58da650a0f": {
   "date": "2026-11-24",
@@ -1509,6 +1557,12 @@
   "src": "https://x.com/ashxhart/status/2128052662851494316",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "b0bdae2982035404": {
+  "date": "2026-12-10",
+  "done": false,
+  "src": "https://x.com/christopherowen/status/2130571376511590738",
+  "why": "model not in the directory yet; retried next run"
+ },
  "b19f3ec1a6fac43a": {
   "date": "2026-11-30",
   "done": true,
@@ -1520,6 +1574,12 @@
   "done": true,
   "src": "https://x.com/atomic_chat_hq/status/2124953436055564594",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "b4bbe4a77f04cbfa": {
+  "date": "2026-12-10",
+  "done": false,
+  "src": "https://x.com/Beamsters1/status/2130689968104448202",
+  "why": "hardware 'M1 Max 32GB' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "b5faf7ddbcbdda76": {
   "date": "2026-11-29",
@@ -1553,7 +1613,7 @@
  },
  "b85e82d69cc0eccc": {
   "date": "2026-11-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2125590555124211835",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2066,6 +2126,12 @@
   "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2124983831178387772",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "fb50b293f3fc1558": {
+  "date": "2026-12-10",
+  "done": true,
+  "src": "https://x.com/christopherowen/status/2130571376511590738",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "fbe42ca9c5992e4e": {
   "date": "2026-11-25",

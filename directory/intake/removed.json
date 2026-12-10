@@ -4763,5 +4763,129 @@
       },
       "updated": "2026-12-03"
     }
+  },
+  {
+    "kind": "setup",
+    "id": "cadence-9b-q4-k-m-llama-cpp-bartowski",
+    "model": "cadence-9b",
+    "removed": "2026-12-10",
+    "rule": "R3-does-not-run",
+    "why": "ran as written on our DGX Spark on 2026-12-09: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found). Raw: spark:~/lab/queue/results/cadence-9b-q4-k-m-llama-cpp-bartowski-spark.json",
+    "checkpoint": "bartowski/abhisheke203_cadence-9b-GGUF",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "cadence-9b-q4-k-m-llama-cpp-bartowski",
+      "title": "cadence-9b Q4_K_M on llama.cpp (bartowski)",
+      "slug_note": "5.8 GB GGUF from bartowski/abhisheke203_cadence-9b-GGUF; untested.",
+      "model": "cadence-9b",
+      "status": "untested",
+      "variation": {
+        "license": "unknown",
+        "downloads": 4,
+        "checkpoint": "bartowski/abhisheke203_cadence-9b-GGUF",
+        "publisher": "bartowski",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 5.8 GB (also published: BF16, IQ2_M, IQ3_M, IQ3_XS, IQ3_XXS, IQ4_NL)",
+        "format": "gguf",
+        "size_gb": 5.8,
+        "url": "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+        "revision": "22d452aa4e02a8218afda394e4ad8e0e96ddeb3c",
+        "revision_note": "HF main at intake (2026-12-09)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 8,
+        "disk_gb": 5.8,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+        "command": "llama-server -hf bartowski/abhisheke203_cadence-9b-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf bartowski/abhisheke203_cadence-9b-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-12-09, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet.",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-12-09",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "model",
+    "id": "cadence-9b",
+    "removed": "2026-12-10",
+    "rule": "R4-no-recipe-left",
+    "why": "its only recipe cadence-9b-q4-k-m-llama-cpp-bartowski was removed (R3-does-not-run)",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "cadence-9b",
+      "name": "cadence-9b",
+      "family": "cadence-9b",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "abhisheke203",
+      "released": "2026-12-06",
+      "released_note": "HF repo created 2026-12-06 (API createdAt).",
+      "license": "unknown",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 8.95,
+        "params_active_b": 8.95
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/abhisheke203/cadence-9b",
+      "summary": "abhisheke203's cadence-9b: about 8.95B parameters, licence unknown. About 5.9 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-09; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-12-09"
+      },
+      "updated": "2026-12-09",
+      "based_on": {
+        "model": "qwen3-5-9b",
+        "note": "abhisheke203 tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
+      }
+    }
   }
 ]

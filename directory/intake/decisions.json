@@ -107,6 +107,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-video)",
   "seen": "2026-11-19"
  },
+ "arkheon/arkheon-verdict-0.8b": {
+  "decision": "skip",
+  "radar_date": "2026-12-10",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-classification)",
+  "seen": "2026-12-10"
+ },
  "atomicchat/inkling-2-mini-hermes-agent-lora": {
   "decision": "skip",
   "radar_date": "2026-12-03",
@@ -184,6 +190,12 @@
   "radar_date": "2026-11-23",
   "reason": "already in the directory",
   "seen": "2026-11-23"
+ },
+ "bottlecapai/thinkingcap-qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-10",
+  "reason": "derived",
+  "seen": "2026-12-10"
  },
  "cactus-compute/mirage": {
   "decision": "add",
@@ -286,6 +298,12 @@
   "radar_date": "2026-12-04",
   "reason": "model",
   "seen": "2026-12-04"
+ },
+ "deepseek-ai/deepseek-v4.1-flash": {
+  "decision": "skip",
+  "radar_date": "2026-12-10",
+  "reason": "too big for any listed hardware class (~503.7 GB at 4-bit)",
+  "seen": "2026-12-10"
  },
  "deepseek-ai/deepseek-v4.1-flash-1017": {
   "decision": "skip",
@@ -443,6 +461,12 @@
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-11-26"
  },
+ "harness-hub/qwen4-35b-a3b-pi-adapted": {
+  "decision": "skip",
+  "radar_date": "2026-12-10",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-10"
+ },
  "higurashi-ai/haru-4b": {
   "decision": "skip",
   "radar_date": "2026-11-15",
@@ -460,6 +484,12 @@
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "ideogram-ai/ideogram-4.6-dev": {
+  "decision": "skip",
+  "radar_date": "2026-12-10",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-image)",
+  "seen": "2026-12-10"
  },
  "inclusionai/ling-3.2-air": {
   "decision": "add",
@@ -520,6 +550,12 @@
   "radar_date": "2026-12-06",
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-12-06"
+ },
+ "jesdga/qwen4-35b-a3b-basalt": {
+  "decision": "skip",
+  "radar_date": "2026-12-10",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-10"
  },
  "jstarks/inkling-2-mini-weight-space-programming": {
   "decision": "skip",
@@ -695,6 +731,12 @@
   "reason": "too big for any listed hardware class (~252.8 GB at 4-bit)",
   "seen": "2026-12-06"
  },
+ "milemileman/mileone-rp-qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-10",
+  "reason": "derived",
+  "seen": "2026-12-10"
+ },
  "minimaxai/minimax-h3-image": {
   "decision": "skip",
   "radar_date": "2026-11-11",
@@ -736,6 +778,18 @@
   "radar_date": "2026-12-03",
   "reason": "model",
   "seen": "2026-12-03"
+ },
+ "nanbeige/nanbeige4.3-3b": {
+  "decision": "add",
+  "radar_date": "2026-12-10",
+  "reason": "model",
+  "seen": "2026-12-10"
+ },
+ "nanbeige/nanbeige4.3-3b-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-10",
+  "reason": "model+recipe",
+  "seen": "2026-12-10"
  },
  "nari-labs/qwen3.8-27b-nariq-gguf": {
   "decision": "review",
@@ -994,6 +1048,12 @@
   "radar_date": "2026-11-27",
   "reason": "out of scope for an LLM-hosting directory (pipeline image-text-to-video)",
   "seen": "2026-11-27"
+ },
+ "satost112/qwen4-35b-a3b-ja-clean": {
+  "decision": "add",
+  "radar_date": "2026-12-10",
+  "reason": "derived",
+  "seen": "2026-12-10"
  },
  "sc117/qwen4-35b-a3b-abliterated-ud-gguf": {
   "decision": "add",

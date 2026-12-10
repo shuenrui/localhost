@@ -22,13 +22,6 @@
    ],
    "first_seen": "2026-11-26"
   },
-  "Ingine (named in replies; repo not verified)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/net_termina/status/2124923558744727666"
-   ],
-   "first_seen": "2026-11-24"
-  },
   "InklingEngine": {
    "count": 1,
    "examples": [
@@ -56,13 +49,6 @@
     "https://x.com/redStapler_twit/status/2126534555473756304"
    ],
    "first_seen": "2026-11-29"
-  },
-  "Project Maya": {
-   "count": 1,
-   "examples": [
-    "https://x.com/ItsmeAjayKV/status/2124665734861111767"
-   ],
-   "first_seen": "2026-11-24"
   },
   "Splash-M1 (MLX)": {
    "count": 1,
@@ -100,19 +86,11 @@
    "first_seen": "2026-11-25"
   },
   "gr8": {
-   "count": 2,
+   "count": 1,
    "examples": [
-    "https://x.com/mmastrac/status/2126366441087922318",
-    "https://x.com/coffeedev/status/2125020872662773811"
+    "https://x.com/mmastrac/status/2126366441087922318"
    ],
-   "first_seen": "2026-11-24"
-  },
-  "ik_llama.cpp": {
-   "count": 4,
-   "examples": [
-    "https://x.com/jifarthing/status/2125007766544617833"
-   ],
-   "first_seen": "2026-11-24"
+   "first_seen": "2026-11-28"
   },
   "kaiLLM": {
    "count": 2,
@@ -161,13 +139,13 @@
    "first_seen": "2026-11-27"
   },
   "not stated": {
-   "count": 15,
+   "count": 12,
    "examples": [
     "https://x.com/MiaAI_lab/status/2130430702164254944",
     "https://x.com/atomic_chat_hq/status/2130041532032102627",
     "https://x.com/superalesha/status/2130255494497329484"
    ],
-   "first_seen": "2026-11-24"
+   "first_seen": "2026-11-27"
   },
   "not stated (unofficial NVIDIA research build)": {
    "count": 2,
@@ -193,13 +171,13 @@
    "first_seen": "2026-12-02"
   },
   "strata": {
-   "count": 17,
+   "count": 15,
    "examples": [
     "https://x.com/DogukanUrker/status/2130286285990625316",
     "https://x.com/ItsmeAjayKV/status/2130055458203537613",
     "https://x.com/uctive/status/2128033992309985498"
    ],
-   "first_seen": "2026-11-24"
+   "first_seen": "2026-11-25"
   },
   "tqLLM": {
    "count": 2,
@@ -324,6 +302,13 @@
    ],
    "first_seen": "2026-12-09"
   },
+  "GTX 1080 Ti 11GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2130430893898743856"
+   ],
+   "first_seen": "2026-12-10"
+  },
   "GTX 1650 4GB": {
    "count": 1,
    "examples": [
@@ -359,12 +344,12 @@
    ],
    "first_seen": "2026-12-03"
   },
-  "M2 Ultra": {
+  "M1 Max 32GB": {
    "count": 1,
    "examples": [
-    "https://x.com/CerebralCoding_/status/2124832169939853781"
+    "https://x.com/Beamsters1/status/2130689968104448202"
    ],
-   "first_seen": "2026-11-24"
+   "first_seen": "2026-12-10"
   },
   "M3 Ultra": {
    "count": 1,
@@ -372,14 +357,6 @@
     "https://x.com/pjain/status/2125982238894628992"
    ],
    "first_seen": "2026-11-27"
-  },
-  "M4 Pro": {
-   "count": 3,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2124832169939853781",
-    "https://x.com/_ARahim_/status/2124611718039150874"
-   ],
-   "first_seen": "2026-11-24"
   },
   "M5 Air 32GB": {
    "count": 1,
@@ -389,13 +366,12 @@
    "first_seen": "2026-12-06"
   },
   "M5 Max": {
-   "count": 5,
+   "count": 2,
    "examples": [
-    "https://x.com/crazyMLguy/status/2125003225288032408",
-    "https://x.com/atomic_chat_hq/status/2124953436055564594",
-    "https://x.com/TeksEdge/status/2124601310599422302"
+    "https://x.com/CerebralCoding_/status/2130608161543303515",
+    "https://x.com/crazyMLguy/status/2125003225288032408"
    ],
-   "first_seen": "2026-11-24"
+   "first_seen": "2026-11-25"
   },
   "M5 Pro 48GB": {
    "count": 1,
@@ -412,13 +388,6 @@
     "https://x.com/CerebralCoding_/status/2125590555124211835"
    ],
    "first_seen": "2026-11-26"
-  },
-  "Mac (Apple Silicon; model not stated)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/MooncastOnline/status/2124906585483083937"
-   ],
-   "first_seen": "2026-11-24"
   },
   "Mac M3 Ultra": {
    "count": 1,
@@ -509,13 +478,6 @@
    ],
    "first_seen": "2026-12-01"
   },
-  "RTX 5060 Ti 16GB + CPU offload (n-cpu-moe 8)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/redStapler_twit/status/2124852518538952709"
-   ],
-   "first_seen": "2026-11-24"
-  },
   "RTX 5070 Ti 16GB + 62GB RAM": {
    "count": 4,
    "examples": [
@@ -572,20 +534,6 @@
     "https://x.com/sahenjpn/status/2125929830718017728"
    ],
    "first_seen": "2026-11-27"
-  },
-  "V100 32GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/donlee21480/status/2124930812147839441"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  "V100 32GB (200W limit)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/donlee21480/status/2124930812147839441"
-   ],
-   "first_seen": "2026-11-24"
   },
   "Xeon, 8 vCPUs, 8 GB RAM, no GPU": {
    "count": 2,
@@ -793,5 +741,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-09"
+ "updated": "2026-12-10"
 }

@@ -131,6 +131,7 @@
  },
  {
   "added": "2026-12-09",
+  "build": "12035",
   "command": "llama-server -hf bartowski/abhisheke203_cadence-9b-GGUF:Q4_K_M",
   "dispatched": "2026-12-09",
   "qid": "cadence-9b-q4-k-m-llama-cpp-bartowski-spark",
@@ -138,6 +139,18 @@
   "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
   "setup": "cadence-9b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 5.8,
+  "status": "failed",
+  "tested": "2026-12-09"
+ },
+ {
+  "added": "2026-12-10",
+  "command": "llama-server -hf bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF:Q4_K_M",
+  "dispatched": "2026-12-10",
+  "qid": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
+  "quant": "Q4_K_M",
+  "repo": "bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
+  "setup": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski",
+  "size_gb": 36.13,
   "status": "dispatched"
  }
 ]
