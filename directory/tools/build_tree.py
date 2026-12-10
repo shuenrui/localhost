@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Folder-tree table of contents for the wiki front page (SR-629 part 1).
+
+Ported from the owner-approved reference ~/work/wiki-ui-mockups/tree.py
+(approved 2026-12-09, "yeah this is great"; see DESIGN.md). Same eight
+chapters, same order, same names, same counts logic — built from THIS
+repo's directory/data via build.collect(), not the mockup's snapshot of
+the old repo. Differences from the reference:
+
+  * leaf links are the multi-page path routes (/recipes/<id>/, /models/<id>/,
+    /builds/<id>/, /techniques/<id>/, /publishers/<id>/, /hardware/,
+    /methodology/, /contribute/, /wiki/, /llms.txt) — never "#/",
+  * the tree ships as one small JSON blob in site_pages/index.html together
+    with a static nested-<ul> fallback for no-JS readers; the page must stay
+    <= 350 KB (the full dataset lives in /assets/data.json, not here),
+  * the slide itself is drawn by site_src/tree.js + tree.css.
+
+Called from build_pages.generate(); never writes site/index.html.
+"""
+
+from __future__ import annotations
+
+import collections
+import html
+import json
+import os
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # directory/
+SITE_ORIGIN = "https://local.innstance.app"
+HOME_LIMIT = 350 * 1024  # bytes, excluding the shared font/asset files
+
+esc = html.escape
+
+# The duplicate Qwen record was merged on branch wiki-v3 (SR-628 step 0);
+# keep the shim so an unmerged snapshot can never resurrect the old id.
+DUP = {"qwen-qwen3-6-35b-a3b": "qwen3-6-35b-a3b"}
+
+HWS = {"mac-8gb": "Mac 8 GB", "gpu-8gb": "Laptop GPU 8 GB", "mac-16gb": "Mac 16 GB",
+       "pc-cpu-16gb": "PC, no GPU, 16 GB", "gpu-12gb": "RTX 3060 class 12 GB",
+       "gpu-24gb": "RTX 3090/4090 24 GB", "mac-24gb": "Mac 24 GB", "rtx-5090": "RTX 5090 32 GB",
+       "mac-64gb": "Mac 32-64 GB", "gpu-multigpu-72gb": "Multi-GPU 72 GB",
+       "rtx-pro-6000": "RTX PRO 6000 96 GB", "mac-128gb": "Mac 128 GB",
+       "dgx-spark": "NVIDIA DGX Spark", "thinkstation-pgx": "ThinkStation PGX",
+       "strix-halo": "AMD Strix Halo", "mac-256gb": "Mac Studio 256 GB"}
+ENG = {"llama-cpp": "llama.cpp", "vllm": "vLLM", "sglang": "SGLang", "ollama": "Ollama",
+       "mlx-lm": "MLX", "lm-studio": "LM Studio"}
+# Source tags keep their meaning; "untested" is NOT "planned": an untested
+# recipe exists, it just has no measurement (SR-629 honesty fix).
+TAG = {"measured": "we", "reported": "user", "untested": "untested", "broken": "broke",
+       "claimed": "docs"}
+
+# The source-tag legend shown in "Trust & contribute" — one entry per source
+# tag the tree actually uses (TAG above + the words tree.js renders), so the
+# legend cannot drift from the tags. The chapter count is its length.
+SOURCE_LEGEND = [
+    ("we tested", "our own run", "we"),
+    ("their docs", "maker's claim", "docs"),
+    ("user report", "forum or post", "user"),
+    ("untested", "exists, no measurement", "untested"),
+    ("broke", "ran it, did not work", "broke"),
+]
+
+# The article plan approved with the tree reference (2026-12-09): 30 articles
+# by 31 Dec. What exists is computed from these leaves, never typed: today one
+# draft is written and the rest of the goal is still planned. Planned leaves
+# are not links and read "planned".
+ARTICLE_GOAL = 30
+ARTICLE_PLAN = [("Mixture of experts", "draft")] + [(n, "planned") for n in
+    ["What is local AI", "Will it fit? Memory", "Tokens and speed", "Quantization",
+     "Context length", "Dense vs MoE", "Running offline"]]
+
+
+def tok(s):
+    """Single-stream box decode only — the one number the tree may show."""
+    for m in s.get("measurements", []):
+        if (m.get("metric") == "decode_per_stream" and m.get("provenance") == "box"
+                and m.get("concurrency", 1) == 1):
+            return float(m["value"])
+    return None
+
+
+def node(name, children=None, **kw):
+    return dict(name=name, children=children or [], **kw)
+
+
+def build_tree(data: dict) -> dict:
+    models = dict(data["models"])
+    setups = [dict(s) for s in data["setups"]]
+    for s in setups:
+        s["model"] = DUP.get(s["model"], s["model"])
+    for d in DUP:
+        models.pop(d, None)
+    hw = data["hardware"]
+    builds = data["builds"]
+    techs = list(data["techniques"].values())
+    pubs = data["publishers"]
+    with open(os.path.join(HERE, "intake", "removed.json"), encoding="utf-8") as fh:
+        removed = json.load(fh)
+
+    def mname(mid):
+        return models.get(mid, {}).get("name", mid)
+
+    def rleaf(s, with_model=False):
+        eid = (s.get("engine") or {}).get("id") or ""
+        e = ENG.get(eid, eid or "?")
+        q = ((s.get("variation") or {}).get("quant") or "").replace("gguf-", "").upper()
+        t = tok(s)
+        name = (mname(s["model"]) + " · " if with_model else "") + f"{e} {q}".strip()
+        return dict(name=name, meta=f"{t:.0f} tok/s" if t else None,
+                    tag=TAG.get(s["status"]), url="/recipes/" + s["id"] + "/")
+
+    by_model = collections.defaultdict(list)
+    for s in setups:
+        by_model[s["model"]].append(s)
+    st = collections.Counter(s["status"] for s in setups)
+    chapters = []
+
+    # 01 Start here — the count states what exists (computed), not the goal.
+    drafts = sum(1 for _, s in ARTICLE_PLAN if s == "draft")
+    planned = ARTICLE_GOAL - drafts
+    chapters.append(node("Start here", color="ink", level="L0",
+        count="the ladder · %d draft article%s · %d planned" % (drafts, "" if drafts == 1 else "s", planned),
+        children=[
+        node("The ladder", url="/wiki/", meta="live", tag="live", children=[node(n) for n in
+            ["L0 What is local AI", "L1 Which machine", "L2 Which build", "L3 Which model",
+             "L4 Exact command", "L5 Speed and what broke"]]),
+        node("Articles", meta="goal: %d by 31 Dec" % ARTICLE_GOAL,
+             children=[node(n, meta=s, tag=s) for n, s in ARTICLE_PLAN])]))
+
+    # 02 Machines: tier > machine > its fastest recipes
+    tiers = [("8-16 GB laptops", 0, 16), ("24-32 GB gaming GPUs", 17, 32),
+             ("64-96 GB big desks", 33, 96), ("128 GB+ AI boxes", 97, 9999)]
+
+    def hw_recipes(hid):
+        rs = [s for s in setups
+              if hid in [h if isinstance(h, str) else h.get("id") for h in s.get("hardware") or []]
+              and s["status"] not in ("broken", "claimed")]
+        return sorted(rs, key=lambda s: -(tok(s) or 0))
+
+    chapters.append(node("Machines", color="green", level="L1", count=f"{len(hw)} classes", url="/hardware/", children=[
+        node(t, children=[node(HWS.get(h["id"], h["name"][:24]), meta=f"{len(hw_recipes(h['id']))} recipes",
+             url="/hardware/", children=[rleaf(s, True) for s in hw_recipes(h["id"])])
+             for h in sorted(hw.values(), key=lambda h: h.get("memory_gb") or 0)
+             if lo <= (h.get("memory_gb") or 0) <= hi]) for t, lo, hi in tiers]))
+
+    # 03 Builds & people: kind > build > recipes on that engine; makers > models
+    eng_recipes = collections.defaultdict(list)
+    for s in setups:
+        eng_recipes[(s.get("engine") or {}).get("id")].append(s)
+    kinds = collections.defaultdict(list)
+    for b in builds.values():
+        kinds["Engines & apps" if b.get("kind") == "engine" else "Community & guides"].append(b)
+    pub_models = collections.defaultdict(list)
+    for m in models.values():
+        pub_models[m.get("publisher")].append(m)
+    chapters.append(node("Builds & people", color="red", level="L2",
+        count=f"{len(builds)} builds · {len(pubs)} publishers", children=[
+        node(k, children=[node(b["name"][:26],
+             meta=f"{len(eng_recipes.get(b['id'], []))} recipes" if eng_recipes.get(b["id"])
+             else (b.get("kind") or "").replace("-", " "),
+             url="/builds/" + b["id"] + "/",
+             children=[rleaf(s, True) for s in sorted(eng_recipes.get(b["id"], []), key=lambda s: -(tok(s) or 0))])
+             for b in sorted(v, key=lambda b: -len(eng_recipes.get(b["id"], [])))])
+         for k, v in sorted(kinds.items(), key=lambda kv: kv[0] != "Engines & apps")] + [
+        node("Model makers", meta=f"{len(pubs)} publishers", children=[
+            node((p or "?").title(), meta=f"{len(ms)} models", url="/publishers/" + (p or "") + "/",
+                 children=[dict(name=m["name"], meta=f"{len(by_model[m['id']])} recipes",
+                                url="/models/" + m["id"] + "/") for m in ms])
+            for p, ms in sorted(pub_models.items(), key=lambda kv: -len(kv[1]))])]))
+
+    # 04 Models: maker > model > recipes
+    chapters.append(node("Models", color="blue", level="L3", count=f"{len(models)} models", url="/models/", children=[
+        node((p or "?").title(), meta=f"{len(ms)} models", url="/publishers/" + (p or "") + "/", children=[
+            node(m["name"], meta=f"{len(by_model[m['id']])} recipes · {(m.get('architecture') or {}).get('kind', '')}",
+                 url="/models/" + m["id"] + "/",
+                 children=[rleaf(s) for s in sorted(by_model[m["id"]], key=lambda s: -(tok(s) or 0))])
+            for m in sorted(ms, key=lambda m: -len(by_model[m["id"]]))])
+        for p, ms in sorted(pub_models.items(), key=lambda kv: -len(kv[1]))]))
+
+    # 05 Recipes: status > engine > recipes
+    chapters.append(node("Recipes", color="yellow", level="L4", count=f"{len(setups)} commands", url="/recipes/", children=[
+        node(k, meta=f"{st[k]} recipes", tag=TAG[k], children=[
+            node(ENG.get(e, e or "?"), meta=f"{len(v)} recipes",
+                 children=[rleaf(s, True) for s in sorted(v, key=lambda s: -(tok(s) or 0))])
+            for e, v in sorted({e: [s for s in setups if s["status"] == k and ((s.get("engine") or {}).get("id") or "") == e]
+                                for e in {((s.get("engine") or {}).get("id") or "") for s in setups if s["status"] == k}}.items(),
+                               key=lambda kv: -len(kv[1]))])
+        for k in ("measured", "reported", "untested", "broken", "claimed")]))
+
+    # 06 Results & what broke
+    why = collections.defaultdict(list)
+    for r in removed:
+        w = r.get("why", "")
+        k = ("No command you can run" if "no run command" in w or "nothing to run" in w
+             else "Model left with no recipe" if "no recipe" in w or "no setup" in w
+             else "Ran it, did not work" if "did not work" in w or "cannot be run" in w
+             else "Replaced by a better one" if "replaced" in w else "Other")
+        why[k].append(r)
+    fast = sorted([s for s in setups if s["status"] == "measured" and tok(s)], key=lambda s: -tok(s))
+    chapters.append(node("Results & what broke", color="ink", level="L5",
+        count=f"{st['measured']} measured · {st['broken']} broke", url="/methodology/", children=[
+        node("Fastest, one user", meta="DGX Spark", tag="we", children=[rleaf(s, True) for s in fast[:20]]),
+        node("Broke as written", meta=f"{st['broken']} recipes", tag="broke",
+             children=[rleaf(s, True) for s in setups if s["status"] == "broken"]),
+        node("Removed before publishing", meta=f"{len(removed)} records", children=[
+            node(k, meta=f"{len(v)} records", children=[
+                dict(name=(r.get("id") or "?")[:34], meta=(r.get("kind") or "")) for r in v])
+            for k, v in sorted(why.items(), key=lambda kv: -len(kv[1]))])]))
+
+    # 07 Techniques
+    tk = collections.defaultdict(list)
+    for t in techs:
+        tk[(t.get("kind") or "other").replace("_", " ").capitalize()].append(t)
+    chapters.append(node("Techniques", color="ink", level="Deep", count=f"{len(techs)} explained", children=[
+        node(k, meta=f"{len(v)}", children=[
+            dict(name=t["name"][:34], url="/techniques/" + t["id"] + "/") for t in v])
+        for k, v in sorted(tk.items())]))
+
+    # 08 Trust & contribute
+    chapters.append(node("Trust & contribute", color="ink", level="You",
+        count="%d source tags" % len(SOURCE_LEGEND), url="/contribute/", children=[
+        node("Where numbers come from", url="/methodology/", children=[
+            dict(name=n, meta=m, tag=t) for n, m, t in SOURCE_LEGEND] + [
+            dict(name="Freshness", meta="fresh · aging · stale")]),
+        node("Add yours", url="/contribute/", children=[
+            dict(name="Suggest an edit", meta="every page"),
+            dict(name="Contribute a recipe", meta="command + result"),
+            dict(name="Worked / didn't", meta="ModelScope login"),
+            dict(name="Agents: llms.txt", meta="same data as JSON", url="/llms.txt")])]))
+
+    return node("localhost wiki", children=chapters,
+                meta=f"{len(models)} models · {len(setups)} recipes · {len(hw)} machines · {len(builds)} builds")
+
+
+def count_nodes(n: dict) -> int:
+    return 1 + sum(count_nodes(c) for c in n.get("children", []))
+
+
+def fallback_html(root: dict) -> str:
+    """Static no-JS table of contents: chapters -> level-2 folders -> items,
+    every node that has a page becomes a link. Same data as the JSON blob,
+    so it cannot drift."""
+    def li(n):
+        label = esc(n["name"])
+        if n.get("meta"):
+            label += " <small>(%s)</small>" % esc(n["meta"])
+        if n.get("url"):
+            label = '<a href="%s">%s</a>' % (esc(n["url"]), label)
+        kids = n.get("children") or []
+        return "<li>%s%s</li>" % (label, "<ul>%s</ul>" % "".join(li(c) for c in kids) if kids else "")
+
+    return (
+        '<section id="agent-brief">\n'
+        "<h1>localhost wiki</h1>\n"
+        "<p>%s · local.innstance.app</p>\n"
+        "<p>Table of contents: eight chapters, every folder opens into the pages inside it. "
+        'The interactive tree needs JavaScript; this list is the same contents. '
+        'Machine-readable page data: <a href="index.json">index.json</a>.</p>\n'
+        "<ul>%s</ul>\n"
+        "</section>" % (esc(root["meta"]), "".join(li(c) for c in root["children"]))
+    )
+
+
+def write_home(data: dict, out: str, shell: str) -> int:
+    """Render site_pages/index.html (the tree front page) + index.json.
+    Returns the HTML byte size. The full dataset is NOT embedded here."""
+    import build_pages as bp  # lazy: build_pages imports this module
+
+    root = build_tree(data)
+    desc = ("localhost wiki: a folder-tree table of contents for running open AI models on "
+            "hardware you own — machines, builds, models, recipes, results and techniques, "
+            "every number with its source.")
+    blob = json.dumps({"generated": data["generated"], "tree": root},
+                      ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    s = shell
+    pairs = [
+        ('<html lang="en" class="no-js">', '<html lang="en" class="no-js" data-mp="1">'),
+        (bp.SHELL_TITLE, "<title>localhost wiki · localhost</title>"),
+        (bp.SHELL_DESC, '<meta name="description" content="%s">' % esc(desc)),
+        (bp.SHELL_OG_TITLE, '<meta property="og:title" content="localhost wiki · localhost">'),
+        (bp.SHELL_OG_DESC, '<meta property="og:description" content="%s">' % esc(desc)),
+        (bp.SHELL_STYLE,
+         '<link rel="stylesheet" href="/assets/app.css">\n'
+         '<link rel="stylesheet" href="/assets/tree.css">\n'
+         "<style>.js #agent-brief{display:none}\n"
+         "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}</style>"),
+        ("__AGENT__", fallback_html(root)),
+        (bp.SHELL_SCRIPTS, '<script src="/assets/tree.js"></script>'),
+        ('<script id="data" type="application/json">__DATA__</script>',
+         '<script id="tree-data" type="application/json">' + blob + "</script>"),
+    ]
+    for old, new in pairs:
+        if old not in s:
+            raise SystemExit("site_src/shell.html changed: missing %r" % old[:60])
+        s = s.replace(old, new)
+    s = s.replace("<body>", '<body class="tree-home">')
+    s = s.replace('<meta name="description"',
+                  '<link rel="canonical" href="%s/">\n<meta name="description"' % SITE_ORIGIN, 1)
+    for old, new in bp.MAST_LINKS:
+        s = s.replace(old, new)
+    # The models index moved off "/" (the tree lives there now).
+    s = s.replace('<a class="tab" data-route="models-home" href="/">',
+                  '<a class="tab" data-route="models-home" href="/models/">')
+    size = len(s.encode("utf-8"))
+    if size > HOME_LIMIT:
+        raise SystemExit("home index.html is %d bytes (> %d limit)" % (size, HOME_LIMIT))
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(s)
+    doc = {"title": "localhost wiki", "path": "/", "route": "home",
+           "canonical": SITE_ORIGIN + "/", "generated": data["generated"], "tree": root}
+    with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    return size

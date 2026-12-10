@@ -159,6 +159,11 @@ def font_faces() -> str:
     manifest = json.loads(read(os.path.join(SRC, "fonts", "manifest.json")))
     rules = []
     for face in manifest["faces"]:
+        # mp_only faces (the wiki's Inter, SR-629) belong to the multi-page
+        # build only; inlining them here would grow the single file for a
+        # font it never uses.
+        if face.get("mp_only"):
+            continue
         with open(os.path.join(SRC, "fonts", face["file"]), "rb") as fh:
             b64 = base64.b64encode(fh.read()).decode("ascii")
         rules.append(

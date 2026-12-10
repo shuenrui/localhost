@@ -1,3 +1,4 @@
 tools/.pwenv/
 __pycache__/
 *.pyc
+site_pages/_review/

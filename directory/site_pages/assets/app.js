@@ -11,7 +11,13 @@
    answers within 3 s, so an unreachable counter never shows an error. */
 var COUNTER_URL = "https://local-counter.innstance.app";
 
-var D = JSON.parse(document.getElementById("data").textContent);
+var DATA_EL = document.getElementById("data");
+/* SR-629: pages whose views scan the whole dataset carry only a base slice
+   plus data-src pointing at the ONE cached /assets/data.json; the loader at
+   the bottom fetches it before boot. Single-file and sliced pages have no
+   data-src and boot synchronously, exactly as before. */
+var DATA_SRC = DATA_EL.getAttribute("data-src");
+var D = JSON.parse(DATA_EL.textContent);
 var MODELS = D.models, ENG = D.engines, HW = D.hardware, PUB = D.publishers;
 var BUILDS = D.builds || {}, TECH = D.techniques || {};
 var SETUPS = D.setups;
@@ -28,6 +34,10 @@ var TODAY = new Date(D.generated + "T00:00:00Z");
    no such attribute, so every MP branch below is inert there and today's
    hash routing is preserved exactly. */
 var MP = document.documentElement.getAttribute("data-mp") === "1";
+/* The model-family index: "#/" in the single-file build, "/models/" in the
+   multi-page build — its "/" is the folder-tree front page (SR-629). Every
+   link that used to point at the index goes through this one constant. */
+var HOME_HASH = MP ? "/models/" : "#/";
 /* "#/recipes/x?y=1" -> "/recipes/x/?y=1"; "#/" -> "/". The one mapper used
    by the router, the link rewriter and the old-hash redirect. */
 function hashToPath(h) {
@@ -1416,7 +1426,7 @@ function modelPreview(m) {
 }
 function writeModelHash() {
   if (state.route !== "models-home") return;
-  writeQuery("#/", {
+  writeQuery(HOME_HASH, {
     model: state.modelOpen || undefined, q: state.modelQ, gen: state.modelGen,
     arch: state.modelArch, baseline: state.modelBaseline, mode: modeParam()
   });
@@ -2368,14 +2378,17 @@ function viewHardware() {
     return '<button type="button" class="btn" style="height:22px;padding:0 7px" data-load="' + i + '">' + esc(x.name || "profile " + (i + 1)) + "</button>";
   }).join(" ") + "</p>";
   h += '<div class="privacy"><b>' + esc("Nothing leaves this device.") + "</b> " +
-    esc("The whole dataset is inlined in this page, so it makes no network request after load — you can confirm that in your browser's network panel. Detection reads only navigator.userAgentData, navigator.hardwareConcurrency, navigator.deviceMemory, the WebGPU adapter description and the WebGL renderer string. Profiles are stored in this browser only.") + "</div>";
+    esc((MP
+      ? "The whole dataset is one cached file on this site (/assets/data.json), fetched once at load; after that the page makes no network request"
+      : "The whole dataset is inlined in this page, so it makes no network request after load") +
+      " — you can confirm that in your browser's network panel. Detection reads only navigator.userAgentData, navigator.hardwareConcurrency, navigator.deviceMemory, the WebGPU adapter description and the WebGL renderer string. Profiles are stored in this browser only.") + "</div>";
   h += "</section><section aria-label=\"Compatibility results\"><div class=\"hw-checkbar\"><span class=\"eyebrow\">CHECKING AGAINST</span><b>" + esc(p ? (p.name || p.chip || p.gpu || "your machine") : "Choose a machine above") + "</b><span class=\"g\">" + esc(p ? ((p.ramGb != null ? gb(p.ramGb) : "memory not recorded") + " available · no bare fit verdicts") : "results stay empty until a profile is described") + "</span></div>";
 
   if (!p) {
     h += '<div class="empty"><h2>' + esc("No machine described yet") + "</h2>" +
       "<p>" + esc("Detect this machine, pick one of the " + D.counts.hardware + " hardware classes the dataset records, or type your own. Every field is optional — a missing field degrades the result rather than blocking it, and the result says which field it lacked.") + "</p>" +
       "<p>" + esc("Whatever you enter stays in this browser. The Directory is unaffected either way: nothing here filters it.") + "</p>" +
-      '<div class="acts"><a class="btn" href="#/">Browse the full directory instead</a></div></div>';
+      '<div class="acts"><a class="btn" href="' + HOME_HASH + '">Browse the full directory instead</a></div></div>';
     return finishHardware(h);
   }
 
@@ -2843,7 +2856,7 @@ function viewModel(id) {
   if (!m) return notFound("No model family with the id " + id + " is in this dataset.");
   var list = modelRecipes(id);
   el("mast-note").innerHTML = "";
-  var h = '<div class="page wide model-family-page"><p class="crumb"><a href="#/">Models</a> ' +
+  var h = '<div class="page wide model-family-page"><p class="crumb"><a href="' + HOME_HASH + '">Models</a> ' +
     esc("→ model family") + "</p><h1>" + esc(m.name) + "</h1>" + featuredRecipeTable(m, list) +
     modelBaselineQuickStart(m) + modelDetails(m) + pageFoot("model", id) + "</div>";
   el("main").innerHTML = h;
@@ -3001,7 +3014,7 @@ function viewWiki() {
         '<span class="g">' + esc(b.kind || "") + "</span></li>";
     }).join("") + "</ul>");
   h += rung(3, "Which model?", "Open model families, their practical hardware floor, and the recipes that run them.",
-    '<p><a class="btn" href="#/">' + esc("Browse models") + "</a></p>");
+    '<p><a class="btn" href="' + HOME_HASH + '">' + esc("Browse models") + "</a></p>");
   h += rung(4, "Which exact command?", "Every recorded recipe: hardware, memory, sources, and the copyable command.",
     '<p><a class="btn" href="#/recipes">' + esc("Open the recipe directory") + "</a></p>");
   h += rung(5, "How fast, and what broke?", "Speed measured on our own machine, and the negative results kept beside it.",
@@ -3017,6 +3030,73 @@ function viewWiki() {
         '<span class="g">' + esc(t.category || "") + "</span></li>";
     }).join("") + "</ul></section>";
   el("main").innerHTML = h + pageFoot("wiki", "") + "</div>";
+}
+/* ------------------------------------------- section indexes (SR-629 part 1)
+   /builds/, /publishers/, /techniques/ — one row per record, same page chrome
+   as the rest of the catalogue (the wiki body restyle is a later job). Every
+   count is computed from the registry; descriptions are each record's own
+   docs. Individuals appear by public handle only — no photos, no personal
+   details (PRODUCT.md). */
+function viewBuildsIndex() {
+  setRail("");
+  el("mast-note").innerHTML = esc("Every recorded build: engines, one-click apps and community guides. Descriptions are each build’s own docs.");
+  var ids = Object.keys(BUILDS).sort(function (a, b) {
+    return String(BUILDS[a].name || a).localeCompare(String(BUILDS[b].name || b));
+  });
+  var h = '<div class="page"><p class="crumb"><a href="#/wiki">' + esc("Wiki") + "</a> " + esc("→ builds") + "</p>" +
+    "<h1>Builds</h1>" +
+    '<p class="lede">' + esc(plural(ids.length, "build") + " recorded: what each one is, according to its own docs, and where its code lives.") + "</p>" +
+    '<ul class="notes">' + ids.map(function (id) {
+      var b = BUILDS[id];
+      return '<li><a href="#/builds/' + esc(id) + '">' + esc(b.name || id) + "</a> " +
+        '<span class="g">' + esc(b.kind || "") + "</span>" +
+        (b.summary ? " — " + esc(b.summary) : "") + srcLink(b.url, "repo") + "</li>";
+    }).join("") + "</ul>";
+  el("main").innerHTML = h + pageFoot("builds", "") + "</div>";
+}
+var PUB_KINDS = ["lab", "quant-shop", "builder", "individual", "community-org", "vendor"];
+var PUB_KIND_WORDS = { lab: "Labs", "quant-shop": "Quant shops", builder: "Builders",
+  individual: "Individuals", "community-org": "Community orgs", vendor: "Vendors" };
+function viewPublishersIndex() {
+  setRail("");
+  el("mast-note").innerHTML = esc("The attribution registry: who publishes the weights and who builds the recipes. People appear by public handle only.");
+  var groups = {};
+  Object.keys(PUB).forEach(function (id) {
+    var k = PUB[id].kind || "other";
+    (groups[k] = groups[k] || []).push(id);
+  });
+  var kinds = PUB_KINDS.filter(function (k) { return groups[k]; })
+    .concat(Object.keys(groups).filter(function (k) { return PUB_KINDS.indexOf(k) < 0; }).sort());
+  var h = '<div class="page"><p class="crumb"><a href="#/wiki">' + esc("Wiki") + "</a> " + esc("→ people & publishers") + "</p>" +
+    "<h1>People &amp; publishers</h1>" +
+    '<p class="lede">' + esc(plural(Object.keys(PUB).length, "publisher") +
+      " in the attribution registry, grouped by kind. Individuals are listed by public handle only — no photos, no personal details.") + "</p>";
+  kinds.forEach(function (k) {
+    var ids = groups[k].sort(function (a, b) {
+      return String(PUB[a].name || a).localeCompare(String(PUB[b].name || b));
+    });
+    h += '<section class="psec"><h2>' + esc(PUB_KIND_WORDS[k] || k) + ' <span class="g">(' + ids.length + ")</span></h2>" +
+      '<ul class="notes">' + ids.map(function (id) {
+        return '<li><a href="#/publishers/' + esc(id) + '">' + esc(PUB[id].name || id) + "</a></li>";
+      }).join("") + "</ul></section>";
+  });
+  el("main").innerHTML = h + pageFoot("publishers", "") + "</div>";
+}
+function viewTechniquesIndex() {
+  setRail("");
+  el("mast-note").innerHTML = esc("The techniques the recipes keep naming, one page each.");
+  var ids = Object.keys(TECH).sort(function (a, b) {
+    return String(TECH[a].name || a).localeCompare(String(TECH[b].name || b));
+  });
+  var h = '<div class="page"><p class="crumb"><a href="#/wiki">' + esc("Wiki") + "</a> " + esc("→ techniques") + "</p>" +
+    "<h1>Techniques</h1>" +
+    '<p class="lede">' + esc(plural(ids.length, "technique") + " explained: the canonical identity of each concept the recipes name.") + "</p>" +
+    '<ul class="notes">' + ids.map(function (id) {
+      var t = TECH[id];
+      return '<li><a href="#/techniques/' + esc(id) + '">' + esc(t.name || id) + "</a> " +
+        '<span class="g">' + esc(t.category || "") + "</span></li>";
+    }).join("") + "</ul>";
+  el("main").innerHTML = h + pageFoot("techniques", "") + "</div>";
 }
 function viewBuild(id) {
   var b = BUILDS[id];
@@ -3131,7 +3211,7 @@ function notFound(msg) {
   el("mast-note").textContent = "";
   el("main").innerHTML = '<div class="page"><h1>Not found</h1><p class="lede">' + esc(msg) + "</p>" +
     '<div class="empty"><h2>Where to go instead</h2><ul class="notes">' +
-    '<li><a href="#/">Models</a> — choose a model and inspect its practical minimum</li>' +
+    '<li><a href="' + HOME_HASH + '">Models</a> — choose a model and inspect its practical minimum</li>' +
     '<li><a href="#/recipes">Recipes</a> — every recipe, no personalization</li>' +
     '<li><a href="#/hardware">My Hardware</a> — check the directory against one machine</li>' +
     '<li><a href="#/compare">Compare</a> — two to four recipes side by side</li>' +
@@ -3313,11 +3393,20 @@ function writeHash() {
 function route() {
   var r = parseHash(), p = r.parts;
   var name = p.length === 0 ? "models-home" : p[0];
+  /* Multi-page: "/models/" with no id is the model-family index; "/" belongs
+     to the folder-tree front page, which never loads app.js. */
+  if (MP && name === "models" && !p[1]) name = "models-home";
+  /* SR-629 part 1: section index pages. "/builds/", "/publishers/" and
+     "/techniques/" with no id are indexes; with an id they stay detail pages.
+     Multi-page only, like models-home: the single file keeps today's routes. */
+  if (MP && !p[1] && (name === "builds" || name === "publishers" || name === "techniques")) name += "-index";
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
     name === "hardware" && p[1] ? "machine" :
     ({ hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
       methodology: "methodology", contribute: "contribute", battle: "battle",
-      wiki: "wiki", builds: "build", techniques: "technique" }[name] || "404");
+      wiki: "wiki", builds: "build", techniques: "technique",
+      "builds-index": "builds-index", "publishers-index": "publishers-index",
+      "techniques-index": "techniques-index" }[name] || "404");
   state.params = { id: p[1] };
   state.path = "#/" + p.join("/");
   /* Mode resolution runs before any route branch, once, for every route:
@@ -3356,7 +3445,9 @@ function route() {
     var active = state.route === "model" || state.route === "models-home" ? "models-home" :
       state.route === "recipe" || state.route === "directory" ? "directory" :
       state.route === "machine" ? "hardware" :
-      state.route === "build" || state.route === "technique" ? "wiki" : state.route;
+      state.route === "build" || state.route === "technique" ||
+      state.route === "builds-index" || state.route === "publishers-index" ||
+      state.route === "techniques-index" ? "wiki" : state.route;
     var on = t.getAttribute("data-route") === active;
     if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   });
@@ -3379,6 +3470,9 @@ function route() {
   else if (state.route === "wiki") viewWiki();
   else if (state.route === "build") viewBuild(p[1]);
   else if (state.route === "technique") viewTechnique(p[1]);
+  else if (state.route === "builds-index") viewBuildsIndex();
+  else if (state.route === "publishers-index") viewPublishersIndex();
+  else if (state.route === "techniques-index") viewTechniquesIndex();
   else notFound("The route “" + (MP ? location.pathname : location.hash) + "” does not exist in this directory.");
   renderRail();
   setDocTitle();
@@ -3394,7 +3488,8 @@ function setDocTitle() {
   else if (state.route === "build") { var b = BUILDS[id]; t = b ? b.name + " — build" : "Build not found"; }
   else if (state.route === "technique") { var te = TECH[id]; t = te ? te.name + " — concept" : "Concept not found"; }
   else t = { "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
-    methodology: "Methodology", contribute: "Contribute", battle: "Model battle results", wiki: "The local AI wiki" }[state.route] || "Page not found";
+    methodology: "Methodology", contribute: "Contribute", battle: "Model battle results", wiki: "The local AI wiki",
+    "builds-index": "Builds", "publishers-index": "People & publishers", "techniques-index": "Techniques" }[state.route] || "Page not found";
   document.title = t + " · " + base;
 }
 function setRail(html) { var r = el("rail"); r.innerHTML = html; r.hidden = !html; }
@@ -3439,6 +3534,9 @@ function currentView() {
     case "wiki": return viewWiki;
     case "build": return function () { viewBuild(state.params.id); };
     case "technique": return function () { viewTechnique(state.params.id); };
+    case "builds-index": return viewBuildsIndex;
+    case "publishers-index": return viewPublishersIndex;
+    case "techniques-index": return viewTechniquesIndex;
     default: return null;
   }
 }
@@ -3861,7 +3959,7 @@ function spy() {
 }
 
 /* ------------------------------------------------------------------ boot */
-(function boot() {
+function boot() {
   /* A vote token arrives as ?vt= BEFORE the hash (the counter appends it on
      the login redirect). Move it into localStorage and scrub it from the
      address bar; the hash route is preserved. */
@@ -3951,6 +4049,40 @@ function spy() {
     }).observe(document.body, { childList: true, subtree: true });
     mpFixLinks();
   }
-})();
+}
+
+/* SR-629: the full-dataset pages (models index, recipe directory, fit tool,
+   compare, methodology) carry a base slice plus data-src. Fetch the ONE
+   cached shared file, swap the globals, re-run the same setup normalization
+   the top of this file does, then boot. Every other page — and the whole
+   single-file build — boots synchronously, exactly as before. */
+if (DATA_SRC) {
+  fetch(DATA_SRC).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (full) {
+    D = full;
+    MODELS = D.models; ENG = D.engines; HW = D.hardware; PUB = D.publishers;
+    BUILDS = D.builds || {}; TECH = D.techniques || {};
+    SETUPS = D.setups;
+    MS = (D.modelscope || {}).repos || {};
+    MS_CHECKED = (D.modelscope || {}).checked || "";
+    TODAY = new Date(D.generated + "T00:00:00Z");
+    SETUPS.forEach(function (s) {
+      s.hwRefs = (s.hardware || []).map(function (h) {
+        return { id: hwRefId(h), count: hwRefCount(h) };
+      }).filter(function (r) { return r.id; });
+      s.hardware = s.hwRefs.map(function (r) { return r.id; });
+    });
+    boot();
+  }).catch(function (err) {
+    el("main").innerHTML = '<div class="page"><h1>The dataset could not be loaded</h1>' +
+      '<p class="lede">' + esc("This page reads the shared data file " + DATA_SRC +
+        " and the request failed (" + err.message + "). Reload to try again; nothing else on this page needs the network.") +
+      '</p><p><a class="btn" href="/recipes/">All recipes</a></p></div>';
+  });
+} else {
+  boot();
+}
 
 })();

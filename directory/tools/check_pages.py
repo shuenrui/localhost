@@ -10,8 +10,20 @@ Playwright and checks, per page:
     as verify_browser.py allows for the single file),
   * no link pointing at a "#/" route (internal links must be paths).
 
-Then five old hash links (#/wiki, #/recipes/<id>, #/models/<id>,
-#/builds/strata, #/hardware) must land on their real paths.
+Then the old hash links (#/wiki, #/recipes/<id>, #/models/<id>,
+#/builds/strata, #/hardware, and the merged duplicate #/models/qwen-qwen3-6-35b-a3b)
+must land on their real paths.
+
+Redirect pages (index.json route "redirect") are NOT checked by the generic
+h1-vs-title rule: the check follows the redirect and asserts the landing URL
+is the recorded target with HTTP 200.
+
+SR-629 adds front-page checks: the 8 chapter folders are visible, clicking
+Models then Qwen reveals Qwen3.6-35B-A3B, that leaf link resolves to a 200
+page, the 390px phone view has no horizontal scroll, and the dark toggle
+switches the palette and survives a reload (localStorage). It also checks
+that every top-level folder except assets/ and _review/ has an index.html
+and that the home page's level-1 folder links all return 200.
 
 Usage:
     PLAYWRIGHT_CHROMIUM=/usr/bin/chromium python3 directory/tools/check_pages.py
@@ -51,6 +63,8 @@ def report(name: str, ok: bool, detail: str = "") -> None:
 def page_urls() -> list[str]:
     urls = []
     for dirpath, _dirnames, filenames in os.walk(SITE):
+        if "_review" in dirpath.split(os.sep):
+            continue  # screenshots for the owner, not part of the site
         if "index.html" in filenames:
             rel = os.path.relpath(dirpath, SITE)
             urls.append("/" if rel == "." else "/" + rel.replace(os.sep, "/") + "/")
@@ -60,15 +74,20 @@ def page_urls() -> list[str]:
     return urls
 
 
-def json_title(url_path: str) -> str | None:
+def json_doc(url_path: str) -> dict | None:
     rel = url_path.strip("/")
     p = os.path.join(SITE, rel, "index.json") if rel else os.path.join(SITE, "index.json")
-    if url_path == "/404.html":
-        return "Not found"
     if not os.path.isfile(p):
         return None
     with open(p, encoding="utf-8") as fh:
-        return json.load(fh).get("title")
+        return json.load(fh)
+
+
+def json_title(url_path: str) -> str | None:
+    if url_path == "/404.html":
+        return "Not found"
+    doc = json_doc(url_path)
+    return doc.get("title") if doc else None
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -92,16 +111,19 @@ def main() -> int:
 
     urls = page_urls()
     # Deterministic picks for the old-link checks: first recipe, first model.
-    with open(os.path.join(SITE, "index.json"), encoding="utf-8") as fh:
-        home = json.load(fh)
-    recipe_id = home["setups"][0]["id"]
-    model_id = home["model_order"][0]
+    # The home page is the tree now (no setups/model_order in its index.json);
+    # the full dataset lives in the one shared cached file.
+    with open(os.path.join(SITE, "assets", "data.json"), encoding="utf-8") as fh:
+        full = json.load(fh)
+    recipe_id = full["setups"][0]["id"]
+    model_id = full["model_order"][0]
     old_links = [
         ("#/wiki", "/wiki/"),
         ("#/recipes/" + recipe_id, "/recipes/%s/" % recipe_id),
         ("#/models/" + model_id, "/models/%s/" % model_id),
         ("#/builds/strata", "/builds/strata/"),
         ("#/hardware", "/hardware/"),
+        ("#/models/qwen-qwen3-6-35b-a3b", "/models/qwen3-6-35b-a3b/"),
     ]
 
     opened = 0
@@ -134,6 +156,33 @@ def main() -> int:
                 js_errors.clear()
                 name = url_path
                 try:
+                    doc = json_doc(url_path)
+                    if doc and doc.get("route") == "redirect":
+                        # Redirect page: follow it; assert the landing URL is
+                        # the recorded target and answers 200. The generic
+                        # h1-vs-title rule does not apply ("Moved: ..." is the
+                        # shim's own title, not the landing page's).
+                        opened += 1
+                        target = doc.get("redirect") or ""
+                        with page.expect_response(
+                                lambda r: urllib.parse.urlparse(r.url).path == target
+                                and r.request.is_navigation_request(), timeout=15000) as ri:
+                            try:
+                                page.goto(BASE + url_path, wait_until="domcontentloaded")
+                            except Exception:
+                                pass  # the shim can abort the initial navigation; the landing response is what counts
+                        landing = ri.value
+                        page.wait_for_function("p => location.pathname === p", arg=target, timeout=5000)
+                        got = urllib.parse.urlparse(page.url).path
+                        problems = []
+                        if landing.status != 200:
+                            problems.append("landing HTTP %s" % landing.status)
+                        if got != target:
+                            problems.append("landed on %s, want %s" % (got, target))
+                        if js_errors:
+                            problems.append("%d JS errors: %s" % (len(js_errors), "; ".join(js_errors[:3])))
+                        report(name + " (redirect)", not problems, "; ".join(problems))
+                        continue
                     resp = page.goto(BASE + url_path, wait_until="domcontentloaded")
                     opened += 1
                     status = resp.status if resp else 0
@@ -171,6 +220,109 @@ def main() -> int:
                 except Exception as exc:
                     opened += 1
                     report("old link %s -> %s" % (frag, want_path), False, str(exc).splitlines()[0])
+
+            # -------------------------------- SR-629 front-page (tree) checks
+            chapters_want = ["Start here", "Machines", "Builds & people", "Models",
+                             "Recipes", "Results & what broke", "Techniques", "Trust & contribute"]
+            js_errors.clear()
+            page.goto(BASE + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".chap", timeout=10000)
+            opened += 1
+            names = page.eval_on_selector_all(".chap b", "els => els.map(e => e.textContent.trim())")
+            report("home: 8 chapter folders", names == chapters_want,
+                   "" if names == chapters_want else "got %r" % names)
+
+            # Click Models then Qwen: the merged model must appear. The model
+            # name and folder come from the shared dataset, never typed.
+            mid = "qwen3-6-35b-a3b"
+            m = full["models"][mid]
+            folder = (m.get("publisher") or "?").title()
+            page.evaluate("""(name) => {
+                const b = [...document.querySelectorAll('.chap')].find(x => x.querySelector('b').textContent.trim() === name);
+                if (b) b.click();
+            }""", "Models")
+            page.evaluate("""(name) => {
+                const r = [...document.querySelectorAll('.t2 .row')].find(x => x.getAttribute('data-n') === name);
+                if (r) r.click();
+            }""", folder)
+            leaf_js = "(name) => [...document.querySelectorAll('.t3 .row b')].some(b => b.textContent.trim() === name)"
+            visible = page.evaluate(leaf_js, m["name"])
+            if not visible:
+                # open() auto-opens the first folder, so the Qwen click may
+                # have toggled it shut (or it sits past the "+ N more" cut).
+                page.evaluate("""(name) => {
+                    const r = [...document.querySelectorAll('.t2 .row')].find(x => x.getAttribute('data-n') === name);
+                    if (r) r.click();
+                }""", folder)
+                visible = page.evaluate(leaf_js, m["name"])
+            if not visible:
+                page.evaluate("""() => { const r = document.querySelector('.row[data-l="m3"]'); if (r) r.click(); }""")
+                visible = page.evaluate(leaf_js, m["name"])
+            report("home: Models > %s reveals %s" % (folder, m["name"]), bool(visible))
+
+            # The model row is a folder (it has recipe children): click it to
+            # open level 4, then take a real recipe leaf link from there.
+            page.evaluate("""(name) => {
+                const r = [...document.querySelectorAll('.t3 .row')].find(x => x.getAttribute('data-n') === name);
+                if (r) r.click();
+            }""", m["name"])
+            href = page.evaluate(
+                """() => { const a = document.querySelector('.t4 a.row'); return a ? a.getAttribute('href') : null; }""")
+            ok, detail = False, "leaf link not found"
+            if href:
+                resp = page.goto(BASE + href, wait_until="domcontentloaded")
+                opened += 1
+                ok = resp.status == 200
+                detail = "" if ok else "HTTP %s" % resp.status
+            report("home: leaf link %s -> 200" % (href or "?"), ok, detail)
+
+            # 390x844 phone: the vertical outline must not scroll sideways.
+            phone = browser.new_page(viewport={"width": 390, "height": 844})
+            try:
+                phone.goto(BASE + "/", wait_until="domcontentloaded")
+                phone.wait_for_selector(".tw-outline .o-chap", timeout=10000)
+                opened += 1
+                dims = phone.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+                ok = dims["sw"] <= dims["iw"]
+                report("home: 390x844 no horizontal scroll", ok,
+                       "" if ok else "scrollWidth %s > innerWidth %s" % (dims["sw"], dims["iw"]))
+            finally:
+                phone.close()
+
+            # Dark toggle: switches the palette AND survives a reload.
+            page.goto(BASE + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".chap", timeout=10000)
+            opened += 1
+            bg_js = "() => getComputedStyle(document.querySelector('.tw .stage') || document.body).backgroundColor"
+            before = page.evaluate(bg_js)
+            page.click("#theme")
+            after = page.evaluate(bg_js)
+            attr = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+            stored = page.evaluate("() => localStorage.getItem('qlr.theme')")
+            ok = attr == "dark" and stored == '"dark"' and after != before
+            report("home: dark toggle switches theme", ok,
+                   "" if ok else "data-theme=%r stored=%r bg %s -> %s" % (attr, stored, before, after))
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_selector(".chap", timeout=10000)
+            attr2 = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+            report("home: dark choice survives reload", attr2 == "dark", "data-theme=%r" % attr2)
+
+            # -------------------------------- SR-629 section index checks
+            tops = sorted(d for d in os.listdir(SITE)
+                          if os.path.isdir(os.path.join(SITE, d)) and d not in ("assets", "_review"))
+            missing = [d for d in tops if not os.path.isfile(os.path.join(SITE, d, "index.html"))]
+            report("every top-level folder has index.html", not missing,
+                   "missing: %s" % ", ".join(missing) if missing else "")
+
+            page.goto(BASE + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".chap", timeout=10000)
+            hrefs = page.evaluate(
+                r"""() => [...new Set([...document.querySelectorAll('a[href]')]
+                    .map(a => a.getAttribute('href')).filter(h => /^\/[a-z0-9-]+\/$/.test(h)))]""")
+            for h in sorted(hrefs):
+                r = page.request.get(BASE + h)
+                report("home folder link %s -> 200" % h, r.status == 200,
+                       "" if r.status == 200 else "HTTP %s" % r.status)
 
             browser.close()
     finally:

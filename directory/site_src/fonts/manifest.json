@@ -1,5 +1,5 @@
 {
-  "note": "Latin-subset woff2 of the four System Sheet faces. build.py embeds them as base64 data URIs so site/index.html stays a single self-contained file with no third-party runtime dependency; hotlinking a CDN would leave the design on OS fallbacks whenever that CDN is blocked or slow. All four families are SIL Open Font License 1.1.",
+  "note": "Latin-subset woff2 of the four System Sheet faces. build.py embeds them as base64 data URIs so site/index.html stays a single self-contained file with no third-party runtime dependency; hotlinking a CDN would leave the design on OS fallbacks whenever that CDN is blocked or slow. All four families are SIL Open Font License 1.1. The Inter variable face (mp_only) is the wiki front page's self-hosted type (SR-629, DESIGN.md): it ships as a shared file in the multi-page build only and is never inlined into the single file.",
   "provenance": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap",
   "fetched": "2026-09-18",
   "faces": [
@@ -11,6 +11,8 @@
     { "family": "Alegreya Sans", "style": "normal", "weight": "500", "file": "alegreya-sans-500.woff2" },
     { "family": "Alegreya Sans", "style": "normal", "weight": "700", "file": "alegreya-sans-700.woff2" },
     { "family": "IBM Plex Mono", "style": "normal", "weight": "400", "file": "ibm-plex-mono-400.woff2" },
-    { "family": "IBM Plex Mono", "style": "normal", "weight": "500", "file": "ibm-plex-mono-500.woff2" }
+    { "family": "IBM Plex Mono", "style": "normal", "weight": "500", "file": "ibm-plex-mono-500.woff2" },
+    { "family": "Inter", "style": "normal", "weight": "100 900", "file": "inter-var.woff2", "mp_only": true,
+      "provenance": "Inter variable font (SIL OFL 1.1), converted from the locally installed Inter.ttf with fontTools; same face the approved mockups use" }
   ]
 }

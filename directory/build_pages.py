@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Generate directory/site_pages/ — the multi-page static build (SR-628).
 
-Called from build.py after the single-file build. Same data, same app, same
-look; the differences are structural:
+Called from build.py after the single-file build. Same data, same app;
+the differences are structural:
 
   * one folder per route with index.html + index.json (agent-readable),
   * shared assets under /assets/ (css, js, the vendored QR lib, OFL woff2
     fonts) referenced by path instead of inlined per page,
-  * per-page data slices instead of the whole dataset blob,
+  * per-page data slices instead of the whole dataset blob; the views that
+    scan everything (models index, recipe directory, fit tool, compare,
+    methodology) load ONE cached /assets/data.json instead of embedding it
+    (SR-629), so each HTML page stays small,
   * a real <title>, <meta name="description">, <link rel="canonical"> and a
     static h1 per page, so the page reads without JavaScript,
   * data-mp="1" on <html> switches app.js to path routing and turns old #/
@@ -15,17 +18,22 @@ look; the differences are structural:
   * 404.html.
 
 The single-file site/index.html is produced by build.py itself and is not
-touched by this module. No restyling: the CSS and the views are today's.
+touched by this module. The catalogue bodies keep today's look; the front
+page and the masthead carry the approved wiki palette (SR-629 part 1).
 
 Page inventory comes from the app.js router (route() / currentView()):
-  /                     models-home (today's #/ view)
+  /                     home — the folder-tree table of contents (tools/build_tree.py)
+  /models/              models-home (the old #/ view; single-file keeps it at #/)
   /recipes/             directory
   /recipes/<id>/        recipe
   /models/<id>/         model family
   /hardware/            hardware (the fit tool)
   /hardware/<id>/       machine (one recorded hardware class)
+  /builds/              builds index (SR-629 part 1)
   /builds/<id>/         build
+  /techniques/          techniques index (SR-629 part 1)
   /techniques/<id>/     technique
+  /publishers/          people & publishers index (SR-629 part 1)
   /publishers/<id>/     publisher
   /compare/             compare
   /methodology/         methodology
@@ -41,6 +49,8 @@ import html
 import json
 import os
 import shutil
+
+from tools import build_tree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
@@ -180,7 +190,7 @@ def slice_blob(setups: list, data: dict, extra_models=(), extra_hw=(), extra_pub
 def page_specs(data: dict) -> list:
     specs = []
 
-    def add(path, route, h1, doc_title, desc, blob, ident=None, fallback_links=()):
+    def add(path, route, h1, doc_title, desc, blob, ident=None, fallback_links=(), data_src=None, fallback=None):
         url_path = "/" + (path + "/" if path else "")
         specs.append({
             "path": path,
@@ -193,33 +203,46 @@ def page_specs(data: dict) -> list:
             "canonical": SITE_ORIGIN + url_path,
             "blob": blob,
             "fallback_links": list(fallback_links),
+            # SR-629: views that scan the whole dataset load it from ONE
+            # cached shared file instead of embedding 1.4 MB per page.
+            "data_src": data_src,
+            # Optional full no-JS body (section indexes list every record).
+            "fallback": fallback,
         })
 
+    DATA_SRC = "/assets/data.json"
     home_desc = ("localhost: pick an open model, see its practical hardware floor, then follow "
                  "a source-backed recipe to run it on your own machine. Agent-friendly CLI and JSON data.")
-    add("", "models-home", "Models", "Models", home_desc, full_blob(data),
-        fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/"), ("Wiki", "/wiki/")])
+    # The front page "/" is the folder-tree table of contents (build_tree.py);
+    # the model-family index moved to /models/ (single-file keeps it at #/).
+    add("models", "models-home", "Models", "Models", home_desc, base_blob(data),
+        fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/"), ("Wiki", "/wiki/")],
+        data_src=DATA_SRC)
 
     add("recipes", "directory",
         "Every recorded recipe for running open models on hardware you own", "All recipes",
         "Every recorded recipe for running open models on hardware you own, with sources, "
-        "evidence and exact launch commands.", full_blob(data),
-        fallback_links=[("Models", "/"), ("Check my hardware", "/hardware/")])
+        "evidence and exact launch commands.", base_blob(data),
+        fallback_links=[("Models", "/models/"), ("Check my hardware", "/hardware/")],
+        data_src=DATA_SRC)
 
     add("hardware", "hardware", "Check against my machine", "Check my hardware",
         "Check which recorded recipes fit your machine. Fit verdicts are conditional on "
-        "recorded memory and context, never unconditional.", full_blob(data),
-        fallback_links=[("All recipes", "/recipes/"), ("Wiki", "/wiki/")])
+        "recorded memory and context, never unconditional.", base_blob(data),
+        fallback_links=[("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        data_src=DATA_SRC)
 
     add("compare", "compare", "Read the differences", "Compare recipes",
         "Read up to four recorded recipes side by side. Comparable rows only; no ranking "
-        "and no overall winner.", full_blob(data),
-        fallback_links=[("All recipes", "/recipes/")])
+        "and no overall winner.", base_blob(data),
+        fallback_links=[("All recipes", "/recipes/")],
+        data_src=DATA_SRC)
 
     add("methodology", "methodology", "Methodology", "Methodology",
         "How this directory records evidence: provenance tiers, four confidence dimensions, "
-        "and what is not measured.", full_blob(data),
-        fallback_links=[("All recipes", "/recipes/"), ("Contribute", "/contribute/")])
+        "and what is not measured.", base_blob(data),
+        fallback_links=[("All recipes", "/recipes/"), ("Contribute", "/contribute/")],
+        data_src=DATA_SRC)
 
     add("contribute", "contribute", "Contribute a recipe", "Contribute",
         "Contribute a recipe: what an entry needs, what a measurement needs, and why a "
@@ -231,7 +254,38 @@ def page_specs(data: dict) -> list:
         "which recipe — and how the evidence is graded.",
         dict(base_blob(data), builds=data["builds"], techniques=data["techniques"],
              hardware=data["hardware"]),
-        fallback_links=[("Models", "/"), ("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
+        fallback_links=[("Models", "/models/"), ("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
+
+    # SR-629 part 1: section index pages. Without an index.html a local server
+    # shows a raw directory listing and the live host 404s. Same header/nav and
+    # page chrome as /models/ (the wiki body restyle is a later job); the no-JS
+    # fallback lists every record so crawlers get the full index too.
+    add("builds", "builds-index", "Builds", "Builds",
+        "Every recorded build: engines, one-click apps and community guides — what each one is, "
+        "according to its own docs, and where its code lives.",
+        dict(base_blob(data), builds=data["builds"]),
+        fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+        fallback=index_fallback("Builds",
+                                "Every recorded build: what each one is, according to its own docs, and where its code lives.",
+                                builds_index_body(data),
+                                [("Wiki", "/wiki/"), ("All recipes", "/recipes/")]))
+    add("publishers", "publishers-index", "People & publishers", "People & publishers",
+        "The attribution registry: who publishes the weights and who builds the recipes, grouped by kind. "
+        "Individuals are listed by public handle only.",
+        dict(base_blob(data), publishers=data["publishers"]),
+        fallback_links=[("All recipes", "/recipes/"), ("Models", "/models/")],
+        fallback=index_fallback("People & publishers",
+                                "The attribution registry, grouped by kind. Individuals are listed by public handle only — no photos, no personal details.",
+                                publishers_index_body(data),
+                                [("All recipes", "/recipes/"), ("Models", "/models/")]))
+    add("techniques", "techniques-index", "Techniques", "Techniques",
+        "The techniques the recipes keep naming, one page each: the canonical identity of every recorded concept.",
+        dict(base_blob(data), techniques=data["techniques"]),
+        fallback_links=[("Wiki", "/wiki/"), ("Methodology", "/methodology/")],
+        fallback=index_fallback("Techniques",
+                                "The techniques the recipes keep naming, one page each.",
+                                techniques_index_body(data),
+                                [("Wiki", "/wiki/"), ("Methodology", "/methodology/")]))
 
     if data.get("battle"):
         b = data["battle"]
@@ -294,7 +348,7 @@ def page_specs(data: dict) -> list:
         add("publishers/" + pid, "publisher", name, name,
             clip(name + ": recorded artifacts and the recipes that use them."),
             slice_blob(mine, data, extra_pub=[pid]), ident=pid,
-            fallback_links=[("All recipes", "/recipes/"), ("Models", "/")])
+            fallback_links=[("All recipes", "/recipes/"), ("Models", "/models/")])
 
     return specs
 
@@ -337,6 +391,62 @@ def fallback_html(spec: dict) -> str:
     )
 
 
+# ------------------------------------------------ section indexes (SR-629)
+# Same grouping and order as app.js viewPublishersIndex; counts are computed
+# from the registry, never typed. Individuals: public handle (the name field)
+# only, no photos, no personal details.
+
+PUB_KINDS = ["lab", "quant-shop", "builder", "individual", "community-org", "vendor"]
+PUB_KIND_WORDS = {"lab": "Labs", "quant-shop": "Quant shops", "builder": "Builders",
+                  "individual": "Individuals", "community-org": "Community orgs", "vendor": "Vendors"}
+
+
+def index_fallback(h1: str, desc: str, body: str, links=()) -> str:
+    """Full no-JS index: h1 + description + every record, then the usual links."""
+    lis = "".join('<li><a href="%s">%s</a></li>' % (esc(href), esc(label))
+                  for label, href in links)
+    return (
+        '<section id="agent-brief">\n'
+        "<h1>%s</h1>\n<p>%s</p>\n%s\n<ul>%s</ul>\n"
+        '<p><a href="index.json">Machine-readable page data (JSON)</a></p>\n'
+        "</section>" % (esc(h1), esc(desc), body, lis)
+    )
+
+
+def builds_index_body(data: dict) -> str:
+    rows = []
+    for bid, b in sorted(data["builds"].items(),
+                         key=lambda kv: (kv[1].get("name") or kv[0]).lower()):
+        repo = (' <a href="%s" rel="noopener">repo</a>' % esc(b["url"])) if b.get("url") else ""
+        rows.append('<li><a href="/builds/%s/">%s</a>%s%s</li>'
+                    % (esc(bid), esc(b.get("name") or bid),
+                       (" — " + esc(b["summary"])) if b.get("summary") else "", repo))
+    return "<ul>%s</ul>" % "".join(rows)
+
+
+def publishers_index_body(data: dict) -> str:
+    groups = {}
+    for pid, p in data["publishers"].items():
+        groups.setdefault(p.get("kind") or "other", []).append((pid, p))
+    kinds = [k for k in PUB_KINDS if k in groups] + sorted(k for k in groups if k not in PUB_KINDS)
+    out = []
+    for k in kinds:
+        items = sorted(groups[k], key=lambda kv: (kv[1].get("name") or kv[0]).lower())
+        out.append("<h2>%s (%d)</h2>" % (esc(PUB_KIND_WORDS.get(k, k)), len(items)))
+        out.append("<ul>%s</ul>" % "".join(
+            '<li><a href="/publishers/%s/">%s</a></li>' % (esc(pid), esc(p.get("name") or pid))
+            for pid, p in items))
+    return "".join(out)
+
+
+def techniques_index_body(data: dict) -> str:
+    items = sorted(data["techniques"].items(),
+                   key=lambda kv: (kv[1].get("name") or kv[0]).lower())
+    return "<ul>%s</ul>" % "".join(
+        '<li><a href="/techniques/%s/">%s</a></li>' % (esc(tid), esc(t.get("name") or tid))
+        for tid, t in items)
+
+
 def render_page(spec: dict, shell: str) -> str:
     s = shell
     pairs = [
@@ -349,7 +459,7 @@ def render_page(spec: dict, shell: str) -> str:
          '<link rel="stylesheet" href="/assets/app.css">\n'
          "<style>.js #agent-brief{display:none}\n"
          "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}</style>"),
-        ("__AGENT__", fallback_html(spec)),
+        ("__AGENT__", spec.get("fallback") or fallback_html(spec)),
         (SHELL_SCRIPTS,
          '<script src="/assets/qrcode.js"></script>\n<script src="/assets/app.js"></script>'),
     ]
@@ -366,10 +476,23 @@ def render_page(spec: dict, shell: str) -> str:
                       '<link rel="canonical" href="%s">\n<meta name="description"' % esc(spec["canonical"]), 1)
     for old, new in MAST_LINKS:
         s = s.replace(old, new)
+    # The model-family index lives at /models/ in the multi-page build; "/"
+    # is the folder-tree front page. The brand keeps pointing at "/".
+    s = s.replace('<a class="tab" data-route="models-home" href="/">',
+                  '<a class="tab" data-route="models-home" href="/models/">')
     blob = json.dumps(spec["blob"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    if "__DATA__" not in s:
-        raise SystemExit("site_src/shell.html is missing the __DATA__ slot")
-    s = s.replace("__DATA__", blob)
+    if spec.get("data_src"):
+        # SR-629: the full dataset lives in ONE cached shared file; the page
+        # carries only its base slice plus a pointer app.js fetches at boot.
+        old = '<script id="data" type="application/json">__DATA__</script>'
+        if old not in s:
+            raise SystemExit("site_src/shell.html is missing the __DATA__ slot")
+        s = s.replace(old, '<script id="data" type="application/json" data-src="%s">%s</script>'
+                      % (spec["data_src"], blob))
+    else:
+        if "__DATA__" not in s:
+            raise SystemExit("site_src/shell.html is missing the __DATA__ slot")
+        s = s.replace("__DATA__", blob)
     return s
 
 
@@ -380,7 +503,7 @@ def not_found_spec(data: dict) -> dict:
         "desc": "This route does not exist in the directory.",
         "canonical": None,
         "blob": base_blob(data),
-        "fallback_links": [("Models", "/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        "fallback_links": [("Models", "/models/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
     }
 
 
@@ -388,18 +511,61 @@ def write_assets(data: dict, out: str) -> None:
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
     with open(os.path.join(out, "assets", "app.css"), "w", encoding="utf-8") as fh:
         fh.write(font_faces_paths() + read(os.path.join(SRC, "app.css")))
-    for name in ("app.js", "qrcode.js"):
+    for name in ("app.js", "qrcode.js", "tree.js", "tree.css"):
         shutil.copyfile(os.path.join(SRC, name), os.path.join(out, "assets", name))
+    # SR-629: ONE cached copy of the full dataset, fetched by the pages whose
+    # views scan everything (models index, recipe directory, fit tool,
+    # compare, methodology) instead of embedding 1.4 MB in each HTML page.
+    with open(os.path.join(out, "assets", "data.json"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(full_blob(data), ensure_ascii=False, separators=(",", ":")))
     manifest = json.loads(read(os.path.join(SRC, "fonts", "manifest.json")))
     for face in manifest["faces"]:
         shutil.copyfile(os.path.join(SRC, "fonts", face["file"]),
                         os.path.join(out, "assets", "fonts", face["file"]))
+    # The tree's "Agents: llms.txt" leaf points at the repo's agent brief.
+    llms = os.path.join(HERE, "..", "llms.txt")
+    if os.path.isfile(llms):
+        shutil.copyfile(llms, os.path.join(out, "llms.txt"))
+
+
+# SR-628 step 0 merged the duplicate Qwen record into qwen3-6-35b-a3b; old
+# links (bookmarks, #/ hashes) must land on the surviving page, not a 404.
+REDIRECTS = {"models/qwen-qwen3-6-35b-a3b": "models/qwen3-6-35b-a3b"}
+
+
+def redirect_page(src: str, dst: str, name: str) -> tuple:
+    target = "/" + dst + "/"
+    title = "Moved: " + name
+    doc = {"title": title, "path": "/" + src + "/", "route": "redirect", "redirect": target}
+    page = (
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        "<title>%s · localhost</title>\n"
+        '<link rel="canonical" href="%s%s">\n'
+        '<meta http-equiv="refresh" content="0; url=%s">\n'
+        "</head>\n<body>\n"
+        "<p>This page moved to <a href=\"%s\">%s</a>.</p>\n"
+        "<script>location.replace(%s);</script>\n"
+        "</body>\n</html>\n"
+        % (esc(title), SITE_ORIGIN, target, target, target, esc(name),
+           json.dumps(target))
+    )
+    return page, json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
 
 def generate(data: dict, out: str) -> dict:
     """Write the whole multi-page site. Generated output: rebuilt from
-    scratch each time so pages for deleted records cannot linger."""
+    scratch each time so pages for deleted records cannot linger. The
+    _review/ screenshot folder is kept across rebuilds (and excluded from
+    publishing)."""
+    review = os.path.join(out, "_review")
+    saved_review = None
     if os.path.isdir(out):
+        if os.path.isdir(review):
+            saved_review = out + ".review-tmp"
+            if os.path.exists(saved_review):
+                shutil.rmtree(saved_review)
+            shutil.move(review, saved_review)
         shutil.rmtree(out)
     os.makedirs(out)
     write_assets(data, out)
@@ -417,6 +583,8 @@ def generate(data: dict, out: str) -> dict:
         if spec["canonical"]:
             doc["canonical"] = spec["canonical"]
         doc.update(spec["blob"])
+        if spec.get("data_src"):
+            doc["data"] = spec["data_src"]
         page_json = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
         if spec["route"] == "404":
             rel = "404.html"
@@ -436,4 +604,30 @@ def generate(data: dict, out: str) -> dict:
         total += size
         if size > largest[0]:
             largest = (size, spec["url_path"])
-    return {"pages": len(specs), "by_type": by_type, "bytes": total, "largest": largest}
+
+    # SR-629: the front page is the approved folder-tree table of contents.
+    home_size = build_tree.write_home(data, out, shell)
+    by_type["home"] = 1
+    total += home_size
+    if home_size > largest[0]:
+        largest = (home_size, "/")
+
+    # Redirects for merged/removed ids (see REDIRECTS above).
+    for src, dst in REDIRECTS.items():
+        dst_id = dst.rsplit("/", 1)[-1]
+        if dst_id not in data["models"]:
+            continue
+        page_html, page_json = redirect_page(src, dst, data["models"][dst_id]["name"])
+        d = os.path.join(out, src)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(page_html)
+        with open(os.path.join(d, "index.json"), "w", encoding="utf-8") as fh:
+            fh.write(page_json)
+        by_type["redirect"] = by_type.get("redirect", 0) + 1
+        total += len(page_html.encode("utf-8")) + len(page_json.encode("utf-8"))
+
+    if saved_review:
+        shutil.move(saved_review, review)
+    return {"pages": len(specs) + 1 + by_type.get("redirect", 0),
+            "by_type": by_type, "bytes": total, "largest": largest}
