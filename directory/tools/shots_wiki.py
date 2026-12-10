@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Screenshots of the wiki entity pages for the owner's review (SR-629 part 2a).
+
+Serves directory/site_pages on 127.0.0.1:8848 and writes PNGs into
+site_pages/_review/ (the folder the build keeps across rebuilds and that is
+excluded from publishing). Sizes are viewports, not full-page captures, so a
+file name says exactly what was rendered; the "-full" variants show the whole
+page for reading.
+
+Usage:
+    PLAYWRIGHT_CHROMIUM=/usr/bin/chromium python3 directory/tools/shots_wiki.py
+"""
+
+from __future__ import annotations
+
+import functools
+import http.server
+import os
+import sys
+import threading
+
+HERE = os.path.dirname(os.path.abspath(__file__))          # directory/tools
+ROOT = os.path.dirname(HERE)                               # directory
+SITE = os.path.join(ROOT, "site_pages")
+OUT = os.path.join(SITE, "_review")
+PORT = 8848
+BASE = "http://127.0.0.1:%d" % PORT
+
+DESK = {"width": 1440, "height": 900}
+PHONE = {"width": 390, "height": 844}
+
+# (file stem, path, viewport, theme, full page)
+SHOTS = [
+    ("model-qwen3-6-35b-a3b-1440x900-light", "/models/qwen3-6-35b-a3b/", DESK, "light", False),
+    ("model-qwen3-6-35b-a3b-1440x900-dark", "/models/qwen3-6-35b-a3b/", DESK, "dark", False),
+    ("recipe-userrepgen-4b-q4-k-m-llama-cpp-bartowski-1440x900-light",
+     "/recipes/userrepgen-4b-q4-k-m-llama-cpp-bartowski/", DESK, "light", False),
+    ("model-qwen3-8-27b-1440x900-light", "/models/qwen3-8-27b/", DESK, "light", False),
+    ("model-qwen3-6-35b-a3b-390x844-light", "/models/qwen3-6-35b-a3b/", PHONE, "light", False),
+    ("model-qwen3-6-35b-a3b-1440x900-light-full", "/models/qwen3-6-35b-a3b/", DESK, "light", True),
+    ("recipe-userrepgen-4b-q4-k-m-llama-cpp-bartowski-1440x900-light-full",
+     "/recipes/userrepgen-4b-q4-k-m-llama-cpp-bartowski/", DESK, "light", True),
+]
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def main() -> int:
+    if not os.path.isdir(SITE):
+        print("site_pages/ missing — run python3 directory/build.py first", file=sys.stderr)
+        return 1
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("playwright is not importable — see directory/tools/install_verify_env.sh",
+              file=sys.stderr)
+        return 1
+    os.makedirs(OUT, exist_ok=True)
+    handler = functools.partial(Quiet, directory=SITE)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    written = []
+    try:
+        with sync_playwright() as pw:
+            kwargs = {}
+            exe = os.environ.get("PLAYWRIGHT_CHROMIUM")
+            if exe:
+                kwargs["executable_path"] = exe
+            browser = pw.chromium.launch(**kwargs)
+            for stem, path, vp, theme, full in SHOTS:
+                page = browser.new_page(viewport=vp)
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                page.goto(BASE + path, wait_until="domcontentloaded")
+                page.wait_for_selector("#wiki-page", timeout=10000)
+                if theme == "dark":
+                    page.evaluate("() => document.documentElement.setAttribute('data-theme', 'dark')")
+                page.wait_for_timeout(250)
+                dest = os.path.join(OUT, stem + ".png")
+                page.screenshot(path=dest, full_page=full)
+                written.append((dest, errors))
+                page.close()
+            # One stub page, if the build has one (data-stub="1").
+            stub = browser.new_page(viewport=DESK)
+            stub.goto(BASE + "/recipes/", wait_until="domcontentloaded")
+            found = None
+            for cand in ("/models/kolibri-1-1/", "/recipes/cadence-9b-q4-k-m-llama-cpp-bartowski/"):
+                stub.goto(BASE + cand, wait_until="domcontentloaded")
+                if stub.evaluate("() => { const w = document.getElementById('wiki-page');"
+                                 " return !!w && w.getAttribute('data-stub') === '1'; }"):
+                    found = cand
+                    break
+            if found:
+                stub.wait_for_selector("#wiki-page", timeout=10000)
+                dest = os.path.join(OUT, "stub-%s-1440x900-light.png"
+                                    % found.strip("/").replace("/", "-"))
+                stub.screenshot(path=dest)
+                written.append((dest, []))
+            else:
+                print("no stub page found")
+            browser.close()
+    finally:
+        httpd.shutdown()
+    bad = 0
+    for dest, errors in written:
+        print("%s%s" % (dest, ("  JS ERRORS: " + "; ".join(errors)) if errors else ""))
+        bad += bool(errors)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

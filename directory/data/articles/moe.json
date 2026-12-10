@@ -1,0 +1,71 @@
+{
+  "id": "moe",
+  "title": "Mixture of experts (MoE)",
+  "updated": "2026-12-10",
+  "summary": "An MoE model stores many weights but reads only a few of them per token: a small router picks which expert networks handle each word. That is why a model with 47B weights can think at the speed of a 13B one, and why it still needs memory for all 47B.",
+  "key_numbers": [
+    {"value": "47B", "label": "weights a Mixtral token can reach", "tag": "docs", "ref": 2},
+    {"value": "13B", "label": "weights it actually reads per token", "tag": "docs", "ref": 2},
+    {"value": "1.6T", "label": "largest Switch Transformer, total", "tag": "docs", "ref": 3}
+  ],
+  "sections": [
+    {
+      "h": "The trade in one line",
+      "paras": [
+        "A dense model runs every parameter for every token. An MoE layer replaces the feed-forward block with several parallel experts, and a trained gate sends each token to only some of them. Capacity grows with the number of experts; compute per token grows only with the experts a token actually visits.",
+        "The idea is older than the current models: the 2017 paper that named the mechanism defined it exactly this way."
+      ],
+      "quotes": [0]
+    },
+    {
+      "h": "Numbers you can check",
+      "paras": [
+        "Mixtral 8x7B is the worked example every host starts from. Its own paper states the two numbers that define the MoE trade:",
+        "The scale this unlocked: Google's Switch family went from 8 to 2048 experts, and the largest hit 1.6 trillion parameters in total."
+      ],
+      "quotes": [1, 2]
+    },
+    {
+      "h": "Why it matters on one machine",
+      "paras": [
+        "For a home server, an MoE is a memory story first and a speed story second. Every expert must sit in RAM even though each token visits two of them, so you size memory by total parameters and predict speed from active parameters. Model names in this directory carry the split: the -A3B in Qwen3.6-35B-A3B means 35B stored, about 3B read per word, and that is the whole reason a 35B-class model is a one-box model at all.",
+        "The measured recipes for it live on the model page, with each speed tagged by who measured it."
+      ],
+      "quotes": []
+    }
+  ],
+  "good_for": [
+    "More knowledge in the same compute per token: the read-per-word figure, not the total, sets decode speed.",
+    {"text": "Box-class machines: an MoE whose active count is small fits on one Spark or one Mac while a dense equal-total model does not.", "ref": 2}
+  ],
+  "watch_out": [
+    {"text": "Memory scales with the total: a MoE needs room for every expert, even though each token only visits some of them.", "ref": 3},
+    {"text": "Fine-tuning is the known weak spot: MoEs have historically struggled to generalise during instruction-tuning, though recent models look better.", "ref": 3},
+    "Quantisation hits the experts unevenly: the shared layers are safe, the per-expert blocks are where quality tends to move first."
+  ],
+  "go_deeper": [
+    {"label": "Model page: Qwen3.6-35B-A3B (measured on one DGX Spark)", "href": "/models/qwen3-6-35b-a3b/"},
+    {"label": "All models in the directory", "href": "/models/"},
+    {"label": "Techniques the recipes name", "href": "/techniques/"}
+  ],
+  "links": [
+    "https://arxiv.org/abs/1701.06538",
+    "https://arxiv.org/abs/2401.04088",
+    "https://huggingface.co/blog/moe"
+  ],
+  "sources": [
+    {"url": "https://arxiv.org/abs/1701.06538", "kind": "paper", "note": "Shazeer et al., Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer, Jan 2017", "checked": "2026-12-10"},
+    {"url": "https://arxiv.org/abs/2401.04088", "kind": "paper", "note": "Mistral AI, Mixtral of Experts, Jan 2024", "checked": "2026-12-10"},
+    {"url": "https://huggingface.co/blog/moe", "kind": "blog", "note": "Sanseviero et al., Mixture of Experts Explained, Hugging Face blog", "checked": "2026-12-10"}
+  ],
+  "quotes": [
+    {"text": "We introduce a Sparsely-Gated Mixture-of-Experts layer (MoE), consisting of up to thousands of feed-forward sub-networks. A trainable gating network determines a sparse combination of these experts to use for each example.", "url": "https://arxiv.org/abs/1701.06538"},
+    {"text": "As a result, each token has access to 47B parameters, but only uses 13B active parameters during inference.", "url": "https://arxiv.org/abs/2401.04088"},
+    {"text": "The largest model has 1.6 trillion parameters.", "url": "https://huggingface.co/blog/moe"},
+    {"text": "Require high VRAM as all experts are loaded in memory", "url": "https://huggingface.co/blog/moe"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-10"},
+    {"k": "Sources last checked", "v": "2026-12-10"}
+  ]
+}

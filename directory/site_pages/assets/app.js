@@ -2862,6 +2862,70 @@ function viewModel(id) {
     modelBaselineQuickStart(m) + modelDetails(m) + pageFoot("model", id) + "</div>";
   el("main").innerHTML = h;
 }
+
+/* ------------------------------------------- wiki entity pages (SR-629 2a) */
+/* A model or recipe page of the multi-page build ships its whole body in the
+   HTML (tools/wiki_entity.py) and never re-renders #main. app.js only wires
+   the behaviours that need it: the compare button's label, the vote block,
+   and the citation preview. Everything else -- copy, tabs, figures -- works
+   without JavaScript. In the single-file build there is no #wiki-page, so
+   every branch below is inert and the old views still render. */
+function wikiPageHere() { return MP && !!el("wiki-page"); }
+var wikiCounterStarted = false;
+function syncWikiCompare() {
+  var wp = el("wiki-page");
+  if (!wp) return;
+  var id = wp.getAttribute("data-id");
+  document.querySelectorAll('#wiki-page [data-cmp="' + id + '"]').forEach(function (b) {
+    var on = state.compare.indexOf(id) >= 0;
+    b.textContent = on ? "Remove from compare" : "Add to compare";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function enhanceWikiPage() {
+  setRail("");
+  var note = el("mast-note");
+  if (note) note.innerHTML = "";
+  syncWikiCompare();
+  var wp = el("wiki-page");
+  if (wp.getAttribute("data-wiki") === "recipe" && !wikiCounterStarted) {
+    var s = setupById(wp.getAttribute("data-id"));
+    if (s) { wikiCounterStarted = true; initCounter(s); }
+  }
+}
+/* Citation preview: hovering or focusing [n] shows the source entry it
+   jumps to, like the reference article page. Text only, never HTML. */
+function showWikiCite(a) {
+  var href = a.getAttribute("href") || "";
+  var li = href.charAt(0) === "#" ? document.getElementById(href.slice(1)) : null;
+  if (!li) return;
+  var pop = el("pop");
+  if (!pop) return;
+  var tag = li.querySelector(".wp-tag"), link = li.querySelector("a"), when = li.querySelector(".wp-when");
+  pop.textContent = "";
+  var b = document.createElement("b");
+  b.textContent = tag ? tag.textContent.toUpperCase() : "SOURCE";
+  pop.appendChild(b);
+  var d = document.createElement("div");
+  d.textContent = (link ? link.textContent : "") + (when ? " · " + when.textContent : "");
+  pop.appendChild(d);
+  pop.hidden = false;
+  var r = a.getBoundingClientRect();
+  var w = Math.min(340, window.innerWidth - 16);
+  pop.style.width = w + "px";
+  pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
+  var top = r.bottom + 6;
+  if (top + pop.offsetHeight > window.innerHeight - 8) top = Math.max(8, r.top - pop.offsetHeight - 6);
+  pop.style.top = top + "px";
+}
+document.addEventListener("mouseover", function (e) {
+  var a = e.target.closest ? e.target.closest(".wp-ref a") : null;
+  if (a && wikiPageHere()) showWikiCite(a);
+});
+document.addEventListener("focusin", function (e) {
+  var a = e.target.closest ? e.target.closest(".wp-ref a") : null;
+  if (a && wikiPageHere()) showWikiCite(a);
+});
 function viewPublisher(id) {
   var p = PUB[id];
   setRail("");
@@ -3496,13 +3560,13 @@ function route() {
   else if (state.route === "hardware") viewHardware();
   else if (state.route === "machine") viewMachine(p[1]);
   else if (state.route === "compare") viewCompare();
-  else if (state.route === "recipe") viewRecipe(p[1]);
-  else if (state.route === "model") viewModel(p[1]);
+  else if (state.route === "recipe") { if (wikiPageHere()) enhanceWikiPage(); else viewRecipe(p[1]); }
+  else if (state.route === "model") { if (wikiPageHere()) enhanceWikiPage(); else viewModel(p[1]); }
   else if (state.route === "publisher") viewPublisher(p[1]);
   else if (state.route === "methodology") viewMethodology();
   else if (state.route === "contribute") viewContribute();
   else if (state.route === "battle") viewBattle();
-  else if (state.route === "wiki") viewWiki();
+  else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
   else if (state.route === "build") viewBuild(p[1]);
   else if (state.route === "technique") viewTechnique(p[1]);
   else if (state.route === "builds-index") viewBuildsIndex();
@@ -3542,7 +3606,7 @@ function announce(msg) { var l = el("live"); if (l) l.textContent = msg; }
 var MODE_ROUTES = { recipe: 1, directory: 1, model: 1, publisher: 1, machine: 1 };
 function updateModeControl() {
   var ctl = document.querySelector(".mode-ctl");
-  if (ctl) ctl.hidden = !MODE_ROUTES[state.route];
+  if (ctl) ctl.hidden = !MODE_ROUTES[state.route] || wikiPageHere();
   var lite = el("mode-lite"), pro = el("mode-pro");
   if (!lite || !pro) return;
   lite.setAttribute("aria-pressed", state.mode === "lite" ? "true" : "false");
@@ -3558,8 +3622,8 @@ function currentView() {
     case "tree": return viewTree;
     case "models-home": return viewModelsHome;
     case "directory": return viewDirectory;
-    case "recipe": return function () { viewRecipe(state.params.id); };
-    case "model": return function () { viewModel(state.params.id); };
+    case "recipe": return wikiPageHere() ? function () {} : function () { viewRecipe(state.params.id); };
+    case "model": return wikiPageHere() ? function () {} : function () { viewModel(state.params.id); };
     case "publisher": return function () { viewPublisher(state.params.id); };
     case "hardware": return viewHardware;
     case "machine": return function () { viewMachine(state.params.id); };
@@ -3824,6 +3888,9 @@ document.addEventListener("click", function (e) {
   var cbtn = t.getAttribute("data-cmp");
   if (cbtn && t.tagName === "BUTTON") {
     toggleCompare(cbtn);
+    /* A wiki page is static: only its button label changes, and the scroll
+       position must survive (rerenderRow would fall back to route()). */
+    if (wikiPageHere()) { syncWikiCompare(); return; }
     if (state.route === "compare") route(); else rerenderRow(cbtn);
     return;
   }
@@ -4028,7 +4095,15 @@ function boot() {
   if (th) document.documentElement.setAttribute("data-theme", th);
   syncThemeLabel();
   var saved = sess("qlr.compare");
-  if (Array.isArray(saved)) state.compare = saved.filter(function (id) { return SETUPS.some(function (s) { return s.id === id; }); }).slice(0, CMP_MAX);
+  if (Array.isArray(saved)) {
+    /* Multi-page: a page whose slice does not carry a selected recipe (a model
+       page ships no recipe records, SR-629 part 2a) keeps the id when the
+       session bundle holds the record; boot() hydrates it below. */
+    var bundles0 = MP ? (sess("qlr.compare.data") || {}) : {};
+    state.compare = saved.filter(function (id) {
+      return SETUPS.some(function (s) { return s.id === id; }) || (MP && bundles0[id] && bundles0[id].s);
+    }).slice(0, CMP_MAX);
+  }
   /* Multi-page: restore the records behind a selection made on another page
      (the per-page blob may not contain them). Single-file: inert. */
   if (MP && state.compare.length) {

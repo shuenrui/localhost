@@ -1,0 +1,1398 @@
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-var.woff2) format('woff2')}
+/* Qwen Local-Run Directory — design system.
+   The signed-off System Sheet (docs: "Collation & Condition", rev. A): a warm
+   editorial catalogue on a daylight-reading-room ground. Three type registers
+   that never mix inside one role, colour applied as stroke rather than fill,
+   and gold that marks structure but never quality — nothing here ranks.
+   Token values are the sheet's, including its published contrast ratios. */
+
+:root{
+  /* grounds */
+  --paper:#f3f2f2; --surface:#f3f2f2; --sunk:#eae9e9; --sunk-2:#e1dfdf;
+  /* ink ramp — 14.7 / 8.8 / 5.8 / 4.7 : 1 on the ground */
+  --ink:#201f1d; --ink-2:#454340; --ink-3:#605d5d; --ink-4:#6f6b67;
+  /* rules are the ink at three strengths, never a separate grey */
+  --rule:rgba(32,31,29,.13); --rule-2:rgba(32,31,29,.22); --rule-3:rgba(32,31,29,.42);
+
+  /* gold is structural: --gold strokes and marks (3.0:1, chrome only),
+     --sel is the same hue deep enough to set as text (6.0:1). */
+  --gold:#b68235;
+  --sel:#7d5411; --sel-bg:#f1e8d8; --sel-line:#b68235;
+  /* the measured tier is ink, not green — shape carries the tier, not hue */
+  --ok:#201f1d;  --ok-bg:#eae9e9;  --ok-line:rgba(32,31,29,.34);
+  --est:#7d5411; --est-bg:#f1e8d8; --est-line:#c9a86a;
+  /* flag = read this before you start. fault = actually broken. Distinct
+     by texture first (pennant + double rule vs hatch + struck box), hue second. */
+  --warn:#7a1f24;--warn-bg:#f6eae8;--warn-line:#d9b9b5;
+  --bad:#8c3512; --bad-bg:#f6ece6; --bad-line:#dcb8a6;
+  --flag:#7a1f24; --flag-bg:#f6eae8; --flag-line:#d9b9b5;
+  /* the ink band: a printed association bar. Paper-white type on ink. */
+  --band:#201f1d; --band-fg:#f3f2f2; --band-ink:#a09a92;
+
+  --font-display:"Cormorant Garamond","Iowan Old Style",Baskerville,"Times New Roman",Times,serif;
+  --font-body:Lora,"Iowan Old Style",Baskerville,"Times New Roman",Times,serif;
+  --font-ui:"Alegreya Sans","Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,"Cascadia Mono",Consolas,monospace;
+  --maxw:1180px; --gut:32px; --rail-w:208px; --mi-rail:200px;
+  --ctl-h:40px; --ctl-h-sm:32px;
+  /* Wiki palette — M2 "Pastel lab" (light, default). Values are the approved
+     mockup palette: ~/work/wiki-ui-mockups/multipal.py P["M2-pastel"],
+     confirmed in DESIGN.md 2026-12-09. Used by the folder-tree front page
+     and the masthead; the catalogue bodies keep the System Sheet tokens
+     above until part 2. tools/contrast_check.py gates every text pair. */
+  --w-paper:#F7F5F0; --w-grid:#E6E2DA; --w-ink:#1C1C1E; --w-card:#FDFCF9;
+  --w-hatch:#C4BFB5; --w-hatchbg:#EFECE6; --w-mute:#58554F; --w-face:#FFFFFF;
+  --w-red:#FF8E7F; --w-red-tint:#FFE3DE; --w-red-top:#FFF1EE; --w-on-red:#1C1C1E; --w-red-text:#A63222;
+  --w-green:#72D6A4; --w-green-tint:#DDF5E8; --w-green-top:#EEFAF3; --w-on-green:#1C1C1E; --w-green-text:#1C6B44;
+  --w-blue:#86B6FF; --w-blue-tint:#E1ECFF; --w-blue-top:#F0F5FF; --w-on-blue:#1C1C1E; --w-blue-text:#2349A3;
+  --w-yellow:#FFD65E; --w-yellow-tint:#FFF3CC; --w-yellow-top:#FFF9E5; --w-on-yellow:#1C1C1E; --w-yellow-text:#715300;
+  --w-ink-tint:#E9E6DF; --w-inkk:#3A3A3C; --w-on-inkk:#F7F5F0;
+  --font-wiki:"Inter","Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#191715; --surface:#191715; --sunk:#26221e; --sunk-2:#2f2a25;
+    --ink:#ede6da; --ink-2:#c9c1b4; --ink-3:#a59c8f; --ink-4:#8c8478;
+    --rule:rgba(237,230,218,.14); --rule-2:rgba(237,230,218,.24); --rule-3:rgba(237,230,218,.42);
+    --gold:#d8a75c;
+    --sel:#d8a75c; --sel-bg:#2a2318; --sel-line:#8a6a34;
+    --ok:#ede6da;  --ok-bg:#26221e;  --ok-line:rgba(237,230,218,.38);
+    --est:#d8a75c; --est-bg:#2a2318; --est-line:#8a6a34;
+    --warn:#e8a0a4;--warn-bg:#3a1a1b;--warn-line:#5f3236;
+    --bad:#eb9a6c; --bad-bg:#372016;--bad-line:#5f3a28;
+    --flag:#e8a0a4; --flag-bg:#3a1a1b; --flag-line:#5f3236;
+    --band:#ede6da; --band-fg:#191715; --band-ink:#6f675c;
+    /* Wiki palette — M3 "Dark neon" (multipal.py P["M3-dark-neon"]). */
+    --w-paper:#121417; --w-grid:#1E2227; --w-ink:#ECE9E2; --w-card:#1A1D22;
+    --w-hatch:#3A414B; --w-hatchbg:#20242A; --w-mute:#A3A7AE; --w-face:#262A31;
+    --w-red:#FF6B63; --w-red-tint:#3A1F20; --w-red-top:#4A2627; --w-on-red:#121417; --w-red-text:#FF8A83;
+    --w-green:#3DDC97; --w-green-tint:#163A2B; --w-green-top:#1D4A37; --w-on-green:#121417; --w-green-text:#5BE6A8;
+    --w-blue:#62AEFF; --w-blue-tint:#172E48; --w-blue-top:#1D3A5C; --w-on-blue:#121417; --w-blue-text:#84C0FF;
+    --w-yellow:#FFD23F; --w-yellow-tint:#3A3216; --w-yellow-top:#4A401C; --w-on-yellow:#121417; --w-yellow-text:#FFDB66;
+    --w-ink-tint:#20242A; --w-inkk:#3A3A3C; --w-on-inkk:#F7F5F0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#191715; --surface:#191715; --sunk:#26221e; --sunk-2:#2f2a25;
+    --ink:#ede6da; --ink-2:#c9c1b4; --ink-3:#a59c8f; --ink-4:#8c8478;
+    --rule:rgba(237,230,218,.14); --rule-2:rgba(237,230,218,.24); --rule-3:rgba(237,230,218,.42);
+    --gold:#d8a75c;
+    --sel:#d8a75c; --sel-bg:#2a2318; --sel-line:#8a6a34;
+    --ok:#ede6da;  --ok-bg:#26221e;  --ok-line:rgba(237,230,218,.38);
+    --est:#d8a75c; --est-bg:#2a2318; --est-line:#8a6a34;
+    --warn:#e8a0a4;--warn-bg:#3a1a1b;--warn-line:#5f3236;
+    --bad:#eb9a6c; --bad-bg:#372016;--bad-line:#5f3a28;
+    --flag:#e8a0a4; --flag-bg:#3a1a1b; --flag-line:#5f3236;
+    --band:#ede6da; --band-fg:#191715; --band-ink:#6f675c;
+    /* Wiki palette — M3 "Dark neon" (multipal.py P["M3-dark-neon"]). */
+    --w-paper:#121417; --w-grid:#1E2227; --w-ink:#ECE9E2; --w-card:#1A1D22;
+    --w-hatch:#3A414B; --w-hatchbg:#20242A; --w-mute:#A3A7AE; --w-face:#262A31;
+    --w-red:#FF6B63; --w-red-tint:#3A1F20; --w-red-top:#4A2627; --w-on-red:#121417; --w-red-text:#FF8A83;
+    --w-green:#3DDC97; --w-green-tint:#163A2B; --w-green-top:#1D4A37; --w-on-green:#121417; --w-green-text:#5BE6A8;
+    --w-blue:#62AEFF; --w-blue-tint:#172E48; --w-blue-top:#1D3A5C; --w-on-blue:#121417; --w-blue-text:#84C0FF;
+    --w-yellow:#FFD23F; --w-yellow-tint:#3A3216; --w-yellow-top:#4A401C; --w-on-yellow:#121417; --w-yellow-text:#FFDB66;
+    --w-ink-tint:#20242A; --w-inkk:#3A3A3C; --w-on-inkk:#F7F5F0;
+    color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:400 15px/1.6 var(--font-body);
+  overflow-x:hidden;
+}
+/* Figures set tabular; running prose keeps its text figures. Lora's tabular
+   feature also widens word-spaces and punctuation, which loosens the prose. */
+.num,.mono,.lbl,table,.dec-v,.kept-tok,.mi-rel,.mi-par,.mi-ctx,.toc-fig{
+  font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--sel); text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sel); outline-offset:2px; border-radius:0}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-48px;z-index:60;background:var(--sunk);
+  color:var(--ink);border:1px solid var(--rule-3);padding:10px 14px;
+  font:400 13px var(--font-ui);transition:top .1s}
+.skip:focus{top:8px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- primitives ---------- */
+.lbl{font:700 11px/1.35 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.lbl-g{color:var(--sel)}
+.mono{font-family:var(--font-mono);font-size:12.5px;font-weight:450}
+.na{color:var(--ink-4);font-style:italic}
+.prose{max-width:68ch;color:var(--ink-2);font-size:16.5px;line-height:1.66}
+/* The one rule that opens a sheet: a printed 2px ink rule, not a hairline. */
+.rule-heavy{border-top:2px solid var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+.g{color:var(--ink-3)}
+
+.mark{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  font-size:12px;font-weight:560;padding:1px 6px;border:1px solid;border-radius:0}
+.m-ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line)}
+.m-est{color:var(--est);background:var(--est-bg);border-color:var(--est-line)}
+.m-warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.m-bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-line)}
+.m-none{color:var(--ink-3);background:var(--sunk);border-color:var(--rule-2)}
+.m-sel{color:var(--sel);background:var(--sel-bg);border-color:var(--sel-line)}
+
+.tag{display:inline-block;font-size:12px;color:var(--ink-2);background:var(--sunk);
+  border:1px solid var(--rule);border-radius:0;padding:0 5px;white-space:nowrap}
+
+/* ---------- masthead ---------- */
+/* The wiki chrome (SR-629): Inter wordmark, one nav group, a labelled theme
+   button (never a bare glyph), and the mono route line that names where you
+   are. Colours are the M2/M3 wiki palette (--w-*); the catalogue bodies keep
+   the System Sheet tokens until part 2. */
+.mast{position:sticky;top:0;z-index:30;background:var(--w-paper);
+  border-bottom:2px solid var(--w-ink)}
+.mast-bar{max-width:var(--maxw);margin:0 auto;padding:12px var(--gut);min-height:56px;
+  display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;text-decoration:none;color:var(--w-ink);flex:none}
+.brand-name{font:700 20px/1.1 var(--font-wiki);letter-spacing:.01em}
+.brand:hover .brand-name{text-decoration:underline;text-decoration-color:var(--w-ink);
+  text-underline-offset:4px}
+.tabs{display:flex;gap:18px;flex:none;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:3px 0;
+  text-decoration:none;color:var(--w-mute);font:500 14px/1.4 var(--font-wiki);
+  border-bottom:2px solid transparent}
+.tab:hover{color:var(--w-ink);border-bottom-color:var(--w-hatch)}
+.tab[aria-current="page"]{color:var(--w-ink);border-bottom-color:var(--w-ink)}
+.tab-n{font:500 11px/1 var(--font-mono);color:var(--w-blue-text);
+  border:1px solid var(--w-blue);padding:2px 5px}
+.mast-util{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+.ulink{font:500 14px/1.4 var(--font-wiki);color:var(--w-mute);text-decoration:none;
+  border-bottom:2px solid transparent;padding:3px 0}
+.ulink:hover{color:var(--w-ink);border-bottom-color:var(--w-hatch)}
+/* Colour theme: a named state, not a symbol. */
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:1.5px solid var(--w-hatch);border-radius:4px;
+  min-height:var(--ctl-h);padding:0 13px;cursor:pointer;
+  font:600 13px/1 var(--font-wiki);color:var(--w-ink)}
+.icon-btn:hover{border-color:var(--w-ink);color:var(--w-ink)}
+/* Information-mode control: two mutually-exclusive buttons, never a select
+   or a tab -- see docs/builder-concerns-2026-09-16/lite-pro-content-contract.md
+   section 3. State is shown by weight + fill, not colour alone. */
+.mode-ctl{display:flex;border:1.5px solid var(--w-hatch);border-radius:4px;overflow:hidden;flex:none}
+/* display:flex above beats the UA's [hidden]{display:none}, so the attribute
+   needs restating or hiding the control on mode-blind routes does nothing. */
+.mode-ctl[hidden]{display:none}
+.mode-btn{background:transparent;border:0;border-right:1px solid var(--w-hatch);
+  padding:0 14px;min-height:calc(var(--ctl-h) - 2px);font:600 13px/1 var(--font-wiki);
+  color:var(--w-mute);cursor:pointer}
+.mode-btn:last-child{border-right:0}
+.mode-btn:hover{color:var(--w-ink);background:var(--w-hatchbg)}
+.mode-btn[aria-pressed="true"]{background:var(--w-ink);color:var(--w-paper);font-weight:700}
+/* Route line: the shelf mark. The page's own caption rides beside it, quiet. */
+.mast-sub{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut) 9px;
+  display:flex;align-items:baseline;gap:14px;
+  font:400 11.5px/1.5 var(--font-mono);color:var(--w-mute)}
+.mast-route{flex:none;white-space:nowrap}
+.mast-note{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:400 13px/1.5 var(--font-wiki);color:var(--w-mute)}
+.mast-note:empty{display:none}
+.mast-sub b{color:var(--w-ink);font-weight:600}
+
+/* ---------- shell ---------- */
+/* 1180 is the sheet's reading measure. The advanced index is a data table,
+   not a page of prose, so it is allowed the room its columns actually need. */
+body[data-route="directory"] .shell{max-width:1440px}
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);
+  display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);gap:0 24px;align-items:start}
+.main{min-width:0;padding:36px 0 150px}
+.main:focus{outline:none}
+
+/* ---------- family rail ---------- */
+.rail[hidden]{display:none}
+.rail{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;
+  padding:14px 0 40px;border-right:1px solid var(--rule);margin-right:-1px}
+.rail-grp+.rail-grp{margin-top:16px}
+.rail-grp>.lbl{display:block;padding:0 8px 5px}
+.rail a,.rail button{display:flex;width:100%;gap:8px;align-items:baseline;
+  text-align:left;background:none;border:0;cursor:pointer;
+  padding:4px 8px;font-size:13px;color:var(--ink-2);text-decoration:none;border-left:2px solid transparent}
+.rail a:hover,.rail button:hover{background:var(--sunk);color:var(--ink)}
+.rail .rc{margin-left:auto;font:450 11.5px/1 var(--font-mono);color:var(--ink-4)}
+.rail [aria-pressed="true"]{color:var(--sel);border-left-color:var(--sel);background:var(--sel-bg);font-weight:560}
+.rail [data-spy="1"]{color:var(--ink);border-left-color:var(--rule-3);font-weight:560}
+
+/* ---------- filter bar ---------- */
+.bar{position:sticky;top:44px;z-index:20;background:var(--paper);
+  padding:10px 0 8px;border-bottom:1px solid var(--rule-2)}
+.bar-search{display:flex;gap:8px;align-items:center}
+#q{flex:1;min-width:0;height:var(--ctl-h);padding:0 12px;font:400 14px var(--font-ui);
+  color:var(--ink);background:transparent;border:1px solid var(--rule-2);border-radius:4px}
+#q::placeholder{color:var(--ink-4)}
+#q:hover{border-color:var(--rule-3)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.fsel{display:inline-flex;align-items:center;gap:7px;min-height:var(--ctl-h);padding:0 10px;
+  background:transparent;border:1px solid var(--rule-2);border-radius:4px;
+  font:400 13px var(--font-ui)}
+.fsel>span{color:var(--ink-3);font:700 10px/1.3 var(--font-ui);
+  letter-spacing:.12em;text-transform:uppercase}
+.fsel select{border:0;background:none;font:inherit;color:var(--ink);
+  max-width:140px;padding:0;cursor:pointer}
+.fsel:hover{border-color:var(--rule-3)}
+.fsel:focus-within{border-color:var(--gold)}
+.fsel.on{border-color:var(--gold);background:var(--sel-bg)}
+/* Native select chrome is replaced by an authored caret so the control reads
+   as part of the sheet in both themes. */
+select{-webkit-appearance:none;appearance:none;padding-right:17px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
+    linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 6px top 52%,right 1px top 52%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+/* Actions are outlined, never filled. The primary is an accent outline on
+   transparent -- the sheet allows exactly one solid fill, the command block. */
+.btn{display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--ctl-h);padding:0 15px;background:transparent;
+  border:1px solid var(--rule-2);border-radius:4px;
+  font:400 13px/1 var(--font-ui);cursor:pointer;color:var(--ink)}
+a.btn{text-decoration:none}
+.btn:hover{border-color:var(--gold);color:var(--sel);background:var(--sel-bg)}
+.btn:active{border-color:var(--sel)}
+.btn.on{border-color:var(--gold);color:var(--sel);background:var(--sel-bg)}
+.btn-p{border-color:var(--gold);color:var(--sel)}
+.btn-p:hover{background:var(--sel-bg);color:var(--sel)}
+.btn-sm{min-height:var(--ctl-h-sm);padding:0 11px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--rule-2);color:var(--ink);background:transparent}
+.bar-end{margin-left:auto;display:flex;gap:8px;align-items:center}
+.count{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.count b{color:var(--ink);font-weight:620}
+
+.adv{margin-top:8px;padding:12px;background:var(--sunk);border:1px solid var(--rule)}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px 16px}
+.adv-note{margin-top:10px;font-size:12px;color:var(--ink-3);max-width:68ch}
+.fld{display:block}
+.fld>.lbl{display:block;margin-bottom:3px}
+.fld select,.fld input[type=text],.fld input[type=number]{width:100%;min-height:var(--ctl-h-sm);
+  background:transparent;border:1px solid var(--rule-2);border-radius:4px;
+  font:400 13px var(--font-ui);color:var(--ink);padding:0 9px}
+.fld select:hover,.fld input[type=text]:hover,.fld input[type=number]:hover{border-color:var(--rule-3)}
+.range{display:flex;gap:6px;align-items:center}
+.range input{width:100%}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 4px 0 8px;
+  font-size:12px;background:var(--sel-bg);color:var(--sel);
+  border:1px solid var(--sel-line);border-radius:0;cursor:pointer}
+.chip b{font-weight:620}
+.chip:hover{background:var(--surface)}
+.chip .x{font-size:13px;line-height:1}
+
+.disclose{margin:12px 0 0;padding:10px 12px;background:var(--warn-bg);
+  border:1px solid var(--warn-line);
+  color:var(--warn);font-size:12.5px;max-width:78ch}
+.disclose b{font-weight:620}
+
+/* ---------- shelf ---------- */
+.shelf{margin-top:26px;scroll-margin-top:118px}
+.shelf-head{border-top:2px solid var(--rule-3);padding-top:10px}
+.shelf-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shelf-top h2{font:600 28px/1.1 var(--font-display);letter-spacing:-.01em}
+.models-intro h1,.page h1,.model-preview-head h2,.model-page-baseline>h2{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+.shelf-top h2 a{color:inherit;text-decoration:none}
+.shelf-top h2 a:hover{text-decoration:underline}
+.shelf-meta{margin-left:auto;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.shelf-meta b{color:var(--ink-2);font-weight:560}
+.spec{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:9px}
+.spec>div{min-width:0}
+.spec .lbl{display:block}
+.spec .v{font-size:13px;color:var(--ink);white-space:nowrap}
+.spec .v.mono{font-size:12.5px}
+/* SR-493 family D (one wrap rule, Shuenrui-approved 2 Dec): the shelf-head "Based
+   on" prose inside .spec .v inherited white-space:nowrap, and the mobile recipe
+   rows' condition line (.l2 in .mrow-dec) carries long unbreakable run-id tokens
+   (e.g. wl192_engine_...); both pushed #/recipes past the viewport at 320-1440px.
+   Let the text wrap and the flex item shrink; short mono values have no break
+   points so they stay on one line. */
+.shelf-head .spec .v,.mrow-dec>.l2{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.regr{margin-top:8px}
+.regr>summary{cursor:pointer;font-size:12.5px;color:var(--warn);width:max-content}
+.regr ul{margin-top:6px;padding-left:16px;list-style:disc;color:var(--ink-2);
+  font-size:12.5px;max-width:68ch}
+.regr li{margin:3px 0}
+
+/* ---------- model-first home ---------- */
+/* ---------- models-home hero: printed-contents reference (2026-09-12) ----- */
+.mf-hero{
+  position:relative;
+  --hero-ground:#efece4;
+  background:var(--hero-ground);
+  margin:0 -20px;
+  padding:20px 34px 18px;
+  border-bottom:1px solid var(--rule-2);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .mf-hero{--hero-ground:#1b1d21} }
+:root[data-theme="dark"] .mf-hero{--hero-ground:#1b1d21}
+
+.mf-eyebrow{
+  display:flex;align-items:baseline;gap:56px;
+  font:450 10.5px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+}
+.mf-eyebrow-end{margin-left:auto;letter-spacing:.12em}
+
+.mf-body{
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);
+  gap:0 48px;margin-top:104px;
+}
+.mf-title{display:flex;gap:18px;align-items:baseline}
+.mf-title h1{
+  font:700 25px/1.12 var(--font-ui);letter-spacing:.01em;text-transform:uppercase;
+  max-width:14ch;
+}
+.mf-n{
+  font:450 11px/1.6 var(--font-mono);letter-spacing:.14em;color:var(--ink-3);
+  flex:none;font-variant-numeric:tabular-nums;
+}
+.mf-lede p{
+  max-width:62ch;color:var(--ink-2);font-size:13px;line-height:1.55;margin-bottom:18px;
+}
+.mf-index{border-top:1px solid var(--rule-2)}
+.mf-index li{border-bottom:1px solid var(--rule-2)}
+.mf-item{
+  display:flex;align-items:baseline;gap:12px;width:100%;
+  background:none;border:0;cursor:pointer;text-align:left;
+  padding:9px 2px;color:var(--ink);
+  font:450 11.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+.mf-item:hover{background:rgb(0 0 0 / .035)}
+:root[data-theme="dark"] .mf-item:hover{background:rgb(255 255 255 / .05)}
+.mf-sep{color:var(--ink-4)}
+.mf-name{font-weight:600;letter-spacing:.09em}
+.mf-dots{flex:1;min-width:14px}
+.mf-meta{color:var(--ink-3);letter-spacing:.08em;white-space:nowrap}
+.mf-fig{
+  width:3ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);
+  flex:none;
+}
+.mf-item.is-on{color:var(--sel)}
+.mf-item.is-on .mf-name,.mf-item.is-on .mf-fig,.mf-item.is-on .mf-meta{color:var(--sel)}
+.mf-item.is-on .mf-n{color:var(--sel)}
+
+.mf-foot{
+  display:flex;justify-content:space-between;margin-top:26px;
+  font:450 10px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);
+}
+
+@media (max-width:1179px){
+  .mf-body{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:64px}
+  .mf-title h1{max-width:none}
+}
+@media (max-width:719px){
+  .mf-hero{margin:0 -14px;padding:16px 14px 14px}
+  .mf-eyebrow{gap:20px;font-size:9.5px;letter-spacing:.14em}
+  .mf-eyebrow-end{flex-basis:100%;margin-left:0;margin-top:6px}
+  .mf-body{margin-top:40px;gap:18px}
+  .mf-title h1{font-size:21px}
+  .mf-item{font-size:10.5px;letter-spacing:.07em;gap:8px;padding:11px 2px;min-height:44px;align-items:center}
+  .mf-meta{display:none}
+  .mf-foot{margin-top:18px;font-size:9px;letter-spacing:.1em}
+}
+
+/* ---------- the contents page ---------- */
+.toc{margin-top:4px}
+.toc-sec{
+  display:block;padding:0 0 4px;border-top:1px solid var(--rule-2);
+}
+.toc-sec:first-child{border-top:0}
+/* On the Models index the series title is a running head in the left column,
+   level with the first row of its own chapter. */
+.models-home .toc-sec{display:grid;grid-template-columns:var(--mi-rail) minmax(0,1fr);
+  gap:0 16px;border-top:0;padding:0}
+.models-home .toc{margin-top:0}
+/* Each series is a dark association band that sticks to the top of the index. */
+.toc-chapter{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  position:sticky;top:86px;z-index:2;
+  background:var(--band);color:var(--band-fg);
+  padding:7px 12px;
+}
+.toc-chapter h2{
+  font:700 13px/1.3 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--band-fg);
+}
+.toc-cmeta{
+  font:450 10px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--band-ink);white-space:nowrap;
+}
+.toc-items{border-top:1px solid var(--rule-2)}
+.toc-items>li{border-bottom:1px solid var(--rule)}
+.toc-item{
+  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:0 10px;
+  align-items:baseline;padding:6px 12px;text-decoration:none;color:var(--ink);
+}
+.toc-item:hover{background:rgb(0 0 0 / .035)}
+:root[data-theme="dark"] .toc-item:hover{background:rgb(255 255 255 / .05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc-item:hover{background:rgb(255 255 255 / .05)}}
+.toc-n{
+  font:450 11px/1.7 var(--font-mono);letter-spacing:.08em;color:var(--ink-4);
+  font-variant-numeric:tabular-nums;
+}
+.toc-sep{font:450 11px/1.7 var(--font-mono);color:var(--ink-4)}
+.toc-main{min-width:0}
+.toc-name{
+  display:block;font:600 12.5px/1.45 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.toc-item:hover .toc-name{text-decoration:underline;text-underline-offset:3px}
+/* Line two: concise inline metadata keeps its full recorded extent; the summary
+   takes the remaining space and clamps to one line, never a multi-line block. */
+.toc-sub{display:flex;align-items:baseline;gap:8px;min-width:0;margin-top:1px;flex-wrap:wrap}
+.toc-meta{
+  flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:450 10px/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+}
+.toc-intro{
+  flex:1 1 12ch;min-width:0;font:400 12px/1.5 var(--font-body);color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.toc-fig{
+  text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;align-self:center;
+}
+.toc-fig b{display:block;font:600 13px/1.15 var(--font-mono);color:var(--ink-2)}
+.toc-fig small{
+  display:block;margin-top:1px;
+  font:450 8.5px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);
+}
+.toc-foot{
+  display:flex;justify-content:space-between;gap:16px;margin-top:26px;padding-top:12px;
+  border-top:1px solid var(--rule-2);
+  font:450 10px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);
+}
+.mf-lede-2{margin-top:10px;color:var(--ink-3)!important;font-size:12.5px!important}
+
+@media (max-width:1179px){
+  .toc-chapter{position:static}
+}
+@media (max-width:719px){
+  .toc-sec{padding:0 0 6px}
+  .toc-chapter{padding:8px 12px}
+  .toc-chapter h2{font-size:12px}
+  .toc-item{grid-template-columns:auto auto minmax(0,1fr);gap:0 8px;padding:10px 12px;min-height:44px}
+  .toc-fig{grid-column:3;text-align:left;margin-top:5px;display:flex;gap:5px;align-items:baseline}
+  .toc-fig b{font-size:12px}
+  .toc-fig small{margin-top:0}
+  .toc-name{font-size:11.5px;letter-spacing:.05em}
+  /* Narrow screens: metadata and the clamped summary each take their own line so
+     the row stays readable and never overflows. */
+  .toc-sub{display:block}
+  .toc-meta{display:block;font-size:9.5px;letter-spacing:.04em}
+  .toc-intro{display:block;font-size:11.5px;margin-top:1px}
+  .toc-foot{flex-direction:column;gap:4px;font-size:9px}
+}
+
+.models-home{padding:22px 0 20px}
+.models-intro{display:flex;align-items:end;gap:20px;border-bottom:2px solid var(--rule-3);padding-bottom:13px}
+.models-intro h1{font:640 28px/1.1 var(--font-ui);letter-spacing:-.02em;white-space:nowrap}
+.models-intro p{max-width:72ch;color:var(--ink-2);line-height:1.5}
+.model-controls{display:grid;grid-template-columns:minmax(260px,1fr) auto auto auto auto;gap:8px;
+  align-items:end;padding:11px 0;border-bottom:1px solid var(--rule-2)}
+.model-controls label{display:block}
+.model-controls .lbl{display:block;margin-bottom:3px}
+.model-controls input,.model-controls select{height:32px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--rule-2);border-radius:0;padding:0 8px;font:400 12.5px var(--font-ui)}
+.model-controls input{width:100%;font-size:13.5px}
+.model-controls input::placeholder{color:var(--ink-3)}
+.model-controls select{min-width:118px}
+.model-controls input:focus,.model-controls select:focus{border-color:var(--sel)}
+.model-count{align-self:center;margin-top:15px;color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+.model-count b{color:var(--ink);font-weight:620}
+.model-master{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:28px;align-items:start}
+.model-index{min-width:0}
+.model-list-head,.model-row{display:grid;grid-template-columns:minmax(210px,1.25fr) 104px minmax(210px,1fr) 142px 34px;
+  gap:10px;align-items:center}
+.model-list-head{padding:10px 10px 6px;color:var(--ink-3);font:620 10.5px/1.35 var(--font-ui);
+  letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--rule-2)}
+.model-list>li{border-bottom:1px solid var(--rule)}
+.model-row{position:relative;width:100%;min-height:70px;padding:9px 10px;background:none;border:0;text-align:left;cursor:pointer}
+.model-row:hover{background:var(--sunk)}
+.model-row:active{transform:translateY(1px)}
+.model-row.is-selected{background:var(--sel-bg)}
+.model-row.is-selected::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--gold)}
+.model-row>span{min-width:0}
+.model-id,.model-context,.model-floor,.model-speed{display:flex;flex-direction:column;gap:2px}
+.model-id strong{font-size:14px;font-weight:620;line-height:1.3;color:var(--ink)}
+.model-id>span,.model-row small{font-size:11.5px;line-height:1.35;color:var(--ink-3)}
+.model-context>span:not(.lbl),.model-floor>span:not(.lbl){font-size:12.5px;color:var(--ink);line-height:1.35}
+.model-floor small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.model-speed strong{font:600 18px/1.15 var(--font-ui);color:var(--ink)}
+.model-speed strong small{font:400 11.5px/1 var(--font-ui);color:var(--ink-3)}
+.model-open{justify-self:end;color:var(--sel);font-size:11.5px;font-weight:560}
+.model-preview{position:sticky;top:86px;margin-top:12px;padding:15px 0 17px;background:var(--surface);
+  border:0;border-top:2px solid var(--rule-3);max-height:calc(100vh - 104px);overflow:auto}
+.model-preview-head h2{font:640 23px/1.18 var(--font-ui);letter-spacing:-.015em;margin-top:3px}
+.model-preview-head p{margin-top:7px;color:var(--ink-2);font-size:13px;line-height:1.5}
+.model-tags{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:9px;color:var(--ink-3);font-size:11.5px}
+.baseline,.baseline-missing{margin-top:16px;border-top:1px solid var(--rule-2);padding-top:13px}
+.baseline-title{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.baseline-title h3{font:620 17px/1.3 var(--font-ui);margin-top:2px;max-width:25ch}
+.baseline-why,.baseline-missing p{margin-top:7px;color:var(--ink-2);font-size:12.5px;line-height:1.5}
+.baseline-missing h3{font:620 15px/1.3 var(--font-ui);color:var(--warn)}
+.baseline-spec{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:13px}
+.baseline-spec>div{min-width:0}
+.baseline-spec>div.wide{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:9px}
+.baseline-spec dt{font:620 10.5px/1.35 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.baseline-spec dd{margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.baseline-speed{margin-top:14px;padding:11px 12px;background:var(--sunk);border:1px solid var(--rule)}
+.speed-line{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+.speed-line strong{font:640 25px/1.1 var(--font-ui);letter-spacing:-.015em}
+.speed-line strong small{font:400 12px/1 var(--font-ui);color:var(--ink-3);letter-spacing:0}
+.speed-line span{font-size:11.5px;color:var(--ink-3)}
+.baseline-speed p{margin-top:5px;color:var(--ink-2);font-size:11.5px;line-height:1.45}
+.baseline-speed a{display:inline-block;margin-top:5px;font-size:11.5px}
+.baseline-trade{margin-top:14px}
+.baseline-trade h3{font:620 13px/1.3 var(--font-ui)}
+.baseline-trade ul{margin-top:5px;padding-left:16px;list-style:disc;color:var(--ink-2);font-size:12px;line-height:1.45}
+.baseline-trade li+li{margin-top:4px}
+.model-preview-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.model-preview-actions .btn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.model-page-baseline>.model-preview-head{display:none}
+.model-page-baseline>h2{font:620 16px/1.3 var(--font-ui);margin-bottom:9px}
+.model-page-baseline .model-preview-actions a:first-child{display:none}
+
+/* ---------- compact featured builds on model-family pages ---------- */
+.mi-family-featured{margin:0 0 14px 72px;padding:8px 13px 12px;border-bottom:1px solid var(--rule-2)}
+.mi-family-featured .model-featured{margin-top:0}
+.model-family-page>h1{margin:2px 0 0;font:620 30px/1.15 var(--font-display);letter-spacing:-.015em}
+.model-featured{margin-top:15px}
+.model-featured>h2{margin:0 0 7px;font:620 14px/1.3 var(--font-ui)}
+.featured-table-scroll{overflow-x:auto;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.featured-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.featured-table caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.featured-table thead{color:var(--ink-3);font:620 9px/1.2 var(--font-ui);letter-spacing:.11em;text-transform:uppercase}
+.featured-table th,.featured-table td{padding:7px 9px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+.featured-table thead th{border-bottom:1px solid var(--rule);font-weight:620}
+.featured-table tbody tr+tr{border-top:1px solid var(--rule)}
+.featured-table tbody th{width:29%;font-size:12px;font-weight:520}
+.featured-table tbody th a{color:var(--ink);text-decoration:none}
+.featured-table tbody th a:hover{text-decoration:underline;text-underline-offset:2px}
+.featured-table tbody td{font-size:11.5px;line-height:1.3;color:var(--ink-2)}
+.featured-table thead th:nth-child(2){width:12%}
+.featured-table thead th:nth-child(3){width:21%}
+.featured-table thead th:nth-child(4){width:17%}
+.featured-table thead th:nth-child(5){width:10%}
+.featured-table thead th:nth-child(6){width:11%}
+.featured-verification{color:var(--ink);white-space:nowrap}
+.featured-all{display:inline-flex;align-items:center;margin-top:11px;text-decoration:none}
+.model-details{margin-top:22px;border-top:1px solid var(--rule-2);padding-top:11px}
+.model-baseline-start{margin-top:16px;border-top:1px solid var(--rule-2);padding-top:14px}
+.model-baseline-start .baseline-speed{margin-top:0}
+.model-details>summary{cursor:pointer;font:560 12.5px/1.4 var(--font-ui);color:var(--ink-2)}
+.model-details-body{padding-top:8px}
+.model-details-body>.lede{max-width:82ch;margin:4px 0 14px}
+.model-details-body>.psec{padding-left:0;padding-right:0}
+@media(max-width:719px){
+  .mi-family-featured{width:calc(100vw - 88px);max-width:calc(100vw - 88px);margin-left:56px;padding:6px 2px 10px}
+  .model-family-page>h1{font-size:25px}
+  .model-featured{margin-top:12px}
+  .featured-table-scroll{overflow:visible;border:0}
+  .featured-table,.featured-table tbody{display:block;width:100%}
+  .featured-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .featured-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border-top:1px solid var(--rule-2)}
+  .featured-table tbody th{grid-column:1/-1;width:auto;padding:8px 2px 4px;font-size:12px}
+  .featured-table tbody td{display:flex;justify-content:space-between;gap:8px;padding:3px 2px;font-size:10.5px}
+  .featured-table tbody td::before{content:attr(data-label);flex:none;color:var(--ink-3);font:600 8px/1.4 var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
+  .featured-table tbody td:nth-child(3){grid-column:1/-1}
+  .featured-table tbody td:nth-child(3)::before{min-width:37px}
+  .featured-table tbody td:last-child{padding-bottom:8px}
+  .model-details{margin-top:18px}
+}
+
+/* ---------- two-panel model navigator (#/) ---------- */
+/* The homepage masthead collapses into one compact printed band. */
+.mh-mast{padding:10px 34px}
+.mh-mast-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mh-mast-row .mf-n{font:450 11px/1.5 var(--font-mono);letter-spacing:.14em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mh-mast-row h1{font:700 16px/1.3 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.mh-mast-sep{color:var(--ink-4)}
+.mh-mast-guide{font:400 13px/1.4 var(--font-body);color:var(--ink-2)}
+.mh-mast-stat{margin-left:auto;font:450 10.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+/* True 50/50: the sticky evidence panel and the series index share the frame. */
+.model-master.mh-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:14px;align-items:start}
+.mh-panel{min-width:0}
+.mh-panel .model-preview{max-height:calc(100vh - 240px);min-height:420px}
+.mh-index{min-width:0;position:sticky;top:86px;max-height:calc(100vh - 240px);min-height:420px;display:flex;flex-direction:column}
+.mh-index-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-bottom:2px solid var(--rule-3);padding-bottom:7px}
+.mh-index-meta{color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-index .toc{margin-top:0;min-height:0;flex:1 1 auto;overflow:auto;scrollbar-gutter:stable}
+.mh-index .toc-sec:first-child{border-top:0}
+.mh-index .toc-chapter{top:0}
+.mh-index .toc-foot{flex:none}
+.toc-item{position:relative}
+.toc-item.is-sel{background:var(--sel-bg)}
+.toc-item.is-sel .toc-name,.toc-item.is-sel .toc-n,.toc-item.is-sel .toc-fig b{color:var(--sel)}
+.toc-item.is-sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--sel)}
+@media (max-width:1179px){
+  .model-master.mh-split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .mh-panel .model-preview{position:static;max-height:none;min-height:0;margin-top:0}
+  .mh-index{position:static;max-height:none;min-height:0;display:block}
+  .mh-index .toc{overflow:visible}
+  .mh-mast{padding:10px 20px}
+}
+@media (max-width:719px){
+  .mh-panel{display:none}
+  .model-master.mh-split{gap:0}
+  .mh-mast{padding:10px 14px}
+  .mh-mast-row{gap:8px}
+  .mh-mast-row h1{font-size:15px}
+  .mh-mast-guide,.mh-mast-stat{flex-basis:100%;margin-left:0}
+}
+
+/* ---------- signed-off Models index ---------- */
+/* The head of a sheet: a 2px ink rule, the section word in gold, and the
+   title in the display cut -- the bigger the type, the lighter it sets. */
+.mi-band{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+  border-top:2px solid var(--ink);padding:10px 0 14px}
+.mi-band-title{display:flex;align-items:baseline;gap:10px;flex:none}
+.mi-kicker{font:700 11px/1.3 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sel)}
+.mi-title{font:400 clamp(24px,3vw,34px)/1.04 var(--font-display);letter-spacing:-.015em}
+.mi-intro{margin:0;color:var(--ink-2);font-size:13px;line-height:1.45}
+/* The column words are printed once, at the head of the table, the way a
+   contents page names its columns -- they do not follow the reader down. */
+.mi-all{display:flex;gap:7px;margin-top:13px}
+.mi-btn{height:28px;padding:0 10px;background:transparent;color:var(--ink-2);border:1px solid var(--rule-2);
+  border-radius:0;font:560 11.5px/1 var(--font-ui);cursor:pointer}
+.mi-btn:hover{background:var(--sunk);border-color:var(--rule-3);color:var(--ink)}
+.mi-btn-g{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mi-btn-g:hover{background:var(--ink-2);color:var(--paper)}
+.mi-head{display:grid;grid-template-columns:var(--mi-rail) minmax(0,1fr);gap:0 16px;
+  margin-top:14px;border-bottom:0;background:var(--paper)}
+.mi-full{display:block!important}.mi-full .mh-index{position:static;max-height:none;min-height:0;display:block}.mi-scrollx{overflow-x:auto;overflow-y:visible}.mi-table{min-width:900px}
+.mi-head-g,.mi-grid{display:grid;grid-template-columns:minmax(180px,1.45fr) minmax(155px,1fr) 92px 104px 84px 68px;gap:10px;align-items:center}
+.mi-head-g{margin-left:72px;padding:10px 10px 6px 0;font:700 10px/1.3 var(--font-ui);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.mi-head-g .r{text-align:right}
+/* Series rail: the running head of each chapter, set beside its rows. */
+.mi-rail{padding:18px 0 10px;border-top:1px solid var(--rule-2);color:var(--ink-2)}
+.mi-rail-t{font:700 14px/1.3 var(--font-ui);letter-spacing:.01em;color:var(--ink)}
+.mi-rail-m{margin-top:3px;font:400 12.5px/1.4 var(--font-ui);color:var(--ink-3)}
+.mi-rail-d{margin-top:8px;font:400 11.5px/1.4 var(--font-mono);color:var(--ink-3)}
+.mi-fams{border-top:1px solid var(--rule-2);padding-top:6px}
+.mi-fam{border-bottom:0}
+/* One model, one line: number, sign, name, then a dot leader to the figures.
+   Everything sits on a single baseline -- the sign never drops to its own row. */
+.mi-row{display:grid;grid-template-columns:28px 44px minmax(0,1fr);align-items:baseline;min-width:0;padding:0}
+.mi-cbx{width:16px;height:16px;margin:0 0 0 2px;accent-color:var(--gold);align-self:center}
+.mi-caret{display:inline-flex;align-items:baseline;gap:7px;width:44px;min-height:var(--ctl-h);
+  padding:0;background:none;border:1px solid transparent;border-radius:4px;
+  color:var(--sel);cursor:pointer;font:400 11.5px/1 var(--font-mono)}
+.mi-caret:hover{border-color:var(--sel-line);background:var(--sel-bg)}
+.mi-num{font:400 11.5px/1 var(--font-mono);letter-spacing:.04em;color:var(--sel)}
+.mi-glyph{font:400 12px/1 var(--font-mono);color:var(--ink-3)}
+.mi-row>.toc-item{min-width:0;display:grid;grid-template-columns:minmax(180px,1.45fr) minmax(155px,1fr) 92px 104px 84px 68px;gap:10px;align-items:baseline;min-height:var(--ctl-h);padding:5px 10px 5px 0;color:var(--ink);text-decoration:none}
+.mi-row>.toc-item:hover{background:rgb(0 0 0 / .035)}
+:root[data-theme="dark"] .mi-row>.toc-item:hover{background:rgb(255 255 255 / .05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mi-row>.toc-item:hover{background:rgb(255 255 255 / .05)}}
+/* A ticked row is marked by its checkbox. It does not also gain a wash and a
+   bar -- the sheet keeps large fills off the page. */
+.mi-row>.toc-item.is-sel{background:transparent}
+.mi-row>.toc-item.is-sel::before{display:none}
+.mi-row>.toc-item.is-sel .mi-nm{text-decoration:underline;
+  text-decoration-color:var(--gold);text-underline-offset:5px;text-decoration-thickness:1px}
+.mi-cell{min-width:0;color:var(--ink-3);font:400 12.5px/1.4 var(--font-ui)}
+.mi-name{display:flex;align-items:baseline;min-width:0;gap:8px}
+.mi-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 18px/1.2 var(--font-display);color:var(--ink)}
+.mi-leader{flex:1;border-bottom:1px dotted var(--rule-3);min-width:14px;margin-bottom:5px}
+.mi-type{font:400 12.5px/1.4 var(--font-ui);color:var(--ink-3)}
+.mi-rel,.mi-par,.mi-ctx,.toc-fig{text-align:right;font:400 11.5px/1.4 var(--font-mono);font-variant-numeric:tabular-nums}
+.mi-par b,.toc-fig b{font-weight:600;color:var(--ink)}
+.mi-act{color:var(--ink-3);white-space:nowrap}
+.toc-fig small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mi-fig-none{color:var(--ink-4);font:italic 11px/1.3 var(--font-body)}
+.mi-mmeta{display:none}
+/* An opened family. The column head is a printed association band -- solid
+   ink, paper-white caps -- and the rows sit on the ground beneath it. */
+.kept{margin:2px 0 18px 72px}
+.kept-in{padding:0}
+.kept-head,.kept-row{display:grid;grid-template-columns:1.6fr .8fr 1.25fr 1.25fr .7fr .7fr;gap:12px;align-items:start}
+.kept-head{padding:7px 12px 6px;background:var(--band);color:var(--band-fg);
+  font:700 10px/1.3 var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
+.kept-head .r{text-align:right}
+.kept-who{display:flex;gap:10px;min-width:0}
+.kept-av{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;
+  border:1px solid var(--rule-3);border-radius:50%;font:500 9.5px/1 var(--font-ui);
+  letter-spacing:.04em;color:var(--ink-3)}
+.kept-id{display:flex;flex-direction:column;min-width:0;gap:2px}
+.kept-name{font:400 13px/1.35 var(--font-ui);color:var(--ink)}
+.kept-rec,.kept-src{font:400 11.5px/1.35 var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kept-rec{color:var(--sel)}.kept-src{color:var(--ink-3)}
+.kept-row{padding:12px;border-bottom:1px solid var(--rule);font:400 12.5px/1.45 var(--font-ui);color:var(--ink-3)}
+.kept-tok{text-align:right}
+.kept-tok b{font:400 19px/1.1 var(--font-mono);color:var(--ink)}
+.kept-tok small{font:400 11px/1 var(--font-mono);color:var(--ink-3);margin-left:3px}
+.kept-cond{display:block;margin-top:3px;font:400 11px/1.4 var(--font-mono);color:var(--ink-3)}
+.kept-note{padding:6px 12px;font:400 12.5px/1.5 var(--font-ui);border-bottom:1px solid var(--rule)}
+.kept-note.is-fail{color:var(--bad)}.kept-note.is-flag{color:var(--flag)}
+.kept-foot{margin-top:10px;padding:0 12px;font:400 12.5px/1.55 var(--font-ui);color:var(--ink-3)}
+.kept-none{padding:12px 0;color:var(--ink-2);font-size:12px;line-height:1.5}.kept-links{margin-top:7px}
+.mi-reading{display:grid;grid-template-columns:240px minmax(0,68ch);gap:20px;border-top:1px solid var(--rule-3);margin-top:34px;padding:22px 0 20px}
+.mi-reading-k{font:700 11px/1.3 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.mi-reading p{color:var(--ink-3);font-size:14px;line-height:1.6}
+.model-compare-bar{position:sticky;bottom:16px;z-index:4;display:flex;justify-content:space-between;gap:16px;align-items:center;margin:26px 0 0;padding:14px 18px;background:var(--band);color:var(--band-fg);box-shadow:0 2px 14px rgb(0 0 0 / .14)}
+.model-compare-k{display:block;font:700 10px/1.3 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.model-compare-n{display:block;margin-top:4px;font:400 14px/1.35 var(--font-ui)}
+.model-compare-note{display:block;margin-top:3px;font-size:12.5px;color:var(--band-ink)}
+.model-compare-actions{display:flex;gap:10px;flex:none}
+.model-compare-bar .btn{background:transparent;color:var(--band-fg);border-color:var(--band-ink)}
+.model-compare-bar .btn:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.model-compare-bar .btn-p{background:transparent;color:var(--gold);border-color:var(--gold)}
+.model-compare-bar .btn-p:hover{background:transparent;color:var(--gold)}
+@media (max-width:1179px){
+  .mi-table{min-width:0}.mi-grid,.mi-row>.toc-item{grid-template-columns:minmax(160px,1.3fr) minmax(130px,1fr) 82px 94px 78px 62px}.kept{margin-left:64px}
+}
+@media (max-width:719px){
+  .mi-table{min-width:0}
+  .mi-band{gap:4px 12px;padding:9px 0 12px}.mi-band-title{gap:8px}.mi-title{font-size:28px}.mi-intro{flex-basis:100%;font-size:11px;line-height:1.35}.mi-all{margin-top:10px}
+  .mi-head{display:none}.mi-rail{padding:11px 0 6px}.mi-row{grid-template-columns:24px 32px minmax(0,1fr);padding:9px 0}.mi-row>.toc-item{display:block;padding:3px 0}.mi-row>.toc-item .mi-type,.mi-row>.toc-item .mi-rel,.mi-row>.toc-item .mi-par,.mi-row>.toc-item .mi-ctx,.mi-row>.toc-item .toc-fig{display:none}.mi-nm{font-size:17px}.mi-mmeta{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:4px;font:450 9.5px/1.3 var(--font-mono);color:var(--ink-3)}.mm-t{color:var(--ink-2)}.mi-mmeta span:empty{display:none}
+  .kept{margin-left:56px}.kept-head{display:none}.kept-row{grid-template-columns:1fr 1fr;gap:9px}.kept-who{grid-column:1/-1}.kept-tok{text-align:left}.kept-ctx,.kept-ver{text-align:left}.mi-reading{display:block}.mi-reading-k{margin-bottom:7px}.model-compare-bar{display:block;bottom:8px}.model-compare-actions{margin-top:8px}.model-compare-actions .btn{flex:1}
+}
+
+/* ---------- rows (desktop table) ---------- */
+.rows{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.rows caption{text-align:left;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rows thead th{
+  font:700 10px/1.35 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;padding:0 8px 5px;border-bottom:1px solid var(--rule-2);
+  font-weight:620}
+.rows th.r,.rows td.r{text-align:right}
+.c-sel{width:28px} .c-quant{width:86px} .c-eng{width:120px} .c-hw{width:134px}
+.c-ready{width:90px} .c-dec{width:158px} .c-ev{width:68px} .c-upd{width:64px} .c-exp{width:28px}
+.forkmark{font:400 11px/1 var(--font-ui);letter-spacing:.04em}
+.rows th.c-ev{white-space:nowrap}
+.ev-hd{display:block;font:620 8.5px/1 var(--font-ui);letter-spacing:.14em;color:var(--ink-4);margin-top:3px}
+.rows tbody tr{border-bottom:1px solid var(--rule)}
+.rows tbody tr:hover{background:var(--sunk)}
+.rows tbody tr[data-row]{cursor:pointer}
+.rows tbody tr[data-row] input,.rows tbody tr[data-row] button{cursor:auto}
+.rows tbody tr[data-row] button:hover{cursor:pointer}
+.rows td{padding:9px 8px;vertical-align:top;overflow-wrap:break-word;word-break:normal}
+.rows td.c-art,.rows td.c-art .mono{overflow-wrap:anywhere}
+.rows tbody tr:not(.det){height:1px}
+.rows tr.sel-on{background:var(--sel-bg)}
+.rows tr.sel-on:hover{background:var(--sel-bg)}
+/* A row's state is carried by its checkbox and by the fault line in its own
+   text. The edge keeps only a hairline, so the table stays a page of rules
+   rather than a column of coloured tabs. */
+.rows td.c-sel{position:relative}
+tr.sel-on td.c-sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--gold)}
+tr.fail td.c-sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--bad)}
+.l1{font-size:14px;font-weight:560;line-height:1.35}
+.l1.mono{font-weight:450;font-size:13px}
+.l2{font-size:12.5px;color:var(--ink-3);line-height:1.35;margin-top:2px}
+td .l2.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.l2 .warn{color:var(--warn)} .l2 .bad{color:var(--bad)}
+.l2 .variant{color:var(--ink-2)}
+.l2 .variant>i{font:620 9px/1 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-4);font-style:normal;margin-right:5px}
+.dec-v{font:600 19px/1.15 var(--font-ui);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dec-u{font-size:11.5px;color:var(--ink-3);font-weight:400;margin-left:2px}
+td.c-dec .l2{margin-top:1px}
+.cbx{width:15px;height:15px;margin:2px 0 0;accent-color:var(--sel);cursor:pointer}
+.exp-btn{width:24px;height:24px;background:none;border:1px solid transparent;border-radius:0;
+  cursor:pointer;color:var(--ink-3);line-height:1;font-size:11px}
+.exp-btn:hover{border-color:var(--rule-2);color:var(--ink)}
+tr.open{background:var(--sunk)}
+
+/* Evidence strip: four dimensions, four drawn dials. The filled fraction is
+   the level, so the strip survives greyscale and never relies on hue alone. */
+.ev{display:inline-flex;gap:6px;align-items:center;cursor:help;background:none;border:0;padding:4px 0}
+.ev i{display:block;width:11px;height:11px;border:1.4px solid currentColor;border-radius:50%;
+  font-style:normal;color:var(--ink-3);position:relative;overflow:hidden}
+.ev i[data-lvl="full"]{background:currentColor}
+.ev i[data-lvl="three"]{background:conic-gradient(currentColor 0 270deg,transparent 270deg)}
+.ev i[data-lvl="half"]{background:conic-gradient(currentColor 0 180deg,transparent 180deg)}
+.ev i[data-lvl="one"]{background:conic-gradient(currentColor 0 90deg,transparent 90deg)}
+.ev i[data-lvl="empty"]{background:transparent;border-style:dotted}
+.ev i[data-lvl="struck"]::after{content:"";position:absolute;inset:-2px;
+  background:linear-gradient(45deg,transparent 43%,currentColor 43% 57%,transparent 57%)}
+.ev .v-ok{color:var(--ok)} .ev .v-est{color:var(--est)}
+.ev .v-none{color:var(--ink-4)} .ev .v-bad{color:var(--bad)}
+
+/* A numbered entry. The sheet numbers its sections because the sequence is
+   the argument -- no section may be reordered by relevance. */
+.recipe-main>.psec{counter-reset:entry}
+.recipe-main .sec{counter-increment:entry}
+.recipe-main .sec>h2::before{content:counter(entry,decimal-leading-zero);
+  display:block;margin-bottom:6px;font:400 12px/1 var(--font-mono);
+  letter-spacing:.04em;color:var(--sel)}
+
+/* detail panel */
+tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
+.det-in{background:var(--surface);border-left:1px solid var(--rule-2);padding:16px 18px 18px}
+.det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 26px}
+.sec+.sec{margin-top:16px}
+.sec>h2,.sec>h3{font:620 15px/1.3 var(--font-ui);margin-bottom:7px}
+.sec>h2 .g,.sec>h3 .g{font-weight:400;font-size:12.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
+.kv dt{font:620 10.5px/1.5 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap}
+.kv dd{margin:0;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+/* The command block is the one solid fill in the system: ink ground, paper
+   type, because it is the thing a reader lifts straight into a terminal. */
+.cmd{display:flex;gap:12px;align-items:flex-start;background:var(--band);
+  border:0;padding:13px 15px;margin:10px 0}
+.cmd code{flex:1;min-width:0;font-family:var(--font-mono);font-size:13px;line-height:1.6;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:var(--band-fg)}
+.copy{flex:none;min-height:var(--ctl-h-sm);padding:0 11px;font:400 12.5px/1 var(--font-ui);
+  background:transparent;border:1px solid var(--band-ink);border-radius:4px;
+  cursor:pointer;color:var(--band-fg)}
+.copy:hover{border-color:var(--gold);color:var(--gold)}
+.steps{counter-reset:s;margin:4px 0}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:8px;
+  padding:3px 0;font-size:13px;align-items:start}
+.steps>li::before{content:counter(s) ".";color:var(--ink-4);font:450 11.5px/1.7 var(--font-mono)}
+.steps .do{color:var(--ink-2);line-height:1.5}
+.notes{margin:0;padding-left:16px;list-style:disc;color:var(--ink-2);font-size:13px;max-width:68ch}
+.notes li{margin:4px 0;line-height:1.5}
+.notes.bad li::marker{color:var(--bad)}
+.notes.warn li::marker{color:var(--warn)}
+.mtab{width:100%;border-collapse:collapse;font-size:12.5px}
+.mtab th{text-align:left;font:620 10.5px/1.4 var(--font-ui);letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);padding:0 8px 4px 0;border-bottom:1px solid var(--rule)}
+.mtab td{padding:5px 8px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.mtab td.v{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:560;white-space:nowrap}
+.mtab .tier{font:620 9.5px/1.4 var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
+.t-box{color:var(--ok)} .t-forum{color:var(--est)} .t-vendor{color:var(--ink-3)}
+.tier-band{font:620 10.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:9px}
+.scrollx{overflow-x:auto}
+.det-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:12px;
+  border-top:1px solid var(--rule)}
+.srcs{display:grid;gap:5px;font-size:12.5px}
+.srcs a{overflow-wrap:anywhere}
+.srck{font:620 9.5px/1.4 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);margin-right:6px}
+
+/* mobile rows */
+.rows-m{margin-top:10px}
+.rows-m>li{border-bottom:1px solid var(--rule);padding:10px 0 10px 11px;position:relative}
+.rows-m>li[data-row]>.mrow-top{cursor:pointer}
+.rows-m>li[data-row]>.mrow-top input,.rows-m>li[data-row]>.mrow-top button{cursor:auto}
+.rows-m>li[data-row]>.mrow-top button:hover{cursor:pointer}
+.rows-m>li.sel-on{background:var(--sel-bg)}
+.rows-m>li.sel-on::before,.rows-m>li.fail::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px}
+.rows-m>li.sel-on::before{background:var(--gold)}
+.rows-m>li.fail::before{background:var(--bad)}
+.mrow-top{display:flex;gap:9px;align-items:flex-start}
+.mrow-body{flex:1;min-width:0}
+.mrow-l{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;font-size:12.5px;color:var(--ink-3)}
+.mrow-l .lbl{margin-right:4px}
+.mrow-dec{display:flex;align-items:baseline;gap:7px;margin-top:6px;flex-wrap:wrap}
+.mrow-act{display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.rows-m .det-in{margin-top:10px;padding:12px 12px 14px}
+
+/* ---------- compare rail ---------- */
+.crail{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);
+  border-top:1px solid var(--rule-2);box-shadow:0 -1px 0 var(--rule);
+  padding:10px 20px 11px;transform:translateY(8px);animation:rise .14s ease-out forwards}
+@keyframes rise{to{transform:translateY(0)}}
+.crail-in{max-width:var(--maxw);margin:0 auto;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.crail-hd{font:620 10.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--sel);flex:none;padding-top:4px}
+.crail-items{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.citem{display:flex;gap:8px;align-items:flex-start;min-width:170px;max-width:250px;
+  border:1px solid var(--rule-2);padding:5px 7px}
+.citem .cbody{min-width:0;flex:1}
+.citem .cn{font-size:12.5px;font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.citem .cs{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.cx{flex:none;width:20px;height:20px;background:none;border:0;cursor:pointer;
+  color:var(--ink-3);font-size:13px;line-height:1;border-radius:0}
+.cx:hover{background:var(--sunk);color:var(--bad)}
+.crail-end{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto;min-width:0}
+.crail-end .btn,.crail-end .btn-p{white-space:nowrap}
+.crail-cmp{flex-basis:100%;font-size:12px;margin-top:2px;white-space:normal;align-items:flex-start}
+
+/* ---------- compare workspace ---------- */
+/* The section word above a title. The sheet sets it in the sans, in gold,
+   at 11px/700/.14em -- it names which sheet you are on, like a running head. */
+.eyebrow{font:700 11px/1.3 var(--font-ui);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--sel);margin:0}
+.cmp-intro,.hw-intro{display:grid;grid-template-columns:minmax(180px,.42fr) minmax(0,1.58fr);
+  gap:28px;border-top:2px solid var(--ink);padding:22px 0 30px;align-items:start}
+.cmp-intro h1,.hw-intro h1{font:400 clamp(30px,4vw,44px)/1.04 var(--font-display);
+  letter-spacing:-.015em;margin:8px 0 0;max-width:11ch}
+.cmp-intro,.hw-intro{grid-template-rows:auto auto}
+.cmp-intro>*,.hw-intro>*{grid-column:1}
+.cmp-intro>.lede,.hw-intro>.lede{grid-column:2;grid-row:1/span 2;max-width:52ch;margin:0;
+  color:var(--ink);font-size:16.5px;line-height:1.6;align-self:start}
+.cmp-intro>h1,.hw-intro>h1{margin-top:8px}
+.cmp-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--rule)}
+.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.cmp th,.cmp td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);
+  padding:7px 10px;vertical-align:top;text-align:left}
+.cmp col.k{width:190px}
+.cmp th.k{position:sticky;left:0;background:var(--paper);z-index:1;
+  font:620 10.5px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:620;white-space:normal}
+.cmp thead th{background:var(--sunk);font-size:13px;font-weight:620;color:var(--ink);vertical-align:bottom}
+.cmp thead th.k{background:var(--sunk)}
+.cmp .cmp-meta{display:block;font:450 10.5px/1.35 var(--font-mono);color:var(--ink-3);margin-top:4px;text-align:left}
+.cmp .cmp-meta b{font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.cmp td.cmp-best{background:color-mix(in srgb,var(--sel) 9%,transparent)}
+.cmp th.k{font-size:12px}
+.cmp tr.grp th{background:var(--sunk-2);font:620 11px/1.4 var(--font-ui);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-2);border-top:2px solid var(--rule-2)}
+.cmp tr.grp th.k{background:var(--sunk-2)}
+.cmp td .cond,.cmp th .cond{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;font-weight:400}
+.cmp .rowflag{font-size:11px;color:var(--warn);font-weight:560;display:block;margin-top:3px}
+.cmp-key{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+/* Comparability banners. The mark is drawn, never a unicode glyph, and the
+   three states differ by mark geometry before they differ by hue. */
+.banner{position:relative;margin-top:20px;border:1px solid;padding:13px 15px 13px 36px;max-width:88ch}
+.banner h3{font:700 12px/1.3 var(--font-ui);letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:7px}
+.banner p{font:400 13px/1.55 var(--font-ui);max-width:68ch}
+.banner ul{margin-top:7px;padding-left:16px;list-style:disc;font:400 13px/1.55 var(--font-ui)}
+.banner li{margin:4px 0}
+.banner::before{content:"";position:absolute;left:15px;top:16px;width:10px;height:10px;
+  border:1.4px solid currentColor}
+.b-ok::before{background:currentColor}
+.b-warn::before{transform:rotate(45deg);
+  background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.b-info::before{border-style:dotted}
+.b-warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.b-ok{background:var(--sunk);border-color:var(--ok-line);color:var(--ink)}
+.b-info{background:transparent;border-color:var(--rule-2);color:var(--ink-3)}
+
+/* ---------- generic page ---------- */
+/* Every page opens the same way: the 2px ink rule, the section word in gold,
+   then the title in the display cut. Display sizes take the normal weight --
+   the bigger the type sets, the lighter it sets. */
+.page{padding:0 0 40px;max-width:none}
+.page.wide{max-width:none}
+.recipe-page{--recipe-main-track:minmax(0,1fr);--recipe-rail-track:minmax(0,300px);--recipe-column-gap:48px}
+.page>.page-head{border-top:2px solid var(--ink);padding:22px 0 0}
+.recipe-page>.page-head{padding-bottom:0}
+.recipe-heading{display:grid;grid-template-columns:var(--recipe-main-track) var(--recipe-rail-track);
+  gap:var(--recipe-column-gap);align-items:center;margin-top:10px}
+.recipe-heading-copy{min-width:0}
+.recipe-heading-copy>h1{margin:0;font:400 clamp(34px,5vw,52px)/1.04 var(--font-display);
+  letter-spacing:-.015em;max-width:24ch}
+.recipe-heading-copy>p.lede{margin-top:14px;font-size:17px;line-height:1.6;color:var(--ink);max-width:62ch}
+.page-kicker{font:700 11px/1.3 var(--font-ui);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--sel)}
+.page h1{margin-top:8px;font:400 clamp(30px,4vw,44px)/1.04 var(--font-display);
+  letter-spacing:-.015em;max-width:22ch}
+.recipe-page>.page-head>h1,.recipe-page>h1{margin-top:10px;
+  font:400 clamp(34px,5vw,52px)/1.04 var(--font-display);letter-spacing:-.015em;max-width:24ch}
+.page>p.lede,.page>.page-head>p.lede{margin-top:16px;font-size:17px;line-height:1.6;
+  color:var(--ink);max-width:62ch}
+.crumb{font:400 13px/1.5 var(--font-ui);color:var(--ink-3);margin-bottom:20px}
+.crumb a{color:var(--ink-3)}
+/* A numbered section: the sequence is the argument, so it carries a number. */
+.psec{margin-top:40px;border-top:1px solid var(--rule-2);padding-top:18px}
+.psec>h2{font:400 30px/1.15 var(--font-display);letter-spacing:-.01em;margin-bottom:14px}
+.psec>h2 .g{font-family:var(--font-ui);font-weight:400;font-size:13px}
+.psec-n{display:flex;align-items:baseline;gap:13px;margin-bottom:4px}
+.psec-n i{font:400 12px/1 var(--font-mono);font-style:normal;color:var(--sel)}
+.psec-n span{font:700 11px/1 var(--font-ui);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3)}
+.psec h3{font:700 13px/1.3 var(--font-ui);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3);margin:20px 0 6px}
+.psec p{margin:10px 0;max-width:68ch;color:var(--ink);line-height:1.66}
+.psec p.tight{margin:3px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px 28px}
+
+/* Recipe detail: the main column reads like a dossier; the rail keeps the
+   measurement conditions and provenance visible while the title is in view. */
+.recipe-layout{display:grid;grid-template-columns:var(--recipe-main-track) var(--recipe-rail-track);
+  gap:var(--recipe-column-gap);align-items:start;margin-top:28px}
+.recipe-main{min-width:0}
+.recipe-rail{position:sticky;top:112px;border-top:2px solid var(--ink);padding-top:14px}
+.recipe-rail section+section{border-top:1px solid var(--rule-2);margin-top:24px;padding-top:15px}
+.recipe-rail h2{font:700 10.5px/1.35 var(--font-ui);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--sel);margin-bottom:11px}
+.recipe-rail dl{display:grid;gap:8px}
+.recipe-rail dt{font:700 10px/1.3 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.recipe-rail dd{margin:0;color:var(--ink);font:400 13px/1.5 var(--font-ui);overflow-wrap:anywhere}
+.recipe-rail p{margin-top:12px;color:var(--ink-3);font:400 12.5px/1.55 var(--font-ui)}
+/* The tier is carried by the drawn mark, not by a tinted first letter. */
+.recipe-rail ul{display:grid;gap:9px;color:var(--ink-2);font:400 12.5px/1.45 var(--font-ui)}
+/* The collation statement: the one place the product asserts identity.
+   Change any part and it is a different record with a different id. */
+.collation{display:grid;grid-template-columns:minmax(0,1fr);
+  border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);margin:0}
+.collation>div{display:grid;grid-template-columns:minmax(88px,.42fr) minmax(0,1fr);gap:10px;
+  align-items:start;padding:9px 0;border-bottom:1px solid var(--rule-2)}
+.collation>div:last-child{border-bottom:0}
+.collation>div:first-child{padding-left:0;border-left:0}
+.collation dt{font:700 10.5px/1.3 var(--font-ui);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);margin:2px 0 0}
+.collation dd{margin:0;font:400 12.5px/1.5 var(--font-mono);color:var(--ink);overflow-wrap:anywhere}
+.collation dd .q{color:var(--ink-3)}
+.collation dd .f{color:var(--warn)}
+.recipe-actions{margin-top:20px;padding:0 0 10px;border-bottom:0;display:flex;gap:12px;flex-wrap:wrap}
+.recipe-actions .copy{min-height:var(--ctl-h);padding:0 15px;background:transparent;
+  color:var(--sel);border:1px solid var(--gold);border-radius:4px;font:400 13px var(--font-ui)}
+.recipe-actions .copy:hover{background:var(--sel-bg);color:var(--sel);border-color:var(--gold)}
+.recipe-meta{display:flex;flex-wrap:wrap;gap:8px 22px;padding:16px 0 0;
+  color:var(--ink-3);font:400 13px/1.5 var(--font-ui)}
+.recipe-meta b{font:400 13px var(--font-ui);letter-spacing:0;text-transform:none;
+  color:var(--ink-3);margin-right:4px}
+.recipe-status{margin-top:0}
+
+/* ---------- Lite/Pro recipe composer ---------------------------------- */
+/* Lite renders as a reading copy: section titles move to the book serif,
+   larger and warmer, the same voice as .prose. Pro stays in the humanist
+   sans -- it reads as instrumentation, not narrative. This is the one
+   typographic signal that tells a reader which mode they are in without
+   relying on the mode control alone. */
+.lite-copy .sec>h2,.lite-copy .sec>h3{font:400 24px/1.25 var(--font-display);letter-spacing:-.01em}
+.pro-copy .sec>h2,.pro-copy .sec>h3{font:620 14px/1.3 var(--font-ui);letter-spacing:.01em}
+.pro-copy .sec{padding-top:2px}
+.dossier{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule-2)}
+.dossier-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:13px}
+.dossier-hd h2{font:700 11px/1.3 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sel)}
+.dossier-hd .g{font-size:11.5px}
+.dossier .sec>h2,.dossier .sec>h3{font:620 13.5px/1.3 var(--font-ui);letter-spacing:.01em}
+
+/* Evidence phrase -- the six literal phrases the content contract requires
+   in place of a confidence badge. Serif italic, quote-adjacent but not a
+   blockquote: it reports what was said about the evidence, in the source's
+   own register. */
+.coll-phrase{display:inline-block;font:italic 500 13px/1.4 var(--font-body);color:var(--ink-2);
+  padding:2px 0}
+
+/* Provenance marks. Four tiers told apart by SHAPE and FILL before colour,
+   so the tier survives greyscale, 400% zoom and any colour-vision profile:
+     box     solid square        measured here, under the published protocol
+     forum   half-filled lozenge reported by a named community source
+     vendor  split circle        claimed by the publisher, unverified
+     none    dotted square       no source records it -- a complete answer
+   A mark never travels alone: its tier word follows it in the sans. */
+.pmark{display:inline-block;width:11px;height:11px;flex:none;
+  vertical-align:-1px;margin-right:7px;border:1.4px solid currentColor;color:var(--ink-3)}
+.pmark[data-tier="box"]{background:currentColor;color:var(--ok)}
+.pmark[data-tier="forum"]{color:var(--est);transform:rotate(45deg);
+  background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.pmark[data-tier="vendor"]{color:var(--ink-3);border-radius:50%;
+  background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.pmark[data-tier="none"]{color:var(--ink-4);border-style:dotted;background:transparent}
+.pkey{display:grid;gap:9px}
+.pkey li{display:flex;align-items:baseline;font:400 12.5px/1.45 var(--font-ui);color:var(--ink-2)}
+
+/* The same four marks as a strip beside a figure. Shape carries the tier;
+   the fill level carries how complete the conditions were. */
+.coll-rail{display:inline-flex;align-items:center;gap:5px;flex:none}
+.coll-tick{width:9px;height:9px;border:1.4px solid currentColor;flex:none;color:var(--ink-3)}
+.coll-tick[data-tier="box"]{color:var(--ok)}
+.coll-tick[data-fill="full"][data-tier="box"]{background:currentColor}
+.coll-tick[data-fill="half"][data-tier="box"]{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.coll-tick[data-tier="forum"]{color:var(--est);transform:rotate(45deg)}
+.coll-tick[data-fill="full"][data-tier="forum"]{background:currentColor}
+.coll-tick[data-fill="half"][data-tier="forum"]{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.coll-tick[data-tier="vendor"]{color:var(--ink-3);border-radius:50%}
+.coll-tick[data-fill="full"][data-tier="vendor"]{background:currentColor}
+.coll-tick[data-fill="half"][data-tier="vendor"]{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.coll-tick[data-fill="none"]{background:transparent;border-style:dotted;color:var(--ink-4)}
+.coll-note{margin-left:5px;font-size:11px;color:var(--ink-3)}
+
+/* Technique card -- "how it seeks performance", the Uses/Designed to/
+   Evidence here structure from the content contract section 4.5. */
+.tech-card{border:0;border-top:1px solid var(--rule-2);padding:10px 0;margin-bottom:0;background:transparent}
+.tech-card+.tech-card{margin-top:0}
+.tech-card dt{font:620 10px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.tech-card dt:first-child{margin-top:0}
+.tech-card dd{margin:1px 0 0;color:var(--ink-2);line-height:1.5;max-width:64ch}
+
+/* A marginal flag: caveat-adjacent but not severity -- see --flag token. */
+/* Flag -- read this before you start. Three signals so colour never carries
+   it alone: a pennant mark, a double rule, and the oxblood. */
+.flagnote{position:relative;border-left:4px double var(--flag);background:var(--flag-bg);
+  color:var(--flag);padding:10px 13px 10px 30px;font:400 13px/1.55 var(--font-ui);
+  margin:12px 0;max-width:64ch}
+.flagnote::before{content:"";position:absolute;left:13px;top:13px;width:7px;height:9px;
+  background:currentColor;clip-path:polygon(0 0,100% 0,100% 55%,0 40%,0 100%,0 100%)}
+/* Fault -- actually broken. Distinct from the flag by texture, not hue:
+   a hatched ground and a struck box. */
+.faultnote{position:relative;border:1px solid var(--bad-line);color:var(--bad);
+  padding:10px 13px 10px 30px;font:400 13px/1.55 var(--font-ui);margin:12px 0;max-width:64ch;
+  background-color:var(--bad-bg);
+  background-image:repeating-linear-gradient(45deg,var(--bad-line) 0 1px,transparent 1px 7px)}
+.faultnote::before{content:"";position:absolute;left:13px;top:13px;width:9px;height:9px;
+  border:1.4px solid currentColor;
+  background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
+
+.rawjson{margin-top:10px}
+.rawjson>summary{cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.rawjson pre{margin-top:8px;background:var(--sunk);border:1px solid var(--rule);
+  padding:11px;overflow:auto;max-height:460px;font:450 11.5px/1.55 var(--font-mono)}
+.empty{padding:34px 0;max-width:68ch}
+.empty h2{font:400 26px/1.2 var(--font-display);margin-bottom:10px}
+.empty p{color:var(--ink-2);margin:6px 0}
+.empty .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- my hardware ---------- */
+
+.hw-chooser{margin:0;padding:0}
+.hw-choice-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding-top:18px;margin-bottom:11px;border-top:1px solid var(--rule-2)}
+.hw-memory-head{margin-top:22px}
+.hw-chip-grid,.hw-memory-grid{display:flex;flex-wrap:wrap;gap:9px}
+.hw-chip,.hw-memory{display:inline-flex;align-items:baseline;gap:8px;text-align:left;
+  color:var(--ink);background:transparent;border:1px solid var(--rule-2);border-radius:4px;
+  min-height:var(--ctl-h);padding:0 13px;cursor:pointer}
+.hw-chip{flex-wrap:wrap;padding:8px 13px}
+.hw-chip:hover,.hw-memory:hover{border-color:var(--gold);background:var(--sel-bg)}
+.hw-chip.on,.hw-memory.on{border-color:var(--gold);background:transparent}
+.hw-chip.on b,.hw-memory.on{color:var(--sel)}
+.hw-chip b{font:600 16px/1.3 var(--font-display);font-weight:600}
+.hw-chip span{color:var(--ink-3);font:400 11px/1.4 var(--font-mono)}
+.hw-memory{justify-content:center;min-width:56px;font:400 13px/1 var(--font-mono)}
+.hw-checkbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;
+  gap:14px;margin:0 0 22px;padding:14px 0;border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--rule-2);background:transparent}
+.hw-checkbar .eyebrow{color:var(--sel);font:700 10px/1.2 var(--font-ui);letter-spacing:.14em}
+.hw-checkbar b{font:400 19px/1.25 var(--font-display);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw-checkbar .g{font:400 12.5px/1.4 var(--font-ui);text-align:right}
+.hw{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:44px;padding:0 0 40px;align-items:start}
+.hw-pane{position:sticky;top:112px;border:0;border-top:2px solid var(--ink);background:transparent;padding:16px 0}
+.hw-modes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px;padding-top:18px;border-top:1px solid var(--rule-2)}
+.hw-modes .fld{flex:1;min-width:170px}
+.hw-form{display:grid;gap:8px}
+.hw-form.two-up{grid-template-columns:1fr 1fr;gap:8px 10px}
+.hw-form.two-up .fld:first-child,.hw-form.two-up .fld:nth-child(2),.hw-form.two-up .fld:nth-child(3){grid-column:1 / -1}
+.hw-form .fld input,.hw-form .fld select{width:100%}
+.det-line{font-size:12px;color:var(--ink-3);margin-top:3px}
+.det-res{margin-top:10px;font-size:12.5px;display:grid;gap:4px}
+.det-res .row{display:grid;grid-template-columns:88px 1fr;gap:8px}
+.privacy{margin-top:12px;padding:9px 10px;background:var(--sunk);border:1px solid var(--rule);
+  font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.assump{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px;
+  padding:11px 12px;background:var(--sunk);border:1px solid var(--rule)}
+.grp-hd{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--rule-2);
+  padding-top:11px;margin-top:20px;cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.grp-hd h2{font:400 22px/1.25 var(--font-display);letter-spacing:-.01em}
+.grp-hd .n{margin-left:auto;font:600 13px/1 var(--font-mono);color:var(--ink-3)}
+.res{border:0;border-top:1px solid var(--rule);background:transparent;
+  padding:11px 0;margin-top:9px}
+.res.v-ok{border-left-color:var(--ok)} .res.v-est{border-left-color:var(--est)}
+.res.v-none{border-left-color:var(--rule-3)} .res.v-bad{border-left-color:var(--bad)}
+.res-top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.res-top h3{font:600 17px/1.3 var(--font-display);flex:1;min-width:220px}
+.res-top h3 a{color:inherit;text-decoration:none}
+.res-top h3 a:hover{text-decoration:underline}
+.verdict{margin-top:6px;font-size:13.5px;color:var(--ink);max-width:74ch;line-height:1.5}
+.calc{margin-top:9px}
+.calc>summary{cursor:pointer;font-size:12.5px;color:var(--ink-2);width:max-content}
+.calc-tab{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;max-width:74ch}
+.calc-tab th{text-align:left;font:620 10.5px/1.4 var(--font-ui);letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);padding:4px 10px 4px 0;white-space:nowrap;
+  vertical-align:top;width:170px}
+.calc-tab td{padding:4px 0;color:var(--ink-2);vertical-align:top}
+.calc-tab td b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.calc-tab tr.tot th,.calc-tab tr.tot td{border-top:1px solid var(--rule-2);padding-top:6px}
+.res-act{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+
+/* ---------- popover ---------- */
+.pop{position:fixed;z-index:60;max-width:320px;background:var(--surface);
+  border:1px solid var(--rule-3);padding:9px 11px;font-size:12.5px;color:var(--ink-2);
+  box-shadow:0 2px 8px rgb(0 0 0 / .10);line-height:1.5}
+.pop b{color:var(--ink)}
+.pop dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:5px}
+.pop dt{font:620 10.5px/1.45 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pop dd{margin:0}
+
+/* ---------- page actions + QR dialog ---------- */
+/* The suggest/QR row closes every content page; the QR veil sits above the
+   popover (z 60) and the compare rail (z 40). The code itself is always black
+   on white regardless of theme -- scanners need the contrast. */
+.page-foot{display:flex;gap:14px;align-items:center;margin-top:22px;
+  padding-top:12px;border-top:1px solid var(--rule)}
+.qr-veil{position:fixed;inset:0;z-index:80;background:rgb(0 0 0 / .45);
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.qr-card{background:var(--surface);border:1px solid var(--rule-3);padding:14px 16px;
+  max-width:340px;box-shadow:0 2px 8px rgb(0 0 0 / .10)}
+.qr-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.qr-hd b{font:620 13px/1.4 var(--font-ui);color:var(--ink)}
+.qr-code{background:#fff;padding:8px;line-height:0}
+.qr-code svg{width:100%;height:auto;max-width:280px}
+.qr-url{margin:10px 0 0;font-size:11.5px;word-break:break-all}
+
+.foot{border-top:1px solid var(--rule);margin-top:20px;padding:16px 20px 90px}
+.foot p{max-width:var(--maxw);margin:0 auto;font-size:12px;color:var(--ink-3)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1179px){
+  :root{--rail-w:0px}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  .c-quant,.c-hw,.c-ev,.c-upd{display:none}
+  .hw{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hw-pane{position:static}
+  .model-master{grid-template-columns:minmax(0,1fr) minmax(320px,390px);gap:18px}
+  .model-list-head,.model-row{grid-template-columns:minmax(180px,1.2fr) minmax(190px,1fr) 120px 30px}
+  .model-list-head span:nth-child(2),.model-context{display:none}
+}
+@media (max-width:899px){
+  /* The mode control adds a fixed-width group to an already-tight masthead;
+     the methodology/contribute text links are the first thing to give,
+     same as the 719px rule below -- earlier here because 834px (a real
+     tablet width) is not covered by that rule. */
+  .mast-util .ulink{display:none}
+  .models-intro{display:block}
+  .models-intro p{margin-top:6px}
+  .model-controls{grid-template-columns:1fr 1fr 1fr}
+  .model-search{grid-column:1/-1}
+  .model-count{margin-top:0;align-self:end;padding-bottom:6px}
+  .model-master{grid-template-columns:minmax(0,1fr)}
+  .model-preview{position:static;grid-row:1;max-height:none;margin-top:12px}
+  .model-index{grid-row:2}
+  .model-list-head,.model-row{grid-template-columns:minmax(190px,1.2fr) minmax(200px,1fr) 126px 30px}
+}
+@media (max-width:1079px){
+  .recipe-heading,.recipe-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .recipe-heading{align-items:start}
+  .recipe-layout{margin-top:18px}
+  .collation{max-width:none}
+}
+@media (max-width:719px){
+  .mast-bar{height:auto;flex-wrap:wrap;padding:7px 14px 0;gap:10px}
+  .mast-util .ulink{display:none}
+  .tabs{order:3;flex-basis:100%;border-top:1px solid var(--rule)}
+  .tab{flex:1;justify-content:center;height:42px;padding:0 3px;font-size:12px;
+    white-space:nowrap;letter-spacing:-.01em}
+  .mast-sub{padding:0 14px 7px;font-size:12px}
+  .shell{padding:0 14px}
+  .bar{top:0;position:relative}
+  .mast{position:static}
+  .shelf-top h2{font-size:21px}
+  .shelf{scroll-margin-top:12px}
+  .filters{gap:5px}
+  .fsel select{max-width:112px}
+  .cbx{width:20px;height:20px}
+  .exp-btn{width:34px;height:34px;font-size:13px}
+  .btn{height:34px;padding:0 12px}
+  .crail{padding:9px 14px 10px}
+  .crail-items{display:none}
+  .crail-end{width:100%;margin-left:0}
+  .cmp col.k{width:150px}
+  .page{padding:14px 0 30px}
+  .recipe-layout{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:14px}
+  .recipe-heading{gap:12px}
+  .recipe-heading-copy>h1{font-size:39px;max-width:15ch}
+  .recipe-heading-copy>p.lede{margin-top:11px;font-size:15px}
+  .recipe-rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule-2);padding-top:13px}
+  .recipe-rail section+section{border-top:0;margin-top:0;padding-top:0}
+  .recipe-actions .copy{width:100%}
+  .det-grid{grid-template-columns:minmax(0,1fr)}
+  .assump{padding:9px}
+  .cmp-intro h1,.hw-intro h1{font-size:34px}
+  .hw-chip-grid{grid-template-columns:1fr}
+  .hw-checkbar{grid-template-columns:1fr;gap:4px;margin-top:14px}
+  .hw-checkbar .g{text-align:left}
+  .calc-tab th{width:auto;display:block;padding-bottom:0}
+  .calc-tab td{display:block;padding-top:1px;padding-bottom:6px}
+  /* label-above-value at narrow widths: a nowrap label column forces overflow */
+  .kv{grid-template-columns:minmax(0,1fr);gap:0}
+  .kv dt{white-space:normal;margin-top:7px}
+  .kv dd{margin-bottom:2px}
+  .det-res .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .cmp col.k{width:132px}
+  .cmp th.k{font-size:9.5px}
+  .models-home{padding-top:14px}
+  .models-intro h1{font-size:24px;white-space:normal}
+  .model-controls{grid-template-columns:1fr 1fr;gap:7px}
+  .model-search{grid-column:1/-1}
+  .model-controls select{width:100%;min-width:0}
+  .model-controls label:nth-child(4){grid-column:1/-1}
+  .model-count{grid-column:1/-1;padding:0}
+  .model-preview{display:none}
+  .model-index{grid-row:auto}
+  .model-list-head{display:none}
+  .model-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;min-height:0;padding:12px 8px}
+  .model-id{grid-column:1}
+  .model-context{display:flex;grid-column:1}
+  .model-floor{grid-column:1;margin-top:5px}
+  .model-speed{grid-column:1;margin-top:5px}
+  .model-open{grid-column:2;grid-row:1/-1;align-self:center}
+  .model-page-baseline>.model-preview-head{display:none}
+  .model-page-baseline .baseline-spec{grid-template-columns:minmax(0,1fr)}
+  .model-page-baseline .baseline-spec>div.wide{grid-column:auto}
+}
+@media print{.mast,.rail,.bar,.crail,.foot{display:none}}
+
+.qs-needs{margin:0 0 8px;color:var(--ink-2);font-size:13.5px;line-height:1.5}
+.qs-needs b{font-weight:600;color:var(--ink)}
+.qs-note,.qs-lead{margin:8px 0;color:var(--ink-2);font-size:13.5px;line-height:1.5}
+.qs-install{margin:6px 0 12px;border-left:2px solid var(--rule-2);padding:2px 0 2px 12px}
+.qs-install>summary{cursor:pointer;min-height:var(--ctl-h);display:flex;align-items:center;font:600 13.5px/1.4 var(--font-ui);color:var(--ink)}
+.baseline-qs{margin-top:14px}
+.baseline-qs .steps{margin:6px 0}
+.baseline-qs .btn{margin-top:6px}
+.qs-new{margin:0 0 6px;color:var(--ink);font-size:14px;line-height:1.5}
+
+/* Models index: maker badge and the per-series "Show N more" toggle */
+.mi-maker{flex:none;align-self:center;font:650 9.5px/1 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 6px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.mk-qwen{color:#6a4cc2}
+.mk-google{color:#1a6fd8}
+.mk-other{color:#a0611c}
+:root[data-theme="dark"] .mk-qwen{color:#b39cf5}
+:root[data-theme="dark"] .mk-google{color:#7fb2f7}
+:root[data-theme="dark"] .mk-other{color:#e0a45c}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .mk-qwen{color:#b39cf5}
+  :root:not([data-theme="light"]) .mk-google{color:#7fb2f7}
+  :root:not([data-theme="light"]) .mk-other{color:#e0a45c}
+}
+.mi-more{list-style:none;padding:6px 0 10px}
+.mi-more-btn{background:none;border:0;padding:4px 0;min-height:0;
+  font:500 13px/1.3 var(--font-ui);color:var(--ink-3);cursor:pointer}
+.mi-more-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.mi-more-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* "Worked on my machine" counter — user reports, never measurements. The
+   block only exists when COUNTER_URL is set and /health answered; the chip
+   keeps the tally out of the provenance tiers. */
+.counter-block{margin-top:18px;padding:12px 14px;background:var(--sunk);border:1px solid var(--rule)}
+.counter-head{font:600 15px/1.3 var(--font-ui);color:var(--ink)}
+.counter-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.counter-row .lbl{flex:none}
+.counter-hw{min-height:var(--ctl-h-sm);max-width:280px;background:transparent;
+  border:1px solid var(--rule-2);border-radius:4px;font:400 13px var(--font-ui);
+  color:var(--ink);padding:0 9px}
+.counter-hw:hover{border-color:var(--rule-3)}
+.counter-counts{margin-top:9px;font-size:13px;color:var(--ink-2)}
+.counter-chip{margin-left:6px}
+.counter-msg{margin-top:6px;font:500 13px/1.4 var(--font-ui);color:var(--sel)}
+.counter-msg:empty{display:none}
+.counter-login-note{font-size:13px;color:var(--ink-3)}
+.counter-login-label{font-size:13px;color:var(--ink-3)}
+.counter-foot{margin-top:6px}
+.counter-logout{background:none;border:0;padding:0;font:500 12.5px/1.4 var(--font-ui);
+  color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.counter-logout:hover{color:var(--ink)}
+.counter-logout:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:719px){
+  .counter-row{gap:6px}
+  .counter-hw{max-width:none;flex:1 1 100%}
+}
+
+/* ---------- wiki front page (SR-629) ---------- */
+/* The tree page carries the M2/M3 palette over the whole sheet: paper, ink
+   and footer. The catalogue bodies keep their own tokens until part 2. */
+body.tree-home{background:var(--w-paper);color:var(--w-ink)}
+/* The tree is full-bleed: fit() scales the 1920px stage to window.innerWidth,
+   so the shell must not reserve the family-rail column or gutters here. */
+body.tree-home .shell{display:block;max-width:none;padding:0}
+body.tree-home .rail{display:none}
+body.tree-home .main{padding:0 0 24px}
+/* Lite/Pro controls the catalogue bodies; the tree has none, so the control
+   would be a dead button here. The theme toggle stays (tree.js wires it). */
+body.tree-home .mode-ctl{display:none}
+body.tree-home .foot{border-top:2px solid var(--w-ink);background:var(--w-paper)}
+body.tree-home .foot p{color:var(--w-mute);font-family:var(--font-wiki)}

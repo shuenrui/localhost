@@ -8,17 +8,20 @@ palettes (M2 "Pastel lab" light, M3 "Dark neon" dark). Exits 1 if any pair
 is below 4.5:1 (WCAG AA for normal text).
 
 Pair inventory (where each is used):
-  ink/paper, mute/paper        tree rows, meta, hints; masthead; footer
-  ink/card, mute/card          folder faces / any card surface
+  ink/paper, mute/paper        tree rows, meta, hints; masthead; footer; wiki body
+  ink/card, mute/card          folder faces / any card surface; wiki cards, figures
   ink/face, mute/face          icon-btn and control faces
-  ink/hatchbg, mute/hatchbg    mode-btn hover
-  paper/ink                    pressed mode button (inverted control)
-  on-inkk/inkk                 the ink chapter's count pill
-  on-{c}/{c}                   coloured chapter count pills (accent fill)
+  ink/hatchbg, mute/hatchbg    mode-btn hover; wiki stub banner and inactive tabs
+  paper/ink                    pressed mode button (inverted control); wiki ink pills,
+                               infobox header, command block
+  on-inkk/inkk                 the ink chapter's count pill; ink pills inside figures
+  on-{c}/{c}                   coloured chapter count pills; wiki crumb chips, "Good for"
   {c}-text/paper               coloured links and tab counts
+  {c}-text/card                wiki citation numbers and counter messages on a card
   {c}-text/{c}-tint            source tags: we / docs / user / broke
   {c}-text/{c}-top             tag tops / folder fronts
   ink/{c}-tint                 ink text over a tinted surface
+  ink/ink-tint                 the "derived" source tag (SR-629 part 2a)
 
 The palette values themselves are the approved mockup palette
 (~/work/wiki-ui-mockups/multipal.py, P["M2-pastel"] / P["M3-dark-neon"]);
@@ -86,11 +89,13 @@ def pairs() -> list:
         ("mute/hatchbg", "mute", "hatchbg"),
         ("paper/ink (pressed control)", "paper", "ink"),
         ("on-inkk/inkk (ink pill)", "on-inkk", "inkk"),
+        ("ink/ink-tint (derived tag)", "ink", "ink-tint"),
     ]
     for c in ("red", "green", "blue", "yellow"):
         p += [
             ("on-%s/%s (chapter pill)" % (c, c), "on-" + c, c),
             ("%s-text/paper" % c, c + "-text", "paper"),
+            ("%s-text/card" % c, c + "-text", "card"),
             ("%s-text/%s-tint (tag)" % (c, c), c + "-text", c + "-tint"),
             ("%s-text/%s-top" % (c, c), c + "-text", c + "-top"),
             ("ink/%s-tint" % c, "ink", c + "-tint"),

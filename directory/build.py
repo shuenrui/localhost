@@ -137,6 +137,7 @@ def collect() -> dict:
         "engines": engines,
         "techniques": techniques,
         "builds": builds,
+        "articles": {a["id"]: a for a in load_dir("articles")},
         "setups": setups,
         "counts": {
             "setups": len(setups),

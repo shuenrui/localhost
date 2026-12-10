@@ -51,6 +51,7 @@ import os
 import shutil
 
 from tools import build_tree
+from tools import wiki_entity
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
@@ -64,18 +65,29 @@ def read(path: str) -> str:
         return fh.read()
 
 
-def font_faces_paths() -> str:
+def font_faces_paths(only=None) -> str:
     """Same faces as build.font_faces(), but referenced by path: the woff2
-    files are emitted once under /assets/fonts/ and shared by every page."""
+    files are emitted once under /assets/fonts/ and shared by every page.
+    only=<families> keeps just those faces (the wiki pages ship Inter and the
+    mono face only, so a serif face is not even declared there and the browser
+    has nothing to preload)."""
     manifest = json.loads(read(os.path.join(SRC, "fonts", "manifest.json")))
     rules = []
     for face in manifest["faces"]:
+        if only is not None and face["family"] not in only:
+            continue
         rules.append(
             "@font-face{font-family:'%s';font-style:%s;font-weight:%s;"
             "font-display:swap;src:url(/assets/fonts/%s) format('woff2')}"
             % (face["family"], face["style"], face["weight"], face["file"])
         )
     return "\n".join(rules) + "\n"
+
+
+# The faces a wiki page may declare: Inter (the page type) and IBM Plex Mono
+# (the masthead route line and the command block). Cormorant Garamond, Lora and
+# Alegreya Sans belong to the old System Sheet look and are not shipped there.
+WIKI_FONT_FAMILIES = {"Inter", "IBM Plex Mono"}
 
 
 def clip(text: str, n: int = 155) -> str:
@@ -190,7 +202,8 @@ def slice_blob(setups: list, data: dict, extra_models=(), extra_hw=(), extra_pub
 def page_specs(data: dict) -> list:
     specs = []
 
-    def add(path, route, h1, doc_title, desc, blob, ident=None, fallback_links=(), data_src=None, fallback=None):
+    def add(path, route, h1, doc_title, desc, blob, ident=None, fallback_links=(), data_src=None,
+            fallback=None, body=None, html_blob=None):
         url_path = "/" + (path + "/" if path else "")
         specs.append({
             "path": path,
@@ -208,6 +221,11 @@ def page_specs(data: dict) -> list:
             "data_src": data_src,
             # Optional full no-JS body (section indexes list every record).
             "fallback": fallback,
+            # SR-629 part 2a: the wiki pages ship their whole body in the HTML
+            # (model and recipe pages). html_blob, when given, is what the page
+            # embeds for app.js; index.json always keeps the full blob.
+            "body": body,
+            "html_blob": html_blob,
         })
 
     DATA_SRC = "/assets/data.json"
@@ -255,6 +273,16 @@ def page_specs(data: dict) -> list:
         dict(base_blob(data), builds=data["builds"], techniques=data["techniques"],
              hardware=data["hardware"]),
         fallback_links=[("Models", "/models/"), ("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
+
+    # SR-629 part 2b: wiki articles from data/articles/*.json. Served under
+    # /wiki/<id>/ so the router's existing "wiki" route owns them; the whole
+    # body ships static like the model and recipe pages.
+    for aid, art in sorted((data.get("articles") or {}).items()):
+        add("wiki/" + aid, "wiki", art["title"], art["title"],
+            clip(art["summary"]), dict(base_blob(data), article=art), ident=aid,
+            fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+            body=wiki_entity.article_page(data, aid),
+            html_blob=slice_blob([], data))
 
     # SR-629 part 1: section index pages. Without an index.html a local server
     # shows a raw directory listing and the live host 404s. Same header/nav and
@@ -305,16 +333,24 @@ def page_specs(data: dict) -> list:
             links.append((m.get("name") or s["model"], "/models/%s/" % s["model"]))
         links.append(("Check my hardware", "/hardware/"))
         add("recipes/" + sid, "recipe", s.get("title") or sid, s.get("title") or sid,
-            desc, slice_blob([s], data), ident=sid, fallback_links=links)
+            desc, slice_blob([s], data), ident=sid, fallback_links=links,
+            body=wiki_entity.recipe_page(data, sid))
 
     for mid in data["model_order"]:
         m = data["models"][mid]
         mine = [s for s in data["setups"] if s.get("model") == mid]
+        # The page body is static, so the HTML only needs what app.js still
+        # reads there (the masthead, the theme, the compare rail): the model
+        # slice without the recipe records, which are 400 KB on the biggest
+        # family. index.json keeps the full slice, and the compare selection
+        # travels in sessionStorage (app.js boot restores it from there).
+        html_blob = slice_blob([], data, extra_models=[mid])
         add("models/" + mid, "model", m.get("name") or mid,
             (m.get("name") or mid) + " — recipes",
             clip(m.get("summary") or (m.get("name") or mid) + " — recorded recipes for running it locally."),
             slice_blob(mine, data, extra_models=[mid]), ident=mid,
-            fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
+            fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")],
+            body=wiki_entity.model_page(data, mid), html_blob=html_blob)
 
     for hid, hw in data["hardware"].items():
         mine = [s for s in data["setups"]
@@ -453,17 +489,26 @@ def techniques_index_body(data: dict) -> str:
 
 def render_page(spec: dict, shell: str) -> str:
     s = shell
+    # SR-629 part 2a: a wiki page (model, recipe) ships its whole body in the
+    # HTML and never uses the #agent-brief fallback, so it loads the wiki
+    # stylesheet instead of the fallback's inline style.
+    if spec.get("body"):
+        style = ('<link rel="stylesheet" href="/assets/wiki-app.css">\n'
+                 '<link rel="stylesheet" href="/assets/wiki.css">')
+        agent = spec["body"]
+    else:
+        style = ('<link rel="stylesheet" href="/assets/app.css">\n'
+                 "<style>.js #agent-brief{display:none}\n"
+                 "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}</style>")
+        agent = spec.get("fallback") or fallback_html(spec)
     pairs = [
         ('<html lang="en" class="no-js">', '<html lang="en" class="no-js" data-mp="1">'),
         (SHELL_TITLE, "<title>%s</title>" % esc(spec["doc_title"])),
         (SHELL_DESC, '<meta name="description" content="%s">' % esc(spec["desc"])),
         (SHELL_OG_TITLE, '<meta property="og:title" content="%s">' % esc(spec["doc_title"])),
         (SHELL_OG_DESC, '<meta property="og:description" content="%s">' % esc(spec["desc"])),
-        (SHELL_STYLE,
-         '<link rel="stylesheet" href="/assets/app.css">\n'
-         "<style>.js #agent-brief{display:none}\n"
-         "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}</style>"),
-        ("__AGENT__", spec.get("fallback") or fallback_html(spec)),
+        (SHELL_STYLE, style),
+        ("__AGENT__", agent),
         (SHELL_SCRIPTS,
          '<script src="/assets/qrcode.js"></script>\n<script src="/assets/app.js"></script>'),
     ]
@@ -484,7 +529,10 @@ def render_page(spec: dict, shell: str) -> str:
     # is the folder-tree front page. The brand keeps pointing at "/".
     s = s.replace('<a class="tab" data-route="models-home" href="/">',
                   '<a class="tab" data-route="models-home" href="/models/">')
-    blob = json.dumps(spec["blob"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    if spec.get("body"):
+        s = s.replace("<body>", '<body class="wiki-entity">', 1)
+    blob = json.dumps(spec.get("html_blob") or spec["blob"], ensure_ascii=False,
+                      separators=(",", ":")).replace("</", "<\\/")
     if spec.get("data_src"):
         # SR-629: the full dataset lives in ONE cached shared file; the page
         # carries only its base slice plus a pointer app.js fetches at boot.
@@ -513,9 +561,15 @@ def not_found_spec(data: dict) -> dict:
 
 def write_assets(data: dict, out: str) -> None:
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
+    app_css = read(os.path.join(SRC, "app.css"))
     with open(os.path.join(out, "assets", "app.css"), "w", encoding="utf-8") as fh:
-        fh.write(font_faces_paths() + read(os.path.join(SRC, "app.css")))
-    for name in ("app.js", "qrcode.js", "tree.js", "tree.css"):
+        fh.write(font_faces_paths() + app_css)
+    # The same stylesheet for the wiki pages, with the serif faces left out:
+    # nothing on a model or recipe page uses them, and a face that is not
+    # declared is never fetched (not even preloaded from the browser cache).
+    with open(os.path.join(out, "assets", "wiki-app.css"), "w", encoding="utf-8") as fh:
+        fh.write(font_faces_paths(only=WIKI_FONT_FAMILIES) + app_css)
+    for name in ("app.js", "qrcode.js", "tree.js", "tree.css", "wiki.css"):
         shutil.copyfile(os.path.join(SRC, name), os.path.join(out, "assets", name))
     # SR-629: ONE cached copy of the full dataset, fetched by the pages whose
     # views scan everything (models index, recipe directory, fit tool,
