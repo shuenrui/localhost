@@ -178,13 +178,18 @@ def build_tree(data: dict) -> dict:
         for p, ms in sorted(pub_models.items(), key=lambda kv: -len(kv[1]))]))
 
     # 05 Recipes: status > engine > recipes
+    # Ties on recipe count are broken by engine id: the dict below is built
+    # from a set, whose iteration order changes with Python's per-process
+    # string hashing, so without the second key the engine folders reshuffled
+    # between builds (seen 2026-12-10 when the single-file front page was
+    # added). Same folders, same counts -- a stable order.
     chapters.append(node("Recipes", color="yellow", level="L4", count=f"{len(setups)} commands", url="/recipes/", children=[
         node(k, meta=f"{st[k]} recipes", tag=TAG[k], children=[
             node(ENG.get(e, e or "?"), meta=f"{len(v)} recipes",
                  children=[rleaf(s, True) for s in sorted(v, key=lambda s: -(tok(s) or 0))])
             for e, v in sorted({e: [s for s in setups if s["status"] == k and ((s.get("engine") or {}).get("id") or "") == e]
                                 for e in {((s.get("engine") or {}).get("id") or "") for s in setups if s["status"] == k}}.items(),
-                               key=lambda kv: -len(kv[1]))])
+                               key=lambda kv: (-len(kv[1]), kv[0]))])
         for k in ("measured", "reported", "untested", "broken", "claimed")]))
 
     # 06 Results & what broke
@@ -234,6 +239,78 @@ def build_tree(data: dict) -> dict:
 
 def count_nodes(n: dict) -> int:
     return 1 + sum(count_nodes(c) for c in n.get("children", []))
+
+
+# ------------------------------------------------------- single-file build
+# SR-629 part 1b: the SAME tree inside directory/site/index.html, whose "#/"
+# is the front page. That host serves exactly one HTML file (measured
+# 2026-12-10: `innstance publish <folder>` answers 503), so a leaf may only
+# link to a hash route the single-file router already serves (site_src/app.js
+# route()). A route the single file does not have is dropped, never guessed:
+# a leaf that cannot open a real view must not ship as a link.
+
+# Bare routes the single-file router serves (route(): p[0] with no id).
+SPA_BARE = {"wiki", "hardware", "recipes", "models", "methodology", "contribute"}
+# Routes that take one id. /builds/, /publishers/ and /techniques/ WITHOUT an
+# id are multi-page index pages only -- the single file has no such route.
+SPA_ID = {"recipes", "models", "builds", "techniques", "publishers", "hardware"}
+
+
+def spa_url(u: str) -> str | None:
+    """Path route -> single-file hash route, or None when the single-file
+    router has no such route ("/llms.txt" is a second file; the bare
+    /builds/, /publishers/ and /techniques/ indexes are multi-page only)."""
+    parts = [p for p in u.split("/") if p]
+    if len(parts) == 1 and parts[0] in SPA_BARE:
+        return "#/" + parts[0]
+    if len(parts) == 2 and parts[0] in SPA_ID:
+        return "#/" + parts[0] + "/" + parts[1]
+    return None
+
+
+def spa_tree(data: dict) -> dict:
+    """build_tree() with every url rewritten to the single-file hash routes.
+    Ids are checked against directory/data, so a leaf can never point at a
+    record this build does not carry (that would land on the notFound view)."""
+    root = build_tree(data)
+    ids = {
+        "recipes": {s["id"] for s in data["setups"]},
+        "models": set(data["models"]),
+        "builds": set(data["builds"]),
+        "techniques": set(data["techniques"]),
+        "publishers": set(data["publishers"]),
+        "hardware": set(data["hardware"]),
+    }
+
+    def conv(n: dict) -> dict:
+        out = {k: v for k, v in n.items() if k != "children"}
+        # Keep the reference's shape: recipe/record leaves carry no children
+        # key at all, so the single-file blob stays the same size as the
+        # multi-page one instead of growing an empty array per leaf.
+        if "children" in n:
+            out["children"] = [conv(c) for c in (n.get("children") or [])]
+        u = n.get("url")
+        if not u:
+            return out
+        parts = [p for p in u.split("/") if p]
+        h = spa_url(u)
+        if h is None:
+            del out["url"]          # no single-file route: the row is not a link
+            return out
+        if len(parts) == 2 and parts[1] not in ids.get(parts[0], ()):
+            raise SystemExit("tree row %r points at %s, which is not in directory/data"
+                             % (n["name"], u))
+        out["url"] = h
+        return out
+
+    return conv(root)
+
+
+def spa_blob(data: dict) -> str:
+    """The tree as the single <script id="tree-data"> blob. One copy of the
+    tree; the full dataset is NOT repeated for it."""
+    return json.dumps({"generated": data["generated"], "tree": spa_tree(data)},
+                      ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def fallback_html(root: dict) -> str:

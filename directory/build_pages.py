@@ -367,6 +367,10 @@ SHELL_STYLE = ("<style>\n__CSS__\n.js #agent-brief{display:none}\n"
                "#agent-brief{max-width:72ch;padding:24px;font:15px/1.6 system-ui,sans-serif}\n</style>")
 SHELL_SCRIPTS = "<script>\n__QR__\n__APP__\n</script>"
 MAST_LINKS = [
+    # The Models tab points at "#/models" in the single file (its "#/" is the
+    # tree front page, SR-629 part 1b). Rewrite it before the generic "#/"
+    # rule, which would otherwise leave "/models" without its trailing slash.
+    ('href="#/models"', 'href="/models/"'),
     ('href="#/"', 'href="/"'),
     ('href="#/recipes"', 'href="/recipes/"'),
     ('href="#/hardware"', 'href="/hardware/"'),

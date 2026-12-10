@@ -5,14 +5,24 @@
    The reference is a fixed 1920x1080 slide; here it scales to fit the
    viewport under the site masthead, and below 1200px the same tree renders
    as a vertical outline (tap to open) so a 390px phone never scrolls
-   sideways. Leaf links are the real path routes. The theme control is the
-   site's named dark -> light -> system cycle, remembered in localStorage
-   (qlr.theme) exactly like app.js. Old #/ bookmarks redirect to their path.
-   This file is only loaded by site_pages/index.html. */
+   sideways. Leaf links are the real routes of whichever build loads this
+   file. The theme control is the site's named dark -> light -> system
+   cycle, remembered in localStorage (qlr.theme) exactly like app.js.
+
+   Two builds load this one file (SR-629 part 1b):
+     * multi-page (site_pages/index.html, data-mp="1"): this file owns the
+       page -- it redirects old #/ links to their path and mounts itself;
+     * single file (site/index.html): app.js owns the router, the theme
+       button and #main, so this file only exposes window.TreeView.mount()
+       and the router calls it for the "#/" route. Same tree, same assets,
+       hash routes instead of path routes. */
 (function () {
 "use strict";
 
-var BLOB = JSON.parse(document.getElementById("tree-data").textContent);
+var MP = document.documentElement.getAttribute("data-mp") === "1";
+var BLOB_EL = document.getElementById("tree-data");
+if (!BLOB_EL) return;
+var BLOB = JSON.parse(BLOB_EL.textContent);
 var ROOT = BLOB.tree;
 var CH = ROOT.children;
 
@@ -42,7 +52,8 @@ function hashToPath(h) {
   var parts = p.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
   return "/" + (parts.length ? parts.join("/") + "/" : "") + q;
 }
-if (location.hash.indexOf("#/") === 0) {
+/* Multi-page only: the single file routes hashes itself (app.js route()). */
+if (MP && location.hash.indexOf("#/") === 0) {
   var dest = hashToPath(location.hash);
   if (location.search) {
     var extra = location.search.replace(/^\?/, "").split("&").filter(function (kv) {
@@ -70,60 +81,28 @@ function syncThemeLabel() {
   b.setAttribute("aria-label", "Switch colour theme, currently " +
     (cur || "following the system") + ". Next: " + (next || "system"));
 }
-var th = store("qlr.theme");
-if (th) document.documentElement.setAttribute("data-theme", th);
-syncThemeLabel();
-var themeBtn = document.getElementById("theme");
-if (themeBtn) themeBtn.addEventListener("click", function () {
-  var cur = document.documentElement.getAttribute("data-theme");
-  var next = cur === "dark" ? "light" : cur === "light" ? "" : "dark";
-  if (next) document.documentElement.setAttribute("data-theme", next);
-  else document.documentElement.removeAttribute("data-theme");
-  store("qlr.theme", next);
+/* Multi-page only: in the single file app.js owns #theme and the stored
+   choice, and a second listener here would toggle it twice per press. */
+if (MP) {
+  var th = store("qlr.theme");
+  if (th) document.documentElement.setAttribute("data-theme", th);
   syncThemeLabel();
-});
-
-/* ------------------------------------------------------------- chrome */
-document.body.classList.add("tree-home");
-var modeCtl = document.querySelector(".mode-ctl");
-if (modeCtl) modeCtl.hidden = true;
-var routeLine = document.getElementById("mast-route");
-if (routeLine) routeLine.textContent = location.pathname + location.search;
-var gen = document.getElementById("gen");
-if (gen) gen.textContent = BLOB.generated;
-
-/* ------------------------------------------------------------- skeleton */
-var main = document.getElementById("main");
-main.innerHTML =
-  '<div class="tw" id="tw">' +
-    '<div class="tw-stage-wrap" id="tw-wrap">' +
-      '<div class="stage" id="tw-stage">' +
-        '<div class="frame"></div>' +
-        '<div class="root">' + FOLDER(76, 58) +
-          '<h1 class="t">localhost wiki</h1><div class="m" id="tw-rm"></div></div>' +
-        '<div class="bus" id="tw-bus1"></div><div class="bus" id="tw-bus2"></div>' +
-        '<div class="chaps" id="tw-chaps"></div>' +
-        '<div id="tw-br"></div>' +
-        '<div class="tw-help">click a folder · ← → chapters</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="tw-outline" id="tw-outline"></div>' +
-  '</div>';
-document.getElementById("tw-rm").textContent = ROOT.meta + " · local.innstance.app";
-
-var chapsEl = document.getElementById("tw-chaps");
-chapsEl.innerHTML = CH.map(function (c, i) {
-  return '<button type="button" class="chap k-' + c.color + '" data-i="' + i + '">' + FOLDER(66, 51) +
-    "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>";
-}).join("");
-chapsEl.querySelectorAll(".chap").forEach(function (b) {
-  b.addEventListener("click", function () { open(CH[+b.getAttribute("data-i")].name); });
-});
+  var themeBtn = document.getElementById("theme");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme");
+    var next = cur === "dark" ? "light" : cur === "light" ? "" : "dark";
+    if (next) document.documentElement.setAttribute("data-theme", next);
+    else document.documentElement.removeAttribute("data-theme");
+    store("qlr.theme", next);
+    syncThemeLabel();
+  });
+}
 
 /* ------------------------------------------------------------- state */
 var XS = [], S = { c: null, l2: null, l3: null, all2: false, all3: false };
 var MAX2 = 5, MAX3 = 7;
 var MQ = window.matchMedia("(min-width: 1200px)");
+var chapsEl = null, wired = false;
 
 function rowHTML(n, idx, lvl) {
   var has = n.children && n.children.length;
@@ -319,27 +298,79 @@ function fit() {
   document.getElementById("tw-stage").style.transform =
     "translate(" + (-960 * k) + "px,0) scale(" + k + ")";
 }
-window.addEventListener("resize", function () {
-  if (MQ.matches) { fit(); XS = layoutBus(); renderSlide(); }
-});
 function onMode() {
+  if (!document.getElementById("tw-stage")) return;
   if (MQ.matches) { fit(); XS = layoutBus(); }
   render();
 }
-if (MQ.addEventListener) MQ.addEventListener("change", onMode);
-else MQ.addListener(onMode);
-document.addEventListener("keydown", function (e) {
-  if (!MQ.matches) return;
-  var i = -1;
-  CH.forEach(function (c, j) { if (c.name === S.c) i = j; });
-  if (e.key === "ArrowRight") open(CH[(i + 1) % CH.length].name);
-  if (e.key === "ArrowLeft") open(CH[(i - 1 + CH.length) % CH.length].name);
-  if (e.key === "Escape") open(null);
-});
+/* Window listeners are attached once per page, never once per mount. */
+function wire() {
+  if (wired) return;
+  wired = true;
+  window.addEventListener("resize", function () {
+    if (MQ.matches && document.getElementById("tw-stage")) { fit(); XS = layoutBus(); renderSlide(); }
+  });
+  if (MQ.addEventListener) MQ.addEventListener("change", onMode);
+  else MQ.addListener(onMode);
+  document.addEventListener("keydown", function (e) {
+    if (!MQ.matches || !document.getElementById("tw-stage")) return;
+    var i = -1;
+    CH.forEach(function (c, j) { if (c.name === S.c) i = j; });
+    if (e.key === "ArrowRight") open(CH[(i + 1) % CH.length].name);
+    if (e.key === "ArrowLeft") open(CH[(i - 1 + CH.length) % CH.length].name);
+    if (e.key === "Escape") open(null);
+  });
+}
+
+/* ------------------------------------------------------------- skeleton */
+function mount(main) {
+  main.innerHTML =
+    '<div class="tw" id="tw">' +
+      '<div class="tw-stage-wrap" id="tw-wrap">' +
+        '<div class="stage" id="tw-stage">' +
+          '<div class="frame"></div>' +
+          '<div class="root">' + FOLDER(76, 58) +
+            '<h1 class="t">localhost wiki</h1><div class="m" id="tw-rm"></div></div>' +
+          '<div class="bus" id="tw-bus1"></div><div class="bus" id="tw-bus2"></div>' +
+          '<div class="chaps" id="tw-chaps"></div>' +
+          '<div id="tw-br"></div>' +
+          '<div class="tw-help">click a folder · ← → chapters</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tw-outline" id="tw-outline"></div>' +
+    '</div>';
+  document.getElementById("tw-rm").textContent = ROOT.meta + " · local.innstance.app";
+
+  chapsEl = document.getElementById("tw-chaps");
+  chapsEl.innerHTML = CH.map(function (c, i) {
+    return '<button type="button" class="chap k-' + c.color + '" data-i="' + i + '">' + FOLDER(66, 51) +
+      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>";
+  }).join("");
+  chapsEl.querySelectorAll(".chap").forEach(function (b) {
+    b.addEventListener("click", function () { open(CH[+b.getAttribute("data-i")].name); });
+  });
+  wire();
+
+  /* Both modes keep their own h1 in the DOM (CSS shows the active one), so the
+     page always has exactly one visible "localhost wiki" heading. Every mount
+     starts from the reference's page-load state: Models open on the slide. */
+  S = { c: null, l2: null, l3: null, all2: false, all3: false };
+  renderOutline();
+  if (MQ.matches) { fit(); XS = layoutBus(); open("Models"); }
+}
 
 /* ------------------------------------------------------------- boot */
-/* Both modes keep their own h1 in the DOM (CSS shows the active one), so the
-   page always has exactly one visible "localhost wiki" heading. */
-renderOutline();
-if (MQ.matches) { fit(); XS = layoutBus(); open("Models"); }
+if (MP) {
+  document.body.classList.add("tree-home");
+  var modeCtl = document.querySelector(".mode-ctl");
+  if (modeCtl) modeCtl.hidden = true;
+  var routeLine = document.getElementById("mast-route");
+  if (routeLine) routeLine.textContent = location.pathname + location.search;
+  var gen = document.getElementById("gen");
+  if (gen) gen.textContent = BLOB.generated;
+  mount(document.getElementById("main"));
+} else {
+  /* Single file: app.js route() calls this for "#/". */
+  window.TreeView = { mount: mount };
+}
 })();

@@ -34,10 +34,11 @@ var TODAY = new Date(D.generated + "T00:00:00Z");
    no such attribute, so every MP branch below is inert there and today's
    hash routing is preserved exactly. */
 var MP = document.documentElement.getAttribute("data-mp") === "1";
-/* The model-family index: "#/" in the single-file build, "/models/" in the
-   multi-page build — its "/" is the folder-tree front page (SR-629). Every
+/* The model-family index: "#/models" in the single-file build, "/models/" in
+   the multi-page build. Its old address ("#/" in the single file, "/" in the
+   multi-page build) is the folder-tree front page now (SR-629 part 1b). Every
    link that used to point at the index goes through this one constant. */
-var HOME_HASH = MP ? "/models/" : "#/";
+var HOME_HASH = MP ? "/models/" : "#/models";
 /* "#/recipes/x?y=1" -> "/recipes/x/?y=1"; "#/" -> "/". The one mapper used
    by the router, the link rewriter and the old-hash redirect. */
 function hashToPath(h) {
@@ -3328,6 +3329,19 @@ function viewContribute() {
   el("main").innerHTML = h;
 }
 
+/* --------------------------------------- folder-tree front page (SR-629 1b)
+   "#/" in the single file is the approved folder-tree table of contents: the
+   same tree the multi-page build writes into site_pages/index.html
+   (tools/build_tree.py), drawn by site_src/tree.js + tree.css and mounted
+   into #main on this route. Every leaf is a hash route this router already
+   serves; nothing here fetches. The old models index lives at "#/models". */
+function viewTree() {
+  setRail("");
+  el("mast-note").textContent = "";
+  if (window.TreeView) { window.TreeView.mount(el("main")); return; }
+  notFound("The folder tree is not in this build.");
+}
+
 /* ---------------------------------------------------------------- router */
 function parseHash() {
   var h = MP
@@ -3392,17 +3406,20 @@ function writeHash() {
 }
 function route() {
   var r = parseHash(), p = r.parts;
-  var name = p.length === 0 ? "models-home" : p[0];
-  /* Multi-page: "/models/" with no id is the model-family index; "/" belongs
-     to the folder-tree front page, which never loads app.js. */
-  if (MP && name === "models" && !p[1]) name = "models-home";
+  /* "#/" in the single file is the folder-tree front page (SR-629 part 1b);
+     in the multi-page build "/" belongs to that page, which never loads
+     app.js, so an empty path there is still the model-family index. */
+  var name = p.length === 0 ? (MP ? "models-home" : "tree") : p[0];
+  /* "/models/" (multi-page) and "#/models" (single file) with no id are the
+     model-family index; with an id they stay detail pages. */
+  if (name === "models" && !p[1]) name = "models-home";
   /* SR-629 part 1: section index pages. "/builds/", "/publishers/" and
      "/techniques/" with no id are indexes; with an id they stay detail pages.
      Multi-page only, like models-home: the single file keeps today's routes. */
   if (MP && !p[1] && (name === "builds" || name === "publishers" || name === "techniques")) name += "-index";
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
     name === "hardware" && p[1] ? "machine" :
-    ({ hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
+    ({ tree: "tree", hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
       methodology: "methodology", contribute: "contribute", battle: "battle",
       wiki: "wiki", builds: "build", techniques: "technique",
       "builds-index": "builds-index", "publishers-index": "publishers-index",
@@ -3452,11 +3469,15 @@ function route() {
     if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   });
   document.body.setAttribute("data-route", state.route);
+  /* The tree front page owns the whole viewport width (body.tree-home in
+     app.css drops the shell padding, the rail and the mode control). */
+  document.body.classList.toggle("tree-home", state.route === "tree");
   syncRouteLine();
   el("shell").style.gridTemplateColumns = state.route === "directory" && !state.mobile && window.innerWidth >= 1180
     ? "var(--rail-w) minmax(0,1fr)" : "minmax(0,1fr)";
 
-  if (state.route === "models-home") viewModelsHome();
+  if (state.route === "tree") viewTree();
+  else if (state.route === "models-home") viewModelsHome();
   else if (state.route === "directory") { viewDirectory(); writeHash(); }
   else if (state.route === "hardware") viewHardware();
   else if (state.route === "machine") viewMachine(p[1]);
@@ -3487,7 +3508,7 @@ function setDocTitle() {
   else if (state.route === "machine") { var hw = HW[id]; t = hw ? hw.name + " — machine" : "Machine not found"; }
   else if (state.route === "build") { var b = BUILDS[id]; t = b ? b.name + " — build" : "Build not found"; }
   else if (state.route === "technique") { var te = TECH[id]; t = te ? te.name + " — concept" : "Concept not found"; }
-  else t = { "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
+  else t = { tree: "localhost wiki", "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
     methodology: "Methodology", contribute: "Contribute", battle: "Model battle results", wiki: "The local AI wiki",
     "builds-index": "Builds", "publishers-index": "People & publishers", "techniques-index": "Techniques" }[state.route] || "Page not found";
   document.title = t + " · " + base;
@@ -3520,6 +3541,7 @@ function updateModeControl() {
    contract's "no state, focus, or scroll reset on mode switch" rule. */
 function currentView() {
   switch (state.route) {
+    case "tree": return viewTree;
     case "models-home": return viewModelsHome;
     case "directory": return viewDirectory;
     case "recipe": return function () { viewRecipe(state.params.id); };

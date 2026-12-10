@@ -41,11 +41,15 @@ import subprocess
 import sys
 
 import build_pages
+from tools import build_tree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 SRC = os.path.join(HERE, "site_src")
 DEFAULT_OUT = os.path.join(HERE, "site", "index.html")
+# The live host serves one file; the tree front page (SR-629 part 1b) must not
+# push the single file past 2.8 MB.
+SINGLE_FILE_LIMIT = int(2.8 * 1024 * 1024)
 
 
 def load_dir(rel: str) -> list[dict]:
@@ -217,8 +221,14 @@ def agent_brief(data: dict) -> str:
 
 def render(data: dict) -> str:
     shell = read(os.path.join(SRC, "shell.html"))
-    css = font_faces() + read(os.path.join(SRC, "app.css"))
-    app = read(os.path.join(SRC, "app.js"))
+    # SR-629 part 1b: the approved folder-tree front page lives inside the
+    # single file too -- same generator (tools/build_tree.py), same assets
+    # (site_src/tree.css + tree.js), hash routes instead of path routes.
+    # tree.js runs before app.js so window.TreeView exists when the router
+    # boots; in the single file it only exposes mount(), app.js calls it.
+    css = (font_faces() + read(os.path.join(SRC, "app.css")) + "\n" +
+           read(os.path.join(SRC, "tree.css")))
+    app = read(os.path.join(SRC, "tree.js")) + "\n" + read(os.path.join(SRC, "app.js"))
     # Vendored QR generator, inlined like app.js so the page stays
     # self-contained: QR codes are drawn locally, with no network call.
     qr = read(os.path.join(SRC, "qrcode.js"))
@@ -227,11 +237,20 @@ def render(data: dict) -> str:
     # The dataset sits in a <script type="application/json"> block, so the only
     # sequence that can break out of it is a literal closing script tag.
     blob = blob.replace("</", "<\\/")
+    tree_blob = build_tree.spa_blob(data)
 
     for token, value in (("__CSS__", css), ("__AGENT__", agent_brief(data)), ("__DATA__", blob), ("__QR__", qr), ("__APP__", app)):
         if token not in shell:
             raise SystemExit(f"site_src/shell.html is missing the {token} slot")
         shell = shell.replace(token, value)
+
+    # The tree is embedded ONCE, as its own small JSON block; the full dataset
+    # above is not repeated for it. Placed before #data so tree.js finds it.
+    anchor = '<script id="data" type="application/json">'
+    if anchor not in shell:
+        raise SystemExit("site_src/shell.html is missing the data block")
+    shell = shell.replace(anchor, '<script id="tree-data" type="application/json">' +
+                          tree_blob + "</script>\n" + anchor, 1)
     return shell
 
 
@@ -249,6 +268,14 @@ def main() -> int:
 
     data = collect()
     html = render(data)
+
+    # The live host serves exactly one HTML file, so its size is a hard budget
+    # (SR-629 part 1b). Stop rather than ship a bigger file.
+    size = len(html.encode("utf-8"))
+    if size > SINGLE_FILE_LIMIT:
+        print("single file would be %d bytes (> %d limit) -- not written"
+              % (size, SINGLE_FILE_LIMIT), file=sys.stderr)
+        return 1
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
@@ -268,7 +295,7 @@ def main() -> int:
 
     c = data["counts"]
     print(
-        f"wrote {args.out}  ({len(html):,} bytes)\n"
+        f"wrote {args.out}  ({size:,} bytes, limit {SINGLE_FILE_LIMIT:,})\n"
         f"  {c['setups']} setups, {c['models']} model families, "
         f"{c['hardware']} hardware classes, {c['engines']} engines, "
         f"{c['builds']} builds, {c['publishers']} publishers\n"
