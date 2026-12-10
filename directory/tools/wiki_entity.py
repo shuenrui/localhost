@@ -858,11 +858,17 @@ def recipe_page(data, sid):
                        esc("https://local.innstance.app/recipes/%s/" % sid),
                        esc("https://local.innstance.app/recipes/%s/" % sid, quote=True)))
 
-    # ---- actions: copy is in Try it; hardware check and compare live here
+    # ---- actions: copy is in Try it; hardware check and compare live here.
+    # The vote block placeholder (SR-608 "worked on my machine"): app.js's
+    # enhanceWikiPage finds this div and runs initCounter only when the
+    # recipe body is static, so the slot must ship in the HTML. It stays
+    # hidden unless the counter's /health answers within 3 s.
     actions = ('<div class="wp-actions">'
                '<a class="wp-btn" href="/hardware/">Check against my hardware</a>'
                '<button type="button" class="wp-btn" data-cmp="%s">Add to compare</button>'
-               "</div>" % esc(sid, quote=True))
+               '</div>'
+               '<div class="counter-block" id="counter-block" hidden></div>'
+               % esc(sid, quote=True))
 
     # ---- infobox
     rows = [("Checkpoint", link(rv.get("url"), rv.get("checkpoint") or "not recorded", external=True)
