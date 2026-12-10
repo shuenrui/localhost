@@ -463,8 +463,17 @@ def main() -> int:
                 if msg.type != "error":
                     return
                 loc = (msg.location or {}).get("url", "")
-                if loc.startswith(COUNTER_URL):
-                    return  # the counter host may be unreachable; the app degrades quietly
+                txt = msg.text or ""
+                # Console noise from the counter host is not a page bug: the
+                # deployed server's CORS allow-list covers production origins
+                # only, so from the local test origin the /health probe is
+                # rejected and the app degrades quietly (own feature check:
+                # "vote block present, hidden when no provider answers").
+                # Resource-level errors report loc = counter URL; the CORS
+                # refusal sometimes resolves loc to the DOCUMENT (and even to
+                # the NEXT page after a late arrival), so match the text too.
+                if loc.startswith(COUNTER_URL) or COUNTER_URL in txt:
+                    return
                 js_errors.append("console: %s (%s)" % (msg.text, loc))
 
             page.on("console", on_console)
