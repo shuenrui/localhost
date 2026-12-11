@@ -630,6 +630,432 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/milemileman"
+    },
+    "fosowl": {
+      "name": "Martin Legrand",
+      "kind": "individual",
+      "role": "Makes AgenticSeek",
+      "url": "https://github.com/Fosowl"
+    },
+    "mintplex-labs": {
+      "name": "Mintplex Labs",
+      "kind": "builder",
+      "role": "Makes AnythingLLM",
+      "url": "https://github.com/Mintplex-Labs"
+    },
+    "atlas-inf": {
+      "name": "Atlas Inference",
+      "kind": "builder",
+      "role": "Makes Atlas Inference",
+      "url": "https://github.com/Atlas-Inf"
+    },
+    "enricoros": {
+      "name": "Enrico Ros",
+      "kind": "individual",
+      "role": "Makes Big-AGI",
+      "url": "https://github.com/enricoros"
+    },
+    "chatboxai": {
+      "name": "Chatbox AI",
+      "kind": "builder",
+      "role": "Makes Chatbox",
+      "url": "https://github.com/chatboxai"
+    },
+    "cherryhq": {
+      "name": "CherryHQ",
+      "kind": "builder",
+      "role": "Makes Cherry Studio",
+      "url": "https://github.com/CherryHQ"
+    },
+    "noonghunna": {
+      "name": "noonghunna",
+      "kind": "individual",
+      "role": "Makes club-3090",
+      "url": "https://github.com/noonghunna"
+    },
+    "qualcomm": {
+      "name": "Qualcomm Technologies, Inc.",
+      "kind": "builder",
+      "role": "Makes GenieX",
+      "url": "https://github.com/qualcomm"
+    },
+    "gpustack": {
+      "name": "GPUStack",
+      "kind": "builder",
+      "role": "Makes GPUStack",
+      "url": "https://github.com/gpustack"
+    },
+    "av": {
+      "name": "Ivan Charapanau",
+      "kind": "individual",
+      "role": "Makes Harbor",
+      "url": "https://github.com/av"
+    },
+    "ikawrakow": {
+      "name": "Kawrakow",
+      "kind": "individual",
+      "role": "Makes ik_llama.cpp",
+      "url": "https://github.com/ikawrakow"
+    },
+    "xorbitsai": {
+      "name": "Xorbits",
+      "kind": "builder",
+      "role": "Makes Xinference",
+      "url": "https://github.com/xorbitsai"
+    },
+    "janhq": {
+      "name": "Jan",
+      "kind": "builder",
+      "role": "Makes Jan",
+      "url": "https://github.com/janhq"
+    },
+    "lostruins": {
+      "name": "LostRuins Concedo",
+      "kind": "individual",
+      "role": "Makes KoboldCpp",
+      "url": "https://github.com/LostRuins"
+    },
+    "kvcache-ai": {
+      "name": "kvcache.ai",
+      "kind": "builder",
+      "role": "Makes KTransformers",
+      "url": "https://github.com/kvcache-ai"
+    },
+    "lemonade-sdk": {
+      "name": "lemonade-sdk",
+      "kind": "builder",
+      "role": "Makes Lemonade",
+      "url": "https://github.com/lemonade-sdk"
+    },
+    "librechat-ai": {
+      "name": "LibreChat-AI",
+      "kind": "builder",
+      "role": "Makes LibreChat",
+      "url": "https://github.com/LibreChat-AI"
+    },
+    "google-ai-edge": {
+      "name": "google-ai-edge",
+      "kind": "builder",
+      "role": "Makes LiteRT-LM",
+      "url": "https://github.com/google-ai-edge"
+    },
+    "mostlygeek": {
+      "name": "Benson Wong",
+      "kind": "individual",
+      "role": "Makes llama-swap",
+      "url": "https://github.com/mostlygeek"
+    },
+    "mozilla-ai": {
+      "name": "Mozilla AI",
+      "kind": "builder",
+      "role": "Makes llamafile",
+      "url": "https://github.com/mozilla-ai"
+    },
+    "simonw": {
+      "name": "Simon Willison",
+      "kind": "individual",
+      "role": "Makes LLM",
+      "url": "https://github.com/simonw"
+    },
+    "alexsjones": {
+      "name": "Alex Jones",
+      "kind": "individual",
+      "role": "Makes llmfit",
+      "url": "https://github.com/AlexsJones"
+    },
+    "internlm": {
+      "name": "InternLM",
+      "kind": "builder",
+      "role": "Makes LMDeploy",
+      "url": "https://github.com/InternLM"
+    },
+    "learningcircuit": {
+      "name": "LearningCircuit",
+      "kind": "individual",
+      "role": "Makes Local Deep Research",
+      "url": "https://github.com/LearningCircuit"
+    },
+    "mudler": {
+      "name": "Ettore Di Giacinto",
+      "kind": "individual",
+      "role": "Makes LocalAI",
+      "url": "https://github.com/mudler"
+    },
+    "ericlbuehler": {
+      "name": "Eric Buehler",
+      "kind": "individual",
+      "role": "Makes mistral.rs",
+      "url": "https://github.com/EricLBuehler"
+    },
+    "mlc-ai": {
+      "name": "mlc-ai",
+      "kind": "builder",
+      "role": "Makes MLC LLM",
+      "url": "https://github.com/mlc-ai"
+    },
+    "ml-explore": {
+      "name": "ml-explore",
+      "kind": "builder",
+      "role": "Makes MLX / mlx-lm",
+      "url": "https://github.com/ml-explore"
+    },
+    "neywa-labs": {
+      "name": "Neywa Labs",
+      "kind": "builder",
+      "role": "Makes MLX-VLM",
+      "url": "https://github.com/Neywa-Labs"
+    },
+    "osmantic": {
+      "name": "Osmantic",
+      "kind": "builder",
+      "role": "Makes ODS",
+      "url": "https://github.com/Osmantic"
+    },
+    "jundot": {
+      "name": "Jun Kim",
+      "kind": "individual",
+      "role": "Makes oMLX",
+      "url": "https://github.com/jundot"
+    },
+    "open-webui": {
+      "name": "Open WebUI",
+      "kind": "builder",
+      "role": "Makes Open WebUI",
+      "url": "https://github.com/open-webui"
+    },
+    "bentoml": {
+      "name": "BentoML",
+      "kind": "builder",
+      "role": "Makes OpenLLM",
+      "url": "https://github.com/bentoml"
+    },
+    "openvinotoolkit": {
+      "name": "OpenVINO™ Toolkit",
+      "kind": "builder",
+      "role": "Makes OpenVINO GenAI",
+      "url": "https://github.com/openvinotoolkit"
+    },
+    "osaurus-ai": {
+      "name": "Osaurus",
+      "kind": "builder",
+      "role": "Makes Osaurus",
+      "url": "https://github.com/osaurus-ai"
+    },
+    "n4ze3m": {
+      "name": "Muhammed Nazeem",
+      "kind": "individual",
+      "role": "Makes Page Assist",
+      "url": "https://github.com/n4ze3m"
+    },
+    "modelscope": {
+      "name": "ModelScope",
+      "kind": "builder",
+      "role": "Makes ModelScope Cookbook (紫皮书)",
+      "url": "https://github.com/modelscope"
+    },
+    "containers": {
+      "name": "Containers",
+      "kind": "builder",
+      "role": "Makes RamaLama",
+      "url": "https://github.com/containers"
+    },
+    "runanywhereai": {
+      "name": "RunAnywhere",
+      "kind": "builder",
+      "role": "Makes RunAnywhere",
+      "url": "https://github.com/RunanywhereAI"
+    },
+    "sgl-project": {
+      "name": "sgl-project",
+      "kind": "builder",
+      "role": "Makes SGLang",
+      "url": "https://github.com/sgl-project"
+    },
+    "michael-a-kuykendall": {
+      "name": "Mike Kuykendall",
+      "kind": "individual",
+      "role": "Makes Shimmy",
+      "url": "https://github.com/Michael-A-Kuykendall"
+    },
+    "sillytavern": {
+      "name": "SillyTavern",
+      "kind": "builder",
+      "role": "Makes SillyTavern",
+      "url": "https://github.com/SillyTavern"
+    },
+    "dphnai": {
+      "name": "dphnAI",
+      "kind": "builder",
+      "role": "Makes Sonar",
+      "url": "https://github.com/dphnAI"
+    },
+    "theroyallab": {
+      "name": "The Royal Lab",
+      "kind": "builder",
+      "role": "Makes TabbyAPI",
+      "url": "https://github.com/theroyallab"
+    },
+    "jschmied": {
+      "name": "Jürgen Schmied",
+      "kind": "individual",
+      "role": "Makes TensorFold (tensorfold-native)",
+      "url": "https://github.com/jschmied"
+    },
+    "oobabooga": {
+      "name": "oobabooga",
+      "kind": "individual",
+      "role": "Makes TextGen",
+      "url": "https://github.com/oobabooga"
+    },
+    "drumih": {
+      "name": "Andrey Mikhaylov",
+      "kind": "individual",
+      "role": "Makes TurboFieldfare",
+      "url": "https://github.com/drumih"
+    },
+    "vllm-project": {
+      "name": "vLLM",
+      "kind": "builder",
+      "role": "Makes vLLM",
+      "url": "https://github.com/vllm-project"
+    },
+    "andyyyy64": {
+      "name": "andy",
+      "kind": "individual",
+      "role": "Makes whichllm",
+      "url": "https://github.com/Andyyyy64"
+    },
+    "mistralai": {
+      "name": "mistralai",
+      "kind": "lab",
+      "role": "Publishes 86 model repos on Hugging Face; most downloaded: Mistral-7B-Instruct-v0.3",
+      "url": "https://huggingface.co/mistralai"
+    },
+    "meta-llama": {
+      "name": "meta-llama",
+      "kind": "lab",
+      "role": "Publishes 70 model repos on Hugging Face; most downloaded: Llama-3.1-8B-Instruct",
+      "url": "https://huggingface.co/meta-llama"
+    },
+    "moonshotai": {
+      "name": "moonshotai",
+      "kind": "lab",
+      "role": "Publishes 20 model repos on Hugging Face; most downloaded: Kimi-K3",
+      "url": "https://huggingface.co/moonshotai"
+    },
+    "minimaxai": {
+      "name": "MiniMaxAI",
+      "kind": "lab",
+      "role": "Publishes 24 model repos on Hugging Face; most downloaded: MiniMax-H3",
+      "url": "https://huggingface.co/MiniMaxAI"
+    },
+    "stepfun-ai": {
+      "name": "stepfun-ai",
+      "kind": "lab",
+      "role": "Publishes 54 model repos on Hugging Face; most downloaded: Step-3.5-Flash",
+      "url": "https://huggingface.co/stepfun-ai"
+    },
+    "xiaomimimo": {
+      "name": "XiaomiMiMo",
+      "kind": "lab",
+      "role": "Publishes 30 model repos on Hugging Face; most downloaded: MiMo-V2.6-Flash-RL",
+      "url": "https://huggingface.co/XiaomiMiMo"
+    },
+    "bytedance-seed": {
+      "name": "ByteDance-Seed",
+      "kind": "lab",
+      "role": "Publishes 63 model repos on Hugging Face; most downloaded: Seed-OSS-36B-Instruct",
+      "url": "https://huggingface.co/ByteDance-Seed"
+    },
+    "huggingfacetb": {
+      "name": "HuggingFaceTB",
+      "kind": "lab",
+      "role": "Publishes 84 model repos on Hugging Face; most downloaded: SmolVLM2-500M-Video-Instruct",
+      "url": "https://huggingface.co/HuggingFaceTB"
+    },
+    "arcee-ai": {
+      "name": "arcee-ai",
+      "kind": "lab",
+      "role": "Publishes 204 model repos on Hugging Face; most downloaded: SuperNova-Medius-GGUF",
+      "url": "https://huggingface.co/arcee-ai"
+    },
+    "coherelabs": {
+      "name": "CohereLabs",
+      "kind": "lab",
+      "role": "Publishes 59 model repos on Hugging Face; most downloaded: cohere-transcribe-arabic-07-2026",
+      "url": "https://huggingface.co/CohereLabs"
+    },
+    "lgai-exaone": {
+      "name": "LGAI-EXAONE",
+      "kind": "lab",
+      "role": "Publishes 50 model repos on Hugging Face; most downloaded: EXAONE-3.5-7.8B-Instruct",
+      "url": "https://huggingface.co/LGAI-EXAONE"
+    },
+    "swiss-ai": {
+      "name": "swiss-ai",
+      "kind": "lab",
+      "role": "Publishes 39 model repos on Hugging Face; most downloaded: Apertus-8B-Instruct-2509",
+      "url": "https://huggingface.co/swiss-ai"
+    },
+    "tiiuae": {
+      "name": "tiiuae",
+      "kind": "lab",
+      "role": "Publishes 137 model repos on Hugging Face; most downloaded: falcon-7b",
+      "url": "https://huggingface.co/tiiuae"
+    },
+    "servicenow-ai": {
+      "name": "ServiceNow-AI",
+      "kind": "lab",
+      "role": "Publishes 11 model repos on Hugging Face; most downloaded: Apriel-Nemotron-15b-Thinker",
+      "url": "https://huggingface.co/ServiceNow-AI"
+    },
+    "lmstudio-community": {
+      "name": "lmstudio-community",
+      "kind": "quant-shop",
+      "role": "Publishes 773 model repos on Hugging Face; most downloaded: Qwen3.8-27B-MLX-4bit",
+      "url": "https://huggingface.co/lmstudio-community"
+    },
+    "maziyarpanahi": {
+      "name": "MaziyarPanahi",
+      "kind": "quant-shop",
+      "role": "Publishes 1000+ model repos on Hugging Face; most downloaded: Qwen3-0.6B-GGUF",
+      "url": "https://huggingface.co/MaziyarPanahi"
+    },
+    "devquasar": {
+      "name": "DevQuasar",
+      "kind": "quant-shop",
+      "role": "Publishes 830 model repos on Hugging Face; most downloaded: Qwen.Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/DevQuasar"
+    },
+    "cpatonn": {
+      "name": "cpatonn",
+      "kind": "quant-shop",
+      "role": "Publishes 15 model repos on Hugging Face; most downloaded: Qwopus3.5-9B-v3-AWQ-4bit",
+      "url": "https://huggingface.co/cpatonn"
+    },
+    "ubergarm": {
+      "name": "ubergarm",
+      "kind": "quant-shop",
+      "role": "Publishes 46 model repos on Hugging Face; most downloaded: DeepSeek-V3.1-GGUF",
+      "url": "https://huggingface.co/ubergarm"
+    },
+    "nightmedia": {
+      "name": "nightmedia",
+      "kind": "quant-shop",
+      "role": "Publishes 504 model repos on Hugging Face; most downloaded: Qwen3.6-35B-A3B-Fable-Holo3.1-Qwopus-KAT-Coder-C-qx86-hi-mlx",
+      "url": "https://huggingface.co/nightmedia"
+    },
+    "noctrex": {
+      "name": "noctrex",
+      "kind": "quant-shop",
+      "role": "Publishes 149 model repos on Hugging Face; most downloaded: Huihui-Qwen3-VL-4B-Instruct-abliterated-GGUF",
+      "url": "https://huggingface.co/noctrex"
+    },
+    "turboderp": {
+      "name": "turboderp",
+      "kind": "individual",
+      "role": "Makes ExLlamaV3; publishes 162 model repos on Hugging Face; most downloaded: Cat-Llama-3-70B-instruct",
+      "url": "https://github.com/turboderp-org"
     }
   }
 }
