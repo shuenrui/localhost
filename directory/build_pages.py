@@ -312,7 +312,12 @@ def page_specs(data: dict) -> list:
         dict(base_blob(data), builds=data["builds"]),
         fallback_links=[("Full people index", "/publishers/"), ("All recipes", "/recipes/"), ("Wiki", "/")],
         body=wiki_landing.builds_page(data),
-        html_blob=dict(base_blob(data), builds=data["builds"]), landing=True)
+        # The skyline panel fills from the page's own compact #landing-data
+        # island; app.js's enhanceWikiPage() never reads D.builds here. Embed
+        # the empty slice (like /start/ and /hardware/), not all 59 full
+        # records -- that duplication pushed the HTML past the 200 KB limit.
+        # index.json above keeps the full records for agents.
+        html_blob=slice_blob([], data), landing=True)
     add("publishers", "publishers-index", "People & publishers", "People & publishers",
         "The attribution registry: who publishes the weights and who builds the recipes, grouped by kind. "
         "Individuals are listed by public handle only.",

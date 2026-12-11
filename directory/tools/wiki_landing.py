@@ -186,14 +186,14 @@ def iso(f, cx, base, w, d, h, accent):
 
 
 def pill_svg(x, y, text, kind="ink"):
-    """A standalone pill in the tag colours (for raw-SVG figures)."""
-    t = figs.TAG.get(kind, figs.TAG["ink"])
-    fill, fg = figs.v(t[0]), figs.v(t[2])
+    """A standalone pill (for raw-SVG figures). Paint lives in landing.css
+    (.ld-pill): the ink variant, plus .u for the neutral 'untested' tag.
+    Any other kind falls back to ink, exactly as figs.TAG.get did."""
+    cls = "ld-pill u" if kind == "untested" else "ld-pill"
     w = figs.text_w(text, 12.5, 800) + 24
-    return ('<g><rect x="%g" y="%g" width="%g" height="24" rx="12" style="fill:%s;stroke:%s;'
-            'stroke-width:1.5"/><text x="%g" y="%g" style="font-size:12.5px;font-weight:800;'
-            'fill:%s" text-anchor="middle">%s</text></g>'
-            % (x, y, w, fill, figs.INK, x + w / 2, y + 16.5, fg, esc(text)))
+    return ('<g class="%s"><rect x="%g" y="%g" width="%g" height="24" rx="12"/>'
+            '<text x="%g" y="%g" text-anchor="middle">%s</text></g>'
+            % (cls, x, y, w, x + w / 2, y + 16.5, esc(text)))
 
 
 def island(payload):
@@ -344,7 +344,7 @@ def _mini_skyline(data, src, top=8):
         x = 34 + i * gap + w / 2
         color = BUILD_KIND_COLOR.get(b.get("kind"), "ink")
         f.add('<a href="/builds/%s/">' % esc(bid))
-        f.add(iso(f, x, ground, w, w, h, color))
+        iso(f, x, ground, w, w, h, color)   # figs.box already adds itself
         f.add(pill_svg(x - 24, ground - h - 40, stars_label(stars), "ink"))
         f.add(txt(x, ground + (w + w) / 4 + 16, b.get("name") or bid, 9.5, "middle", maxw=w + 18))
         f.add("</a>")
@@ -432,7 +432,7 @@ def _file_plate(data, src, moe, model):
     iso(f, 160, 200, 180, 120, 70, "blue")
     f.add(txt(160, 200 + (180 + 120) / 4 + 16, model.get("name", moe["model"]), 13, "middle", maxw=200))
     f.add(txt(160, 200 + (180 + 120) / 4 + 32, "%s · %s GB" % (qw, num(weights, 2)), 11, "middle", fill=figs.MUTE))
-    f.add(figs.arrow(f, 300, 130, 380, 130))
+    figs.arrow(f, 300, 130, 380, 130)   # figs.arrow already adds itself
     f.add(txt(340, 118, "load", 12, "middle", fill=figs.MUTE))
     iso(f, 470, 200, 170, 110, 70, "green")
     f.add(txt(470, 200 + (170 + 110) / 4 + 16, "Your machine", 13, "middle"))
@@ -504,7 +504,7 @@ def start_page(data):
     iso(hero, 135, 170, 150, 100, 56, "blue")
     hero.add(txt(135, 170 + (150 + 100) / 4 + 16, "the file", 13, "middle"))
     hero.add(txt(135, 170 + (150 + 100) / 4 + 32, "%s GB" % num(weights, 2), 11, "middle", fill=figs.MUTE))
-    hero.add(figs.arrow(hero, 250, 110, 330, 110))
+    figs.arrow(hero, 250, 110, 330, 110)   # figs.arrow already adds itself
     iso(hero, 435, 170, 150, 100, 56, "green")
     hero.add(txt(435, 170 + (150 + 100) / 4 + 16, "your machine", 13, "middle"))
     hero.add(txt(435, 170 + (150 + 100) / 4 + 32, "runs it", 11, "middle", fill=figs.MUTE))
@@ -767,6 +767,35 @@ def _name_lines(name, avail, fs, min_fs):
     return out
 
 
+# Compact tower paint: the skyline repeats the same face fills and strokes on
+# every tower (59 builds x 2 SVGs). _compact_sky moves them into landing.css
+# classes keyed by the anchor's data-kind; only the per-figure hatch pattern
+# id stays inline. The token->class map is built from figs.ROLE so the paint
+# cannot drift from the library, and the regexes match only the exact
+# fragments figs.box / figs.text emit (pattern defs in <defs> are untouched).
+_FACE_CLS = {}
+for _c in ("red", "blue", "green", "yellow", "ink"):
+    _FACE_CLS[figs.v(figs.ROLE[_c][1])] = "f-r"
+    _FACE_CLS[figs.v(figs.ROLE[_c][2])] = "f-t"
+_POLY_RE = re.compile(
+    r'<polygon points="([^"]*)" style="fill:([^;"]*);stroke:var\(--w-ink\);'
+    r'stroke-width:2\.0;stroke-linejoin:round"/>')
+_TNAME_RE = re.compile(
+    r'(<text x="[^"]*" y="[^"]*" text-anchor="middle") '
+    r'style="font-family:var\(--font-wiki\);font-size:([0-9.]+)px;'
+    r'font-weight:800;fill:var\(--w-ink\);">')
+
+
+def _compact_sky(svg):
+    def poly(m):
+        cls = _FACE_CLS.get(m.group(2))
+        if cls:
+            return '<polygon points="%s" class="%s"/>' % (m.group(1), cls)
+        return '<polygon points="%s" style="fill:%s"/>' % (m.group(1), m.group(2))
+    svg = _POLY_RE.sub(poly, svg)
+    return _TNAME_RE.sub(r'\1 class="ld-tname" style="font-size:\2px">', svg)
+
+
 def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cls):
     """One static skyline SVG: towers wrapped into rows of `per_row`, tallest
     first, row-major, so 60-70 builds never run off the viewBox. Every tower
@@ -812,7 +841,7 @@ def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cl
             label = "no stars"
         f.add('<a href="/builds/%s/" class="ld-tower" data-build="%s" data-kind="%s">'
               % (esc(bid), esc(bid), esc(b.get("kind") or "category")))
-        f.add(iso(f, x, base, w, d, h, color))
+        iso(f, x, base, w, d, h, color)   # figs.box already adds itself
         # Centre each pill on its tower, keep it inside the frame, and stack the
         # flat towers' pills in two rows so neighbours never overlap.
         pw = figs.text_w(label, 12.5, 800) + 24
@@ -825,7 +854,7 @@ def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cl
         for li, (ln, size) in enumerate(labels[bid]):
             f.add(txt(x, base + foot + 16 + li * line_h, ln, size, "middle", weight=800))
         f.add("</a>")
-    return f.render()
+    return _compact_sky(f.render())
 
 
 def _skyline(data, src):
