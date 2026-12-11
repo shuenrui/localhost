@@ -88,6 +88,14 @@ SHOTS = [
     ("old-methodology-390", "/methodology/", PHONE, "light", False),
     ("old-contribute-1440", "/contribute/", DESK, "light", False),
     ("old-contribute-390", "/contribute/", PHONE, "light", False),
+    # The three interactive pages that used to render in the old look (part B).
+    # /compare/ is shot with two recipes selected, so the table is in the frame.
+    ("old-compare-1440", "/compare/?sel=qwen35-27b-fp8-sglang,qwen36-27b-fp8-sglang", DESK, "light", False),
+    ("old-compare-390", "/compare/?sel=qwen35-27b-fp8-sglang,qwen36-27b-fp8-sglang", PHONE, "light", False),
+    ("old-battle-1440", "/battle/", DESK, "light", False),
+    ("old-battle-390", "/battle/", PHONE, "light", False),
+    ("old-hwcheck-1440", "/hardware/check/", DESK, "light", False),
+    ("old-hwcheck-390", "/hardware/check/", PHONE, "light", False),
 ]
 
 

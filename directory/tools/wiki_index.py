@@ -22,10 +22,11 @@ from __future__ import annotations
 import functools
 import re
 import unicodedata
+import urllib.parse
 
-from tools.wiki_entity import (PROV_TAG, REPO_BLOB, REPO_ROOT, Sources, date_word, esc, gb, ctx,
-                               history_block, hw_label, hw_refs, infobox, key_number, num, page,
-                               params, plural, quant_word, ref, rep_decode, sentences, speeds,
+from tools.wiki_entity import (PROV_TAG, REPO_BLOB, REPO_ROOT, Sources, crumb, date_word, esc, gb,
+                               ctx, history_block, hw_label, hw_refs, infobox, key_number, num,
+                               page, params, plural, quant_word, ref, rep_decode, sentences, speeds,
                                suggest_block, tag_html)
 
 # ------------------------------------------------------------------ labels
@@ -873,3 +874,238 @@ def contribute_page(data: dict) -> str:
                    len(src.items), False, "", esc(lead), nums, "", [], [],
                    body, actions, sources_html(src), hist, suggest,
                    infobox("Contribute", rows_ib, see))
+
+
+# --------------------------------------------------- the three tool pages
+# /compare/, /hardware/check/ and /battle/ used to be drawn by app.js on the
+# old stylesheet, with nothing but a bare #agent-brief in the HTML. Each now
+# ships a wiki-look frame built here: the crumb, the h1, the intro, the help
+# text and a no-JS list that is useful on its own.
+#
+# The two interactive pages keep their widget: app.js renders it into the
+# frame's #wiki-mount (route() -> viewCompare() / viewHardware(), via
+# mountWidget()), and a scoped block in wiki.css re-points the widget's old
+# tokens at the wiki palette. /battle/ has no interaction at all -- it was a
+# pure render of D.battle -- so its whole body is built here, exactly as part
+# A did for /methodology/ and /contribute/.
+#
+# Nothing here is typed: every count comes from directory/data, and every
+# battle figure is the lab results' own, with the run file it came from
+# linked next to it.
+
+BATTLE_RAW = ("https://github.com/shuenrui/localhost/blob/main/directory/"
+              "lab-results/battle-2026-11/runs/")
+
+
+def tool_frame(kind, ident, section, here, title, lead, help_html, mount_html, fallback_html):
+    """A wiki page with no infobox and no tabs: the frame of a tool page.
+    #wiki-mount is where app.js draws the widget; #wiki-fallback is what a
+    reader without JavaScript gets instead (wiki.css hides it once .js is on,
+    so the two never show at once)."""
+    return (
+        '<div class="wp" id="wiki-page" data-wiki="%s" data-id="%s" data-stub="0">'
+        "%s"
+        '<header class="wp-head"><h1>%s</h1></header>'
+        '<div class="wp-tool">'
+        '<p class="wp-lead">%s</p>'
+        "%s%s%s"
+        "</div></div>"
+        % (kind, esc(ident, quote=True),
+           crumb(section, here, "/" if section == "wiki" else "/%s/" % section),
+           esc(title), lead, help_html, mount_html, fallback_html))
+
+
+def compare_page(data: dict) -> str:
+    """The frame of /compare/. The side-by-side table itself stays the app's
+    (app.js viewCompare()); the no-JS list is the same ranking its empty state
+    used to compute -- the families with the most recipes to weigh up."""
+    setups, models = data["setups"], data["models"]
+    counts: dict = {}
+    for s in setups:
+        counts[s.get("model")] = counts.get(s.get("model"), 0) + 1
+    # app.js: sort by recipe count, descending, stable -- take the first four.
+    top = sorted(data["model_order"], key=lambda mid: -counts.get(mid, 0))[:4]
+    rows = "".join(
+        row_block('<a href="/models/%s/">%s</a>' % (esc(mid, quote=True),
+                                                    esc(models[mid].get("name") or mid)),
+                  "the family page lists every recipe, with its measurements and sources",
+                  "derived", plural(counts.get(mid, 0), "recipe"))
+        for mid in top)
+
+    lead = ("Put two to four recipes side by side. Every axis on which their measurements are "
+            "not comparable is named. No winner is declared.")
+    help_html = (
+        '<section class="wp-sec" id="how"><h2>How to pick what to compare</h2>'
+        "<p>Tick the compare box on any recipe row — in <a href=\"/recipes/\">All recipes</a>, on "
+        "a model-family page, on a recipe page, or in a result of "
+        "<a href=\"/hardware/check/\">Check my hardware</a> — and a selection rail appears at the "
+        "bottom of the screen. Two to four recipes can be held at once, and the rail’s Compare "
+        "button opens this page with them. A selection also travels as a link: "
+        "<code>/compare/?sel=&lt;recipe id&gt;,&lt;recipe id&gt;</code>.</p>"
+        "<p>Comparable rows get a quiet reading tint; no row is ranked and no overall winner is "
+        "declared. The banner above the table names every axis on which the measurements do not "
+        "line up — engine, hardware class, metric, statistic, concurrency, provenance or method — "
+        "and each flagged row says so.</p></section>")
+    fallback = (
+        '<section class="wp-sec" id="wiki-fallback"><h2>Good places to start</h2>'
+        '<p class="wp-note">Without JavaScript the side-by-side table cannot be drawn. These are '
+        "the families with the most alternatives to weigh up; every family page lists its recipes, "
+        "and every recipe page carries its own measurements and sources.</p>"
+        + rows +
+        '<div class="wp-actions"><a class="wp-btn" href="/recipes/">All recipes</a>'
+        '<a class="wp-btn ghost" href="/hardware/check/">Check my hardware</a></div></section>')
+    return tool_frame("index", "compare", "recipes", "Compare", "Read the differences",
+                      esc(lead), help_html, '<div id="wiki-mount" class="wp-mount"></div>',
+                      fallback)
+
+
+def hardware_check_page(data: dict) -> str:
+    """The frame of /hardware/check/. The checker itself stays the app's
+    (app.js viewHardware()); the no-JS list is every recorded machine with the
+    number of recipes recorded on it, each linking to its own page."""
+    hw = data["hardware"]
+    per_hw: dict = {}
+    for s in data["setups"]:
+        for hid, _n in hw_refs(s):
+            per_hw[hid] = per_hw.get(hid, 0) + 1
+    rows = []
+    for hid in sorted(hw, key=lambda k: (hw[k].get("name") or k).lower()):
+        h = hw[hid]
+        bits = [gb(h["memory_gb"]) if h.get("memory_gb") is not None else "memory not recorded",
+                h.get("arch") or "architecture not recorded"]
+        rows.append(row_block(
+            '<a href="/hardware/%s/">%s</a>' % (esc(hid, quote=True), esc(h.get("name") or hid)),
+            " · ".join(bits), "derived", plural(per_hw.get(hid, 0), "recipe")))
+
+    lead = ("Check the directory against one machine. Nothing here narrows the Directory, and no "
+            "unconditional “fits” verdict is ever shown.")
+    groups = [
+        ("Verified on this exact machine",
+         "A measurement on this record was taken on the device this profile names."),
+        ("Verified on similar hardware",
+         "Recorded on a hardware class you belong to, not on your exact device."),
+        ("Estimated to fit",
+         "No evidence on this hardware. The recipe’s own recorded requirement fits your memory."),
+        ("Uncertain",
+         "Something the calculation needs is not recorded, or the engine path is not recorded on "
+         "your architecture."),
+        ("Will not fit as recorded",
+         "The recorded resident requirement exceeds what is available. Often the most useful "
+         "group: it says what a bigger machine buys you."),
+    ]
+    help_html = (
+        '<section class="wp-sec" id="how"><h2>How to read the result</h2>'
+        "<p>Describe your machine — pick one of the recorded device classes, or type your own — and "
+        "every recorded recipe is sorted into five groups. The groups keep measured evidence, memory "
+        "arithmetic and uncertainty apart, so a recipe is never given a bare “fits”.</p>"
+        '<dl class="wp-dl">%s</dl>'
+        "<p>Whatever you enter stays in this browser: the page reads one cached data file and makes "
+        "no other network request, and profiles are stored in this browser only. Detection reads just "
+        "what the browser exposes — the user agent, the core count, device memory, the WebGPU adapter "
+        "description and the WebGL renderer string.</p></section>"
+        % "".join("<dt>%s</dt><dd>%s</dd>" % (esc(k), esc(v)) for k, v in groups))
+    fallback = (
+        '<section class="wp-sec" id="wiki-fallback"><h2>Every recorded machine</h2>'
+        '<p class="wp-note">Without JavaScript the checker cannot run. Each machine page lists the '
+        "recipes recorded on it, with their measurements and sources, and the "
+        '<a href="/hardware/">machines map</a> shows which engines they run.</p>'
+        + "".join(rows) +
+        '<div class="wp-actions"><a class="wp-btn" href="/hardware/">Machines map</a>'
+        '<a class="wp-btn ghost" href="/recipes/">All recipes</a></div></section>')
+    return tool_frame("index", "hardware-check", "hardware", "Check my hardware",
+                      "Check against my machine", esc(lead), help_html,
+                      '<div id="wiki-mount" class="wp-mount"></div>', fallback)
+
+
+def battle_page(data: dict) -> str:
+    """app.js viewBattle(), word for word, in the wiki page shell. The view had
+    no interaction at all -- it rendered D.battle -- so the whole body is built
+    here and app.js only enhances the page (route() -> enhanceWikiPage()).
+    Every figure is the lab results' own; each row links the run files it came
+    from."""
+    b = data.get("battle") or {}
+    tiers = b.get("tiers") or []
+    items = b.get("items") or []
+    names = b.get("item_names") or {}
+    p = (b.get("prompts") or [{}])[0]
+    max_score = b.get("max_score")
+    max_tok = max([float(t.get("tok_s_mean") or 0) for t in tiers] or [1]) or 1
+
+    def f(x, d):
+        """app.js: null -> an em dash, otherwise a fixed-decimal number."""
+        return "\u2014" if x is None else ("%." + str(d) + "f") % float(x)
+
+    lead = ("%d setups · %s runs · question set %s · scored by fixed rules, no AI judge · max %s"
+            % (len(tiers), b.get("n_files"), p.get("version") or "", max_score))
+
+    notes_sec = ('<section class="wp-sec" id="notes"><h2>What this is</h2>'
+                 '<ul class="wp-list">%s</ul></section>'
+                 % "".join("<li>%s</li>" % esc(n) for n in (b.get("notes") or [])))
+
+    rows = []
+    for i, t in enumerate(tiers):
+        reps = " / ".join(f(x, 2) for x in (t.get("score_reps") or []))
+        rng = ""
+        if (t.get("reps") or 0) > 1 and t.get("tok_s_min") is not None:
+            rng = " (%s\u2013%s)" % (f(t.get("tok_s_min"), 1), f(t.get("tok_s_max"), 1))
+        cells = []
+        for k in items:
+            v = (t.get("items") or {}).get(k)
+            mark = ("\u2713" if v is not None and v >= 0.999
+                    else "\u2717" if v is not None and v <= 0.001 else f(v, 2))
+            cells.append('<span title="%s">%s %s</span>'
+                         % (esc("%s \u2014 %s: %s" % (k, names.get(k, ""), f(v, 2)), quote=True),
+                            esc(k), esc(mark)))
+        price = ("\u2014" if t.get("price_usd") is None
+                 else "US$" + format(float(t["price_usd"]), ",.0f"))
+        rows.append(
+            '<tr><th scope="row">%d. %s<span class="wp-sub">%s%s</span></th>'
+            '<td><b>%s</b> / %s%s</td>'
+            "<td><b>%s</b> tok/s%s<span class=\"wp-bar\"><i style=\"width:%.1f%%\"></i></span></td>"
+            "<td>%s</td><td>%s</td><td>%s</td></tr>"
+            % (i + 1, esc(t.get("model") or ""),
+               esc(t.get("hardware") or ""),
+               (" · " + esc(t["note"])) if t.get("note") else "",
+               f(t.get("score_mean"), 2), esc(str(max_score)),
+               ('<span class="wp-mono">%s</span>' % esc(reps)) if reps else "",
+               f(t.get("tok_s_mean"), 1), esc(rng),
+               100 * float(t.get("tok_s_mean") or 0) / max_tok,
+               esc(str(t.get("reps"))), " · ".join(cells), esc(price)))
+    results_sec = (
+        '<section class="wp-sec" id="results"><h2>Results</h2>'
+        '<div class="wp-tablewrap"><table class="wp-table">'
+        "<caption>Battle results</caption>"
+        "<thead><tr><th>Model · box</th><th>Score</th><th>Speed (decode)</th><th>Runs</th>"
+        "<th>Per question</th><th>Box price</th></tr></thead>"
+        "<tbody>%s</tbody></table></div>"
+        '<p class="wp-note">The fastest row sets the length of the speed bar; the bar is a '
+        "reading aid, not a ranking. Scores and speeds are never fed into the recipes.</p>"
+        "</section>" % "".join(rows))
+
+    questions_sec = ('<section class="wp-sec" id="questions"><h2>Questions</h2>'
+                     '<dl class="wp-dl">%s</dl></section>'
+                     % "".join("<dt>%s</dt><dd>%s</dd>" % (esc(k), esc(names.get(k) or ""))
+                               for k in items))
+
+    prov = ['<p>Question set sha256 <code>%s</code>. Same %d questions, temperature 0, fixed seed, '
+            "for every setup. Score = mean of runs. Speed = mean server-side decode tokens/s "
+            "across runs.</p>" % (esc(p.get("sha256") or ""), len(items))]
+    for t in tiers:
+        files = "".join(
+            '<a href="%s%s" rel="noopener">%s</a> <span class="wp-mono">sha256 %s…</span><br>'
+            % (BATTLE_RAW, urllib.parse.quote(str(x.get("file") or ""), safe=""),
+               esc(x.get("file") or ""), esc(str(x.get("sha256"))[:16]))
+            for x in (t.get("files") or []))
+        prov.append('<p><b>%s</b> — %s<br>%s</p>'
+                    % (esc(t.get("model") or ""), esc(t.get("engine") or ""), files))
+    prov.append('<p><a href="%s" rel="noopener">All run files, the frozen questions and the scorer</a></p>'
+                % BATTLE_RAW.rsplit("runs/", 1)[0])
+    prov_sec = ('<section class="wp-sec" id="sources"><h2>Where every number comes from</h2>%s</section>'
+                % "".join(prov))
+
+    actions = ('<div class="wp-actions">'
+               '<a class="wp-btn" href="/methodology/">Methodology</a>'
+               '<a class="wp-btn ghost" href="/recipes/">All recipes</a></div>')
+    return tool_frame("index", "battle", "wiki", "Model battle results",
+                      b.get("title") or "Model battle results", esc(lead),
+                      notes_sec + results_sec + questions_sec + prov_sec + actions, "", "")

@@ -6304,13 +6304,13 @@ function viewCompare() {
   setRail("");
   el("mast-note").innerHTML = esc("Put two to four recipes side by side. Every axis on which their measurements are not comparable is named. No winner is declared.");
   if (!list.length) {
-    el("main").innerHTML = '<div class="page cmp-page"><header class="cmp-intro"><p class="eyebrow">COMPARE</p><h1>Read the differences</h1>' +
+    mountWidget('<div class="page cmp-page"><header class="cmp-intro"><p class="eyebrow">COMPARE</p><h1>Read the differences</h1>' +
       '<p class="lede">' + esc("Nothing is selected yet. Tick the compare box on any recipe row — in the Directory, on a model-family page, on a recipe page, or in a My Hardware result — and a selection rail appears at the bottom of the screen.") + "</p></header>" +
       '<div class="empty"><h2>Good places to start</h2><p>' + esc("The families with the most alternatives to weigh up:") + "</p><ul class=\"notes\">" +
       D.model_order.map(function (mid) { return { id: mid, n: SETUPS.filter(function (s) { return s.model === mid; }).length }; })
         .sort(function (a, b) { return b.n - a.n; }).slice(0, 4)
         .map(function (x) { return '<li><a href="#/models/' + esc(x.id) + '">' + esc((MODELS[x.id] || {}).name) + "</a> " + esc("— " + plural(x.n, "recipe")) + "</li>"; }).join("") +
-      '</ul><div class="acts"><a class="btn btn-p" href="#/recipes">Open Recipes</a></div></div></div>';
+      '</ul><div class="acts"><a class="btn btn-p" href="#/recipes">Open Recipes</a></div></div></div>');
     return;
   }
   var n = list.length, issues = comparability(list);
@@ -6467,7 +6467,7 @@ function viewCompare() {
   h += '<div class="cmp-key">' + list.map(function (s, i) {
     return "<span><b>" + esc(String.fromCharCode(65 + i)) + "</b> " + esc(s.title) + "</span>";
   }).join("") + "</div></div>";
-  el("main").innerHTML = h;
+  mountWidget(h);
 }
 
 /* ----------------------------------------------------------- my hardware */
@@ -6836,7 +6836,7 @@ function viewHardware() {
   });
   finishHardware(h);
 }
-function finishHardware(h) { el("main").innerHTML = h + "</section></div>" + pageFoot("hardware", "") + "</div>"; }
+function finishHardware(h) { mountWidget(h + "</section></div>" + pageFoot("hardware", "") + "</div>"); }
 
 /* ------------------------------------------------------------- detection */
 function detectMachine(cb) {
@@ -7265,6 +7265,22 @@ function viewModel(id) {
    figures -- works without JavaScript. In the single-file build there is no
    #wiki-page, so every branch below is inert and the old views still render. */
 function wikiPageHere() { return MP && !!el("wiki-page"); }
+/* The two interactive pages of the multi-page build (/compare/ and
+   /hardware/check/) ship a wiki-look frame in the HTML and keep their widget:
+   the view renders into the frame's #wiki-mount instead of replacing #main, and
+   drops its own h1 and eyebrow because the frame already carries the page's one
+   h1 and its intro. In the single-file build there is no mount, so every branch
+   below is inert and the old views still render. */
+function wikiMount() { return MP ? el("wiki-mount") : null; }
+function mountWidget(html) {
+  var m = wikiMount();
+  if (!m) { el("main").innerHTML = html; return; }
+  m.innerHTML = html;
+  var h1 = m.querySelector("h1");
+  if (h1) h1.remove();
+  var eb = m.querySelector(".eyebrow");
+  if (eb) eb.remove();
+}
 var wikiCounterStarted = false;
 function syncWikiCompare() {
   var wp = el("wiki-page");
@@ -7967,7 +7983,7 @@ function route() {
   else if (state.route === "publisher") { if (wikiPageHere()) enhanceWikiPage(); else viewPublisher(p[1]); }
   else if (state.route === "methodology") { if (wikiPageHere()) enhanceWikiPage(); else viewMethodology(); }
   else if (state.route === "contribute") { if (wikiPageHere()) enhanceWikiPage(); else viewContribute(); }
-  else if (state.route === "battle") viewBattle();
+  else if (state.route === "battle") { if (wikiPageHere()) enhanceWikiPage(); else viewBattle(); }
   else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
   else if (state.route === "build") { if (wikiPageHere()) enhanceWikiPage(); else viewBuild(p[1]); }
   else if (state.route === "technique") { if (wikiPageHere()) enhanceWikiPage(); else viewTechnique(p[1]); }
@@ -8293,9 +8309,11 @@ document.addEventListener("click", function (e) {
   var cbtn = t.getAttribute("data-cmp");
   if (cbtn && t.tagName === "BUTTON") {
     toggleCompare(cbtn);
-    /* A wiki page is static: only its button label changes, and the scroll
-       position must survive (rerenderRow would fall back to route()). */
-    if (wikiPageHere()) { syncWikiCompare(); return; }
+    /* A static wiki page: only its button label changes, and the scroll
+       position must survive (rerenderRow would fall back to route()). A page
+       that mounts a widget (/compare/, /hardware/check/) has to redraw it, so
+       it falls through to the normal path below. */
+    if (wikiPageHere() && !wikiMount()) { syncWikiCompare(); return; }
     if (state.route === "compare") route(); else rerenderRow(cbtn);
     return;
   }
@@ -8592,10 +8610,14 @@ if (DATA_SRC) {
     });
     boot();
   }).catch(function (err) {
-    el("main").innerHTML = '<div class="page"><h1>The dataset could not be loaded</h1>' +
-      '<p class="lede">' + esc("This page reads the shared data file " + DATA_SRC +
-        " and the request failed (" + err.message + "). Reload to try again; nothing else on this page needs the network.") +
-      '</p><p><a class="btn" href="/recipes/">All recipes</a></p></div>';
+    /* A wiki-frame page already carries its own h1 and its no-JS list, so the
+       message goes into the frame's mount and keeps the page to one h1; the
+       single-file build has no frame, so it keeps its own heading. */
+    var msg = '<p class="lede">' + esc("This page reads the shared data file " + DATA_SRC +
+      " and the request failed (" + err.message + "). Reload to try again; nothing else on this page needs the network.") +
+      '</p><p><a class="btn" href="/recipes/">All recipes</a></p>';
+    mountWidget(wikiMount() ? '<div class="page">' + msg + "</div>"
+      : '<div class="page"><h1>The dataset could not be loaded</h1>' + msg + "</div>");
   });
 } else {
   boot();

@@ -265,7 +265,7 @@ def page_specs(data: dict) -> list:
         "Check which recorded recipes fit your machine. Fit verdicts are conditional on "
         "recorded memory and context, never unconditional.", base_blob(data),
         fallback_links=[("All recipes", "/recipes/"), ("Machines map", "/hardware/"), ("Wiki", "/")],
-        data_src=DATA_SRC)
+        data_src=DATA_SRC, body=wiki_index.hardware_check_page(data))
 
     # SR-629 part 2c (job B2a): /start/ is the scroll explainer (mockup A), the
     # "Start here" landing page. Every number is computed from the data.
@@ -280,7 +280,7 @@ def page_specs(data: dict) -> list:
         "Read up to four recorded recipes side by side. Comparable rows only; no ranking "
         "and no overall winner.", base_blob(data),
         fallback_links=[("All recipes", "/recipes/")],
-        data_src=DATA_SRC)
+        data_src=DATA_SRC, body=wiki_index.compare_page(data))
 
     add("methodology", "methodology", "Methodology", "Methodology",
         "How this directory records evidence: provenance tiers, four confidence dimensions, "
@@ -338,10 +338,14 @@ def page_specs(data: dict) -> list:
 
     if data.get("battle"):
         b = data["battle"]
+        # The battle view had no interaction -- it rendered D.battle -- so the
+        # whole body is built in the wiki look (part B) and app.js only enhances
+        # the page. The blob keeps the records, as before.
         add("battle", "battle", b.get("title") or "Model battle results", "Model battle results",
             clip(b.get("title") or "Model battle results") + " Measured results, shown by tier; "
             "never fed into the recipes.", dict(base_blob(data), battle=b),
-            fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")])
+            fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")],
+            body=wiki_index.battle_page(data))
 
     for s in data["setups"]:
         sid = s["id"]

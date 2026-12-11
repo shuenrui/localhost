@@ -258,6 +258,138 @@ body.wiki-entity .crail-cmp{font-size:12px;font-weight:700;color:var(--w-mute)}
   .wp-cmd{flex-direction:column;align-items:stretch}
   .wp-copy{align-self:flex-start}
 }
+/* ---------- the three tool pages (compare, check my hardware, battle) ----------
+   /compare/ and /hardware/check/ ship a wiki frame (crumb, h1, lead, help text,
+   a no-JS list) and keep their app.js widget inside #wiki-mount. The widget's
+   markup still uses the old System Sheet class names, so its tokens are
+   re-pointed at the wiki palette here -- one block, both themes, because the
+   --w-* values already switch with the theme. Nothing below changes app.css. */
+.js #wiki-fallback{display:none}
+.wp-tool{padding:24px 0 40px;min-width:0}
+.wp-tool>.wp-sec{margin-top:26px}
+.wp-mount{min-width:0}
+body.wiki-entity .wp-mount{
+  --paper:var(--w-paper); --surface:var(--w-card); --sunk:var(--w-hatchbg); --sunk-2:var(--w-ink-tint);
+  --ink:var(--w-ink); --ink-2:var(--w-ink); --ink-3:var(--w-mute); --ink-4:var(--w-mute);
+  --rule:var(--w-grid); --rule-2:var(--w-hatch); --rule-3:var(--w-ink);
+  --gold:var(--w-ink); --sel:var(--w-blue-text); --sel-bg:var(--w-blue-tint); --sel-line:var(--w-blue);
+  --ok:var(--w-green-text); --ok-bg:var(--w-green-tint); --ok-line:var(--w-green);
+  --est:var(--w-yellow-text); --est-bg:var(--w-yellow-tint); --est-line:var(--w-yellow);
+  --warn:var(--w-red-text); --warn-bg:var(--w-red-tint); --warn-line:var(--w-red);
+  --bad:var(--w-red-text); --bad-bg:var(--w-red-tint); --bad-line:var(--w-red);
+  --flag:var(--w-red-text); --flag-bg:var(--w-red-tint); --flag-line:var(--w-red);
+  --band:var(--w-ink); --band-fg:var(--w-paper); --band-ink:var(--w-mute);
+  font:400 15px/1.55 var(--font-wiki); color:var(--w-ink);
+}
+body.wiki-entity .wp-mount .page{padding:0}
+body.wiki-entity .wp-mount .page-foot{border-top:2px solid var(--w-ink);margin-top:26px;padding-top:14px}
+/* the widget's own intro keeps only its state line: the frame carries the h1 */
+body.wiki-entity .wp-mount .cmp-intro,
+body.wiki-entity .wp-mount .hw-intro{display:block;border:0;padding:0;margin:0 0 18px}
+body.wiki-entity .wp-mount .cmp-intro>.lede,
+body.wiki-entity .wp-mount .hw-intro>.lede{grid-column:auto;grid-row:auto;max-width:62ch;margin:0;
+  font:600 16px/1.5 var(--font-wiki);color:var(--w-mute)}
+body.wiki-entity .wp-mount .empty h2{font:800 22px/1.2 var(--font-wiki);letter-spacing:-.01em}
+body.wiki-entity .wp-mount .empty p{color:var(--w-mute);font-size:15px}
+/* controls: the wiki pill, ink outline, hard offset shadow */
+body.wiki-entity .wp-mount .btn{border:2px solid var(--w-ink);border-radius:999px;background:var(--w-card);
+  color:var(--w-ink);font:700 13.5px/1 var(--font-wiki);box-shadow:3px 3px 0 var(--w-ink);
+  transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1)}
+body.wiki-entity .wp-mount .btn:hover{transform:translate(-1px,-1px);background:var(--w-ink);
+  border-color:var(--w-ink);color:var(--w-paper);box-shadow:4px 4px 0 var(--w-ink)}
+body.wiki-entity .wp-mount .btn.on,
+body.wiki-entity .wp-mount .btn[aria-pressed="true"]{background:var(--w-ink);color:var(--w-paper)}
+body.wiki-entity .wp-mount .btn-p{background:var(--w-ink);color:var(--w-paper)}
+body.wiki-entity .wp-mount .btn:disabled{box-shadow:none;opacity:.5}
+body.wiki-entity .wp-mount .fld select,
+body.wiki-entity .wp-mount .fld input[type=text],
+body.wiki-entity .wp-mount .fld input[type=number]{border:2px solid var(--w-ink);border-radius:10px;
+  background:var(--w-face);color:var(--w-ink);font:600 14px/1.2 var(--font-wiki);padding:6px 10px;
+  min-height:38px}
+body.wiki-entity .wp-mount .fld select:hover,
+body.wiki-entity .wp-mount .fld input[type=text]:hover,
+body.wiki-entity .wp-mount .fld input[type=number]:hover{border-color:var(--w-ink)}
+body.wiki-entity .wp-mount .mark{border-radius:999px;border-width:1.5px;font-weight:800;padding:2px 9px}
+body.wiki-entity .wp-mount .tag{border-radius:999px;border-width:1.5px;font-weight:700;padding:1px 9px}
+/* compare: the table is a card, and its header and group rows wear the paper */
+body.wiki-entity .wp-mount .cmp-wrap{border:2px solid var(--w-ink);border-radius:14px;background:var(--w-card);
+  box-shadow:5px 5px 0 var(--w-ink);overflow-x:auto}
+body.wiki-entity .wp-mount .cmp{font-size:13.5px}
+body.wiki-entity .wp-mount .cmp th.k{background:var(--w-card);color:var(--w-mute);font-weight:800}
+body.wiki-entity .wp-mount .cmp thead th{background:var(--w-hatchbg);font-weight:800}
+body.wiki-entity .wp-mount .cmp thead th.k{background:var(--w-hatchbg)}
+body.wiki-entity .wp-mount .cmp tr.grp th{background:var(--w-ink-tint);font-weight:800;letter-spacing:.1em}
+body.wiki-entity .wp-mount .cmp tr.grp th.k{background:var(--w-ink-tint)}
+body.wiki-entity .wp-mount .cmp td.cmp-best{background:var(--w-blue-tint)}
+body.wiki-entity .wp-mount .cmp-key{color:var(--w-mute);font-weight:600}
+/* banners and the empty state read as wiki cards */
+body.wiki-entity .wp-mount .banner{border:2px solid var(--w-ink);border-radius:14px;background:var(--w-card);
+  box-shadow:4px 4px 0 var(--w-ink);padding:14px 16px 14px 38px}
+body.wiki-entity .wp-mount .banner h3{font:800 13px/1.3 var(--font-wiki);letter-spacing:.02em;
+  text-transform:none}
+body.wiki-entity .wp-mount .banner p,
+body.wiki-entity .wp-mount .banner ul{font:500 14px/1.55 var(--font-wiki);max-width:70ch}
+body.wiki-entity .wp-mount .b-ok{background:var(--w-green-tint);border-color:var(--w-ink);color:var(--w-ink)}
+body.wiki-entity .wp-mount .b-warn{background:var(--w-red-tint);border-color:var(--w-ink);color:var(--w-ink)}
+body.wiki-entity .wp-mount .b-info{background:var(--w-card);border-color:var(--w-ink);color:var(--w-ink)}
+/* check my hardware: device chips, panes, group headers and result cards */
+body.wiki-entity .wp-mount .hw-chip,
+body.wiki-entity .wp-mount .hw-memory{border:2px solid var(--w-ink);border-radius:12px;background:var(--w-card);
+  box-shadow:3px 3px 0 var(--w-ink);color:var(--w-ink)}
+body.wiki-entity .wp-mount .hw-chip:hover,
+body.wiki-entity .wp-mount .hw-memory:hover{background:var(--w-hatchbg);border-color:var(--w-ink)}
+body.wiki-entity .wp-mount .hw-chip.on,
+body.wiki-entity .wp-mount .hw-memory.on{background:var(--w-ink);border-color:var(--w-ink)}
+body.wiki-entity .wp-mount .hw-chip.on b,
+body.wiki-entity .wp-mount .hw-chip.on span,
+body.wiki-entity .wp-mount .hw-memory.on{color:var(--w-paper)}
+body.wiki-entity .wp-mount .hw-chip b{font:800 15px/1.3 var(--font-wiki)}
+body.wiki-entity .wp-mount .hw-chip span{color:var(--w-mute);font:600 11.5px/1.4 var(--font-mono)}
+body.wiki-entity .wp-mount .hw-pane{border-top:2px solid var(--w-ink);background:transparent}
+body.wiki-entity .wp-mount .hw-modes{border-top:2px solid var(--w-ink)}
+body.wiki-entity .wp-mount .hw-checkbar{border-bottom:2px solid var(--w-ink);padding-bottom:10px}
+body.wiki-entity .wp-mount .hw-checkbar b{font:800 20px/1.25 var(--font-wiki);letter-spacing:-.01em}
+body.wiki-entity .wp-mount .grp-hd{border-top:2px solid var(--w-ink);padding-top:12px;margin-top:24px}
+body.wiki-entity .wp-mount .grp-hd h2{font:800 19px/1.25 var(--font-wiki);letter-spacing:-.01em}
+body.wiki-entity .wp-mount .grp-hd .n{font:700 13px/1 var(--font-mono);color:var(--w-ink);
+  background:var(--w-hatchbg);border:1.5px solid var(--w-ink);border-radius:999px;padding:3px 9px}
+body.wiki-entity .wp-mount .res{border:2px solid var(--w-ink);border-left-width:6px;border-radius:14px;
+  background:var(--w-card);box-shadow:4px 4px 0 var(--w-ink);padding:13px 15px;margin-top:12px}
+body.wiki-entity .wp-mount .res-top h3{font:800 17px/1.3 var(--font-wiki)}
+body.wiki-entity .wp-mount .privacy,
+body.wiki-entity .wp-mount .assump{border:2px solid var(--w-ink);border-radius:12px;background:var(--w-card);
+  color:var(--w-ink);font-size:13px}
+body.wiki-entity .wp-mount .calc>summary{color:var(--w-ink);font-weight:700;font-size:13px}
+body.wiki-entity .wp-mount .verdict{font-size:14px}
+/* the battle table (server-rendered, no widget): the same card as the compare
+   table, with the speed bar the old view drew */
+.wp-list{margin:0;padding-left:20px;list-style:disc}
+.wp-list li{margin:7px 0;overflow-wrap:anywhere}
+.wp-tablewrap{overflow-x:auto;border:2px solid var(--w-ink);border-radius:14px;background:var(--w-card);
+  box-shadow:5px 5px 0 var(--w-ink)}
+.wp-table{width:100%;min-width:720px;border-collapse:collapse;font-size:13.5px}
+.wp-table caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wp-table thead th{background:var(--w-hatchbg);border-bottom:2px solid var(--w-ink);padding:9px 11px;
+  text-align:left;font:800 11px/1.3 var(--font-wiki);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--w-ink);vertical-align:bottom}
+.wp-table tbody th,.wp-table tbody td{padding:9px 11px;text-align:left;vertical-align:top;
+  border-bottom:1.5px solid var(--w-grid);overflow-wrap:anywhere}
+.wp-table tbody tr:last-child th,.wp-table tbody tr:last-child td{border-bottom:0}
+.wp-table tbody th{font-weight:800;min-width:210px}
+.wp-table tbody td{color:var(--w-ink)}
+.wp-table tbody td b{font-weight:800;font-variant-numeric:tabular-nums}
+.wp-sub{display:block;font-size:12.5px;font-weight:600;color:var(--w-mute);margin-top:2px}
+.wp-mono{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--w-mute)}
+.wp-bar{display:block;height:6px;margin-top:6px;background:var(--w-hatchbg);border-radius:999px;
+  overflow:hidden}
+.wp-bar i{display:block;height:100%;background:var(--w-ink);border-radius:999px}
+@media (max-width:720px){
+  .wp-table{min-width:560px}
+  body.wiki-entity .wp-mount .hw-form.two-up{grid-template-columns:minmax(0,1fr)}
+  body.wiki-entity .wp-mount .hw-chip-grid{gap:8px}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .wp-trow,.wp-btn{transition:none}
+  .wp-trow,.wp-btn,body.wiki-entity .wp-mount .btn{transition:none}
 }
