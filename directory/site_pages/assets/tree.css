@@ -126,15 +126,18 @@
 .tw-outline .o-chap{border-bottom:1.5px solid var(--w-hatch)}
 .tw-outline .o-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;
   background:none;border:0;cursor:pointer;color:inherit;font:inherit;text-align:left;padding:8px 4px}
+/* SR-631 review: the name must stay fully readable on a 390px phone -- it
+   wraps instead of ellipsizing into the level pill; the count yields space
+   first (higher shrink weight) and keeps its ellipsis. */
 .tw-outline .o-row b{font-size:17px;font-weight:800;flex:1 1 auto;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  line-height:1.2;overflow-wrap:break-word}
 .tw-outline .o-row i{flex:none;font-style:normal;font-size:10px;font-weight:800;padding:1px 7px;
   border-radius:999px;background:var(--k);color:var(--w-on-inkk);border:1.5px solid var(--w-ink)}
 .tw-outline .o-chap.k-red .o-row i{color:var(--w-on-red)}
 .tw-outline .o-chap.k-green .o-row i{color:var(--w-on-green)}
 .tw-outline .o-chap.k-blue .o-row i{color:var(--w-on-blue)}
 .tw-outline .o-chap.k-yellow .o-row i{color:var(--w-on-yellow)}
-.tw-outline .o-row span{flex:0 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--w-mute);
+.tw-outline .o-row span{flex:0 5 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--w-mute);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tw-outline .o-chap.on .o-row .fd path{fill:var(--kt)}
 .tw-outline .o-chap.on .o-row .fd .front{fill:var(--k)}

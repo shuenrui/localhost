@@ -61,6 +61,11 @@ SHOTS = [
     ("machines-1440", "/hardware/", DESK, "light", False),
     ("machines-1440-dark", "/hardware/", DESK, "dark", False),
     ("builds-1440", "/builds/", DESK, "light", False),
+    # SR-631 review: the tree front page itself. The 1440 shots open "Start
+    # here" first so its "Open page" pill and the trunk line are visible.
+    ("home-1440", "/", DESK, "light", False),
+    ("home-1440-dark", "/", DESK, "dark", False),
+    ("home-390", "/", PHONE, "light", False),
 ]
 
 
@@ -104,10 +109,25 @@ def main() -> int:
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(BASE + path, wait_until="domcontentloaded")
-                page.wait_for_selector("#wiki-page", timeout=10000)
+                if path == "/":
+                    # Tree front page: no #wiki-page. The slide (>=1200px) or
+                    # the outline (<1200px) is the ready signal; on desktop open
+                    # "Start here" so its "Open page" pill + trunk are in shot.
+                    if vp["width"] >= 1200:
+                        page.wait_for_selector(".chap", timeout=10000)
+                        page.evaluate("""(name) => {
+                            const el = [...document.querySelectorAll('.chap-btn')]
+                                .find(x => x.querySelector('b').textContent.trim() === name);
+                            if (el) el.click();
+                        }""", "Start here")
+                        page.wait_for_selector("#tw-br .branch", timeout=10000)
+                    else:
+                        page.wait_for_selector(".tw-outline .o-chap", timeout=10000)
+                else:
+                    page.wait_for_selector("#wiki-page", timeout=10000)
                 if theme == "dark":
                     page.evaluate("() => document.documentElement.setAttribute('data-theme', 'dark')")
-                page.wait_for_timeout(250)
+                page.wait_for_timeout(600 if path == "/" else 250)
                 dest = os.path.join(OUT, stem + ".png")
                 page.screenshot(path=dest, full_page=full)
                 written.append((dest, errors))

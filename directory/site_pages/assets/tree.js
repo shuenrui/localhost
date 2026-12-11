@@ -112,7 +112,7 @@ if (MP) {
 }
 
 /* ------------------------------------------------------------- state */
-var XS = [], S = { c: null, l2: null, l3: null, all2: false, all3: false };
+var XS = [], BS = [], S = { c: null, l2: null, l3: null, all2: false, all3: false };
 var MAX2 = 5, MAX3 = 7;
 var MQ = window.matchMedia("(min-width: 1200px)");
 var chapsEl = null, wired = false;
@@ -174,9 +174,15 @@ function bindRows(rootEl) {
 function layoutBus() {
   var st = document.getElementById("tw-stage").getBoundingClientRect(), k = st.width / 1920;
   var xs = [];
+  BS = [];
   chapsEl.querySelectorAll(".chap").forEach(function (e) {
     var r = e.getBoundingClientRect();
     xs.push((r.left + r.width / 2 - st.left) / k);
+    /* Content bottom, not the chapter box: the grid stretches every .chap to
+       the tallest one, but the trunk only has to clear what is actually drawn
+       (the "Open page" pill when the chapter has a url, else the button). */
+    var last = e.querySelector(".chap-link") || e.querySelector(".chap-btn");
+    BS.push((last.getBoundingClientRect().bottom - st.top) / k);
   });
   var b1 = document.getElementById("tw-bus1"), b2 = document.getElementById("tw-bus2");
   b1.style.left = "959px"; b1.style.top = "180px"; b1.style.height = "36px"; b1.style.borderLeftWidth = "2px";
@@ -200,9 +206,17 @@ function renderSlide() {
      chapter sits on the right (reference render()) */
   var panelW = 1060, left = Math.max(90, Math.min(x - 30, 1920 - 90 - panelW));
   var r2 = collapse2(c.children), shown2 = r2.shown, extra2 = r2.extra;
-  var h = '<div class="drop" style="left:' + x + "px;top:420px;height:" + (left + 30 === x ? 46 : 22) + 'px"></div>';
+  /* SR-631 review: a chapter whose count wraps carries its "Open page" pill
+     below the reference's fixed trunk start (420px), and the line crossed the
+     pill. Start the trunk 8px under the chapter's actual content instead;
+     chapters ending above 412px keep the reference geometry exactly. */
+  var dropTop = Math.max(420, Math.ceil(BS[ci] || 0) + 8);
+  var joinY = Math.max(442, dropTop + 12);
+  var h = '<div class="drop" style="left:' + x + "px;top:" + dropTop + "px;height:" +
+    (left + 30 === x ? 466 - dropTop : joinY - dropTop) + 'px"></div>';
   if (left + 30 !== x) h += '<div class="hjoin" style="left:' + Math.min(x, left + 30) + "px;width:" +
-    Math.abs(x - left - 30) + 'px;top:442px"></div><div class="drop" style="left:' + (left + 30) + 'px;top:442px;height:24px"></div>';
+    Math.abs(x - left - 30) + 'px;top:' + joinY + 'px"></div><div class="drop" style="left:' + (left + 30) +
+    'px;top:' + joinY + 'px;height:' + (466 - joinY) + 'px"></div>';
   h += '<div class="branch k-' + c.color + '" style="left:' + (left + 30) + 'px"><ul class="tr t2">';
   shown2.forEach(function (n, i) {
     var on = n.name === S.l2;
