@@ -1,0 +1,71 @@
+{
+  "id": "dense-vs-moe",
+  "title": "Dense vs MoE",
+  "updated": "2026-12-11",
+  "summary": "A dense model reads all of its weights for every word it writes. A mixture-of-experts (MoE) model stores many weights but a small router picks only a few to read per word, so it can be bigger yet just as fast.",
+  "key_numbers": [
+    {"value": "47B", "label": "Mixtral 8x7B: total weights a token can reach", "tag": "docs", "ref": 2},
+    {"value": "13B", "label": "Mixtral 8x7B: weights actually read per token", "tag": "docs", "ref": 2},
+    {"value": "236B", "label": "DeepSeek-V2 total parameters; only 21B activate per token", "tag": "docs", "ref": 3}
+  ],
+  "sections": [
+    {
+      "h": "The difference in one breath",
+      "paras": [
+        "Parameters are the numbers a model learns in training; they are what you download and load into memory. In a dense model every one of them works on every token (a token is a word or word-piece the model reads or writes). Mistral 7B is a dense example: 7 billion parameters, all of them active on every word.",
+        "An MoE model splits part of the network into parallel experts, and a trained router sends each token to only a few of them. The other experts sit idle for that token."
+      ],
+      "quotes": [0, 1]
+    },
+    {
+      "h": "The trade-offs, side by side",
+      "paras": [
+        "Memory: both kinds need room for everything they store, so size your RAM or VRAM by total parameters, never by active ones. Speed: the decoding pace follows the weights actually read per token, which is why Mixtral's 47B model runs at a 13B model's pace.",
+        "Knowledge: an MoE packs more learned capacity into the same per-token compute. Fit: a small-active MoE like this directory's Qwen3.6-35B-A3B runs on one box where a dense model of the same total size would not. The full mechanism lives on the MoE page."
+      ],
+      "quotes": [2]
+    },
+    {
+      "h": "How far the split goes",
+      "paras": [
+        "The gap between stored and read keeps widening. DeepSeek-V2 stores 236B parameters but activates only 21B per token, so its per-word compute is mid-size while its memory footprint is not."
+      ],
+      "quotes": [3]
+    }
+  ],
+  "good_for": [
+    {"text": "MoE: more stored knowledge at the same per-token compute — Mixtral reaches 47B weights while reading 13B.", "ref": 2},
+    "Dense: every parameter works on every token, which makes serving and fine-tuning more predictable.",
+    "This directory's Qwen3.6-35B-A3B is the one-box MoE example; Qwen3-8B is a dense one."
+  ],
+  "watch_out": [
+    {"text": "Memory still scales with the total: every expert must be loaded even though a token visits only two of them.", "ref": 2},
+    {"text": "Never judge fit by the active number alone — DeepSeek-V2 stores 236B but activates 21B.", "ref": 3},
+    "Active parameters set speed, not quality: a small-active MoE is not automatically as good as a dense model of its total size."
+  ],
+  "go_deeper": [
+    {"label": "MoE in depth: routers, experts and memory", "href": "/wiki/moe/"},
+    {"label": "Model page: Qwen3.6-35B-A3B (MoE, measured on one Spark)", "href": "/models/qwen3-6-35b-a3b/"},
+    {"label": "Model page: Qwen3-8B (dense)", "href": "/models/qwen3-0-8b/"}
+  ],
+  "links": [
+    "https://arxiv.org/abs/2310.06825",
+    "https://arxiv.org/abs/2401.04088",
+    "https://arxiv.org/abs/2405.04434"
+  ],
+  "sources": [
+    {"url": "https://arxiv.org/abs/2310.06825", "kind": "paper", "note": "Jiang et al. (Mistral AI), Mistral 7B, Oct 2023", "checked": "2026-12-11"},
+    {"url": "https://arxiv.org/abs/2401.04088", "kind": "paper", "note": "Mistral AI, Mixtral of Experts, Jan 2024", "checked": "2026-12-11"},
+    {"url": "https://arxiv.org/abs/2405.04434", "kind": "paper", "note": "DeepSeek-AI, DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model, May 2024", "checked": "2026-12-11"}
+  ],
+  "quotes": [
+    {"text": "We introduce Mistral 7B v0.1, a 7-billion-parameter language model engineered for superior performance and efficiency.", "url": "https://arxiv.org/abs/2310.06825"},
+    {"text": "For every token, at each layer, a router network selects two experts to process the current state and combine their outputs.", "url": "https://arxiv.org/abs/2401.04088"},
+    {"text": "As a result, each token has access to 47B parameters, but only uses 13B active parameters during inference.", "url": "https://arxiv.org/abs/2401.04088"},
+    {"text": "It comprises 236B total parameters, of which 21B are activated for each token, and supports a context length of 128K tokens.", "url": "https://arxiv.org/abs/2405.04434"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-11"},
+    {"k": "Sources last checked", "v": "2026-12-11"}
+  ]
+}
