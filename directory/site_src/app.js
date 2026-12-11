@@ -3540,6 +3540,7 @@ function route() {
     var active = state.route === "model" || state.route === "models-home" ? "models-home" :
       state.route === "recipe" || state.route === "directory" ? "directory" :
       state.route === "machine" || state.route === "hardware-map" ? "hardware" :
+      state.route === "tree" ||
       state.route === "build" || state.route === "technique" || state.route === "start" ||
       state.route === "builds-index" || state.route === "publishers-index" ||
       state.route === "techniques-index" ? "wiki" : state.route;

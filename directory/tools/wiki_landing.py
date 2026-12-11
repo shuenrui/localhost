@@ -381,7 +381,7 @@ def _ladder(data):
     c = data["counts"]
     measured = c["measured"]
     rungs = [
-        ("Basics", "What is local AI?", "/wiki/", "%d article" % len(data.get("articles", {}))),
+        ("Basics", "What is local AI?", "/", "%d article" % len(data.get("articles", {}))),
         ("Machine", "What can I run it on?", "/hardware/", "%d machines" % c["hardware"]),
         ("Tool", "Which app runs it?", "/builds/", "%d builds" % c["builds"]),
         ("Model", "Which model?", "/models/", "%d models" % c["models"]),
@@ -502,7 +502,7 @@ def start_page(data):
     infobox = we.infobox("The directory", [
         ("Models", str(c["models"])), ("Recipes", str(c["setups"])), ("Machines", str(c["hardware"])),
         ("Builds", str(c["builds"])), ("Publishers", str(c["publishers"])), ("Measured", str(c["measured"]))],
-        [("Start ladder", "/wiki/"), ("All recipes", "/recipes/"),
+        [("Start ladder", "/"), ("All recipes", "/recipes/"),
          ("Check my hardware", "/hardware/check/"), ("Methodology", "/methodology/")])
     hist = we.history_block([
         ("Generated", date_word(data["generated"])),

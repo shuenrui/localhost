@@ -41,7 +41,7 @@ Page inventory comes from the app.js router (route() / currentView()):
   /methodology/         methodology
   /contribute/          contribute
   /battle/              battle (only when lab results are in the build)
-  /wiki/                wiki
+  /wiki/                redirect to / (retired ladder; articles: /wiki/<id>/)
   /404.html             not found
 """
 
@@ -239,7 +239,7 @@ def page_specs(data: dict) -> list:
     # The front page "/" is the folder-tree table of contents (build_tree.py);
     # the model-family index moved to /models/ (single-file keeps it at #/).
     add("models", "models-home", "Models", "Models", home_desc, base_blob(data),
-        fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/"), ("Wiki", "/wiki/")],
+        fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/"), ("Wiki", "/")],
         data_src=DATA_SRC)
 
     add("recipes", "directory",
@@ -257,13 +257,13 @@ def page_specs(data: dict) -> list:
         "Every machine people run open models on, and the engines they use. Pick a machine "
         "for its recipe counts, then check your own hardware.",
         base_blob(data),
-        fallback_links=[("Check my hardware", "/hardware/check/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        fallback_links=[("Check my hardware", "/hardware/check/"), ("All recipes", "/recipes/"), ("Wiki", "/")],
         body=wiki_landing.machines_page(data), html_blob=slice_blob([], data), landing=True)
 
     add("hardware/check", "hardware-check", "Check against my machine", "Check my hardware",
         "Check which recorded recipes fit your machine. Fit verdicts are conditional on "
         "recorded memory and context, never unconditional.", base_blob(data),
-        fallback_links=[("All recipes", "/recipes/"), ("Machines map", "/hardware/"), ("Wiki", "/wiki/")],
+        fallback_links=[("All recipes", "/recipes/"), ("Machines map", "/hardware/"), ("Wiki", "/")],
         data_src=DATA_SRC)
 
     # SR-629 part 2c (job B2a): /start/ is the scroll explainer (mockup A), the
@@ -292,20 +292,13 @@ def page_specs(data: dict) -> list:
         "number without a source is deleted.", base_blob(data),
         fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")])
 
-    add("wiki", "wiki", "The local AI wiki", "The local AI wiki",
-        "The local AI wiki: what local AI is, which machine, which build, which model, "
-        "which recipe — and how the evidence is graded.",
-        dict(base_blob(data), builds=data["builds"], techniques=data["techniques"],
-             hardware=data["hardware"]),
-        fallback_links=[("Models", "/models/"), ("All recipes", "/recipes/"), ("Check my hardware", "/hardware/")])
-
     # SR-629 part 2b: wiki articles from data/articles/*.json. Served under
     # /wiki/<id>/ so the router's existing "wiki" route owns them; the whole
     # body ships static like the model and recipe pages.
     for aid, art in sorted((data.get("articles") or {}).items()):
         add("wiki/" + aid, "wiki", art["title"], art["title"],
             clip(art["summary"]), dict(base_blob(data), article=art), ident=aid,
-            fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+            fallback_links=[("Wiki", "/"), ("All recipes", "/recipes/")],
             body=wiki_entity.article_page(data, aid),
             html_blob=slice_blob([], data))
 
@@ -317,7 +310,7 @@ def page_specs(data: dict) -> list:
         "The tools that run models and the people and labs behind the weights: a skyline of "
         "builds by GitHub stars and a roster of publishers by role, every fact sourced.",
         dict(base_blob(data), builds=data["builds"]),
-        fallback_links=[("Full people index", "/publishers/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        fallback_links=[("Full people index", "/publishers/"), ("All recipes", "/recipes/"), ("Wiki", "/")],
         body=wiki_landing.builds_page(data),
         html_blob=dict(base_blob(data), builds=data["builds"]), landing=True)
     add("publishers", "publishers-index", "People & publishers", "People & publishers",
@@ -332,11 +325,11 @@ def page_specs(data: dict) -> list:
     add("techniques", "techniques-index", "Techniques", "Techniques",
         "The techniques the recipes keep naming, one page each: the canonical identity of every recorded concept.",
         dict(base_blob(data), techniques=data["techniques"]),
-        fallback_links=[("Wiki", "/wiki/"), ("Methodology", "/methodology/")],
+        fallback_links=[("Wiki", "/"), ("Methodology", "/methodology/")],
         fallback=index_fallback("Techniques",
                                 "The techniques the recipes keep naming, one page each.",
                                 techniques_index_body(data),
-                                [("Wiki", "/wiki/"), ("Methodology", "/methodology/")]))
+                                [("Wiki", "/"), ("Methodology", "/methodology/")]))
 
     if data.get("battle"):
         b = data["battle"]
@@ -387,7 +380,7 @@ def page_specs(data: dict) -> list:
             clip(name + ": recorded specs and every recipe run on it. " +
                  " ".join(str(hw.get(k)) for k in ("vendor", "chip") if hw.get(k))),
             slice_blob(mine, data, extra_hw=[hid]), ident=hid,
-            fallback_links=[("Check my hardware", "/hardware/"), ("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+            fallback_links=[("Check my hardware", "/hardware/"), ("Wiki", "/"), ("All recipes", "/recipes/")],
             body=wiki_entity.machine_page(data, hid),
             html_blob=slice_blob([], data, extra_hw=[hid]))
 
@@ -400,7 +393,7 @@ def page_specs(data: dict) -> list:
         add("builds/" + bid, "build", name, name + " — build",
             clip(b.get("summary") or name + " — what it is, according to its own docs."),
             dict(base_blob(data), builds={bid: b}, setups=mine), ident=bid,
-            fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+            fallback_links=[("Wiki", "/"), ("All recipes", "/recipes/")],
             body=wiki_entity.build_page(data, bid),
             html_blob=dict(base_blob(data), builds={bid: b}))
 
@@ -412,7 +405,7 @@ def page_specs(data: dict) -> list:
         add("techniques/" + tid, "technique", name, name + " — concept",
             clip(t.get("canonical_description") or name + " — a recorded concept."),
             dict(base_blob(data), techniques={tid: t}), ident=tid,
-            fallback_links=[("Wiki", "/wiki/"), ("Methodology", "/methodology/")],
+            fallback_links=[("Wiki", "/"), ("Methodology", "/methodology/")],
             body=wiki_entity.technique_page(data, tid),
             html_blob=dict(base_blob(data), techniques={tid: t}))
 
@@ -456,7 +449,8 @@ MAST_LINKS = [
     ('href="#/recipes"', 'href="/recipes/"'),
     ('href="#/hardware"', 'href="/hardware/"'),
     ('href="#/compare"', 'href="/compare/"'),
-    ('href="#/wiki"', 'href="/wiki/"'),
+    # No "#/wiki" rule: the Wiki tab points at "#/" (the tree front page),
+    # which the generic rule above already maps to "/".
     ('href="#/methodology"', 'href="/methodology/"'),
     ('href="#/contribute"', 'href="/contribute/"'),
 ]
@@ -602,7 +596,7 @@ def not_found_spec(data: dict) -> dict:
         "desc": "This route does not exist in the directory.",
         "canonical": None,
         "blob": base_blob(data),
-        "fallback_links": [("Models", "/models/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        "fallback_links": [("Models", "/models/"), ("All recipes", "/recipes/"), ("Wiki", "/")],
     }
 
 
@@ -636,11 +630,15 @@ def write_assets(data: dict, out: str) -> None:
 
 # SR-628 step 0 merged the duplicate Qwen record into qwen3-6-35b-a3b; old
 # links (bookmarks, #/ hashes) must land on the surviving page, not a 404.
-REDIRECTS = {"models/qwen-qwen3-6-35b-a3b": "models/qwen3-6-35b-a3b"}
+# An empty destination means the tree front page "/": the old /wiki/ ladder
+# page was retired when the Wiki tab started opening the tree (2026-12-11).
+# Article pages /wiki/<id>/ are unaffected.
+REDIRECTS = {"models/qwen-qwen3-6-35b-a3b": "models/qwen3-6-35b-a3b",
+             "wiki": ""}
 
 
 def redirect_page(src: str, dst: str, name: str) -> tuple:
-    target = "/" + dst + "/"
+    target = "/" + dst + "/" if dst else "/"
     title = "Moved: " + name
     doc = {"title": title, "path": "/" + src + "/", "route": "redirect", "redirect": target}
     page = (
@@ -718,12 +716,18 @@ def generate(data: dict, out: str) -> dict:
     if home_size > largest[0]:
         largest = (home_size, "/")
 
-    # Redirects for merged/removed ids (see REDIRECTS above).
+    # Redirects for merged/removed ids and retired addresses (see REDIRECTS).
     for src, dst in REDIRECTS.items():
-        dst_id = dst.rsplit("/", 1)[-1]
-        if dst_id not in data["models"]:
-            continue
-        page_html, page_json = redirect_page(src, dst, data["models"][dst_id]["name"])
+        if dst:
+            dst_id = dst.rsplit("/", 1)[-1]
+            if dst_id not in data["models"]:
+                continue
+            name = data["models"][dst_id]["name"]
+        else:
+            # Empty destination: the tree front page. The retired /wiki/
+            # ladder page redirects there; the Wiki tab opens it directly.
+            name = "The local AI wiki"
+        page_html, page_json = redirect_page(src, dst, name)
         d = os.path.join(out, src)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:

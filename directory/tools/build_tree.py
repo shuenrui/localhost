@@ -10,7 +10,7 @@ that must stay off the front pages for now. Differences from the reference:
 
   * leaf links are the multi-page path routes (/recipes/<id>/, /models/<id>/,
     /builds/<id>/, /techniques/<id>/, /publishers/<id>/, /hardware/,
-    /methodology/, /contribute/, /wiki/, /llms.txt) — never "#/",
+    /methodology/, /contribute/, /, /llms.txt) — never "#/",
   * the tree ships as one small JSON blob in site_pages/index.html together
     with a static nested-<ul> fallback for no-JS readers; the page must stay
     <= 350 KB (the full dataset lives in /assets/data.json, not here),
@@ -132,7 +132,7 @@ def build_tree(data: dict) -> dict:
     chapters.append(node("Start here", color="ink", level="L0", url="/start/",
         count="the ladder · %d draft article%s · %d planned" % (drafts, "" if drafts == 1 else "s", planned),
         children=[
-        node("The ladder", url="/wiki/", meta="live", tag="live", children=[node(n) for n in
+        node("The ladder", url="/", meta="live", tag="live", children=[node(n) for n in
             ["L0 What is local AI", "L1 Which machine", "L2 Which build", "L3 Which model",
              "L4 Exact command", "L5 Speed and what broke"]]),
         node("Articles", meta="goal: %d by 31 Dec" % ARTICLE_GOAL,

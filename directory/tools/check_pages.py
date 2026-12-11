@@ -749,7 +749,7 @@ def main() -> int:
     recipe_id = full["setups"][0]["id"]
     model_id = full["model_order"][0]
     old_links = [
-        ("#/wiki", "/wiki/"),
+        ("#/wiki", "/"),
         ("#/recipes/" + recipe_id, "/recipes/%s/" % recipe_id),
         ("#/models/" + model_id, "/models/%s/" % model_id),
         ("#/builds/strata", "/builds/strata/"),

@@ -549,7 +549,8 @@ def page(kind, ident, section, here, title, n_sources, stub, stub_text, lead, nu
         "</article>"
         '<aside class="wp-infobox" aria-label="Facts">%s</aside>'
         "</div></div>"
-        % (kind, esc(ident, quote=True), 1 if stub else 0, crumb(section, here, "/%s/" % section),
+        % (kind, esc(ident, quote=True), 1 if stub else 0,
+           crumb(section, here, "/" if section == "wiki" else "/%s/" % section),
            esc(title), tabs(n_sources), stub_banner(stub_text) if stub else "",
            lead, "".join(nums), figs_html, two_col(good, watch, watch_kind), try_html, actions_html,
            sources_html, history_html, suggest_html, infobox_html))
@@ -1036,7 +1037,7 @@ def article_page(data, aid):
         ("Quotes", "shown verbatim, checked against their page"),
         ("Last updated", date_word(a.get("updated")) or "not recorded"),
     ]
-    see = [("The local AI wiki", "/wiki/"), ("All models", "/models/"),
+    see = [("The local AI wiki", "/"), ("All models", "/models/"),
            ("All recipes", "/recipes/")]
     inf = infobox(title, rows, see)
 
@@ -1295,7 +1296,7 @@ def machine_page(data, hid):
     rows.append(("Record updated", date_word(h.get("updated")) or "not recorded"))
     rows.append(("Sources", "%d, each with its tag" % len(src.items)))
     see = [("Check against my hardware", "/hardware/"), ("All recipes", "/recipes/"),
-           ("The local AI wiki", "/wiki/")]
+           ("The local AI wiki", "/")]
     hist = history_block([
         ("Record last updated", date_word(h.get("updated")) or "not recorded"),
         ("Recipes on record", str(len(mine))),
@@ -1472,7 +1473,7 @@ def build_page(data, bid):
         rows.append(("Licence", lic))
     rows.append(("Docs checked", date_word(b.get("checked")) or "not recorded"))
     rows.append(("Sources", "%d, each with its tag" % len(src.items)))
-    see = [("All builds", "/builds/"), ("All recipes", "/recipes/"), ("The local AI wiki", "/wiki/")]
+    see = [("All builds", "/builds/"), ("All recipes", "/recipes/"), ("The local AI wiki", "/")]
     hist = history_block([
         ("Docs checked", date_word(b.get("checked")) or "not recorded"),
         ("Recipes linked in this wiki", str(len(mine))),
@@ -1794,14 +1795,14 @@ def technique_page(data, tid):
                 % (mech_list, note, rr_list))
     actions = '<div class="wp-actions">%s</div>' % "".join(
         '<a class="wp-btn%s" href="%s">%s</a>' % (cls, href, lab)
-        for cls, href, lab in [("", "/techniques/", "All techniques"), (" ghost", "/wiki/", "The wiki"),
+        for cls, href, lab in [("", "/techniques/", "All techniques"), (" ghost", "/", "The wiki"),
                                (" ghost", "/methodology/", "Methodology")])
 
     rows = [("Category", cat_word), ("Status", t.get("status") or "not recorded"),
             ("Updated", date_word(t.get("updated")) or "not recorded"),
             ("Canonical sources", str(len(t.get("canonical_sources") or []))),
             ("Sources", "%d, each with its tag" % len(src.items))]
-    see = [("All techniques", "/techniques/"), ("The local AI wiki", "/wiki/"),
+    see = [("All techniques", "/techniques/"), ("The local AI wiki", "/"),
            ("Methodology", "/methodology/"), ("Suggest a technique", "/contribute/")]
     hist = history_block([("Record last updated", date_word(t.get("updated")) or "not recorded")])
     sources_html = '<section class="wp-sec" id="sources"><h2>Sources</h2>%s</section>' % src.html()

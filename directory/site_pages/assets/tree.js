@@ -401,6 +401,11 @@ function mount(main) {
 /* ------------------------------------------------------------- boot */
 if (MP) {
   document.body.classList.add("tree-home");
+  /* The tree front page IS the wiki's home, so the Wiki tab is the active
+     one here. app.js marks the tabs on every other page; "/" never loads
+     app.js, so this file owns that mark on the front page. */
+  var wikiTab = document.querySelector('.tab[data-route="wiki"]');
+  if (wikiTab) wikiTab.setAttribute("aria-current", "page");
   window.addEventListener("hashchange", mpRedirect);
   var modeCtl = document.querySelector(".mode-ctl");
   if (modeCtl) modeCtl.hidden = true;
