@@ -9,9 +9,9 @@
   "facts": [
     {
       "label": "GitHub stars",
-      "value": 56468,
+      "value": 60144,
       "source": "https://api.github.com/repos/Niko1221/Strata",
-      "date": "2026-12-08",
+      "date": "2026-12-11",
       "tag": "their-docs"
     },
     {
@@ -58,5 +58,5 @@
       "quote": "| **AMD Radeon RX 6800 / 6900 · experimental** | [RX 6000 setup](docs/AMD_HIP.md#rdna2-gfx1030) |"
     }
   ],
-  "checked": "2026-12-08"
+  "checked": "2026-12-11"
 }

@@ -9,9 +9,9 @@
   "facts": [
     {
       "label": "GitHub stars",
-      "value": 2373,
+      "value": 2759,
       "source": "https://api.github.com/repos/AtomicBot-ai/Atomic-Chat",
-      "date": "2026-12-08",
+      "date": "2026-12-11",
       "tag": "their-docs"
     },
     {
@@ -58,5 +58,5 @@
       "quote": "GPU acceleration (Vulkan) is auto-detected on first launch; only GGUF models run on Linux."
     }
   ],
-  "checked": "2026-12-08"
+  "checked": "2026-12-11"
 }
