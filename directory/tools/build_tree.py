@@ -71,14 +71,67 @@ SOURCE_LEGEND = [
 # come from" stays under Trust & contribute.
 HIDDEN_CHAPTERS = {"Results & what broke"}
 
+# Build kinds in tree order, with the readable folder name each kind gets.
+# Every build lands in exactly one kind folder; an unknown kind (never in a
+# validated registry) still gets a folder, so no build is silently dropped.
+BUILD_KIND_GROUPS = [
+    ("engine", "Engines"),
+    ("app", "Apps"),
+    ("tool", "Tools"),
+    ("community-build", "Community builds"),
+    ("guide", "Guides"),
+    ("category", "Categories"),
+]
+
+# The ladder's six leaves and the page that answers each. A leaf is only a
+# link when its target page is built: /recipes/ always is; /wiki/<id>/ is
+# built exactly when directory/data/articles/<id>.json exists (build_pages).
+LADDER = [
+    ("L0 What is local AI", "/wiki/what-is-local-ai/"),
+    ("L1 Which machine", "/wiki/memory-fit/"),
+    ("L2 Which build", "/wiki/which-engine/"),
+    ("L3 Which model", "/wiki/quantization/"),
+    ("L4 Exact command", "/recipes/"),
+    ("L5 Speed and what broke", "/wiki/tokens-and-speed/"),
+]
+
 # The article plan approved with the tree reference (2026-12-09): 30 articles
-# by 31 Dec. What exists is computed from these leaves, never typed: today one
-# draft is written and the rest of the goal is still planned. Planned leaves
-# are not links and read "planned".
+# by 31 Dec. What exists is computed from directory/data/articles/*.json at
+# build time (build.collect() loads them into data["articles"]) — every file
+# is a "live" leaf linked to /wiki/<id>/. The planned titles below that have
+# no file yet stay "planned" leaves and are never links.
 ARTICLE_GOAL = 30
-ARTICLE_PLAN = [("Mixture of experts", "draft")] + [(n, "planned") for n in
-    ["What is local AI", "Will it fit? Memory", "Tokens and speed", "Quantization",
-     "Context length", "Dense vs MoE", "Running offline"]]
+PLANNED_ARTICLES = [
+    ("moe", "Mixture of experts"),
+    ("what-is-local-ai", "What is local AI"),
+    ("memory-fit", "Will it fit? Memory"),
+    ("tokens-and-speed", "Tokens and speed"),
+    ("quantization", "Quantization"),
+    ("context-length", "Context length"),
+    ("dense-vs-moe", "Dense vs MoE"),
+    ("running-offline", "Running offline"),
+]
+
+
+def article_plan(data: dict) -> list:
+    """(title, status, url) leaves for the Articles folder: every article file
+    is live and linked to its page; a planned title with no file stays planned
+    and unlinked. Computed from the data, never typed."""
+    articles = data.get("articles") or {}
+    plan = [(a.get("title") or aid, "live", "/wiki/%s/" % aid)
+            for aid, a in sorted(articles.items(),
+                                 key=lambda kv: (kv[1].get("title") or kv[0]).lower())]
+    plan += [(t, "planned", None) for aid, t in PLANNED_ARTICLES if aid not in articles]
+    return plan
+
+
+def _leaf(name, status, url):
+    """A tree leaf carrying its status word; a link only when the target page
+    is built (spa_url() later strips links the single file cannot open)."""
+    d = node(name, meta=status, tag=status)
+    if url:
+        d["url"] = url
+    return d
 
 
 def tok(s):
@@ -126,17 +179,19 @@ def build_tree(data: dict) -> dict:
     st = collections.Counter(s["status"] for s in setups)
     chapters = []
 
-    # 01 Start here — the count states what exists (computed), not the goal.
-    drafts = sum(1 for _, s in ARTICLE_PLAN if s == "draft")
-    planned = ARTICLE_GOAL - drafts
+    # 01 Start here — the count states what exists: live articles are the
+    # files in directory/data/articles, computed at build time, never typed.
+    plan = article_plan(data)
+    live = sum(1 for _t, s, _u in plan if s == "live")
+    planned = max(ARTICLE_GOAL - live, 0)
+    built_targets = {"/recipes/"} | {"/wiki/%s/" % aid for aid in (data.get("articles") or {})}
     chapters.append(node("Start here", color="ink", level="L0", url="/start/",
-        count="the ladder · %d draft article%s · %d planned" % (drafts, "" if drafts == 1 else "s", planned),
+        count="the ladder · %d live article%s · %d planned" % (live, "" if live == 1 else "s", planned),
         children=[
-        node("The ladder", url="/", meta="live", tag="live", children=[node(n) for n in
-            ["L0 What is local AI", "L1 Which machine", "L2 Which build", "L3 Which model",
-             "L4 Exact command", "L5 Speed and what broke"]]),
+        node("The ladder", url="/", meta="live", tag="live", children=[
+            _leaf(n, "live", u if u in built_targets else None) for n, u in LADDER]),
         node("Articles", meta="goal: %d by 31 Dec" % ARTICLE_GOAL,
-             children=[node(n, meta=s, tag=s) for n, s in ARTICLE_PLAN])]))
+             children=[_leaf(t, s, u) for t, s, u in plan])]))
 
     # 02 Machines: tier > machine > its fastest recipes
     tiers = [("8-16 GB laptops", 0, 16), ("24-32 GB gaming GPUs", 17, 32),
@@ -160,19 +215,25 @@ def build_tree(data: dict) -> dict:
         eng_recipes[(s.get("engine") or {}).get("id")].append(s)
     kinds = collections.defaultdict(list)
     for b in builds.values():
-        kinds["Engines & apps" if b.get("kind") == "engine" else "Community & guides"].append(b)
+        kinds[b.get("kind") or "category"].append(b)
     pub_models = collections.defaultdict(list)
     for m in models.values():
         pub_models[m.get("publisher")].append(m)
+    # One folder per kind, in BUILD_KIND_GROUPS order, with readable names.
+    # An unknown kind still gets a folder, so no build is silently dropped.
+    groups = [(k, n) for k, n in BUILD_KIND_GROUPS if kinds.get(k)]
+    groups += [(k, k.replace("-", " ").capitalize()) for k in sorted(kinds)
+               if k not in dict(BUILD_KIND_GROUPS)]
     chapters.append(node("Builds & people", color="red", level="L2", url="/builds/",
         count=f"{len(builds)} builds · {len(pubs)} publishers", children=[
-        node(k, children=[node(b["name"][:26],
+        node(gname, children=[node(b["name"][:26],
              meta=f"{len(eng_recipes.get(b['id'], []))} recipes" if eng_recipes.get(b["id"])
              else (b.get("kind") or "").replace("-", " "),
              url="/builds/" + b["id"] + "/",
              children=[rleaf(s, True) for s in sorted(eng_recipes.get(b["id"], []), key=lambda s: -(tok(s) or 0))])
-             for b in sorted(v, key=lambda b: -len(eng_recipes.get(b["id"], [])))])
-         for k, v in sorted(kinds.items(), key=lambda kv: kv[0] != "Engines & apps")] + [
+             for b in sorted(kinds[kind], key=lambda b: (-len(eng_recipes.get(b["id"], [])),
+                                                         (b.get("name") or b["id"]).lower()))])
+         for kind, gname in groups] + [
         node("Model makers", meta=f"{len(pubs)} publishers", children=[
             node((p or "?").title(), meta=f"{len(ms)} models", url="/publishers/" + (p or "") + "/",
                  children=[dict(name=m["name"], meta=f"{len(by_model[m['id']])} recipes",

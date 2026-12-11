@@ -23,6 +23,7 @@ wiki_entity.page(), the same one the entity pages use.
 """
 import json
 import math
+import re
 
 from tools import figs
 from tools import wiki_entity as we
@@ -45,10 +46,10 @@ MEM_DEFAULT = "dgx-spark"
 # "their-docs", which maps to the "docs" tag colour.
 FACT_TAG = {"their-docs": "docs", "we-tested": "we", "user-report": "user"}
 
-BUILD_KIND_WORDS = {"engine": "Engine", "community-build": "Community build",
-                    "guide": "Guide", "category": "Category"}
-BUILD_KIND_COLOR = {"engine": "red", "community-build": "yellow",
-                    "guide": "blue", "category": "ink"}
+BUILD_KIND_WORDS = {"engine": "Engine", "app": "App", "tool": "Tool",
+                    "community-build": "Community build", "guide": "Guide", "category": "Category"}
+BUILD_KIND_COLOR = {"engine": "red", "app": "blue", "tool": "green",
+                    "community-build": "yellow", "guide": "blue", "category": "ink"}
 PUB_KIND_WORDS = {"lab": "Labs", "quant-shop": "Quantizers", "individual": "People",
                   "builder": "Builders", "community-org": "Communities", "vendor": "Vendors"}
 PUB_KIND_ORDER = ["lab", "quant-shop", "individual", "builder", "community-org", "vendor"]
@@ -380,8 +381,9 @@ def _status_stack(data, src):
 def _ladder(data):
     c = data["counts"]
     measured = c["measured"]
+    n_art = len(data.get("articles") or {})
     rungs = [
-        ("Basics", "What is local AI?", "/", "%d article" % len(data.get("articles", {}))),
+        ("Basics", "What is local AI?", "/", "%d article%s" % (n_art, "" if n_art == 1 else "s")),
         ("Machine", "What can I run it on?", "/hardware/", "%d machines" % c["hardware"]),
         ("Tool", "Which app runs it?", "/builds/", "%d builds" % c["builds"]),
         ("Model", "Which model?", "/models/", "%d models" % c["models"]),
@@ -398,6 +400,24 @@ def _ladder(data):
             '<p class="wp-note">%d rungs from "what is this" to a measured command. '
             'Each one is a real page in this wiki.</p><ol class="ld-ladder">%s</ol></section>'
             % (len(rungs), "".join(lis)))
+
+
+def _articles(data):
+    """Every article in directory/data/articles: its title, the first sentence
+    of its recorded summary, and the link to its page. Computed at build time
+    from the files, never typed; a new article file appears here on rebuild."""
+    articles = data.get("articles") or {}
+    rows = []
+    for aid, a in sorted(articles.items(), key=lambda kv: (kv[1].get("title") or kv[0]).lower()):
+        rows.append('<a class="ld-art" href="/wiki/%s/"><b>%s</b><span>%s</span></a>'
+                    % (esc(aid), esc(a.get("title") or aid),
+                       esc(we.sentences(a.get("summary"), 1))))
+    return ('<section class="wp-sec" id="ld-articles"><h2>The articles</h2>'
+            '<p class="wp-note">Every article this wiki has today. Each one carries its sources; '
+            'a number without a source is not printed.</p>'
+            '<div class="ld-arts">%s</div>'
+            '<p class="ld-artcount">%d articles</p></section>'
+            % ("".join(rows), len(articles)))
 
 
 def _file_plate(data, src, moe, model):
@@ -514,7 +534,7 @@ def start_page(data):
                    "Run AI on your own machine.", len(src.items), False, "",
                    "A model is a file. Put it in memory, run it with an engine, and follow a "
                    "recipe that someone actually measured. This page walks the whole path.",
-                   nums, hero_fig + scrolly + _ladder(data),
+                   nums, hero_fig + scrolly + _ladder(data) + _articles(data),
                    [], [], "", actions, src.html(), hist, suggest, infobox)
     return body + island(payload) + landing_script()
 
@@ -697,44 +717,140 @@ def _build_panel(bid, b, fact):
             % (esc(b.get("name") or bid), esc(kind), stars, esc(b.get("summary") or ""), repo, esc(bid)))
 
 
-def _skyline(data, src):
-    builds = _builds_by_stars(data)
-    maxs = max(f["value"] for _bid, _b, f in builds if f)
-    W, gap, w = 900, 62, 44
-    ground = 300
-    f = figs.Fig(W, 360, "Isometric skyline of builds; tower height is GitHub stars on a log scale.",
-                 cls="ld-sky")
-    f.add(line(20, ground, W - 20, ground, 2))
+def _name_lines(name, avail, fs, min_fs):
+    """[(line, font_size)] for a tower name, wrapped to `avail` px. Words stay
+    whole; an over-wide word splits at its separators (- _ . /) and the pieces
+    rejoin greedily without added spaces; a line that still cannot fit shrinks
+    (never below min_fs); only then is it hard split. Nothing is ellipsised,
+    so no label is ever clipped."""
+    def fits(s, size):
+        return figs.text_w(s, size, 800) <= avail
+
+    lines, cur = [], ""
+
+    def push(word, join=" "):
+        nonlocal cur
+        trial = (cur + join + word) if cur else word
+        if cur and not fits(trial, fs):
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+
+    for word in name.split():
+        if fits(word, fs):
+            push(word)
+            continue
+        parts = [p for p in re.split(r"(?<=[-_./])", word) if p]
+        if len(parts) > 1:
+            for j, p in enumerate(parts):
+                push(p, join="" if j else " ")
+        else:
+            push(word)
+    if cur:
+        lines.append(cur)
+
+    out = []
+    for ln in lines:
+        if fits(ln, fs):
+            out.append((ln, fs))
+            continue
+        size = fs
+        while size > min_fs and not fits(ln, size):
+            size -= 0.5
+        if fits(ln, size):
+            out.append((ln, size))
+        else:
+            step = max(1, int(avail / figs.text_w("n", min_fs, 800)))
+            for i in range(0, len(ln), step):
+                out.append((ln[i:i + step], min_fs))
+    return out
+
+
+def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cls):
+    """One static skyline SVG: towers wrapped into rows of `per_row`, tallest
+    first, row-major, so 60-70 builds never run off the viewBox. Every tower
+    keeps its anchor (class ld-tower) for the panel and the no-JS links.
+    Geometry is sized from the real labels: the gap clears the widest pill,
+    the margin clears half the widest label line, so nothing overlaps or
+    clips at either viewport."""
+    d = w
+    gap = (W - 2 * margin) / per_row
+    avail = gap - 6
+    nrows = (len(builds) + per_row - 1) // per_row
+    labels = {}
+    maxlines = 1
+    for bid, b, _fact in builds:
+        lines = _name_lines(b.get("name") or bid, avail, name_fs, min_fs)
+        labels[bid] = lines
+        maxlines = max(maxlines, len(lines))
+    line_h = name_fs * 1.35            # Inter's text box is ~1.21x fs; 1.35 keeps
+                                       # adjacent lines' boxes from touching
+    foot = (w + d) / 4                 # iso footprint bottom below the base point
+    headroom = 40                      # star pill above the tallest tower
+    below = foot + 16 + (maxlines - 1) * line_h + 6
+    pitch = maxh + headroom + below + 18
+    top = 46
+    H = int(top + maxh + (nrows - 1) * pitch + below + 12)
+    f = figs.Fig(W, H, "Isometric skyline of builds; tower height is GitHub stars on a log scale.",
+                 cls=cls)
+    for row in range(nrows):
+        base = top + maxh + row * pitch
+        f.add(line(margin - 10, base, W - margin + 10, base, 2))
     flat_i = 0
     for i, (bid, b, fact) in enumerate(builds):
-        x = 30 + i * gap + w / 2
+        row, col = divmod(i, per_row)
+        base = top + maxh + row * pitch
+        x = margin + col * gap + w / 2
         color = BUILD_KIND_COLOR.get(b.get("kind"), "ink")
         if fact:
             stars = fact["value"]
-            h = 24 + 180 * math.log10(max(stars, 1)) / math.log10(maxs)
+            h = 20 + (maxh - 20) * math.log10(max(stars, 1)) / math.log10(maxs)
             label = stars_label(stars)
-            src.add(fact["source"], "%s: %s GitHub stars" % (b.get("name") or bid, num(stars)),
-                    FACT_TAG.get(fact.get("tag"), "docs"), "checked %s" % date_word(fact["date"]))
         else:
             h = 18
             label = "no stars"
         f.add('<a href="/builds/%s/" class="ld-tower" data-build="%s" data-kind="%s">'
               % (esc(bid), esc(bid), esc(b.get("kind") or "category")))
-        f.add(iso(f, x, ground, w, w, h, color))
+        f.add(iso(f, x, base, w, d, h, color))
         # Centre each pill on its tower, keep it inside the frame, and stack the
         # flat towers' pills in two rows so neighbours never overlap.
         pw = figs.text_w(label, 12.5, 800) + 24
         px = min(max(x - pw / 2, 4), W - pw - 4)
-        py = ground - h - 40
+        py = base - h - 40
         if not fact:
             py -= 30 * (flat_i % 2)
             flat_i += 1
         f.add(pill_svg(px, py, label, "ink" if fact else "untested"))
-        f.add(txt(x, ground + (w + w) / 4 + 16, b.get("name") or bid, 9, "middle", maxw=w + 16))
+        for li, (ln, size) in enumerate(labels[bid]):
+            f.add(txt(x, base + foot + 16 + li * line_h, ln, size, "middle", weight=800))
         f.add("</a>")
+    return f.render()
+
+
+def _skyline(data, src):
+    builds = _builds_by_stars(data)
+    maxs = max(f["value"] for _bid, _b, f in builds if f)
+    for bid, b, fact in builds:
+        if fact:
+            src.add(fact["source"], "%s: %s GitHub stars" % (b.get("name") or bid, num(fact["value"])),
+                    FACT_TAG.get(fact.get("tag"), "docs"), "checked %s" % date_word(fact["date"]))
+    # Two static variants in one figure: desktop rows (>720px) and phone rows
+    # (<=720px); CSS shows exactly one. Both carry every tower's anchor, so the
+    # panel and the no-JS links work whichever is shown. Widths are the measured
+    # figure columns: at 1440 the page TOC (320px) and the build panel (320px)
+    # leave the skyline SVG 444px, so the desktop SVG is 444 units wide (1:1)
+    # and its 12.5px labels render at 12.5px (shrink floor 11px). At 390 the
+    # panel stacks below and the SVG gets 330px; the phone SVG is 346 units
+    # wide (~0.95 scale). Rows wrap, so 60-70 builds fit without overlap or
+    # clipped labels at either viewport.
+    desk = _skyline_rows(builds, maxs, per_row=4, W=444, margin=30, w=48,
+                         maxh=170, name_fs=12.5, min_fs=11.0, cls="ld-sky ld-sky-desk")
+    phone = _skyline_rows(builds, maxs, per_row=3, W=346, margin=41, w=40,
+                          maxh=150, name_fs=13.0, min_fs=10.0, cls="ld-sky ld-sky-phone")
     cap = ("Tower height = GitHub stars (log scale), their docs. Builds without a stars fact are "
            "drawn flat and labelled, never given a made-up height. All %d builds." % len(builds))
-    return we.figure(f.render(), cap, "fig-skyline")
+    return we.figure(desk + phone, cap, "fig-skyline")
 
 
 def _roster(data, counts):
@@ -812,7 +928,8 @@ def builds_page(data):
            '<aside class="ld-panel" id="ld-bpanel" aria-live="polite">%s</aside></div>' % (skyline, panel))
     body = we.page("landing", "builds", "builds", "Builds & people", "Who builds local AI.",
                    len(src.items), False, "",
-                   "The engines, tools and guides people use to run open models, sized by their "
+                   "The engines, apps, tools, community builds and guides people use to run open "
+                   "models, sized by their "
                    "GitHub stars, and the publishers behind them — labs, quantizers, builders and "
                    "people, by public handle.",
                    nums, sky + roster, [], [], "", actions, src.html(), hist, suggest, infobox,

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="no-js" data-mp="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className = "js";</script>
+<title>Running offline · localhost</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c1c1c'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23c9a24a' font-family='Menlo,Consolas,monospace'%3E~%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://local.innstance.app/wiki/running-offline/">
+<meta property="og:title" content="Running offline · localhost">
+<meta property="og:description" content="Once a model is downloaded, generating text happens entirely on your machine and needs no internet. The only online step is fetching the files, and you…">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://local.innstance.app/wiki/running-offline/">
+<meta name="description" content="Once a model is downloaded, generating text happens entirely on your machine and needs no internet. The only online step is fetching the files, and you…">
+<link rel="stylesheet" href="/assets/wiki-app.css">
+<link rel="stylesheet" href="/assets/wiki.css">
+</head>
+<body class="wiki-entity">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast" role="banner">
+  <div class="mast-bar">
+    <a class="brand" href="/" aria-label="localhost, home">
+      <span class="brand-name">localhost</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Primary">
+      <a class="tab" data-route="models-home" href="/models/">Models</a>
+      <a class="tab" data-route="directory" href="/recipes/">Recipes</a>
+      <a class="tab" data-route="hardware" href="/hardware/">My Hardware</a>
+      <a class="tab" data-route="compare" href="/compare/">Compare<span class="tab-n" id="tab-compare-n" hidden></span></a>
+      <a class="tab" data-route="wiki" href="/">Wiki</a>
+    </nav>
+    <div class="mast-util">
+      <a class="ulink" href="/methodology/">Methodology</a>
+      <a class="ulink" href="/contribute/">Contribute</a>
+      <div class="mode-ctl" role="group" aria-label="Information mode">
+        <button type="button" id="mode-lite" class="mode-btn" aria-pressed="true">Lite</button>
+        <button type="button" id="mode-pro" class="mode-btn" aria-pressed="false">Pro</button>
+      </div>
+      <button type="button" id="theme" class="icon-btn" aria-label="Switch colour theme"><span id="theme-label">Dark</span></button>
+    </div>
+  </div>
+  <p class="mast-sub"><span class="mast-route" id="mast-route"></span><span class="mast-note" id="mast-note"></span></p>
+</header>
+
+<div class="shell" id="shell">
+  <aside class="rail" id="rail" aria-label="Model family index"></aside>
+  <main id="main" class="main" tabindex="-1">
+<div class="wp" id="wiki-page" data-wiki="article" data-id="running-offline" data-stub="0"><nav class="wp-crumb" aria-label="Breadcrumb"><a class="wp-chip k-wiki" href="/">Wiki</a><span class="wp-crumb-sep" aria-hidden="true">›</span><span class="wp-crumb-here">Running offline</span></nav><header class="wp-head"><h1>Running offline</h1><nav class="wp-tabs" aria-label="Page tabs"><a class="on" href="#article">Article</a><a href="#sources">Sources (5)</a><a href="#history">History</a><a href="#suggest">Suggest an edit</a></nav></header><div class="wp-layout"><article class="wp-article" id="article"><p class="wp-lead">Once a model is downloaded, generating text happens entirely on your machine and needs no internet. The only online step is fetching the files, and you can prove nothing calls home by forcing cache-only mode.</p><section class="wp-nums" aria-label="Key numbers"><div class="wp-num"><b class="wp-num-v">1</b><span class="wp-num-l">the HF_HUB_OFFLINE setting that makes Hugging Face tools cache-only<sup class="wp-ref"><a href="#src-1">[1]</a></sup></span><span class="wp-tag t-docs">their docs</span></div></section><section class="wp-sec"><h2>What works with no internet</h2><p>A local model is just files on your disk. The engine (the program that runs the model) loads them into memory and generates text on your own CPU or GPU, so chat, coding help and summarisation keep working with the network off.</p><p>What stops working: downloading new models, updating files, and any app feature that reaches a cloud service. Hugging Face&#x27;s tools state the offline contract plainly:</p><blockquote class="wp-quote"><p>If set, no HTTP calls will be made to the Hugging Face Hub. If you try to download files, only the cached files will be accessed.</p><cite>the source says<sup class="wp-ref"><a href="#src-1">[1]</a></sup></cite></blockquote></section><section class="wp-sec"><h2>Where the files live</h2><p>Hugging Face downloads default to ~/.cache/huggingface/hub, one folder per model, and you can point them elsewhere with HF_HOME or HF_HUB_CACHE. Ollama keeps pulled models in ~/.ollama/models on macOS, /usr/share/ollama/.ollama/models on Linux, and C:\Users\&lt;you&gt;\.ollama\models on Windows.</p><p>Ollama lets you move that folder to another disk with one environment variable:</p><blockquote class="wp-quote"><p>If a different directory needs to be used, set the environment variable OLLAMA_MODELS to the chosen directory.</p><cite>the source says<sup class="wp-ref"><a href="#src-3">[3]</a></sup></cite></blockquote></section><section class="wp-sec"><h2>Download once, then prove it</h2><p>Pre-download on a good connection. Ollama&#x27;s CLI pulls a model with one command, and Hugging Face&#x27;s CLI downloads repo files directly to the cache.</p><p>Then force offline mode and test with the network disabled. For Hugging Face-based tools, HF_HUB_OFFLINE=1 skips even the usual check for a newer version:</p><blockquote class="wp-quote"><p>ollama pull gemma4</p><cite>the source says<sup class="wp-ref"><a href="#src-4">[4]</a></sup></cite></blockquote><blockquote class="wp-quote"><p>You can use the hf download command from the terminal to directly download files from the Hub.</p><cite>the source says<sup class="wp-ref"><a href="#src-5">[5]</a></sup></cite></blockquote><blockquote class="wp-quote"><p>Setting HF_HUB_OFFLINE=1 will skip this call which speeds up your loading time.</p><cite>the source says<sup class="wp-ref"><a href="#src-1">[1]</a></sup></cite></blockquote></section><div class="wp-two"><section class="wp-card"><h2><span class="wp-pill p-good">Good for</span></h2><ul><li>Privacy: while generating, prompts and outputs never leave the machine.</li><li>No connection needed: planes, field sites, locked-down networks.</li><li>Reproducibility: cache-only mode pins the exact files you downloaded, with no silent version checks.<sup class="wp-ref"><a href="#src-1">[1]</a></sup></li></ul></section><section class="wp-card"><h2><span class="wp-pill p-ink">Watch out</span></h2><ul><li>The first download still needs internet, and by default Hugging Face tools re-check for newer versions even when a file is cached — HF_HUB_OFFLINE=1 stops that.<sup class="wp-ref"><a href="#src-1">[1]</a></sup></li><li>Local engine, not necessarily local app: a desktop app may still use cloud features of its own, so check its settings.</li><li>Disk space: model files are large and stay on your disk until you delete them.</li></ul></section></div><section class="wp-sec" id="try"><h2>Go deeper</h2><ul><li><a href="/builds/ollama/">Build page: Ollama</a></li><li><a href="/builds/llama-cpp/">Build page: llama.cpp</a></li><li><a href="/start/">Start here: the local AI explainer</a></li></ul></section><section class="wp-sec" id="sources"><h2>Sources</h2><ol class="wp-srcs"><li id="src-1" class="wp-src"><a href="https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables" target="_blank" rel="noopener">Hugging Face, huggingface_hub environment variables (HF_HUB_OFFLINE)</a> <span class="wp-tag t-docs">their docs</span> <span class="wp-when">checked 11 Dec 2026</span></li><li id="src-2" class="wp-src"><a href="https://huggingface.co/docs/huggingface_hub/guides/manage-cache" target="_blank" rel="noopener">Hugging Face, Manage your cache system (default cache location)</a> <span class="wp-tag t-docs">their docs</span> <span class="wp-when">checked 11 Dec 2026</span></li><li id="src-3" class="wp-src"><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama, FAQ (where models are stored, OLLAMA_MODELS)</a> <span class="wp-tag t-docs">their docs</span> <span class="wp-when">checked 11 Dec 2026</span></li><li id="src-4" class="wp-src"><a href="https://docs.ollama.com/cli" target="_blank" rel="noopener">Ollama, CLI reference (ollama pull)</a> <span class="wp-tag t-docs">their docs</span> <span class="wp-when">checked 11 Dec 2026</span></li><li id="src-5" class="wp-src"><a href="https://huggingface.co/docs/huggingface_hub/guides/download" target="_blank" rel="noopener">Hugging Face, Download files from the Hub (hf download CLI)</a> <span class="wp-tag t-docs">their docs</span> <span class="wp-when">checked 11 Dec 2026</span></li></ol></section><section class="wp-sec" id="history"><h2>History</h2><p class="wp-note">What the record says about itself. A date the data does not carry is shown as not recorded, never filled in.</p><dl class="wp-dl"><dt>Added to this wiki</dt><dd>2026-12-11</dd><dt>Sources last checked</dt><dd>2026-12-11</dd></dl></section><section class="wp-sec" id="suggest"><h2>Suggest an edit</h2><p>This article lives in <code>directory/data/articles/running-offline.json</code>. Read <a href="/contribute/">how to contribute</a>, then open a pull request against that file; a number needs its source, and a number without one is deleted rather than kept.</p></section></article><aside class="wp-infobox" aria-label="Facts"><div class="wp-card wp-ibx"><h2>Running offline</h2><dl class="wp-dl"><dt>Section</dt><dd>Wiki article</dd><dt>Sources</dt><dd>5, each opened on 11 Dec 2026</dd><dt>Quotes</dt><dd>shown verbatim, checked against their page</dd><dt>Last updated</dt><dd>11 Dec 2026</dd></dl><div class="wp-see"><h3>See also</h3><a class="wp-pill" href="/">The local AI wiki</a><a class="wp-pill" href="/models/">All models</a><a class="wp-pill" href="/recipes/">All recipes</a></div></div></aside></div></div>
+  </main>
+</div>
+
+<div id="rail-host"></div>
+<div id="compare-host"></div>
+<div id="pop" class="pop" hidden role="tooltip"></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <p>Generated <span id="gen"></span> · <a href="https://github.com/shuenrui/localhost">github.com/shuenrui/localhost</a> · Data is provenance-first: every number carries its source, and tiers are never blended.</p>
+</footer>
+
+<script id="data" type="application/json">{"battle":null,"modelscope":{"checked":"2026-12-09","repos":{}},"generated":"2026-12-11","publishers":{},"models":{},"model_order":["gemma-4-31b","gemma-4-26b-a4b","gemma-4-12b","gemma-4-e4b","qwen3-8-flash-next","qwen3-8-27b","qwen3-6-35b-a3b","qwen3-6-27b","qwen3-5-397b-a17b","qwen3-5-122b-a10b","qwen3-0-next-80b-a3b","qwen3-0-coder-next","qwen3-5-35b-a3b","qwen3-5-27b","qwen3-5-9b","qwen3-5-4b","qwen3-5-2b","qwen3-0-235b-a22b","qwen3-0-omni-30b-a3b","qwen3-0-32b","qwen3-0-vl-30b-a3b","qwen3-0-30b-a3b","qwen3-0-coder-30b-a3b","qwen3-0-14b","qwen3-0-vl-8b","qwen3-0-8b","qwen3-0-4b","qwen3-8-flash-next-uncensored-orcarouter","ling-3-2-air","nemotron-3-5-super-vl-120b-a12b","gpt-oss-120b","kolibri-1","kolibri-1-1","nemotron-3-5-bolt-74b-a9b","qwen4-35b-a3b","flint","minicpm-v-4-7-35b-a3b","qwen3-6-35b-a3b-huihui-opus-abliterated","thinkingcap-nvidia-nemotron-3-5-lightning-30b-a3b","bonsai-2-27b","qwen3-8-27b-rvn-heretic-abliterated","qwen3-8-27b-uncensored-jonathancoletti","underdog-saluki-27b","autotrust-jev-27b-vl","daisyrose-27b","thinklite-27b","arete-27b","clef","ternary-bonsai-2-5-27b","caveling-2-mini","inkling-2-mini-prime","inkling-2-mini","tess-4-5-26b-a3b","verre-26b-a3b-preview-1203","gemma-4-26b-a4b-heretic-uncensored","lfm2-5-24b-a2b","gpt-oss-20b","minicpm5-15b-a2-5b","clef-flash","bespoke-nimble-9b","twil-8b","nemotron-3-5-bolt-e4b","occ-4b","nuextract3","qwen3-5-4b-3d-coder","qwen3-5-4b-glb-3d-coder","userrepgen-4b","nanbeige4-3-3b","together-tev1","liquid-d1-3b","colgrep-agent-2b","laya"],"hardware":{},"engines":{},"techniques":{},"builds":{},"setups":[],"counts":{"setups":182,"models":72,"hardware":16,"engines":10,"techniques":9,"builds":37,"publishers":105,"measured":104}}</script>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

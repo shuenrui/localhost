@@ -1002,11 +1002,15 @@ def article_page(data, aid):
                         % (esc(sec["h"]), inner))
     body_html = "".join(sec_html)
 
-    fig_html = figure(fig_moe(),
-                      "One token, one small decision: the router reads every expert score "
-                      "and sends the token to a few. Mixtral does this with 8 experts and "
-                      "picks 2 per token." + ref(2),
-                      "fig-moe")
+    # The router figure belongs to the MoE article only. Every other article
+    # ships its words and numbers with no figure — none is invented for them.
+    fig_html = ""
+    if aid == "moe":
+        fig_html = figure(fig_moe(),
+                          "One token, one small decision: the router reads every expert score "
+                          "and sends the token to a few. Mixtral does this with 8 experts and "
+                          "picks 2 per token." + ref(2),
+                          "fig-moe")
 
     def bullets(items):
         out = []
@@ -1057,8 +1061,8 @@ def article_page(data, aid):
 BUILD_TAG = {"their-docs": "docs", "paper": "docs", "docs": "docs",
              "we-tested": "we", "we": "we", "user-report": "user",
              "user": "user", "broke": "broke"}
-KIND_WORD = {"engine": "inference engine", "community-build": "community build",
-             "guide": "guide", "category": "category of builds"}
+KIND_WORD = {"engine": "inference engine", "app": "application", "tool": "tool",
+             "community-build": "community build", "guide": "guide", "category": "category of builds"}
 
 
 def _block_at(fig, cx, base, w, d, h, accent):

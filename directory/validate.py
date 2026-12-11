@@ -60,6 +60,13 @@ SOURCE_KINDS = {
     "repo", "model", "thread", "post", "video", "docs", "paper", "blog",
     "benchmark", "other",
 }
+# Build records (data/builds/*.json): the kind enum the renderers colour by,
+# and the fact/pros/cons tags BUILD_TAG maps to the site's four source tags.
+BUILD_KINDS = {"engine", "app", "tool", "community-build", "guide", "category"}
+BUILD_FACT_TAGS = {"their-docs", "paper", "docs", "we-tested", "we", "user-report", "user", "broke"}
+# Article source kinds: SOURCE_KINDS plus "card", which the article files use
+# and the renderer falls back to docs for.
+ARTICLE_SOURCE_KINDS = SOURCE_KINDS | {"card"}
 
 URL_RE = re.compile(r"^https?://\S+$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -2239,6 +2246,165 @@ def main(data_dir: str | None = None, strict: bool | None = None,
         check_setup_v2(rep, sid, s, techniques, hardware, pub_ids,
                        legacy_pin_warnings=legacy_pin_warnings)
 
+    # ---- builds (data/builds/*.json): engines, apps, tools, community
+    # builds, guides and categories. Every file must load (load_dir) and carry
+    # the fields the renderers read; kind is the registry's own enum. ----
+    builds = load_dir("builds")
+    for bid, b in builds.items():
+        w = f"builds/{bid}"
+        if not isinstance(b, dict):
+            rep.err(w, "must be an object")
+            continue
+        check_id(rep, w, bid)
+        if b.get("id") != bid:
+            rep.err(w, f"filename {bid} != id {b.get('id')!r}")
+        if not isinstance(b.get("name"), str) or not b["name"].strip():
+            rep.err(w, "name must be a non-empty string")
+        if b.get("kind") not in BUILD_KINDS:
+            rep.err(w, f"kind {b.get('kind')!r} not in {sorted(BUILD_KINDS)}")
+        if not isinstance(b.get("summary"), str) or not b["summary"].strip():
+            rep.err(w, "summary must be a non-empty string")
+        if b.get("url") is not None:
+            check_url(rep, w, "url", b["url"])
+        if b.get("summary_source") is not None:
+            check_url(rep, w, "summary_source", b["summary_source"])
+        if b.get("checked") is not None:
+            check_date_field(rep, w, "checked", b["checked"])
+        for i, fact in enumerate(b.get("facts") or []):
+            fw = f"{w} facts[{i}]"
+            if not isinstance(fact, dict):
+                rep.err(fw, "must be an object")
+                continue
+            if not isinstance(fact.get("label"), str) or not fact["label"].strip():
+                rep.err(fw, "label must be a non-empty string")
+            if fact.get("value") is None:
+                rep.err(fw, "value missing")
+            if fact.get("tag") is not None and fact["tag"] not in BUILD_FACT_TAGS:
+                rep.err(fw, f"tag {fact['tag']!r} not in {sorted(BUILD_FACT_TAGS)}")
+            if fact.get("source") is not None:
+                check_url(rep, fw, "source", fact["source"])
+            if fact.get("date") is not None:
+                check_date_field(rep, fw, "date", fact["date"])
+        for field in ("pros", "cons"):
+            for i, it in enumerate(b.get(field) or []):
+                iw = f"{w} {field}[{i}]"
+                if not isinstance(it, dict):
+                    rep.err(iw, "must be an object")
+                    continue
+                if not isinstance(it.get("text"), str) or not it["text"].strip():
+                    rep.err(iw, "text must be a non-empty string")
+                if it.get("tag") is not None and it["tag"] not in BUILD_FACT_TAGS:
+                    rep.err(iw, f"tag {it['tag']!r} not in {sorted(BUILD_FACT_TAGS)}")
+    build_ids = set(builds) | set(engines)
+    for bid, b in builds.items():
+        eid = b.get("engine_id")
+        if eid is not None and eid not in build_ids:
+            rep.err(f"builds/{bid}", f"engine_id {eid!r} is not a build or engine id")
+
+    # ---- articles (data/articles/*.json): every file must load and carry the
+    # fields article_page reads; a key number's ref must point at a real
+    # source, and every quote must cite a url that is in sources. ----
+    articles = load_dir("articles")
+    for aid, a in articles.items():
+        w = f"articles/{aid}"
+        if not isinstance(a, dict):
+            rep.err(w, "must be an object")
+            continue
+        check_id(rep, w, aid)
+        if a.get("id") != aid:
+            rep.err(w, f"filename {aid} != id {a.get('id')!r}")
+        for field in ("title", "summary"):
+            if not isinstance(a.get(field), str) or not a[field].strip():
+                rep.err(w, f"{field} must be a non-empty string")
+        srcs = a.get("sources")
+        if not isinstance(srcs, list) or not srcs:
+            rep.err(w, "sources must be a non-empty list")
+            srcs = []
+        for i, s in enumerate(srcs):
+            sw = f"{w} sources[{i}]"
+            if not isinstance(s, dict):
+                rep.err(sw, "must be an object")
+                continue
+            if not s.get("url"):
+                rep.err(sw, "url missing — a source without a url cannot be cited")
+            else:
+                check_url(rep, sw, "url", s["url"])
+            if s.get("kind") is not None and s["kind"] not in ARTICLE_SOURCE_KINDS:
+                rep.err(sw, f"kind {s['kind']!r} not in {sorted(ARTICLE_SOURCE_KINDS)}")
+            if s.get("checked") is not None:
+                check_date_field(rep, sw, "checked", s["checked"])
+        n_src = len(srcs)
+        for i, kn in enumerate(a.get("key_numbers") or []):
+            kw = f"{w} key_numbers[{i}]"
+            if not isinstance(kn, dict):
+                rep.err(kw, "must be an object")
+                continue
+            for field in ("value", "label"):
+                if not isinstance(kn.get(field), str) or not kn[field].strip():
+                    rep.err(kw, f"{field} must be a non-empty string")
+            ref = kn.get("ref")
+            if isinstance(ref, bool) or not isinstance(ref, int) or not 1 <= ref <= n_src:
+                rep.err(kw, f"ref {ref!r} must be a source position in 1..{n_src}")
+        quotes = a.get("quotes") or []
+        if not isinstance(quotes, list):
+            rep.err(w, "quotes must be a list")
+            quotes = []
+        src_urls = {s.get("url") for s in srcs if isinstance(s, dict)}
+        for i, q in enumerate(quotes):
+            qw = f"{w} quotes[{i}]"
+            if not isinstance(q, dict):
+                rep.err(qw, "must be an object")
+                continue
+            if not isinstance(q.get("text"), str) or not q["text"].strip():
+                rep.err(qw, "text must be a non-empty string")
+            if q.get("url") not in src_urls:
+                rep.err(qw, f"url {q.get('url')!r} is not in sources — the quote would have no entry to cite")
+        for i, sec in enumerate(a.get("sections") or []):
+            sw = f"{w} sections[{i}]"
+            if not isinstance(sec, dict):
+                rep.err(sw, "must be an object")
+                continue
+            if not isinstance(sec.get("h"), str) or not sec["h"].strip():
+                rep.err(sw, "h must be a non-empty string")
+            check_str_list(rep, sw, "paras", sec.get("paras"), allow_empty=False)
+            for qi in sec.get("quotes") or []:
+                if isinstance(qi, bool) or not isinstance(qi, int) or not 0 <= qi < len(quotes):
+                    rep.err(sw, f"quotes index {qi!r} out of range 0..{len(quotes) - 1}")
+        for i, u in enumerate(a.get("links") or []):
+            check_url(rep, f"{w} links[{i}]", "url", u)
+        for i, g in enumerate(a.get("go_deeper") or []):
+            gw = f"{w} go_deeper[{i}]"
+            if not isinstance(g, dict):
+                rep.err(gw, "must be an object")
+                continue
+            for field in ("label", "href"):
+                if not isinstance(g.get(field), str) or not g[field].strip():
+                    rep.err(gw, f"{field} must be a non-empty string")
+        # bullets() renders a plain string or a {text, ref} object whose ref
+        # cites a source position; both shapes are legal.
+        for field in ("good_for", "watch_out"):
+            for i, it in enumerate(a.get(field) or []):
+                iw = f"{w} {field}[{i}]"
+                if isinstance(it, dict):
+                    if not isinstance(it.get("text"), str) or not it["text"].strip():
+                        rep.err(iw, "text must be a non-empty string")
+                    ref = it.get("ref")
+                    if ref is not None and (isinstance(ref, bool) or not isinstance(ref, int)
+                                            or not 1 <= ref <= n_src):
+                        rep.err(iw, f"ref {ref!r} must be a source position in 1..{n_src}")
+                elif not isinstance(it, str) or not it.strip():
+                    rep.err(iw, "must be a non-empty string or a {text, ref} object")
+        for i, h in enumerate(a.get("history") or []):
+            hw = f"{w} history[{i}]"
+            if not isinstance(h, dict):
+                rep.err(hw, "must be an object")
+                continue
+            for field in ("k", "v"):
+                if not isinstance(h.get(field), str) or not h[field].strip():
+                    rep.err(hw, f"{field} must be a non-empty string")
+        if a.get("updated") is not None:
+            check_date_field(rep, w, "updated", a["updated"])
+
     for m in models.values():
         used = any(s.get("model") == m["id"] for s in setups.values())
         if not used:
@@ -2251,7 +2417,8 @@ def main(data_dir: str | None = None, strict: bool | None = None,
 
     print(
         f"\n{len(setups)} setups · {len(models)} models · {len(hardware)} hardware · "
-        f"{len(engines)} engines · {len(pub_ids)} publishers · {len(techniques)} techniques"
+        f"{len(engines)} engines · {len(builds)} builds · {len(articles)} articles · "
+        f"{len(pub_ids)} publishers · {len(techniques)} techniques"
     )
     print(f"{len(rep.errors)} errors, {len(rep.warnings)} warnings")
 

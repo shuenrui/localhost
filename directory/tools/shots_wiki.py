@@ -61,6 +61,15 @@ SHOTS = [
     ("machines-1440", "/hardware/", DESK, "light", False),
     ("machines-1440-dark", "/hardware/", DESK, "dark", False),
     ("builds-1440", "/builds/", DESK, "light", False),
+    ("builds-390", "/builds/", PHONE, "light", False),
+    # full-page: the skyline wraps into rows, so a viewport shot only shows the
+    # first rows; these prove every tower fits without overlap at 60-70 builds
+    ("builds-1440-full", "/builds/", DESK, "light", True),
+    ("builds-390-full", "/builds/", PHONE, "light", True),
+    ("article-quantization-1440", "/wiki/quantization/", DESK, "light", False),
+    ("article-quantization-390", "/wiki/quantization/", PHONE, "light", False),
+    ("build-llamafile-1440", "/builds/llamafile/", DESK, "light", False),
+    ("build-llamafile-390", "/builds/llamafile/", PHONE, "light", False),
     # SR-631 review: the tree front page itself. The 1440 shots open "Start
     # here" first so its "Open page" pill and the trunk line are visible.
     ("home-1440", "/", DESK, "light", False),
