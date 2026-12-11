@@ -1,0 +1,42 @@
+{
+  "id": "sillytavern",
+  "name": "SillyTavern",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/SillyTavern/SillyTavern",
+  "summary": "LLM Frontend for Power Users.",
+  "summary_source": "https://api.github.com/repos/SillyTavern/SillyTavern",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 36637,
+      "source": "https://api.github.com/repos/SillyTavern/SillyTavern",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/SillyTavern/SillyTavern",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-22",
+      "source": "https://api.github.com/repos/SillyTavern/SillyTavern",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Frontend aimed at power users, AGPL-3.0",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/SillyTavern/SillyTavern/HEAD/README.md",
+      "quote": "LLM Frontend for Power Users"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

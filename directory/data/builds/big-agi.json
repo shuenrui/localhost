@@ -1,0 +1,62 @@
+{
+  "id": "big-agi",
+  "name": "Big-AGI",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/enricoros/big-AGI",
+  "summary": "The AI workspace for experts.",
+  "summary_source": "https://api.github.com/repos/enricoros/big-AGI",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7180,
+      "source": "https://api.github.com/repos/enricoros/big-AGI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/enricoros/big-AGI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/enricoros/big-AGI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Self-host with Docker on your own infrastructure",
+      "source": "https://raw.githubusercontent.com/enricoros/big-AGI/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Switch models mid-chat with BYO keys",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/enricoros/big-AGI",
+      "quote": "Switch across 800+ models mid-chat, tune 40+ parameters, Beam models side by side."
+    },
+    {
+      "text": "Works with local and cloud providers, per its changelog",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/enricoros/big-AGI/HEAD/README.md",
+      "quote": "Models update: **Anthropic**, **Groq**, **Ollama**, **OpenAI**, **OpenRouter**, **Perplexity**"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Needs your own API keys for model providers",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/enricoros/big-AGI/HEAD/README.md",
+      "quote": "\\*: **Configuration requires your API keys**."
+    }
+  ],
+  "checked": "2026-12-11"
+}

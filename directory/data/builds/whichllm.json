@@ -1,0 +1,55 @@
+{
+  "id": "whichllm",
+  "name": "whichllm",
+  "kind": "tool",
+  "engine_id": null,
+  "url": "https://github.com/Andyyyy64/whichllm",
+  "summary": "Find the local LLM that actually runs and performs best on your hardware. Ranked by real, recency-aware benchmarks, not parameter count.",
+  "summary_source": "https://api.github.com/repos/Andyyyy64/whichllm",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6920,
+      "source": "https://api.github.com/repos/Andyyyy64/whichllm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/Andyyyy64/whichllm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/Andyyyy64/whichllm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Ranks models by benchmark results, not parameter count",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Andyyyy64/whichllm/HEAD/README.md",
+      "quote": "models fit and how fast each one will generate, and ranks them by benchmark"
+    },
+    {
+      "text": "Simulates a GPU you are still shopping for",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Andyyyy64/whichllm/HEAD/README.md",
+      "quote": "Shopping for a GPU? Simulate one:"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Speed figures are estimates from memory traffic, not measured runs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Andyyyy64/whichllm/HEAD/README.md",
+      "quote": "The speed estimate counts only what each token reads from each place."
+    }
+  ],
+  "checked": "2026-12-11"
+}

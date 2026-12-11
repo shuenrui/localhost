@@ -1,0 +1,68 @@
+{
+  "id": "anything-llm",
+  "name": "AnythingLLM",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/Mintplex-Labs/anything-llm",
+  "summary": "Own it with AnythingLLM.",
+  "summary_source": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 69089,
+      "source": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Desktop for Mac, Windows, and Linux",
+      "source": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Built-in local engine runs models on CPU or GPU, no extra setup",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/HEAD/README.md",
+      "quote": "[Built-in local LLM engine](/docker/HOW_TO_USE_DOCKER.md#built-in-llm-engine-optional) - Run local models on your CPU or GPU (NVIDIA via CUDA, AMD and Intel via Vulkan) with no extra setup, powered by [Lemonade](https://lemonade-server.ai) and [llama.cpp](https://github.com/ggml-org/llama.cpp)."
+    },
+    {
+      "text": "Local-first agent experience per its own description",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/Mintplex-Labs/anything-llm",
+      "quote": "Everything you need for a powerful local-first agent experience"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Multi-user support is Docker version only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/HEAD/README.md",
+      "quote": "👤 Multi-user instance support and permissioning _Docker version only_"
+    },
+    {
+      "text": "Custom roles are Docker version only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/HEAD/README.md",
+      "quote": "🔐 [Custom Roles](https://docs.anythingllm.com/features/custom-roles) - Build your own user roles and choose exactly what each person on your team can do. _Docker version only_"
+    }
+  ],
+  "checked": "2026-12-11"
+}

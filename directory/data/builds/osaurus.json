@@ -1,0 +1,62 @@
+{
+  "id": "osaurus",
+  "name": "Osaurus",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/osaurus-ai/osaurus",
+  "summary": "The open-source agent harness for macOS.",
+  "summary_source": "https://api.github.com/repos/osaurus-ai/osaurus",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8292,
+      "source": "https://api.github.com/repos/osaurus-ai/osaurus",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/osaurus-ai/osaurus",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/osaurus-ai/osaurus",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS 15.5+ on Apple Silicon (sandbox and Foundation Models need macOS 26+)",
+      "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Native Swift on Apple Silicon, no Electron",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/HEAD/README.md",
+      "quote": "Native Swift on Apple Silicon, no Electron, MIT licensed."
+    },
+    {
+      "text": "Runs local models through MLX, reuses LM Studio and HF caches",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/HEAD/README.md",
+      "quote": "**Local**: Gemma, Qwen, GPT-OSS, Llama, LFM, and more, running on Apple Silicon through MLX."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Requires macOS 15.5+ and Apple Silicon",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/HEAD/README.md",
+      "quote": "Requires macOS 15.5+ and Apple Silicon. The sandbox VM and Apple Foundation Models need macOS 26+."
+    }
+  ],
+  "checked": "2026-12-11"
+}

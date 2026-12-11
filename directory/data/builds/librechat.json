@@ -1,0 +1,48 @@
+{
+  "id": "librechat",
+  "name": "LibreChat",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/LibreChat-AI/LibreChat",
+  "summary": "LibreChat is a self-hosted AI chat platform that unifies all major AI providers in a single, privacy-focused interface.",
+  "summary_source": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 48092,
+      "source": "https://api.github.com/repos/LibreChat-AI/LibreChat",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/LibreChat-AI/LibreChat",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/LibreChat-AI/LibreChat",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Self-hosted and privacy-focused, per its README",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/HEAD/README.md",
+      "quote": "LibreChat is a self-hosted AI chat platform that unifies all major AI providers in a single, privacy-focused interface."
+    },
+    {
+      "text": "Supports local providers such as Ollama and koboldcpp",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/HEAD/README.md",
+      "quote": "Ollama, [AMD Lemonade](https://lemonade-server.ai/), groq, Cohere, Mistral AI, Apple MLX, koboldcpp, together.ai,"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

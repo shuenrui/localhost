@@ -1,0 +1,68 @@
+{
+  "id": "turbo-fieldfare",
+  "name": "TurboFieldfare",
+  "kind": "community-build",
+  "engine_id": null,
+  "url": "https://github.com/drumih/turbo-fieldfare",
+  "summary": "Gemma 4 26B-A4B inference in ~2 GB of RAM on any M-series MacBook",
+  "summary_source": "https://api.github.com/repos/drumih/turbo-fieldfare",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7498,
+      "source": "https://api.github.com/repos/drumih/turbo-fieldfare",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/drumih/turbo-fieldfare",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-24",
+      "source": "https://api.github.com/repos/drumih/turbo-fieldfare",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Apple Silicon Mac with 8 GB RAM; macOS 26, Metal 4, Swift 6.2",
+      "source": "https://raw.githubusercontent.com/drumih/turbo-fieldfare/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Streams experts from SSD to keep RAM near 2 GB",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/drumih/turbo-fieldfare/HEAD/README.md",
+      "quote": "1.35 GB core and FP16 KV cache in memory, then streams only the experts needed"
+    },
+    {
+      "text": "Publishes a record of 103 measured results",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/drumih/turbo-fieldfare/HEAD/README.md",
+      "quote": "summarizes 103 measured results across kernels, caching, I/O, prefill, and"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Built for one model, not a general wrapper",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/drumih/turbo-fieldfare/HEAD/README.md",
+      "quote": "TurboFieldfare is model-specific rather than a wrapper around MLX or"
+    },
+    {
+      "text": "Only one model-owning product should run at a time",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/drumih/turbo-fieldfare/HEAD/README.md",
+      "quote": "model directory, but only one model-owning product should run at a time."
+    }
+  ],
+  "checked": "2026-12-11"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "local-deep-research",
+  "name": "Local Deep Research",
+  "kind": "community-build",
+  "engine_id": null,
+  "url": "https://github.com/LearningCircuit/local-deep-research",
+  "summary": "AI research assistant you control. Run locally for privacy, use any LLM and build your own searchable knowledge base.",
+  "summary_source": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 9776,
+      "source": "https://api.github.com/repos/LearningCircuit/local-deep-research",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/LearningCircuit/local-deep-research",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/LearningCircuit/local-deep-research",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows, macOS, and Linux",
+      "source": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Quick pipeline modes or fully agentic deep research",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/HEAD/README.md",
+      "quote": "Choose the research strategy that fits: quick pipeline modes for fast facts, or fully agentic deep research for complex analysis and academic work."
+    },
+    {
+      "text": "Ships an MCP server for other AI assistants",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/HEAD/README.md",
+      "quote": "LDR provides an MCP (Model Context Protocol) server that allows AI assistants like Claude Desktop and Claude Code to perform deep research."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Needs an AVX-capable CPU from 2011 or newer",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/HEAD/README.md",
+      "quote": "**Older CPU (x86-64)?** LDR needs an AVX-capable CPU — Intel Sandy Bridge / AMD Bulldozer (2011) or newer."
+    },
+    {
+      "text": "PDF export on Windows requires Pango",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/HEAD/README.md",
+      "quote": "PDF export on Windows requires Pango ([setup guide](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html))."
+    }
+  ],
+  "checked": "2026-12-11"
+}

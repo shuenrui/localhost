@@ -1,0 +1,68 @@
+{
+  "id": "agenticseek",
+  "name": "AgenticSeek",
+  "kind": "community-build",
+  "engine_id": null,
+  "url": "https://github.com/Fosowl/agenticSeek",
+  "summary": "Fully Local Manus AI. No APIs, No $200 monthly bills. Enjoy an autonomous agent that thinks, browses the web, and code",
+  "summary_source": "https://api.github.com/repos/Fosowl/agenticSeek",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 27739,
+      "source": "https://api.github.com/repos/Fosowl/agenticSeek",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "GPL-3.0",
+      "source": "https://api.github.com/repos/Fosowl/agenticSeek",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-09",
+      "source": "https://api.github.com/repos/Fosowl/agenticSeek",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows, Mac, Linux via Docker; local models need a GPU able to run 14B-class models",
+      "source": "https://raw.githubusercontent.com/Fosowl/agenticSeek/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Everything runs on your machine, no cloud",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Fosowl/agenticSeek/HEAD/README.md",
+      "quote": "* 🔒 Fully Local & Private - Everything runs on your machine — no cloud, no data sharing."
+    },
+    {
+      "text": "Docker Desktop install on Windows, Mac and Linux",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Fosowl/agenticSeek/HEAD/README.md",
+      "quote": "*   Install Docker Desktop (which includes Docker Compose V2): [Windows](https://docs.docker.com/desktop/install/windows-install/) | [Mac](https://docs.docker.com/desktop/install/mac-install/) | [Linux](https://docs.docker.com/desktop/install/linux-install/)"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Runs fully in Docker by default",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Fosowl/agenticSeek/HEAD/README.md",
+      "quote": "By default AgenticSeek is run fully in docker."
+    },
+    {
+      "text": "Local LLMs need a GPU able to run 14B-class models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Fosowl/agenticSeek/HEAD/README.md",
+      "quote": "At a minimum, a GPU capable of running Magistral, Qwen or Deepseek 14B is required. See the FAQ for detailed model/performance recommendations."
+    }
+  ],
+  "checked": "2026-12-11"
+}

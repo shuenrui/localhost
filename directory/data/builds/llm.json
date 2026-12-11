@@ -1,0 +1,48 @@
+{
+  "id": "llm",
+  "name": "LLM",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/simonw/llm",
+  "summary": "Access large language models from the command-line",
+  "summary_source": "https://api.github.com/repos/simonw/llm",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 13008,
+      "source": "https://api.github.com/repos/simonw/llm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/simonw/llm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-05",
+      "source": "https://api.github.com/repos/simonw/llm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "CLI plus Python library for many models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/simonw/llm/HEAD/README.md",
+      "quote": "A CLI tool and Python library for interacting with **OpenAI**, **Anthropic’s Claude**, **Google’s Gemini**, **Qwen**, **Gemma**, **Kimi**, **DeepSeek**, **Mistral**, and dozens of other Large Language Models, both via remote APIs and with models that can be installed and run on your own machine."
+    },
+    {
+      "text": "Run prompts from the command-line",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/simonw/llm/HEAD/README.md",
+      "quote": "[Run prompts from the command-line](https://llm.datasette.io/en/stable/usage.html#usage-executing-prompts)"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}
