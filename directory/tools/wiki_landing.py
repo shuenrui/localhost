@@ -238,11 +238,11 @@ def _memory_fig(data, src, moe):
     f = figs.Fig(W, 200, "Memory check: this model needs %s GB; %s has %s GB usable."
                  % (num(need, 1), default["name"], num(du, 1)))
     f.add(txt(x0, 30, "Weights + KV cache + runtime vs one machine's usable memory", 13, fill=figs.MUTE))
-    f.add(rect(x0, 60, bw, 36, figs.v("hatchbg"), 2))
+    f.add(rect(x0, 60, bw, 36, figs.HATCHBG, 2))
     f.add('<rect id="mem-weights" x="%g" y="60" width="%g" height="36" style="fill:%s;stroke:%s;stroke-width:2"/>'
           % (x0, wx, figs.v(figs.ROLE["blue"][0]), figs.INK))
     f.add('<rect id="mem-over" x="%g" y="60" width="%g" height="36" style="fill:%s;stroke:%s;stroke-width:2"/>'
-          % (x0 + wx, ox, figs.v("ink-tint"), figs.INK))
+          % (x0 + wx, ox, figs.v("--w-ink-tint"), figs.INK))
     f.add('<line id="mem-cap" x1="%g" y1="48" x2="%g" y2="108" style="stroke:%s;stroke-width:3"/>'
           % (capx, capx, figs.v(figs.ROLE["green"][0])))
     f.add('<text id="mem-cap-l" x="%g" y="42" style="font-size:12px;font-weight:800;fill:%s" text-anchor="middle">usable %s GB</text>'
@@ -304,7 +304,7 @@ def _race_fig(data, src, moe, dense):
             (dlabel, rd["value"], dx, "yellow"), (mlabel, rm["value"], mx, "green")]):
         y = 56 + i * 96
         f.add(txt(20, y + 4, label, 13, maxw=x0 - 30))
-        f.add(rect(x0, y - 16, bw, 30, figs.v("hatchbg"), 1.5, figs.v("hatch"), 8))
+        f.add(rect(x0, y - 16, bw, 30, figs.HATCHBG, 1.5, figs.HATCH, 8))
         f.add('<rect class="race-bar" data-i="%d" x="%g" y="%g" width="%g" height="30" rx="8" '
               'style="fill:%s;stroke:%s;stroke-width:2"/>'
               % (i, x0, y - 16, wid, figs.v(figs.ROLE[color][0]), figs.INK))
@@ -367,7 +367,7 @@ def _status_stack(data, src):
         y = 40 + i * 46
         wid = bw * n / total
         f.add(txt(20, y + 4, STATUS_WORDS[k], 13, maxw=x0 - 30))
-        f.add(rect(x0, y - 14, bw, 26, figs.v("hatchbg"), 1.5, figs.v("hatch"), 7))
+        f.add(rect(x0, y - 14, bw, 26, figs.HATCHBG, 1.5, figs.HATCH, 7))
         f.add(rect(x0, y - 14, max(wid, 2), 26, figs.v(figs.ROLE[STATUS_COLOR[k]][0]), 2, figs.INK, 7))
         f.add(txt(x0 + bw + 12, y + 4, str(n), 15, weight=800))
     n_src = src.add(REPO_BLOB + "/setups", "The directory's own setup records, counted at build time",
@@ -405,7 +405,9 @@ def _file_plate(data, src, moe, model):
     qw = we.quant_word(moe["variation"])
     n_card = src.add(moe["variation"]["url"], "Model card: %s" % moe["variation"]["checkpoint"],
                      "docs", "checked %s" % date_word(data["generated"]))
-    f = figs.Fig(660, 240, "A model is a file: %s, %s GB, loaded into a machine's memory."
+    # Height 320, not 240: same clip as the hero — the footprints bottom out
+    # at 275 / 270 and the label lines run to 307.
+    f = figs.Fig(660, 320, "A model is a file: %s, %s GB, loaded into a machine's memory."
                  % (model.get("name", moe["model"]), num(weights, 2)))
     iso(f, 160, 200, 180, 120, 70, "blue")
     f.add(txt(160, 200 + (180 + 120) / 4 + 16, model.get("name", moe["model"]), 13, "middle", maxw=200))
@@ -475,7 +477,10 @@ def start_page(data):
     scrolly = ('<div class="ld-scrolly"><div class="ld-steps">%s%s</div>'
                '<div class="ld-stage"></div></div>' % (stepper, "".join(step_html)))
 
-    hero = figs.Fig(660, 200, "A model file loaded into your own machine.")
+    # Height 280, not 200: the iso footprints bottom out at base + (w+d)/4
+    # = 232.5 and the two label lines sit at 248.5 / 264.5 — a 200-unit
+    # viewBox clipped the blocks' bottoms and both labels.
+    hero = figs.Fig(660, 280, "A model file loaded into your own machine.")
     iso(hero, 135, 170, 150, 100, 56, "blue")
     hero.add(txt(135, 170 + (150 + 100) / 4 + 16, "the file", 13, "middle"))
     hero.add(txt(135, 170 + (150 + 100) / 4 + 32, "%s GB" % num(weights, 2), 11, "middle", fill=figs.MUTE))
@@ -526,8 +531,13 @@ def _machines_map(data, stats, eng):
         groups[g].sort(key=lambda h: -(data["hardware"][h].get("memory_gb") or 0))
     engines = sorted(eng, key=lambda e: -eng[e])
     maxc = max((stats[h]["recipes"] for h in stats), default=1) or 1
-    LX, LW, LH, LG = 30, 270, 38, 8
-    RX, RW = 730, 240
+    # The viewBox is 700 units wide, not 1000: in the side-panel layout the
+    # figure renders ~444px at a 1440 viewport, so 18-unit labels land at
+    # ~11.4px on screen (the review floor is 11px). Box fills and ribbon
+    # strokes live in landing.css, not inline: an inline style would beat the
+    # .sel / :hover state rules and the green selection could never show.
+    LX, LW, LH, LG = 20, 256, 38, 8
+    RX, RW = 456, 224
     left_y, pos = 60, {}
     heads = []
     for g in order:
@@ -543,8 +553,10 @@ def _machines_map(data, stats, eng):
         epos[eid] = right_y
         right_y += LH + 10
     H = max(left_y, right_y) + 30
-    f = figs.Fig(1000, H, "Map of machines to the engines run on them; line thickness is the number of recipes.",
+    f = figs.Fig(700, H, "Map of machines to the engines run on them; line thickness is the number of recipes.",
                  cls="ld-map")
+    span = RX - (LX + LW)
+    c1, c2 = LX + LW + span * 0.4, RX - span * 0.4
     for hid in pos:
         for eid, n in stats[hid]["engines"].items():
             if eid not in epos:
@@ -552,27 +564,27 @@ def _machines_map(data, stats, eng):
             y1 = pos[hid] + LH / 2
             y2 = epos[eid] + LH / 2
             sw = 1.5 + 8 * n / maxc
-            f.add('<path class="ld-ribbon" data-hw="%s" data-eng="%s" d="M%d %g C 500 %g 530 %g %d %g" '
-                  'fill="none" style="stroke:%s;stroke-width:%g" opacity="0.5"/>'
-                  % (esc(hid), esc(eid), LX + LW, y1, y1, y2, RX, y2, figs.v("hatch"), sw))
+            f.add('<path class="ld-ribbon" data-hw="%s" data-eng="%s" d="M%d %g C %g %g %g %g %d %g" '
+                  'fill="none" style="stroke-width:%g" opacity="0.5"/>'
+                  % (esc(hid), esc(eid), LX + LW, y1, c1, y1, c2, y2, RX, y2, sw))
     for g, gy in heads:
-        f.add(txt(LX, gy, g.upper(), 12, fill=figs.MUTE, weight=800))
+        f.add(txt(LX, gy, g.upper(), 18, fill=figs.MUTE, weight=800))
     for hid, y in pos.items():
         hw = data["hardware"][hid]
         n = stats[hid]["recipes"]
         f.add('<a href="/hardware/%s/" class="ld-node" data-hw="%s">' % (esc(hid), esc(hid)))
-        f.add(rect(LX, y, LW, LH, figs.v("card"), 2, figs.INK, 9))
-        f.add(txt(LX + 12, y + 24, hw["name"], 12.5, maxw=LW - 70))
-        f.add(txt(LX + LW - 12, y + 24, str(n), 13, "end", fill=figs.v(figs.ROLE["green"][4]), weight=800))
+        f.add('<rect x="%g" y="%g" width="%g" height="%g" rx="9"/>' % (LX, y, LW, LH))
+        f.add(txt(LX + 12, y + 24, hw["name"], 18, maxw=LW - 64))
+        f.add(txt(LX + LW - 12, y + 24, str(n), 18, "end", fill=figs.v(figs.ROLE["green"][4]), weight=800))
         f.add("</a>")
-    f.add(txt(RX, 40, "ENGINES", 12, fill=figs.MUTE, weight=800))
+    f.add(txt(RX, 40, "ENGINES", 18, fill=figs.MUTE, weight=800))
     for eid in engines:
         y = epos[eid]
         name = data["engines"].get(eid, {}).get("name", eid)
         f.add('<a href="/recipes/?engine=%s" class="ld-eng">' % esc(eid))
-        f.add(rect(RX, y, RW, LH, figs.v("card"), 2, figs.INK, 9))
-        f.add(txt(RX + 12, y + 24, name, 12.5, maxw=RW - 60))
-        f.add(txt(RX + RW - 12, y + 24, str(eng[eid]), 13, "end", fill=figs.MUTE, weight=800))
+        f.add('<rect x="%g" y="%g" width="%g" height="%g" rx="9"/>' % (RX, y, RW, LH))
+        f.add(txt(RX + 12, y + 24, name, 18, maxw=RW - 56))
+        f.add(txt(RX + RW - 12, y + 24, str(eng[eid]), 18, "end", fill=figs.MUTE, weight=800))
         f.add("</a>")
     return f.render()
 

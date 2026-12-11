@@ -37,6 +37,11 @@
 .ld-stars{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
 
 /* ---- machines map ---- */
+/* Box and ribbon paint lives here, not in inline SVG styles: an inline
+   fill/stroke would outrank the .sel / :hover rules below and the green
+   selection highlight could never apply. Tokens follow both themes. */
+.ld-node rect,.ld-eng rect{fill:var(--w-card);stroke:var(--w-ink);stroke-width:2}
+.ld-ribbon{stroke:var(--w-hatch)}
 .ld-node{cursor:pointer}
 .ld-node:hover rect{fill:var(--w-green-tint)}
 .ld-node.sel rect{fill:var(--w-green-tint);stroke:var(--w-green)}

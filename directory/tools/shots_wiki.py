@@ -59,6 +59,7 @@ SHOTS = [
     ("start-1440-dark", "/start/", DESK, "dark", False),
     ("start-390", "/start/", PHONE, "light", False),
     ("machines-1440", "/hardware/", DESK, "light", False),
+    ("machines-1440-dark", "/hardware/", DESK, "dark", False),
     ("builds-1440", "/builds/", DESK, "light", False),
 ]
 
