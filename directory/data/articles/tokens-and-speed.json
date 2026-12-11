@@ -1,0 +1,72 @@
+{
+  "id": "tokens-and-speed",
+  "title": "Tokens and speed",
+  "updated": "2026-12-11",
+  "summary": "Models read and write text in tokens — small pieces of words, roughly four English characters each. Reading your prompt happens in parallel; writing the answer happens one token at a time, and that writing speed is limited by memory bandwidth.",
+  "key_numbers": [
+    {"value": "four", "label": "English characters in one token, approximately", "tag": "docs", "ref": 1},
+    {"value": "50,257", "label": "tokens in GPT-2's vocabulary", "tag": "docs", "ref": 2}
+  ],
+  "sections": [
+    {
+      "h": "What a token is",
+      "paras": [
+        "A token is a piece of text the model treats as one unit — often a word, sometimes part of a word. Common words stay whole; rare words split into pieces. As a rule of thumb, one token is about four English characters.",
+        "Speed is counted in tokens per second (tok/s): how many of these units the engine reads or writes each second. Each model has its own tokenizer — the code that splits text — so the same sentence can be a different number of tokens in two models."
+      ],
+      "quotes": [0, 1]
+    },
+    {
+      "h": "Two phases: reading, then writing",
+      "paras": [
+        "When you send a prompt, the engine first reads all of it in one parallel pass — the prefill phase. This sets how long you wait before the first word appears.",
+        "Then it writes the answer one token at a time — the decode phase. Each new token depends on the ones before it, so this part cannot be parallelized away."
+      ],
+      "quotes": [2, 3]
+    },
+    {
+      "h": "Why writing is a memory problem",
+      "paras": [
+        "To write one token, the engine must stream the model's weights from memory through the chip. The computation is quick; moving the data is the bottleneck. NVIDIA puts it this way:",
+        "That is why decode speed tracks memory bandwidth — how fast the machine can move data — more than raw compute. A KV cache (stored notes on earlier tokens) keeps each step from recomputing the whole conversation, but the weights still get read for every token."
+      ],
+      "quotes": [4]
+    }
+  ],
+  "good_for": [
+    {"text": "Reading speed numbers: decode tok/s tells you how fast answers appear; prefill speed tells you how long the first word takes.", "ref": 1},
+    {"text": "Comparing machines for chat: memory bandwidth is the number to look at, not just GPU compute.", "ref": 1},
+    "Estimating length: divide characters by four for a rough token count."
+  ],
+  "watch_out": [
+    {"text": "tok/s is not comparable across models with different tokenizers: the same text can be more tokens in one model than another.", "ref": 1},
+    {"text": "A fast first token does not mean fast writing: prefill is compute-heavy, decode is memory-bandwidth-heavy.", "ref": 1},
+    "Long prompts slow the first answer even when writing speed is unchanged."
+  ],
+  "go_deeper": [
+    {"label": "Measured recipes: speeds tagged by who measured them", "href": "/recipes/"},
+    {"label": "Machines, with memory bandwidth as the headline", "href": "/hardware/"},
+    {"label": "Techniques the recipes name", "href": "/techniques/"}
+  ],
+  "links": [
+    "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+    "https://huggingface.co/docs/transformers/tokenizer_summary",
+    "https://huggingface.co/docs/transformers/kv_cache"
+  ],
+  "sources": [
+    {"url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/", "kind": "blog", "note": "Shashank Verma and Neal Vaidya (NVIDIA), Mastering LLM Techniques: Inference Optimization, Nov 2023", "checked": "2026-12-11"},
+    {"url": "https://huggingface.co/docs/transformers/tokenizer_summary", "kind": "docs", "note": "Hugging Face, Transformers docs: Tokenization algorithms", "checked": "2026-12-11"},
+    {"url": "https://huggingface.co/docs/transformers/kv_cache", "kind": "docs", "note": "Hugging Face, Transformers docs: Cache strategies (KV cache)", "checked": "2026-12-11"}
+  ],
+  "quotes": [
+    {"text": "Note that tokens are the atomic parts of language that a model processes. One token is approximately four English characters.", "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"},
+    {"text": "Common words stay intact as single tokens, and rare or unknown words decompose into subwords.", "url": "https://huggingface.co/docs/transformers/tokenizer_summary"},
+    {"text": "In the prefill phase, the LLM processes the input tokens to compute the intermediate states (keys and values), which are used to generate the \"first\" new token.", "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"},
+    {"text": "In the decode phase, the LLM generates output tokens autoregressively one at a time, until a stopping criteria is met.", "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"},
+    {"text": "The speed at which the data (weights, keys, values, activations) is transferred to the GPU from memory dominates the latency, not how fast the computation actually happens. In other words, this is a memory-bound operation.", "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-11"},
+    {"k": "Sources last checked", "v": "2026-12-11"}
+  ]
+}
