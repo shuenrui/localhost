@@ -383,19 +383,30 @@ def page_specs(data: dict) -> list:
 
     for tid, t in data["techniques"].items():
         name = t.get("name") or tid
+        # SR-629 part 2c/2d: the technique page ships its whole body static,
+        # like the build pages. index.json keeps the record; the HTML embeds
+        # only the technique record and the shell slice.
         add("techniques/" + tid, "technique", name, name + " — concept",
             clip(t.get("canonical_description") or name + " — a recorded concept."),
             dict(base_blob(data), techniques={tid: t}), ident=tid,
-            fallback_links=[("Wiki", "/wiki/"), ("Methodology", "/methodology/")])
+            fallback_links=[("Wiki", "/wiki/"), ("Methodology", "/methodology/")],
+            body=wiki_entity.technique_page(data, tid),
+            html_blob=dict(base_blob(data), techniques={tid: t}))
 
     for pid, p in data["publishers"].items():
         name = p.get("name") or pid
         mine = [s for s in data["setups"]
                 if (s.get("variation") or {}).get("publisher") == pid or s.get("builder") == pid]
+        # SR-629 part 2c/2d: the publisher page ships its whole body static.
+        # index.json keeps the full slice (the recipes it lists); the HTML
+        # embeds only the publisher record and the shell slice, so even the
+        # busiest publisher stays well under the 150 KB HTML ceiling.
         add("publishers/" + pid, "publisher", name, name,
             clip(name + ": recorded artifacts and the recipes that use them."),
             slice_blob(mine, data, extra_pub=[pid]), ident=pid,
-            fallback_links=[("All recipes", "/recipes/"), ("Models", "/models/")])
+            fallback_links=[("All recipes", "/recipes/"), ("Models", "/models/")],
+            body=wiki_entity.publisher_page(data, pid),
+            html_blob=slice_blob([], data, extra_pub=[pid]))
 
     return specs
 

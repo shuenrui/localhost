@@ -50,6 +50,8 @@ body.wiki-entity .skip{background:var(--w-card);color:var(--w-ink);border:2px so
 .wp-chip.k-recipes{background:var(--w-yellow);color:var(--w-on-yellow)}
 .wp-chip.k-hardware{background:var(--w-green);color:var(--w-on-green)}
 .wp-chip.k-builds{background:var(--w-red);color:var(--w-on-red)}
+.wp-chip.k-publishers{background:var(--w-red);color:var(--w-on-red)}
+.wp-chip.k-techniques{background:var(--w-ink);color:var(--w-paper)}
 .wp-crumb-here{color:var(--w-ink);font-weight:700;overflow-wrap:anywhere}
 
 /* title + tabs */

@@ -3562,13 +3562,13 @@ function route() {
   else if (state.route === "compare") viewCompare();
   else if (state.route === "recipe") { if (wikiPageHere()) enhanceWikiPage(); else viewRecipe(p[1]); }
   else if (state.route === "model") { if (wikiPageHere()) enhanceWikiPage(); else viewModel(p[1]); }
-  else if (state.route === "publisher") viewPublisher(p[1]);
+  else if (state.route === "publisher") { if (wikiPageHere()) enhanceWikiPage(); else viewPublisher(p[1]); }
   else if (state.route === "methodology") viewMethodology();
   else if (state.route === "contribute") viewContribute();
   else if (state.route === "battle") viewBattle();
   else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
   else if (state.route === "build") { if (wikiPageHere()) enhanceWikiPage(); else viewBuild(p[1]); }
-  else if (state.route === "technique") viewTechnique(p[1]);
+  else if (state.route === "technique") { if (wikiPageHere()) enhanceWikiPage(); else viewTechnique(p[1]); }
   else if (state.route === "builds-index") viewBuildsIndex();
   else if (state.route === "publishers-index") viewPublishersIndex();
   else if (state.route === "techniques-index") viewTechniquesIndex();

@@ -248,7 +248,7 @@ def contrast(a: str, b: str):
 
 
 def is_wiki_page(url_path: str, doc: dict | None) -> bool:
-    return bool(doc) and doc.get("route") in ("model", "recipe", "machine", "build")
+    return bool(doc) and doc.get("route") in ("model", "recipe", "machine", "build", "publisher", "technique")
 
 
 def has_rep_decode(s: dict) -> bool:
@@ -298,6 +298,9 @@ def wiki_problems(info: dict, doc: dict, requests: list[str]) -> list[str]:
         "recipe": lambda: not any(s.get("measurements") for s in doc.get("setups") or []),
         "machine": lambda: not any(has_rep_decode(s) for s in doc.get("setups") or []),
         "build": lambda: not (doc.get("setups") or []),
+        "publisher": lambda: not (doc.get("setups") or []),
+        "technique": lambda: not any((t.get("mechanism") or t.get("canonical_description"))
+                                     for t in (doc.get("techniques") or {}).values()),
     }[doc["route"]]()
     if want_stub != info["stub"]:
         p.append("data-stub=%s but the record says %s" % (info["stub"], want_stub))
@@ -836,7 +839,7 @@ def main() -> int:
     finally:
         httpd.shutdown()
 
-    print("wiki pages checked: %d (model + recipe + machine + build, desktop + dark + 390x844)" % wiki_checked, flush=True)
+    print("wiki pages checked: %d (model + recipe + machine + build + publisher + technique, desktop + dark + 390x844)" % wiki_checked, flush=True)
     if sizes:
         import statistics
         biggest = max(sizes)

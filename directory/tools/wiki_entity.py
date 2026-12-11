@@ -29,7 +29,8 @@ from tools.figs import (CARD, INK, MUTE, PAPER, Fig, arrow, bars, box, esc, fit,
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # directory/
 # The record behind a number we measured ourselves is the data file itself.
-REPO_BLOB = "https://github.com/shuenrui/localhost/blob/main/directory/data"
+REPO_ROOT = "https://github.com/shuenrui/localhost/blob/main"
+REPO_BLOB = REPO_ROOT + "/directory/data"
 CONTRIBUTE = "/contribute/"
 
 STATUS_TAG = {"measured": "we", "reported": "user", "untested": "untested",
@@ -1485,3 +1486,328 @@ def build_page(data, bid):
     return page("build", bid, "builds", name, name, len(src.items), stub, stub_text, lead, nums,
                 "".join(figs_html), good, watch, try_html, "", sources_html, hist, suggest,
                 infobox(name, rows, see), watch_kind="watch")
+
+
+# ----------------------------------------------------- publisher & technique
+# SR-629 part 2c/2d: the attribution pages (publisher) and the concept pages
+# (technique) in the same short template and the same figure library. Every
+# count is derived from directory/data and wears the "derived" tag; every
+# technique block label is a verbatim clause of the recorded mechanism.
+
+def wrap_lines(s: str, width: int = 22) -> list:
+    """Wrap a label into lines of at most `width` characters at word
+    boundaries. A token longer than the width keeps its own line; the figure
+    scales to the column, so the line stays inside the viewBox."""
+    words = (s or "").split()
+    lines, cur = [], ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w) if cur else w
+    if cur:
+        lines.append(cur)
+    return lines or [""]
+
+
+def mech_clauses(mechanism: str) -> list:
+    """The mechanism split into its clauses (sentence- and semicolon-
+    boundaries), verbatim, whitespace normalised."""
+    t = re.sub(r"\s+", " ", (mechanism or "")).strip()
+    if not t:
+        return []
+    return [c.strip() for c in re.split(r"(?<=[.;])\s+", t) if c.strip()]
+
+
+def trim_clause(clause: str, n: int = 60) -> str:
+    """At most n characters, cut on a word boundary (the job's figure rule)."""
+    if len(clause) <= n:
+        return clause
+    return clause[:n].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
+def ship_heights(counts: list) -> tuple:
+    """Block heights for the publisher flow, proportional to the counts: a
+    capped linear scale normally, a log scale when the counts differ by more
+    than 10x, a minimum visible height for a zero. Returns (heights, note) so
+    the caption always says which scale was drawn."""
+    mx = max(counts) if counts else 0
+    if mx == 0:
+        return [14.0] * len(counts), "no counts are recorded for it yet"
+    pos = [c for c in counts if c > 0]
+    ratio = mx / min(pos) if pos else 1.0
+    if ratio > 10:
+        hs = [14.0 + 74.0 * math.log10(1 + c) / math.log10(1 + mx) for c in counts]
+        note = "block heights use a log scale (the counts differ by more than 10×)"
+    else:
+        hs = [max(14.0, 88.0 * c / mx) for c in counts]
+        note = "block heights are proportional to the counts"
+    if any(c == 0 for c in counts):
+        note += "; a zero count keeps a minimum height (not to scale)"
+    return hs, note
+
+
+def fig_publisher_ships(p, pid, n_fam, n_fam_rec, n_art, n_build):
+    """Figure: what this publisher ships. A left-to-right flow — publisher
+    (kind) -> model families it makes -> recipes recorded for those families —
+    with block heights proportional to the counts, plus pills for the
+    artifacts it publishes and the recipes it maintains. Every count is
+    derived from directory/data; nothing is estimated."""
+    kind_word = (p.get("kind") or "publisher").replace("-", " ")
+    handle = p.get("name") or pid
+    (h_fam, h_rec), scale_note = ship_heights([n_fam, n_fam_rec])
+    fig = Fig(760, 268, "What %s ships: the model families it makes, the recipes for them, "
+                        "and the artifacts it publishes" % handle)
+    base = 176
+    half = 52 * figs._C
+    # publisher block: kind pill above, public handle below
+    _block_at(fig, 118, base, 52, 52, 64, "red")
+    pill(fig, 118, base - 52 - 64 - 16, kind_word, kind="ink", fs=11.5)
+    fig.add(text(118, base + 24, fit(handle, 160, 12.5, 800), fs=12.5, weight=800, anchor="middle"))
+    # model families it makes
+    _block_at(fig, 372, base, 52, 52, h_fam, "red")
+    fig.add(text(372, base - 52 - h_fam - 10, str(n_fam), fs=18, weight=800, anchor="middle"))
+    fig.add(text(372, base + 24, "model families", fs=12.5, weight=800, anchor="middle"))
+    fig.add(text(372, base + 40, "it makes", fs=11.5, weight=600, anchor="middle", fill=MUTE))
+    # recipes recorded for those families
+    _block_at(fig, 626, base, 52, 52, h_rec, "red")
+    fig.add(text(626, base - 52 - h_rec - 10, str(n_fam_rec), fs=18, weight=800, anchor="middle"))
+    fig.add(text(626, base + 24, "recipes in this wiki", fs=12.5, weight=800, anchor="middle"))
+    fig.add(text(626, base + 40, "for those families", fs=11.5, weight=600, anchor="middle", fill=MUTE))
+    arrow(fig, 118 + half + 8, base - 82, 372 - half - 8, base - 82)
+    arrow(fig, 372 + half + 8, base - 82, 626 - half - 8, base - 82)
+    pills = []
+    if n_art:
+        pills.append(("%d artifacts in this wiki" % n_art, "derived"))
+    if n_build:
+        pills.append(("%d recipes maintained" % n_build, "derived"))
+    if pills:
+        widths = [text_w(t, 12) + 22 for t, _ in pills]
+        gap = 30.0
+        total = sum(widths) + gap * (len(widths) - 1)
+        x = 380.0 - total / 2.0
+        for (t, kind), w in zip(pills, widths):
+            pill(fig, x, 242, t, kind=kind, fs=12, anchor="start")
+            x += w + gap
+    cap = ("What this publisher ships in this wiki. Top row: the model families it is the maker of, "
+           "and the recipes recorded for those families — %s." % scale_note)
+    if pills:
+        cap += (" Bottom pills: the artifacts it publishes and the recipes it maintains, "
+                "counted from the recorded setups.")
+    if n_fam == 0:
+        cap += " It is not the maker of any model family here; what it ships is in the pills."
+    return fig.render(), cap
+
+
+def fig_technique_flow(t):
+    """Figure: how the technique works. Up to three blocks, each labelled with
+    a verbatim clause of the recorded mechanism (trimmed to 60 characters at a
+    word boundary). Fewer than two clauses: one block labelled with the
+    category. No paraphrase, no claim the record does not make."""
+    clauses = mech_clauses(t.get("mechanism") or "")
+    cat = (t.get("category") or "technique").replace("_", " ")
+    if len(clauses) < 2:
+        labels = [wrap_lines(cat, 22)]
+        centers = [380]
+        cap = ("How it works: the record gives a single mechanism clause, so one block is "
+               "labelled with its category (%s)." % cat)
+    else:
+        picked = clauses[:3]
+        labels = [wrap_lines(trim_clause(c, 60), 22) for c in picked]
+        centers = [130, 380, 630][:len(picked)]
+        cap = ("How it works: each block is labelled with a verbatim clause from the recorded "
+               "mechanism, trimmed to 60 characters at a word boundary.")
+    base = 132
+    maxlines = max(len(l) for l in labels)
+    start = base + 26
+    fig = Fig(760, start + maxlines * 17 + 6,
+              "How %s works" % (t.get("name") or "the technique"))
+    half = 52 * figs._C
+    for cx, lines in zip(centers, labels):
+        _block_at(fig, cx, base, 52, 52, 56, "ink")
+        for j, ln in enumerate(lines):
+            fig.add(text(cx, start + j * 17, ln, fs=12.5 if j == 0 else 11.5,
+                         weight=800 if j == 0 else 600, anchor="middle",
+                         fill=INK if j == 0 else MUTE))
+    for a, b in zip(centers, centers[1:]):
+        arrow(fig, a + half + 8, base - 80, b - half - 8, base - 80)
+    return fig.render(), cap
+
+
+def publisher_page(data, pid):
+    p = data["publishers"][pid]
+    models, setups = data["models"], data["setups"]
+    fams = sorted([mid for mid, m in models.items() if m.get("publisher") == pid],
+                  key=lambda x: models[x].get("name", ""))
+    fam_set = set(fams)
+    fam_recs = [s for s in setups if s.get("model") in fam_set]
+    as_pub = [s for s in setups if (s.get("variation") or {}).get("publisher") == pid]
+    as_build = [s for s in setups if s.get("builder") == pid]
+    seen, mine = set(), []
+    for s in as_pub + as_build:
+        if s["id"] not in seen:
+            seen.add(s["id"])
+            mine.append(s)
+    n_fam, n_fam_rec = len(fams), len(fam_recs)
+    n_art, n_build = len(as_pub), len(as_build)
+    stub = not mine
+
+    src = Sources()
+    n_rec = src.add(REPO_BLOB + "/publishers.json",
+                    "The attribution record and the recipes linked to it in this wiki", "derived", "")
+    if p.get("url"):
+        src.add(p["url"], "%s — home" % (p.get("name") or pid), "docs", "")
+
+    title = p.get("name") or pid
+    kind_word = (p.get("kind") or "publisher").replace("-", " ")
+    s1 = sentences(p.get("role") or p.get("note") or "", 1) or \
+        "%s is recorded as a %s in the attribution registry" % (title, kind_word)
+    if fams:
+        s2 = "It is the maker of model families in this wiki"
+    elif as_pub:
+        s2 = "It publishes model artifacts that the recipes here run"
+    elif as_build:
+        s2 = "It maintains recipes in this wiki"
+    else:
+        s2 = "Nothing in this wiki is linked to it yet"
+    lead = "%s. %s." % (s1.rstrip("."), s2)
+
+    nums = [key_number(str(n_fam), "model families it makes", "derived", n_rec),
+            key_number(str(n_art), "artifacts published", "derived", n_rec),
+            key_number(str(n_build), "recipes maintained", "derived", n_rec)]
+    sv, cap = fig_publisher_ships(p, pid, n_fam, n_fam_rec, n_art, n_build)
+    figs_html = [figure(sv, cap, "fig-ships")]
+
+    good = []
+    for txt in (p.get("role"), p.get("note")):
+        if txt:
+            good.append(esc(sentences(txt, 2)) + ref(n_rec))
+    good = good[:2]
+    watch = ["No artifact, recipe or model family in this wiki is linked to this publisher yet."] if stub else []
+
+    # the recorded recipes, as rows (this also registers their measurement sources)
+    def rows_for(recs):
+        cite = {}
+        for s in recs:
+            rep = rep_decode(s)
+            if rep and rep.get("value") is not None:
+                cite[s["id"]] = src.measurement(s, rep, "/recipes/%s/" % s["id"])
+        out = []
+        for s in sorted(recs, key=lambda x: x.get("title") or ""):
+            rv = s.get("variation") or {}
+            refs = hw_refs(s)
+            rep = rep_decode(s)
+            meta = "%s · %s" % (hw_label(data, refs[0][0], refs[0][1]) if refs else "machine not recorded",
+                                quant_word(rv) or "quant not recorded")
+            if rep and rep.get("value") is not None:
+                tag, val, r = PROV_TAG.get(rep.get("provenance"), "docs"), "%s tok/s" % num(rep["value"]), ref(cite[s["id"]])
+            else:
+                tag, val, r = "untested", "untested", ""
+            out.append('<a class="wp-trow" href="/recipes/%s/"><span class="wp-trow-n">%s%s</span>'
+                       '<span class="wp-trow-m">%s</span>%s<b class="wp-trow-v">%s</b></a>'
+                       % (esc(s["id"], quote=True), esc(s.get("title") or s["id"]), r,
+                          esc(meta), tag_html(tag), esc(val)))
+        return "".join(out)
+
+    parts = []
+    if as_pub:
+        parts.append('<section class="wp-sec" id="artifacts"><h2>Artifacts published</h2>'
+                     '<p class="wp-note">Recipes that run an artifact this publisher released.</p>%s</section>'
+                     % rows_for(as_pub))
+    if as_build:
+        parts.append('<section class="wp-sec" id="maintained"><h2>Recipes maintained</h2>'
+                     '<p class="wp-note">Recipes this publisher maintains as builder.</p>%s</section>'
+                     % rows_for(as_build))
+    if fams:
+        parts.append('<section class="wp-sec" id="families"><h2>Model families it makes</h2>'
+                     '<div class="wp-see">%s</div></section>'
+                     % "".join('<a class="wp-pill" href="/models/%s/">%s</a>'
+                               % (esc(mid, quote=True), esc(models[mid].get("name") or mid)) for mid in fams))
+    try_html = "".join(parts) or ('<section class="wp-sec" id="try"><h2>What it ships</h2>'
+                                  '<p>Nothing in this wiki is linked to this publisher yet.</p></section>')
+    actions = '<div class="wp-actions">%s</div>' % "".join(
+        '<a class="wp-btn%s" href="%s">%s</a>' % (cls, href, lab)
+        for cls, href, lab in [("", "/recipes/", "All recipes"), (" ghost", "/models/", "Models"),
+                               (" ghost", "/publishers/", "People &amp; publishers")])
+
+    rows = [("Kind", kind_word)]
+    if p.get("url"):
+        rows.append(("Home", link(p["url"], "home page", external=True)))
+    rows += [("Model families", str(n_fam)), ("Artifacts published", str(n_art)),
+             ("Recipes maintained", str(n_build)), ("Sources", "%d, each with its tag" % len(src.items))]
+    see = [("All recipes", "/recipes/"), ("Models", "/models/"), ("People & publishers", "/publishers/")]
+    see += [(models[mid].get("name") or mid, "/models/%s/" % mid) for mid in fams[:4]]
+    hist = history_block([])
+    sources_html = '<section class="wp-sec" id="sources"><h2>Sources</h2>%s</section>' % src.html()
+    suggest = suggest_block("directory/data/publishers.json", "This publisher")
+    stub_text = ("Nothing in this wiki is linked to this publisher yet: the record carries who they "
+                 "are; add an artifact or a recipe that names them and this page grows.")
+    return page("publisher", pid, "publishers", title, title, len(src.items), stub, stub_text, lead, nums,
+                "".join(figs_html), good, watch, try_html, actions, sources_html, hist, suggest,
+                infobox(title, rows, see), watch_kind="watch")
+
+
+def technique_page(data, tid):
+    t = data["techniques"][tid]
+    stub = not (t.get("mechanism") or t.get("canonical_description"))
+    src = Sources()
+    n_rec = src.add(REPO_BLOB + "/techniques/%s.json" % tid,
+                    "The technique record (mechanism, constraints, tradeoffs)", "derived",
+                    "checked %s" % (date_word(t.get("updated")) or "date not recorded"))
+    for cs in (t.get("canonical_sources") or []):
+        url = cs.get("url") or (REPO_ROOT + "/" + cs["archive_path"] if cs.get("archive_path") else "")
+        if not url:
+            continue
+        src.add(url, cs.get("note") or cs.get("locator") or "canonical source",
+                KIND_TAG.get(cs.get("kind", "other"), "user"), "")
+
+    title = t.get("name") or tid
+    cat_word = (t.get("category") or "technique").replace("_", " ")
+    s1 = sentences(t.get("canonical_description") or t.get("mechanism") or "", 1)
+    s2 = "The record lists its mechanism, constraints, tradeoffs and canonical sources below"
+    lead = ("%s. %s." % (s1.rstrip("."), s2)) if s1 else (s2 + ".")
+
+    cons = t.get("constraints") or []
+    trades = t.get("tradeoffs") or []
+    nums = [key_number(str(len(cons)), "constraints on record", "derived", n_rec),
+            key_number(str(len(trades)), "tradeoffs on record", "derived", n_rec),
+            key_number(str(len(t.get("canonical_sources") or [])), "canonical sources", "derived", n_rec)]
+    sv, cap = fig_technique_flow(t)
+    figs_html = [figure(sv, cap, "fig-how")]
+
+    # Good for: what the technique does (a verbatim description sentence).
+    # Watch out: the recorded constraints and tradeoffs, verbatim, each cited.
+    good = []
+    if t.get("canonical_description"):
+        good = [esc(sentences(t["canonical_description"], 1)) + ref(n_rec)]
+    watch = [esc(sentences(c, 2)) + ref(n_rec) for c in cons[:2]]
+    watch += [esc(sentences(x, 2)) + ref(n_rec) for x in trades[:1]]
+    good, watch = good[:1], watch[:2]
+
+    mech_list = "".join("<li>%s</li>" % esc(c) for c in mech_clauses(t.get("mechanism") or ""))
+    rr_list = "".join("<li>%s</li>" % esc(x) for x in (t.get("re_review_triggers") or []))
+    note = '<p class="wp-note">%s</p>' % esc(t["note"]) if t.get("note") else ""
+    try_html = ('<section class="wp-sec" id="try"><h2>The mechanism, as recorded</h2>'
+                '<ol class="wp-steps">%s</ol>%s'
+                '<h2>Re-review when</h2><ul class="wp-steps">%s</ul></section>'
+                % (mech_list, note, rr_list))
+    actions = '<div class="wp-actions">%s</div>' % "".join(
+        '<a class="wp-btn%s" href="%s">%s</a>' % (cls, href, lab)
+        for cls, href, lab in [("", "/techniques/", "All techniques"), (" ghost", "/wiki/", "The wiki"),
+                               (" ghost", "/methodology/", "Methodology")])
+
+    rows = [("Category", cat_word), ("Status", t.get("status") or "not recorded"),
+            ("Updated", date_word(t.get("updated")) or "not recorded"),
+            ("Canonical sources", str(len(t.get("canonical_sources") or []))),
+            ("Sources", "%d, each with its tag" % len(src.items))]
+    see = [("All techniques", "/techniques/"), ("The local AI wiki", "/wiki/"),
+           ("Methodology", "/methodology/"), ("Suggest a technique", "/contribute/")]
+    hist = history_block([("Record last updated", date_word(t.get("updated")) or "not recorded")])
+    sources_html = '<section class="wp-sec" id="sources"><h2>Sources</h2>%s</section>' % src.html()
+    suggest = suggest_block("directory/data/techniques/%s.json" % tid, "This technique")
+    stub_text = ("This technique record carries little yet: add its mechanism, constraints and "
+                 "sources and this page grows.")
+    return page("technique", tid, "techniques", title, title, len(src.items), stub, stub_text, lead, nums,
+                "".join(figs_html), good, watch, try_html, actions, sources_html, hist, suggest,
+                infobox(title, rows, see), watch_kind="watch")

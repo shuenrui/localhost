@@ -46,6 +46,12 @@ SHOTS = [
     ("hardware-dgx-spark-390x844-light", "/hardware/dgx-spark/", PHONE, "light", False),
     ("hardware-gpu-8gb-1440x900-light", "/hardware/gpu-8gb/", DESK, "light", False),
     ("builds-atlas-1440x900-light", "/builds/atlas/", DESK, "light", False),
+    # SR-629 part 2c/2d: publisher and technique pages in the same look.
+    ("publisher-qwen-1440x900-light", "/publishers/qwen/", DESK, "light", False),
+    ("publisher-qwen-390x844-light", "/publishers/qwen/", PHONE, "light", False),
+    ("publisher-bartowski-1440x900-light", "/publishers/bartowski/", DESK, "light", False),
+    ("technique-native-mtp-1440x900-light", "/techniques/native-mtp/", DESK, "light", False),
+    ("technique-native-mtp-1440x900-dark", "/techniques/native-mtp/", DESK, "dark", False),
 ]
 
 
