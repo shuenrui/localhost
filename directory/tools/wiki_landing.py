@@ -705,6 +705,7 @@ def _skyline(data, src):
     f = figs.Fig(W, 360, "Isometric skyline of builds; tower height is GitHub stars on a log scale.",
                  cls="ld-sky")
     f.add(line(20, ground, W - 20, ground, 2))
+    flat_i = 0
     for i, (bid, b, fact) in enumerate(builds):
         x = 30 + i * gap + w / 2
         color = BUILD_KIND_COLOR.get(b.get("kind"), "ink")
@@ -716,11 +717,19 @@ def _skyline(data, src):
                     FACT_TAG.get(fact.get("tag"), "docs"), "checked %s" % date_word(fact["date"]))
         else:
             h = 18
-            label = "no stars fact"
+            label = "no stars"
         f.add('<a href="/builds/%s/" class="ld-tower" data-build="%s" data-kind="%s">'
               % (esc(bid), esc(bid), esc(b.get("kind") or "category")))
         f.add(iso(f, x, ground, w, w, h, color))
-        f.add(pill_svg(x - 26, ground - h - 40, label, "ink" if fact else "untested"))
+        # Centre each pill on its tower, keep it inside the frame, and stack the
+        # flat towers' pills in two rows so neighbours never overlap.
+        pw = figs.text_w(label, 12.5, 800) + 24
+        px = min(max(x - pw / 2, 4), W - pw - 4)
+        py = ground - h - 40
+        if not fact:
+            py -= 30 * (flat_i % 2)
+            flat_i += 1
+        f.add(pill_svg(px, py, label, "ink" if fact else "untested"))
         f.add(txt(x, ground + (w + w) / 4 + 16, b.get("name") or bid, 9, "middle", maxw=w + 16))
         f.add("</a>")
     cap = ("Tower height = GitHub stars (log scale), their docs. Builds without a stars fact are "
