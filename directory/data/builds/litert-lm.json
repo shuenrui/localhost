@@ -1,0 +1,62 @@
+{
+  "id": "litert-lm",
+  "name": "LiteRT-LM",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/google-ai-edge/LiteRT-LM",
+  "summary": "Google's production-ready framework for running LiteRT LLMs on edge devices with GPU and NPU acceleration.",
+  "summary_source": "https://api.github.com/repos/google-ai-edge/LiteRT-LM",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7048,
+      "source": "https://api.github.com/repos/google-ai-edge/LiteRT-LM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/google-ai-edge/LiteRT-LM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/google-ai-edge/LiteRT-LM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Android, iOS, Web, Desktop and IoT (e.g. Raspberry Pi); CLI on Linux, macOS, Windows",
+      "source": "https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Cross-platform with GPU and NPU accelerators",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/HEAD/README.md",
+      "quote": "**Hardware Acceleration**: Peak performance via GPU and NPU accelerators."
+    },
+    {
+      "text": "Runs multimodal models too (vision and audio inputs)",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/HEAD/README.md",
+      "quote": "**Multi-Modality**: Support for vision and audio inputs."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Swift bindings are still an early preview",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/HEAD/README.md",
+      "quote": "**Swift**            | 🚀 Early Preview | Native iOS & macOS"
+    }
+  ],
+  "checked": "2026-12-11"
+}

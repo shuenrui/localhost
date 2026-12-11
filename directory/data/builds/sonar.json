@@ -1,0 +1,55 @@
+{
+  "id": "sonar",
+  "name": "Sonar",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/dphnAI/sonar",
+  "summary": "vLLM-based inference engine for Hugging Face language and multimodal models with batching and quantization.",
+  "summary_source": "https://raw.githubusercontent.com/dphnAI/sonar/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 1920,
+      "source": "https://api.github.com/repos/dphnAI/sonar",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/dphnAI/sonar",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-04",
+      "source": "https://api.github.com/repos/dphnAI/sonar",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Linux x86-64 (NVIDIA CUDA, AMD ROCm, or CPU), Linux arm64 (NVIDIA CUDA or CPU), Apple silicon macOS (Metal)",
+      "source": "https://raw.githubusercontent.com/dphnAI/sonar/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Continuous batching, paged KV cache, speculative decoding",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/dphnAI/sonar/HEAD/README.md",
+      "quote": "It provides continuous batching, paged KV-cache management, optimized kernels, quantization, speculative decoding, and distributed serving."
+    },
+    {
+      "text": "Adds formats and platforms beyond upstream vLLM",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/dphnAI/sonar/HEAD/README.md",
+      "quote": "It includes additional model and quantization formats, sampling methods, kernels, platforms, and deployment features"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

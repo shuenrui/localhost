@@ -1,0 +1,55 @@
+{
+  "id": "openllm",
+  "name": "OpenLLM",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/bentoml/OpenLLM",
+  "summary": "Runs open-source LLMs as OpenAI-compatible APIs with a single command, built for Docker and Kubernetes deployment.",
+  "summary_source": "https://raw.githubusercontent.com/bentoml/OpenLLM/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 12628,
+      "source": "https://api.github.com/repos/bentoml/OpenLLM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/bentoml/OpenLLM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-23",
+      "source": "https://api.github.com/repos/bentoml/OpenLLM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Any open or custom model as OAI API, one command, chat UI",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/bentoml/OpenLLM/HEAD/README.md",
+      "quote": "OpenLLM allows developers to run **any open-source LLMs** (Llama 3.3, Qwen2.5, Phi3 and [more](#supported-models)) or **custom models** as **OpenAI-compatible APIs** with a single command."
+    },
+    {
+      "text": "Simplified path to Docker and Kubernetes deployment",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/bentoml/OpenLLM/HEAD/README.md",
+      "quote": "a simplified workflow for creating enterprise-grade cloud deployment with Docker and Kubernetes"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only public repositories can be added right now",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/bentoml/OpenLLM/HEAD/README.md",
+      "quote": "Currently, OpenLLM only supports adding public repositories."
+    }
+  ],
+  "checked": "2026-12-11"
+}

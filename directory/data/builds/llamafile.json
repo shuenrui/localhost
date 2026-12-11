@@ -1,0 +1,62 @@
+{
+  "id": "llamafile",
+  "name": "llamafile",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/mozilla-ai/llamafile",
+  "summary": "Distributes and runs local LLMs as a single-file executable built on llama.cpp.",
+  "summary_source": "https://api.github.com/repos/mozilla-ai/llamafile",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 26849,
+      "source": "https://api.github.com/repos/mozilla-ai/llamafile",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0 (MIT for its llama.cpp and whisper.cpp changes)",
+      "source": "https://raw.githubusercontent.com/mozilla-ai/llamafile/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/mozilla-ai/llamafile",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Most operating systems and CPU architectures; macOS, Linux, BSD, Windows",
+      "source": "https://raw.githubusercontent.com/mozilla-ai/llamafile/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Single-file executable, no installation",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mozilla-ai/llamafile/HEAD/README.md",
+      "quote": "a single-file executable (called a \"llamafile\") that runs locally on most operating systems and CPU architectures, with no installation."
+    },
+    {
+      "text": "Also ships whisperfile for one-file speech-to-text",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mozilla-ai/llamafile/HEAD/README.md",
+      "quote": "It supports transcription and translation of audio files across all the same platforms, with no installation required."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Windows cannot run files above 4GB",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mozilla-ai/llamafile/HEAD/README.md",
+      "quote": "Only executables under 4GB can run on Windows, so any llamafile above 4GB won't work."
+    }
+  ],
+  "checked": "2026-12-11"
+}

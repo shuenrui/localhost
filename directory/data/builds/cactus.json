@@ -1,0 +1,62 @@
+{
+  "id": "cactus",
+  "name": "Cactus",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/cactus-compute/cactus",
+  "summary": "Python package for running small text, speech and vision models locally with tool calling and fine-tuning.",
+  "summary_source": "https://raw.githubusercontent.com/cactus-compute/cactus/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 15377,
+      "source": "https://api.github.com/repos/cactus-compute/cactus",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/cactus-compute/cactus",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-29",
+      "source": "https://api.github.com/repos/cactus-compute/cactus",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Any machine with Python 3.9+ (pip install); cactus-mlx path needs Apple silicon, macOS 26+, Python 3.12+",
+      "source": "https://raw.githubusercontent.com/cactus-compute/cactus/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Text, speech and vision locally from one package",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/cactus-compute/cactus/HEAD/README.md",
+      "quote": "Run text, speech and vision models locally with one Python package. Cactus provides tool calling, structured extraction, transcription, image understanding and model fine-tuning."
+    },
+    {
+      "text": "Engine and weights download and cache on first use",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/cactus-compute/cactus/HEAD/README.md",
+      "quote": "The package downloads and caches the engine and requested model weights on first use. Inference runs locally and does not require JAX."
+    }
+  ],
+  "cons": [
+    {
+      "text": "MLX path needs Apple silicon and macOS 26+",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/cactus-compute/cactus/HEAD/README.md",
+      "quote": "Requires Apple silicon, macOS 26 or newer, and Python 3.12 or newer."
+    }
+  ],
+  "checked": "2026-12-11"
+}

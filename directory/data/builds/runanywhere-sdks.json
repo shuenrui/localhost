@@ -1,0 +1,68 @@
+{
+  "id": "runanywhere-sdks",
+  "name": "RunAnywhere",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/RunanywhereAI/runanywhere-sdks",
+  "summary": "SDKs for running LLMs, vision, speech and image generation locally on phones, browsers, desktops and servers.",
+  "summary_source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 10357,
+      "source": "https://api.github.com/repos/RunanywhereAI/runanywhere-sdks",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "RunAnywhere License (Apache 2.0 based, with additional commercial-use terms)",
+      "source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-10",
+      "source": "https://api.github.com/repos/RunanywhereAI/runanywhere-sdks",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "iOS/macOS, Android, web (WASM+WebGPU), Windows desktop (Electron), Python on Windows/macOS/Linux; Snapdragon NPU, Apple MLX/CoreML, NVIDIA CUDA opt-in, WebGPU, CPU",
+      "source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Routes each job to the best local accelerator",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+      "quote": "Engines register what they can run, and the highest-priority engine that fits the device wins"
+    },
+    {
+      "text": "Private by default, offline by design",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+      "quote": "Private by default. Offline by design. Accelerated by whatever silicon the device has."
+    }
+  ],
+  "cons": [
+    {
+      "text": "CUDA support is opt-in source build only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+      "quote": "CUDA is available as an opt-in source build"
+    },
+    {
+      "text": "Electron SDK is a Windows x64 preview, source build",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/RunanywhereAI/runanywhere-sdks/HEAD/README.md",
+      "quote": "Install: build from source (Windows x64 preview)"
+    }
+  ],
+  "checked": "2026-12-11"
+}
