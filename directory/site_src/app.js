@@ -3490,9 +3490,14 @@ function route() {
      "/techniques/" with no id are indexes; with an id they stay detail pages.
      Multi-page only, like models-home: the single file keeps today's routes. */
   if (MP && !p[1] && (name === "builds" || name === "publishers" || name === "techniques")) name += "-index";
+  /* SR-629 part 2c: the multi-page /hardware/ is the machines -> engines map
+     (a static wiki body); the fit tool moved to /hardware/check/. The single
+     file keeps "#/hardware" as the fit tool. */
+  if (MP && name === "hardware" && !p[1]) name = "hardware-map";
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
-    name === "hardware" && p[1] ? "machine" :
-    ({ tree: "tree", hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
+    name === "hardware" && p[1] && p[1] !== "check" ? "machine" :
+    ({ tree: "tree", hardware: "hardware", "hardware-map": "hardware-map", start: "start",
+      compare: "compare", models: "model", publishers: "publisher",
       methodology: "methodology", contribute: "contribute", battle: "battle",
       wiki: "wiki", builds: "build", techniques: "technique",
       "builds-index": "builds-index", "publishers-index": "publishers-index",
@@ -3534,8 +3539,8 @@ function route() {
   document.querySelectorAll(".tab").forEach(function (t) {
     var active = state.route === "model" || state.route === "models-home" ? "models-home" :
       state.route === "recipe" || state.route === "directory" ? "directory" :
-      state.route === "machine" ? "hardware" :
-      state.route === "build" || state.route === "technique" ||
+      state.route === "machine" || state.route === "hardware-map" ? "hardware" :
+      state.route === "build" || state.route === "technique" || state.route === "start" ||
       state.route === "builds-index" || state.route === "publishers-index" ||
       state.route === "techniques-index" ? "wiki" : state.route;
     var on = t.getAttribute("data-route") === active;
@@ -3558,6 +3563,8 @@ function route() {
   else if (state.route === "models-home") viewModelsHome();
   else if (state.route === "directory") { viewDirectory(); writeHash(); }
   else if (state.route === "hardware") viewHardware();
+  else if (state.route === "hardware-map") { if (wikiPageHere()) enhanceWikiPage(); else viewHardware(); }
+  else if (state.route === "start") { if (wikiPageHere()) enhanceWikiPage(); else notFound("The start page is not available in this build."); }
   else if (state.route === "machine") { if (wikiPageHere()) enhanceWikiPage(); else viewMachine(p[1]); }
   else if (state.route === "compare") viewCompare();
   else if (state.route === "recipe") { if (wikiPageHere()) enhanceWikiPage(); else viewRecipe(p[1]); }
@@ -3569,7 +3576,7 @@ function route() {
   else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
   else if (state.route === "build") { if (wikiPageHere()) enhanceWikiPage(); else viewBuild(p[1]); }
   else if (state.route === "technique") { if (wikiPageHere()) enhanceWikiPage(); else viewTechnique(p[1]); }
-  else if (state.route === "builds-index") viewBuildsIndex();
+  else if (state.route === "builds-index") { if (wikiPageHere()) enhanceWikiPage(); else viewBuildsIndex(); }
   else if (state.route === "publishers-index") viewPublishersIndex();
   else if (state.route === "techniques-index") viewTechniquesIndex();
   else notFound("The route “" + (MP ? location.pathname : location.hash) + "” does not exist in this directory.");
@@ -3588,7 +3595,8 @@ function setDocTitle() {
   else if (state.route === "technique") { var te = TECH[id]; t = te ? te.name + " — concept" : "Concept not found"; }
   else t = { tree: "localhost wiki", "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
     methodology: "Methodology", contribute: "Contribute", battle: "Model battle results", wiki: "The local AI wiki",
-    "builds-index": "Builds", "publishers-index": "People & publishers", "techniques-index": "Techniques" }[state.route] || "Page not found";
+    "builds-index": "Builds & people", "publishers-index": "People & publishers", "techniques-index": "Techniques",
+    start: "Start here", "hardware-map": "Machines" }[state.route] || "Page not found";
   document.title = t + " · " + base;
 }
 function setRail(html) { var r = el("rail"); r.innerHTML = html; r.hidden = !html; }
@@ -3626,6 +3634,8 @@ function currentView() {
     case "model": return wikiPageHere() ? function () {} : function () { viewModel(state.params.id); };
     case "publisher": return function () { viewPublisher(state.params.id); };
     case "hardware": return viewHardware;
+    case "hardware-map": return wikiPageHere() ? function () {} : viewHardware;
+    case "start": return wikiPageHere() ? function () {} : null;
     case "machine": return wikiPageHere() ? function () {} : function () { viewMachine(state.params.id); };
     case "compare": return viewCompare;
     case "methodology": return viewMethodology;
@@ -3634,7 +3644,7 @@ function currentView() {
     case "wiki": return viewWiki;
     case "build": return wikiPageHere() ? function () {} : function () { viewBuild(state.params.id); };
     case "technique": return function () { viewTechnique(state.params.id); };
-    case "builds-index": return viewBuildsIndex;
+    case "builds-index": return wikiPageHere() ? function () {} : viewBuildsIndex;
     case "publishers-index": return viewPublishersIndex;
     case "techniques-index": return viewTechniquesIndex;
     default: return null;

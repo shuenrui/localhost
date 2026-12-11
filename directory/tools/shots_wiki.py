@@ -9,6 +9,8 @@ page for reading.
 
 Usage:
     PLAYWRIGHT_CHROMIUM=/usr/bin/chromium python3 directory/tools/shots_wiki.py
+    # optional: name shot stems to shoot only those (skips the stub probe)
+    PLAYWRIGHT_CHROMIUM=/usr/bin/chromium python3 directory/tools/shots_wiki.py start-1440
 """
 
 from __future__ import annotations
@@ -52,6 +54,12 @@ SHOTS = [
     ("publisher-bartowski-1440x900-light", "/publishers/bartowski/", DESK, "light", False),
     ("technique-native-mtp-1440x900-light", "/techniques/native-mtp/", DESK, "light", False),
     ("technique-native-mtp-1440x900-dark", "/techniques/native-mtp/", DESK, "dark", False),
+    # SR-631 (job B2a): the three landing pages, in the names the job asked for.
+    ("start-1440", "/start/", DESK, "light", False),
+    ("start-1440-dark", "/start/", DESK, "dark", False),
+    ("start-390", "/start/", PHONE, "light", False),
+    ("machines-1440", "/hardware/", DESK, "light", False),
+    ("builds-1440", "/builds/", DESK, "light", False),
 ]
 
 
@@ -61,6 +69,14 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 def main() -> int:
+    shots = SHOTS
+    only = set(sys.argv[1:])
+    if only:
+        unknown = only - {s[0] for s in SHOTS}
+        if unknown:
+            print("unknown shot stems: %s" % ", ".join(sorted(unknown)), file=sys.stderr)
+            return 1
+        shots = [s for s in SHOTS if s[0] in only]
     if not os.path.isdir(SITE):
         print("site_pages/ missing — run python3 directory/build.py first", file=sys.stderr)
         return 1
@@ -82,7 +98,7 @@ def main() -> int:
             if exe:
                 kwargs["executable_path"] = exe
             browser = pw.chromium.launch(**kwargs)
-            for stem, path, vp, theme, full in SHOTS:
+            for stem, path, vp, theme, full in shots:
                 page = browser.new_page(viewport=vp)
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
@@ -95,24 +111,26 @@ def main() -> int:
                 page.screenshot(path=dest, full_page=full)
                 written.append((dest, errors))
                 page.close()
-            # One stub page, if the build has one (data-stub="1").
-            stub = browser.new_page(viewport=DESK)
-            stub.goto(BASE + "/recipes/", wait_until="domcontentloaded")
-            found = None
-            for cand in ("/models/kolibri-1-1/", "/recipes/cadence-9b-q4-k-m-llama-cpp-bartowski/"):
-                stub.goto(BASE + cand, wait_until="domcontentloaded")
-                if stub.evaluate("() => { const w = document.getElementById('wiki-page');"
-                                 " return !!w && w.getAttribute('data-stub') === '1'; }"):
-                    found = cand
-                    break
-            if found:
-                stub.wait_for_selector("#wiki-page", timeout=10000)
-                dest = os.path.join(OUT, "stub-%s-1440x900-light.png"
-                                    % found.strip("/").replace("/", "-"))
-                stub.screenshot(path=dest)
-                written.append((dest, []))
-            else:
-                print("no stub page found")
+            # One stub page, if the build has one (data-stub="1"). Skipped when
+            # the caller named specific stems (only those shots are wanted).
+            if not only:
+                stub = browser.new_page(viewport=DESK)
+                stub.goto(BASE + "/recipes/", wait_until="domcontentloaded")
+                found = None
+                for cand in ("/models/kolibri-1-1/", "/recipes/cadence-9b-q4-k-m-llama-cpp-bartowski/"):
+                    stub.goto(BASE + cand, wait_until="domcontentloaded")
+                    if stub.evaluate("() => { const w = document.getElementById('wiki-page');"
+                                     " return !!w && w.getAttribute('data-stub') === '1'; }"):
+                        found = cand
+                        break
+                if found:
+                    stub.wait_for_selector("#wiki-page", timeout=10000)
+                    dest = os.path.join(OUT, "stub-%s-1440x900-light.png"
+                                        % found.strip("/").replace("/", "-"))
+                    stub.screenshot(path=dest)
+                    written.append((dest, []))
+                else:
+                    print("no stub page found")
             browser.close()
     finally:
         httpd.shutdown()

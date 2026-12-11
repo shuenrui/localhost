@@ -52,6 +52,19 @@ machine and build page:
   * no page errors and no request to a host other than this server and the
     vote counter (the source links are only fetched when a reader clicks).
 
+SR-629 part 2c adds the three landing pages (job B2a, SR-631): /start/,
+/hardware/ and /builds/ each answer 200 with exactly one h1 that matches its
+own index.json, stay under 200 KB of HTML, raise no JS error at 1440 or 390,
+scroll no wider than the phone viewport, still show their headings and counts
+with JavaScript off, and fetch nothing from another host. The machines page
+lists every recorded machine and the builds page every recorded build and
+publisher, and every one of those links resolves. The front page still shows
+its seven chapters, "Start here" among them, and that chapter links to
+/start/ (in the tree, and in the static no-JS table of contents). Finally the
+numbers printed on the three pages are re-derived from directory/data with
+the landing module's own helpers: a number that is not in the data, and not
+computed from it, fails.
+
 Usage:
     PLAYWRIGHT_CHROMIUM=/usr/bin/chromium python3 directory/tools/check_pages.py
 
@@ -61,9 +74,11 @@ Prints one line per page and a summary "pages N, fails M". Exit 1 on any fail.
 from __future__ import annotations
 
 import functools
+import html
 import http.server
 import json
 import os
+import re
 import sys
 import threading
 import urllib.parse
@@ -71,6 +86,8 @@ import urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))          # directory/tools
 ROOT = os.path.dirname(HERE)                               # directory
 SITE = os.path.join(ROOT, "site_pages")
+if ROOT not in sys.path:  # build.py and tools/ live in directory/
+    sys.path.insert(0, ROOT)
 PORT = 8850
 BASE = "http://127.0.0.1:%d" % PORT
 COUNTER_URL = "https://local-counter.innstance.app"
@@ -424,6 +441,289 @@ def nojs_problems(info: dict | None, want_h1: str) -> list[str]:
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):  # keep the check output readable
         pass
+
+
+# ------------------------------------------------- landing pages (SR-631)
+
+LANDING = ["/start/", "/hardware/", "/builds/"]
+LANDING_LIMIT = 200 * 1024
+_MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+
+
+def _digit_runs(s) -> list[str]:
+    return re.findall(r"\d+(?:[.,]\d+)?", str(s))
+
+
+def data_numbers(data: dict) -> set[str]:
+    """Every number a landing page may print, derived from directory/data.
+
+    Three families, all computed here and none typed:
+      * every numeric value in the records, in the shapes the build prints it
+        (0-3 decimals, thousands separators) plus the digit runs of its text;
+      * every digit run inside a data string (machine names such as
+        "RTX 3090", checkpoint names, dates);
+      * the aggregates the landing pages compute, obtained by calling
+        tools/wiki_landing.py's own helpers on the same records.
+    A number on a page that is in none of these was typed by hand.
+    """
+    allowed: set[str] = set()
+
+    def add_num(v):
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            return
+        for nd in (0, 1, 2, 3):
+            allowed.add(("%." + str(nd) + "f") % f)
+            allowed.add(("%g") % round(f, nd))
+        if f.is_integer():
+            allowed.add("{:,}".format(int(f)))
+        allowed.add(str(v))
+
+    def add_text(s):
+        for run in _digit_runs(s):
+            allowed.add(run)
+            add_num(run.replace(",", ""))
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, bool):
+            pass
+        elif isinstance(o, (int, float)):
+            add_num(o)
+        elif isinstance(o, str):
+            add_text(o)
+
+    walk(data)
+
+    from tools import wiki_landing as wl  # the pages' own derivations
+
+    for st in wl.hw_stats(data).values():
+        for k in ("recipes", "measured", "broke"):
+            add_num(st[k])
+        add_num(len(st["models"]))
+        for n in st["engines"].values():
+            add_num(n)
+    for n in wl.engine_stats(data).values():
+        add_num(n)
+    for n in wl.status_counts(data).values():
+        add_num(n)
+    for n in wl.pub_recipe_counts(data).values():
+        add_num(n)
+    for hw in data["hardware"].values():
+        add_num(wl.usable_gb(hw))
+    for b in data["builds"].values():
+        fact = wl.stars_of(b)
+        if fact:
+            add_num(fact["value"])
+            add_text(wl.stars_label(fact["value"]))
+    for s in data["setups"]:
+        add_num((s.get("variation") or {}).get("size_gb"))
+        add_num((s.get("requirements") or {}).get("memory_gb"))
+        for m in s.get("measurements") or []:
+            add_num(m.get("value"))
+        rep = wl.we.rep_decode(s)
+        if rep:
+            add_num(rep["value"])
+    kinds: dict[str, int] = {}
+    for p in data["publishers"].values():
+        k = p.get("kind") or "individual"
+        kinds[k] = kinds.get(k, 0) + 1
+    for n in kinds.values():
+        add_num(n)
+    add_num(len(data.get("articles") or {}))
+    # the mini skyline's own "top N" cut-off, read from the function signature
+    import inspect
+    top = inspect.signature(wl._mini_skyline).parameters["top"].default
+    if isinstance(top, int):
+        add_num(top)
+        add_num(min(top, len(data["builds"])))
+    # the memory figure and the token race: the same maths the page does
+    moe = wl.setup_by_id(data, wl.RACE_MOE)
+    dense = wl.setup_by_id(data, wl.RACE_DENSE)
+    weights = moe["variation"]["size_gb"]
+    need = (moe.get("requirements") or {}).get("memory_gb")
+    if need is None:
+        mm = [m for m in moe.get("measurements", []) if m.get("metric") == "memory_gb"]
+        need = mm[0]["value"] if mm else weights
+    add_num(round(need - weights, 2))
+    for hid in wl.MEM_CHIPS:
+        hw = data["hardware"].get(hid)
+        if hw:
+            add_num(abs(wl.usable_gb(hw) - need))
+    add_num(wl.we.rep_decode(moe)["value"] / wl.we.rep_decode(dense)["value"])
+    return allowed
+
+
+def page_numbers(html_text: str) -> list[str]:
+    """Every number a reader sees on a page: the visible text of the body,
+    minus the page's own furniture (scripts, styles, the step ordinals and the
+    stepper, the [n] source refs, the "Sources (n)" tab count and dates)."""
+    body = html_text.split("<body", 1)[-1]
+    body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", body)
+    body = re.sub(r'(?is)<nav class="ld-stepper".*?</nav>', " ", body)
+    body = re.sub(r'(?is)<span class="ld-(?:step|rung)-n">.*?</span>', " ", body)
+    body = re.sub(r"(?s)<[^>]+>", " ", body)
+    text = html.unescape(body)
+    text = re.sub(r"\[\d+\]", " ", text)
+    text = re.sub(r"Sources \(\d+\)", " ", text)
+    text = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", " ", text)
+    text = re.sub(r"\b\d{1,2} (?:%s) \d{4}\b" % _MONTHS, " ", text)
+    return _digit_runs(text)
+
+
+def landing_checks(browser, data: dict) -> None:
+    """SR-631 (job B2a): /start/, /hardware/ and /builds/ in a real browser."""
+    allowed = data_numbers(data)
+    desk = browser.new_page(viewport={"width": 1440, "height": 1000})
+    desk.set_default_timeout(20000)
+    js_errors: list[str] = []
+    requests: list[str] = []
+    desk.on("pageerror", lambda err: js_errors.append("pageerror: %s" % err))
+    desk.on("request", lambda r: requests.append(r.url))
+    desk.on("console", lambda msg: js_errors.append("console: %s" % msg.text)
+            if msg.type == "error" and COUNTER_URL not in (msg.text or "") else None)
+    phone = browser.new_page(viewport={"width": 390, "height": 844})
+    phone.set_default_timeout(20000)
+    phone_errors: list[str] = []
+    phone.on("pageerror", lambda err: phone_errors.append("pageerror: %s" % err))
+    nojs_ctx = browser.new_context(java_script_enabled=False,
+                                   viewport={"width": 1440, "height": 900})
+    nojs = nojs_ctx.new_page()
+    nojs.set_default_timeout(20000)
+    try:
+        for url_path in LANDING:
+            js_errors.clear()
+            requests.clear()
+            problems = []
+            resp = desk.goto(BASE + url_path, wait_until="domcontentloaded")
+            status = resp.status if resp else 0
+            if status != 200:
+                problems.append("HTTP %s" % status)
+            h1s = desk.evaluate(
+                "() => [...document.querySelectorAll('h1')].map(h => h.textContent.trim())")
+            if len(h1s) != 1:
+                problems.append("%d h1 elements, want exactly 1" % len(h1s))
+            doc = json_doc(url_path)
+            if doc is None:
+                problems.append("no index.json of its own")
+            elif h1s and h1s[0] != doc.get("title"):
+                problems.append("h1 %r != index.json title %r" % (h1s[0], doc.get("title")))
+            size = os.path.getsize(os.path.join(SITE, url_path.strip("/"), "index.html"))
+            if size > LANDING_LIMIT:
+                problems.append("%.0f KB of HTML (limit 200 KB)" % (size / 1024.0))
+            if js_errors:
+                problems.append("%d JS errors at 1440: %s" % (len(js_errors), "; ".join(js_errors[:3])))
+            for url in requests:
+                parsed = urllib.parse.urlparse(url)
+                if parsed.scheme in ("data", "blob", "about"):
+                    continue
+                if (parsed.hostname or "") not in ALLOWED_HOSTS:
+                    problems.append("request to another host: %s" % url[:80])
+            report("landing %s: 200, one h1, own index.json, <= 200 KB, no JS errors, "
+                   "no external request" % url_path, not problems, "; ".join(problems))
+
+            # 390x844: no horizontal scroll, no JS error.
+            phone_errors.clear()
+            phone.goto(BASE + url_path, wait_until="domcontentloaded")
+            dims = phone.evaluate(
+                "() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+            ok = dims["sw"] <= dims["iw"] and not phone_errors
+            report("landing %s: 390x844 no horizontal scroll, no JS errors" % url_path, ok,
+                   "" if ok else "scrollWidth %s > innerWidth %s; %s"
+                   % (dims["sw"], dims["iw"], "; ".join(phone_errors[:2])))
+
+            # JavaScript off: the headings and the counts are in the HTML.
+            nojs.goto(BASE + url_path, wait_until="domcontentloaded")
+            info = nojs.evaluate("""() => ({
+                h1: document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : null,
+                nums: document.querySelectorAll('.wp-nums .wp-num').length,
+                figs: document.querySelectorAll('.wp-fig svg').length})""")
+            ok = bool(info["h1"]) and info["nums"] >= 1 and info["figs"] >= 1
+            report("landing %s: no-JS still shows its heading, counts and figures" % url_path, ok,
+                   "" if ok else "h1 %r, %d key numbers, %d figures"
+                   % (info["h1"], info["nums"], info["figs"]))
+
+            # every number on the page comes from directory/data
+            with open(os.path.join(SITE, url_path.strip("/"), "index.html"), encoding="utf-8") as fh:
+                stray = sorted({n for n in page_numbers(fh.read()) if n not in allowed})
+            report("landing %s: every number comes from directory/data" % url_path, not stray,
+                   "" if not stray else "%d hand-typed: %s" % (len(stray), ", ".join(stray[:12])))
+
+        # The machines page lists every recorded machine; every link resolves.
+        desk.goto(BASE + "/hardware/", wait_until="domcontentloaded")
+        want = sorted("/hardware/%s/" % hid for hid in data["hardware"])
+        got = desk.evaluate(
+            "() => [...document.querySelectorAll('a.ld-node')].map(a => a.getAttribute('href'))")
+        missing = [h for h in want if h not in got]
+        dead = [h for h in want if desk.request.get(BASE + h).status != 200]
+        report("landing /hardware/: all %d machines listed, every machine link resolves"
+               % len(want), not missing and not dead,
+               "" if not missing and not dead else "missing %s; dead %s" % (missing[:3], dead[:3]))
+
+        # The builds page lists every build and every publisher; links resolve.
+        desk.goto(BASE + "/builds/", wait_until="domcontentloaded")
+        want_b = sorted("/builds/%s/" % bid for bid in data["builds"])
+        got_b = desk.evaluate(
+            "() => [...document.querySelectorAll('a.ld-tower')].map(a => a.getAttribute('href'))")
+        want_p = sorted("/publishers/%s/" % pid for pid in data["publishers"])
+        got_p = desk.evaluate(
+            "() => [...document.querySelectorAll('.ld-person a')].map(a => a.getAttribute('href'))")
+        missing = [h for h in want_b + want_p if h not in got_b + got_p]
+        dead = [h for h in want_b + want_p if desk.request.get(BASE + h).status != 200]
+        report("landing /builds/: all %d builds and %d publishers listed, every link resolves"
+               % (len(want_b), len(want_p)), not missing and not dead,
+               "" if not missing and not dead else "missing %s; dead %s" % (missing[:3], dead[:3]))
+
+        # Front page: the chapters come from its own index.json, "Start here"
+        # is one of them, and that chapter links to /start/ -- in the tree
+        # (slide and phone outline) and in the static no-JS contents.
+        with open(os.path.join(SITE, "index.json"), encoding="utf-8") as fh:
+            home = json.load(fh)
+        chapters = home["tree"]["children"]
+        names_want = [c["name"] for c in chapters]
+        start = next((c for c in chapters if c["name"] == "Start here"), None)
+        report("front page: 7 chapters, Start here among them",
+               len(chapters) == 7 and start is not None,
+               "" if len(chapters) == 7 and start is not None else "chapters %r" % names_want)
+        desk.goto(BASE + "/", wait_until="domcontentloaded")
+        desk.wait_for_selector(".chap", timeout=10000)
+        names = desk.eval_on_selector_all(".chap b", "els => els.map(e => e.textContent.trim())")
+        report("front page: the tree renders the same 7 chapters", names == names_want,
+               "" if names == names_want else "got %r" % names)
+        href = desk.evaluate("""() => {
+            const c = [...document.querySelectorAll('.chap')].find(
+                x => x.querySelector('b').textContent.trim() === 'Start here');
+            const a = c ? c.querySelector('a[href]') : null;
+            return a ? a.getAttribute('href') : null; }""")
+        ok = href == "/start/" and desk.request.get(BASE + "/start/").status == 200
+        report("front page: the Start here chapter links to /start/ and it resolves", ok,
+               "" if ok else "chapter link %r" % href)
+        phone.goto(BASE + "/", wait_until="domcontentloaded")
+        phone.wait_for_selector(".tw-outline .o-chap", timeout=10000)
+        olink = phone.evaluate("""() => {
+            const c = [...document.querySelectorAll('.tw-outline .o-chap')].find(
+                x => x.querySelector('b').textContent.trim() === 'Start here');
+            const a = c ? c.querySelector('a[href]') : null;
+            return a ? a.getAttribute('href') : null; }""")
+        report("front page 390: the Start here chapter links to /start/", olink == "/start/",
+               "" if olink == "/start/" else "outline link %r" % olink)
+        with open(os.path.join(SITE, "index.html"), encoding="utf-8") as fh:
+            home_html = fh.read()
+        brief = home_html.split('<section id="agent-brief">', 1)[-1].split("</section>", 1)[0]
+        report("front page (no JS): the static contents links Start here to /start/",
+               '<a href="/start/">Start here' in brief,
+               "" if '<a href="/start/">Start here' in brief else "no /start/ link in #agent-brief")
+    finally:
+        desk.close()
+        phone.close()
+        nojs.close()
+        nojs_ctx.close()
 
 
 def main() -> int:
@@ -834,6 +1134,15 @@ def main() -> int:
             report("recipe page: no JS errors while using the features", not fn_errors,
                    "; ".join(fn_errors[:3]))
             fn_ctx.close()
+
+            # ------------------------------ SR-631 (job B2a): landing pages
+            # The records the pages are built from, read the same way the
+            # build reads them, so the number check compares against data.
+            try:
+                import build as _build
+                landing_checks(browser, _build.collect())
+            except Exception as exc:  # a broken landing page must not hide the rest
+                report("landing pages (SR-631)", False, str(exc).splitlines()[0])
 
             browser.close()
     finally:

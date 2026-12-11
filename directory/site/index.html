@@ -1464,6 +1464,14 @@ body.tree-home .foot p{color:var(--w-mute);font-family:var(--font-wiki)}
 .tw .chaps{position:absolute;left:110px;right:110px;top:250px;display:grid;grid-template-columns:repeat(8,1fr)}
 .tw .chap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
   cursor:pointer;padding:0 6px;background:none;border:0;font:inherit;color:inherit}
+/* SR-631: the folder itself is the button; the chapter's own page is a second,
+   real link under it (a link inside a button is invalid HTML). */
+.tw .chap-btn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:6px;cursor:pointer;width:100%;font:inherit;color:inherit}
+.tw .chap-link{margin-top:2px;font-size:13px;font-weight:800;line-height:1.5;padding:1px 10px;
+  border-radius:999px;border:1.5px solid var(--w-ink);background:var(--w-card);color:var(--w-ink);
+  text-decoration:none;white-space:nowrap}
+.tw .chap-link:hover{background:var(--w-ink);color:var(--w-paper)}
 .tw .chap::before{content:"";position:absolute;top:-34px;left:50%;height:34px;border-left:2px solid var(--w-ink)}
 .tw .chap .fd{transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}
 .tw .chap.on .fd{transform:translate(-3px,-3px);filter:drop-shadow(5px 5px 0 var(--w-ink))}
@@ -1479,7 +1487,7 @@ body.tree-home .foot p{color:var(--w-mute);font-family:var(--font-wiki)}
 .tw .chap.k-green i{color:var(--w-on-green)}
 .tw .chap.k-blue i{color:var(--w-on-blue)}
 .tw .chap.k-yellow i{color:var(--w-on-yellow)}
-.tw .chap:focus-visible{outline:2px solid var(--w-ink);outline-offset:4px}
+.tw .chap-btn:focus-visible{outline:2px solid var(--w-ink);outline-offset:4px}
 
 /* branch */
 .tw .branch{position:absolute;top:466px;bottom:60px}
@@ -1550,6 +1558,11 @@ body.tree-home .foot p{color:var(--w-mute);font-family:var(--font-wiki)}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tw-outline .o-chap.on .o-row .fd path{fill:var(--kt)}
 .tw-outline .o-chap.on .o-row .fd .front{fill:var(--k)}
+/* SR-631: the chapter's own page, as a real link under the folder row. */
+.tw-outline .o-link{display:inline-block;margin:0 4px 10px;font-size:12px;font-weight:800;
+  line-height:1.5;padding:2px 10px;border-radius:999px;border:1.5px solid var(--w-ink);
+  background:var(--w-card);color:var(--w-ink);text-decoration:none}
+.tw-outline .o-link:hover{background:var(--w-ink);color:var(--w-paper)}
 .tw-outline .o-branch{padding:2px 0 12px}
 .tw-outline .tr{padding-left:30px}
 .tw-outline .tr>li::before{left:-30px;width:22px}
@@ -4205,7 +4218,8 @@ function renderOutline() {
     var on = c.name === S.c;
     h += '<div class="o-chap k-' + c.color + (on ? " on" : "") + '">' +
       '<button type="button" class="o-row" data-i="' + i + '">' + FOLDER(44, 34) +
-      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>";
+      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>" +
+      (c.url ? '<a class="o-link" href="' + esc(c.url) + '">Open page</a>' : "") + "</div>";
     if (on) {
       var r2 = collapse2(c.children);
       h += '<div class="o-branch"><ul class="tr t2">';
@@ -4310,11 +4324,22 @@ function mount(main) {
 
   chapsEl = document.getElementById("tw-chaps");
   chapsEl.innerHTML = CH.map(function (c, i) {
-    return '<button type="button" class="chap k-' + c.color + '" data-i="' + i + '">' + FOLDER(66, 51) +
-      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>";
+    /* SR-631: a chapter that has a page of its own (Start here -> /start/,
+       Machines -> /hardware/, Builds & people -> /builds/) stays a folder --
+       clicking it opens its children -- and carries a second, real link to
+       that page. The link sits OUTSIDE the button (a link inside a button is
+       invalid HTML) and stops the click, so following it never toggles the
+       folder on the way out. */
+    return '<div class="chap k-' + c.color + '" data-i="' + i + '">' +
+      '<button type="button" class="chap-btn" data-i="' + i + '">' + FOLDER(66, 51) +
+      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>" +
+      (c.url ? '<a class="chap-link" href="' + esc(c.url) + '">Open page</a>' : "") + "</div>";
   }).join("");
   chapsEl.querySelectorAll(".chap").forEach(function (b) {
     b.addEventListener("click", function () { open(CH[+b.getAttribute("data-i")].name); });
+  });
+  chapsEl.querySelectorAll(".chap-link").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.stopPropagation(); });
   });
   wire();
 
@@ -7837,9 +7862,14 @@ function route() {
      "/techniques/" with no id are indexes; with an id they stay detail pages.
      Multi-page only, like models-home: the single file keeps today's routes. */
   if (MP && !p[1] && (name === "builds" || name === "publishers" || name === "techniques")) name += "-index";
+  /* SR-629 part 2c: the multi-page /hardware/ is the machines -> engines map
+     (a static wiki body); the fit tool moved to /hardware/check/. The single
+     file keeps "#/hardware" as the fit tool. */
+  if (MP && name === "hardware" && !p[1]) name = "hardware-map";
   state.route = name === "models-home" ? "models-home" : name === "recipes" ? (p[1] ? "recipe" : "directory") :
-    name === "hardware" && p[1] ? "machine" :
-    ({ tree: "tree", hardware: "hardware", compare: "compare", models: "model", publishers: "publisher",
+    name === "hardware" && p[1] && p[1] !== "check" ? "machine" :
+    ({ tree: "tree", hardware: "hardware", "hardware-map": "hardware-map", start: "start",
+      compare: "compare", models: "model", publishers: "publisher",
       methodology: "methodology", contribute: "contribute", battle: "battle",
       wiki: "wiki", builds: "build", techniques: "technique",
       "builds-index": "builds-index", "publishers-index": "publishers-index",
@@ -7881,8 +7911,8 @@ function route() {
   document.querySelectorAll(".tab").forEach(function (t) {
     var active = state.route === "model" || state.route === "models-home" ? "models-home" :
       state.route === "recipe" || state.route === "directory" ? "directory" :
-      state.route === "machine" ? "hardware" :
-      state.route === "build" || state.route === "technique" ||
+      state.route === "machine" || state.route === "hardware-map" ? "hardware" :
+      state.route === "build" || state.route === "technique" || state.route === "start" ||
       state.route === "builds-index" || state.route === "publishers-index" ||
       state.route === "techniques-index" ? "wiki" : state.route;
     var on = t.getAttribute("data-route") === active;
@@ -7905,6 +7935,8 @@ function route() {
   else if (state.route === "models-home") viewModelsHome();
   else if (state.route === "directory") { viewDirectory(); writeHash(); }
   else if (state.route === "hardware") viewHardware();
+  else if (state.route === "hardware-map") { if (wikiPageHere()) enhanceWikiPage(); else viewHardware(); }
+  else if (state.route === "start") { if (wikiPageHere()) enhanceWikiPage(); else notFound("The start page is not available in this build."); }
   else if (state.route === "machine") { if (wikiPageHere()) enhanceWikiPage(); else viewMachine(p[1]); }
   else if (state.route === "compare") viewCompare();
   else if (state.route === "recipe") { if (wikiPageHere()) enhanceWikiPage(); else viewRecipe(p[1]); }
@@ -7916,7 +7948,7 @@ function route() {
   else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
   else if (state.route === "build") { if (wikiPageHere()) enhanceWikiPage(); else viewBuild(p[1]); }
   else if (state.route === "technique") { if (wikiPageHere()) enhanceWikiPage(); else viewTechnique(p[1]); }
-  else if (state.route === "builds-index") viewBuildsIndex();
+  else if (state.route === "builds-index") { if (wikiPageHere()) enhanceWikiPage(); else viewBuildsIndex(); }
   else if (state.route === "publishers-index") viewPublishersIndex();
   else if (state.route === "techniques-index") viewTechniquesIndex();
   else notFound("The route “" + (MP ? location.pathname : location.hash) + "” does not exist in this directory.");
@@ -7935,7 +7967,8 @@ function setDocTitle() {
   else if (state.route === "technique") { var te = TECH[id]; t = te ? te.name + " — concept" : "Concept not found"; }
   else t = { tree: "localhost wiki", "models-home": "Models", directory: "All recipes", hardware: "Check my hardware", compare: "Compare recipes",
     methodology: "Methodology", contribute: "Contribute", battle: "Model battle results", wiki: "The local AI wiki",
-    "builds-index": "Builds", "publishers-index": "People & publishers", "techniques-index": "Techniques" }[state.route] || "Page not found";
+    "builds-index": "Builds & people", "publishers-index": "People & publishers", "techniques-index": "Techniques",
+    start: "Start here", "hardware-map": "Machines" }[state.route] || "Page not found";
   document.title = t + " · " + base;
 }
 function setRail(html) { var r = el("rail"); r.innerHTML = html; r.hidden = !html; }
@@ -7973,6 +8006,8 @@ function currentView() {
     case "model": return wikiPageHere() ? function () {} : function () { viewModel(state.params.id); };
     case "publisher": return function () { viewPublisher(state.params.id); };
     case "hardware": return viewHardware;
+    case "hardware-map": return wikiPageHere() ? function () {} : viewHardware;
+    case "start": return wikiPageHere() ? function () {} : null;
     case "machine": return wikiPageHere() ? function () {} : function () { viewMachine(state.params.id); };
     case "compare": return viewCompare;
     case "methodology": return viewMethodology;
@@ -7981,7 +8016,7 @@ function currentView() {
     case "wiki": return viewWiki;
     case "build": return wikiPageHere() ? function () {} : function () { viewBuild(state.params.id); };
     case "technique": return function () { viewTechnique(state.params.id); };
-    case "builds-index": return viewBuildsIndex;
+    case "builds-index": return wikiPageHere() ? function () {} : viewBuildsIndex;
     case "publishers-index": return viewPublishersIndex;
     case "techniques-index": return viewTechniquesIndex;
     default: return null;

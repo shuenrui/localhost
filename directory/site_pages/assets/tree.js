@@ -251,7 +251,8 @@ function renderOutline() {
     var on = c.name === S.c;
     h += '<div class="o-chap k-' + c.color + (on ? " on" : "") + '">' +
       '<button type="button" class="o-row" data-i="' + i + '">' + FOLDER(44, 34) +
-      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>";
+      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>" +
+      (c.url ? '<a class="o-link" href="' + esc(c.url) + '">Open page</a>' : "") + "</div>";
     if (on) {
       var r2 = collapse2(c.children);
       h += '<div class="o-branch"><ul class="tr t2">';
@@ -356,11 +357,22 @@ function mount(main) {
 
   chapsEl = document.getElementById("tw-chaps");
   chapsEl.innerHTML = CH.map(function (c, i) {
-    return '<button type="button" class="chap k-' + c.color + '" data-i="' + i + '">' + FOLDER(66, 51) +
-      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>";
+    /* SR-631: a chapter that has a page of its own (Start here -> /start/,
+       Machines -> /hardware/, Builds & people -> /builds/) stays a folder --
+       clicking it opens its children -- and carries a second, real link to
+       that page. The link sits OUTSIDE the button (a link inside a button is
+       invalid HTML) and stops the click, so following it never toggles the
+       folder on the way out. */
+    return '<div class="chap k-' + c.color + '" data-i="' + i + '">' +
+      '<button type="button" class="chap-btn" data-i="' + i + '">' + FOLDER(66, 51) +
+      "<b>" + esc(c.name) + "</b><i>" + esc(c.level) + "</i><span>" + esc(c.count) + "</span></button>" +
+      (c.url ? '<a class="chap-link" href="' + esc(c.url) + '">Open page</a>' : "") + "</div>";
   }).join("");
   chapsEl.querySelectorAll(".chap").forEach(function (b) {
     b.addEventListener("click", function () { open(CH[+b.getAttribute("data-i")].name); });
+  });
+  chapsEl.querySelectorAll(".chap-link").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.stopPropagation(); });
   });
   wire();
 

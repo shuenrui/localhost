@@ -1,0 +1,117 @@
+/* Landing pages (SR-629 part 2c, job B2a): /start/, /hardware/, /builds/.
+   Same world as the wiki entity pages — Inter, grid paper, ink outlines, hard
+   offset shadows, pill labels, one accent per section, source-tag colours.
+   Every colour is an existing --w-* token from app.css, so the dark toggle and
+   the system preference switch these pages with no extra rule, and
+   contrast_check.py's pairs still hold. Loaded only by the three landing pages. */
+
+/* ---- shared panels / lists ---- */
+.ld-mapwrap,.ld-skywrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;
+  align-items:start;margin-bottom:22px}
+.ld-mapwrap .wp-fig,.ld-skywrap .wp-fig{margin-bottom:0;min-width:0}
+.ld-panel{position:sticky;top:90px}
+.ld-panel h2{margin:0 0 10px;font-size:18px;overflow-wrap:anywhere}
+.ld-panel-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ld-pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.ld-pstats div{background:var(--w-hatchbg);border:1.5px solid var(--w-hatch);border-radius:10px;
+  padding:8px 6px;text-align:center;min-width:0}
+.ld-pstats b{display:block;font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.ld-pstats span{display:block;font-size:11px;font-weight:700;color:var(--w-mute);margin-top:2px}
+.ld-bars{margin:10px 0}
+.ld-bar{display:grid;grid-template-columns:minmax(0,1fr) 80px 30px;gap:8px;align-items:center;
+  margin:6px 0;font-size:13px}
+.ld-bar-n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ld-bar-t{height:10px;background:var(--w-hatchbg);border:1.5px solid var(--w-hatch);
+  border-radius:6px;overflow:hidden}
+.ld-bar-t span{display:block;height:100%;background:var(--w-green)}
+.ld-bar-v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.ld-list{list-style:none;margin:0;padding:0}
+.ld-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;
+  border-bottom:1.5px dashed var(--w-hatch)}
+.ld-list li:last-child{border-bottom:none}
+.ld-list a{font-weight:700}
+.ld-meta{font-size:13px;color:var(--w-mute);font-weight:600}
+.ld-summary{font-size:14.5px;margin:10px 0;overflow-wrap:anywhere}
+.ld-kind{margin:0 0 8px}
+.ld-b-stars{margin:8px 0;font-size:15px}
+.ld-stars{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---- machines map ---- */
+.ld-node{cursor:pointer}
+.ld-node:hover rect{fill:var(--w-green-tint)}
+.ld-node.sel rect{fill:var(--w-green-tint);stroke:var(--w-green)}
+.ld-eng:hover rect{fill:var(--w-hatchbg)}
+.ld-ribbon{transition:stroke .2s,opacity .2s}
+.ld-ribbon.sel{stroke:var(--w-green);opacity:.9}
+
+/* ---- builds skyline ---- */
+.ld-tower{cursor:pointer}
+.ld-tower.dim{opacity:.28}
+.ld-tower.sel rect,.ld-tower.sel path,.ld-tower.sel polygon{stroke-width:3}
+.ld-filters{display:none;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.js .ld-filters{display:flex}
+.ld-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.ld-col h3{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.ld-roster-list{list-style:none;margin:0;padding:0}
+.ld-roster-list li{display:grid;grid-template-columns:minmax(0,1fr) 56px 26px;gap:6px;
+  align-items:center;margin:5px 0;font-size:13px}
+.ld-roster-list a{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ld-roster-list .ld-bar-v{font-size:12px}
+.ld-more{display:inline-block;margin-top:6px;font-size:13px;font-weight:700}
+
+/* ---- start: scrolly explainer ---- */
+.ld-stage{display:none}
+.ld-scrolly.js-live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:36px;align-items:start}
+.ld-scrolly.js-live .ld-stage{display:block;position:sticky;top:90px}
+/* Only the figures still inside their step are hidden; the ones landing.js
+   moved into the stage are shown by the .on rule below. */
+.ld-scrolly.js-live .ld-steps .ld-fig{display:none}
+.ld-scene{display:none}
+.ld-scrolly.js-live .ld-stage .ld-scene.on{display:block}
+.ld-scene .wp-fig{margin-bottom:0}
+.ld-stepper{position:sticky;top:70px;z-index:6;display:none;gap:6px;margin-bottom:18px}
+.ld-scrolly.js-live .ld-stepper{display:flex}
+.ld-stepper a{width:30px;height:30px;border-radius:999px;border:2px solid var(--w-ink);
+  background:var(--w-card);display:flex;align-items:center;justify-content:center;
+  font-weight:800;text-decoration:none;font-size:13px;color:var(--w-ink)}
+.ld-stepper a.on{background:var(--w-ink);color:var(--w-paper)}
+.ld-step{margin:0 0 40px}
+.ld-scrolly.js-live .ld-step{min-height:72vh}
+.ld-step h2{font:800 22px/1.25 var(--font-wiki);display:flex;gap:10px;align-items:baseline;
+  margin:0 0 8px;letter-spacing:-.01em}
+.ld-step-n{flex:none;width:28px;height:28px;border-radius:999px;background:var(--w-ink);
+  color:var(--w-paper);display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800}
+.ld-step p{margin:0 0 14px;font-size:16px;max-width:60ch}
+.ld-fig .wp-fig{margin-bottom:0}
+.ld-mem .ld-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ld-verdict{font-weight:800;font-size:16px;margin:10px 0 0}
+.ld-race .ld-replay{margin-top:12px}
+
+/* ---- start: ladder ---- */
+.ld-ladder{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ld-rung{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;
+  background:var(--w-card);border:2px solid var(--w-ink);border-radius:12px;
+  box-shadow:4px 4px 0 var(--w-ink);padding:12px 14px}
+.ld-rung-n{font-weight:800;font-size:18px;color:var(--w-mute);text-align:center}
+.ld-rung-b b{display:block;font-size:16px}
+.ld-rung-b span{font-size:13.5px;color:var(--w-mute)}
+
+/* ---- phone / narrow ---- */
+@media (max-width:980px){
+  .ld-mapwrap,.ld-skywrap{grid-template-columns:minmax(0,1fr)}
+  .ld-panel{position:static}
+  .ld-scrolly.js-live{grid-template-columns:minmax(0,1fr)}
+  .ld-scrolly.js-live .ld-stage{display:none}
+  .ld-scrolly.js-live .ld-steps .ld-fig{display:block}
+  .ld-scrolly.js-live .ld-step{min-height:0}
+}
+@media (max-width:720px){
+  .ld-pstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ld-rung{grid-template-columns:28px minmax(0,1fr);}
+  .ld-rung .wp-pill{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .ld-ribbon,.ld-tower,.wp-btn{transition:none}
+}

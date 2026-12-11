@@ -27,9 +27,11 @@ Page inventory comes from the app.js router (route() / currentView()):
   /recipes/             directory
   /recipes/<id>/        recipe
   /models/<id>/         model family
-  /hardware/            hardware (the fit tool)
+  /hardware/            hardware — the machines -> engines map (SR-629 part 2c)
+  /hardware/check/      hardware-check (the fit tool; loads /assets/data.json)
   /hardware/<id>/       machine (one recorded hardware class)
-  /builds/              builds index (SR-629 part 1)
+  /start/               start — the scroll explainer landing page (SR-629 part 2c)
+  /builds/              builds & people — skyline + roster (SR-629 part 2c)
   /builds/<id>/         build
   /techniques/          techniques index (SR-629 part 1)
   /techniques/<id>/     technique
@@ -52,6 +54,7 @@ import shutil
 
 from tools import build_tree
 from tools import wiki_entity
+from tools import wiki_landing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
@@ -203,7 +206,7 @@ def page_specs(data: dict) -> list:
     specs = []
 
     def add(path, route, h1, doc_title, desc, blob, ident=None, fallback_links=(), data_src=None,
-            fallback=None, body=None, html_blob=None):
+            fallback=None, body=None, html_blob=None, landing=False):
         url_path = "/" + (path + "/" if path else "")
         specs.append({
             "path": path,
@@ -226,6 +229,8 @@ def page_specs(data: dict) -> list:
             # embeds for app.js; index.json always keeps the full blob.
             "body": body,
             "html_blob": html_blob,
+            # SR-629 part 2c: the three landing pages also load landing.css.
+            "landing": landing,
         })
 
     DATA_SRC = "/assets/data.json"
@@ -244,11 +249,31 @@ def page_specs(data: dict) -> list:
         fallback_links=[("Models", "/models/"), ("Check my hardware", "/hardware/")],
         data_src=DATA_SRC)
 
-    add("hardware", "hardware", "Check against my machine", "Check my hardware",
+    # SR-629 part 2c (job B2a): /hardware/ is the machines -> engines map
+    # (mockup C), a static wiki body. The "Check against my hardware" fit tool
+    # moved to /hardware/check/ (it still loads /assets/data.json) and is linked
+    # from the map, so the verdict tool stays one click away.
+    add("hardware", "hardware", "The local AI map.", "Machines",
+        "Every machine people run open models on, and the engines they use. Pick a machine "
+        "for its recipe counts, then check your own hardware.",
+        base_blob(data),
+        fallback_links=[("Check my hardware", "/hardware/check/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        body=wiki_landing.machines_page(data), html_blob=slice_blob([], data), landing=True)
+
+    add("hardware/check", "hardware-check", "Check against my machine", "Check my hardware",
         "Check which recorded recipes fit your machine. Fit verdicts are conditional on "
         "recorded memory and context, never unconditional.", base_blob(data),
-        fallback_links=[("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        fallback_links=[("All recipes", "/recipes/"), ("Machines map", "/hardware/"), ("Wiki", "/wiki/")],
         data_src=DATA_SRC)
+
+    # SR-629 part 2c (job B2a): /start/ is the scroll explainer (mockup A), the
+    # "Start here" landing page. Every number is computed from the data.
+    add("start", "start", "Run AI on your own machine.", "Start here",
+        "Start here: a model is a file, it has to fit in memory, an engine runs it, and a "
+        "recipe is the exact command someone measured. The whole path, with sources.",
+        base_blob(data),
+        fallback_links=[("Models", "/models/"), ("All recipes", "/recipes/"), ("Check my hardware", "/hardware/check/")],
+        body=wiki_landing.start_page(data), html_blob=slice_blob([], data), landing=True)
 
     add("compare", "compare", "Read the differences", "Compare recipes",
         "Read up to four recorded recipes side by side. Comparable rows only; no ranking "
@@ -288,15 +313,13 @@ def page_specs(data: dict) -> list:
     # shows a raw directory listing and the live host 404s. Same header/nav and
     # page chrome as /models/ (the wiki body restyle is a later job); the no-JS
     # fallback lists every record so crawlers get the full index too.
-    add("builds", "builds-index", "Builds", "Builds",
-        "Every recorded build: engines, one-click apps and community guides — what each one is, "
-        "according to its own docs, and where its code lives.",
+    add("builds", "builds-index", "Who builds local AI.", "Builds & people",
+        "The tools that run models and the people and labs behind the weights: a skyline of "
+        "builds by GitHub stars and a roster of publishers by role, every fact sourced.",
         dict(base_blob(data), builds=data["builds"]),
-        fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
-        fallback=index_fallback("Builds",
-                                "Every recorded build: what each one is, according to its own docs, and where its code lives.",
-                                builds_index_body(data),
-                                [("Wiki", "/wiki/"), ("All recipes", "/recipes/")]))
+        fallback_links=[("Full people index", "/publishers/"), ("All recipes", "/recipes/"), ("Wiki", "/wiki/")],
+        body=wiki_landing.builds_page(data),
+        html_blob=dict(base_blob(data), builds=data["builds"]), landing=True)
     add("publishers", "publishers-index", "People & publishers", "People & publishers",
         "The attribution registry: who publishes the weights and who builds the recipes, grouped by kind. "
         "Individuals are listed by public handle only.",
@@ -517,6 +540,8 @@ def render_page(spec: dict, shell: str) -> str:
     if spec.get("body"):
         style = ('<link rel="stylesheet" href="/assets/wiki-app.css">\n'
                  '<link rel="stylesheet" href="/assets/wiki.css">')
+        if spec.get("landing"):
+            style += '\n<link rel="stylesheet" href="/assets/landing.css">'
         agent = spec["body"]
     else:
         style = ('<link rel="stylesheet" href="/assets/app.css">\n'
@@ -591,7 +616,8 @@ def write_assets(data: dict, out: str) -> None:
     # declared is never fetched (not even preloaded from the browser cache).
     with open(os.path.join(out, "assets", "wiki-app.css"), "w", encoding="utf-8") as fh:
         fh.write(font_faces_paths(only=WIKI_FONT_FAMILIES) + app_css)
-    for name in ("app.js", "qrcode.js", "tree.js", "tree.css", "wiki.css"):
+    for name in ("app.js", "qrcode.js", "tree.js", "tree.css", "wiki.css",
+                 "landing.js", "landing.css"):
         shutil.copyfile(os.path.join(SRC, name), os.path.join(out, "assets", name))
     # SR-629: ONE cached copy of the full dataset, fetched by the pages whose
     # views scan everything (models index, recipe directory, fit tool,

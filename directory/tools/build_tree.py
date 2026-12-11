@@ -129,7 +129,7 @@ def build_tree(data: dict) -> dict:
     # 01 Start here — the count states what exists (computed), not the goal.
     drafts = sum(1 for _, s in ARTICLE_PLAN if s == "draft")
     planned = ARTICLE_GOAL - drafts
-    chapters.append(node("Start here", color="ink", level="L0",
+    chapters.append(node("Start here", color="ink", level="L0", url="/start/",
         count="the ladder · %d draft article%s · %d planned" % (drafts, "" if drafts == 1 else "s", planned),
         children=[
         node("The ladder", url="/wiki/", meta="live", tag="live", children=[node(n) for n in
@@ -164,7 +164,7 @@ def build_tree(data: dict) -> dict:
     pub_models = collections.defaultdict(list)
     for m in models.values():
         pub_models[m.get("publisher")].append(m)
-    chapters.append(node("Builds & people", color="red", level="L2",
+    chapters.append(node("Builds & people", color="red", level="L2", url="/builds/",
         count=f"{len(builds)} builds · {len(pubs)} publishers", children=[
         node(k, children=[node(b["name"][:26],
              meta=f"{len(eng_recipes.get(b['id'], []))} recipes" if eng_recipes.get(b["id"])
