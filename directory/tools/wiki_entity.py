@@ -571,6 +571,61 @@ def link(href, label, external=False):
     return '<a href="%s">%s</a>' % (esc(href, quote=True), esc(label))
 
 
+# ------------------------------------------------------- people and builds
+# A build is linked to the people who make it, and a publisher to the builds
+# it makes, from the records alone: the GitHub owner of the build's repo must
+# equal the GitHub owner of the publisher's home page (case-insensitive).
+# A few publishers are recorded with a Hugging Face org or their own site as
+# their home, so no owner can be read from the URL; those pairs are named
+# here, in code, and never written into the data files. mlx-community is
+# deliberately absent: it is a community org for MLX exports, not the maker
+# of any build recorded here.
+BUILD_MAKER_ALIASES = {
+    "unsloth-studio": "unsloth",
+    "ollama": "ollama",
+    "llama-cpp": "ggml-org",
+    "strata": "strata-engine",
+    "atomic-chat": "atomicchat",
+    "cactus": "cactus-compute",
+}
+
+
+def gh_owner(url):
+    """The GitHub owner of a repo or profile URL, lower-cased; None when the
+    URL is not a github.com address (Hugging Face, a vendor's own site, ...)."""
+    m = re.match(r"https?://(?:www\.)?github\.com/([^/?#]+)", (url or "").strip(), re.I)
+    return m.group(1).lower() if m else None
+
+
+def build_makers(data):
+    """build id -> publisher id, for every build whose maker is recorded.
+
+    One maker per build: an alias wins over an owner match, and an owner that
+    several publisher records share resolves to the first id in sorted order,
+    so the mapping cannot change between builds.
+    """
+    pubs = data.get("publishers") or {}
+    builds = data.get("builds") or {}
+    by_owner = {}
+    for pid in sorted(pubs):
+        owner = gh_owner((pubs[pid] or {}).get("url"))
+        if owner and owner not in by_owner:
+            by_owner[owner] = pid
+    out = {}
+    for bid in sorted(builds):
+        pid = BUILD_MAKER_ALIASES.get(bid) or by_owner.get(gh_owner((builds[bid] or {}).get("url")) or "")
+        if pid in pubs:
+            out[bid] = pid
+    return out
+
+
+def builds_of(data, makers, pid):
+    """The ids of the builds one publisher makes, in name order."""
+    builds = data.get("builds") or {}
+    return sorted((bid for bid, m in makers.items() if m == pid),
+                  key=lambda x: ((builds[x].get("name") or x).lower(), x))
+
+
 # ------------------------------------------------------------- model page
 
 def model_page(data, mid):
@@ -1465,6 +1520,16 @@ def build_page(data, bid):
     try_html = facts_html + recipes_html
 
     rows = [("Kind", KIND_WORD.get(kind, kind))]
+    # The maker: the publisher whose GitHub owner is this build's GitHub
+    # owner (tools.wiki_entity.build_makers). Derived at build time, so the
+    # row carries the "derived" source tag like every other computed number.
+    maker = build_makers(data).get(bid)
+    if maker:
+        n_made = src.add(REPO_BLOB + "/publishers.json",
+                         "The attribution record matched to this build by GitHub owner",
+                         "derived", checked)
+        pub = data["publishers"][maker]
+        rows.append(("Made by", link("/publishers/%s/" % maker, pub.get("name") or maker) + ref(n_made)))
     if eng:
         rows.append(("Engine", link("/builds/%s/" % eng_id, eng.get("name") or eng_id)))
     if b.get("url"):
@@ -1656,6 +1721,9 @@ def publisher_page(data, pid):
             mine.append(s)
     n_fam, n_fam_rec = len(fams), len(fam_recs)
     n_art, n_build = len(as_pub), len(as_build)
+    # The builds this publisher makes: matched from the records by GitHub
+    # owner (or the explicit alias table), never typed into the data files.
+    my_builds = builds_of(data, build_makers(data), pid)
     stub = not mine
 
     src = Sources()
@@ -1663,6 +1731,9 @@ def publisher_page(data, pid):
                     "The attribution record and the recipes linked to it in this wiki", "derived", "")
     if p.get("url"):
         src.add(p["url"], "%s — home" % (p.get("name") or pid), "docs", "")
+    n_bld = src.add(REPO_BLOB + "/builds",
+                    "The build records matched to this publisher by GitHub owner",
+                    "derived", "") if my_builds else None
 
     title = p.get("name") or pid
     kind_word = (p.get("kind") or "publisher").replace("-", " ")
@@ -1674,6 +1745,8 @@ def publisher_page(data, pid):
         s2 = "It publishes model artifacts that the recipes here run"
     elif as_build:
         s2 = "It maintains recipes in this wiki"
+    elif my_builds:
+        s2 = "It is the maker of %s in this wiki" % plural(len(my_builds), "build")
     else:
         s2 = "Nothing in this wiki is linked to it yet"
     lead = "%s. %s." % (s1.rstrip("."), s2)
@@ -1689,7 +1762,11 @@ def publisher_page(data, pid):
         if txt:
             good.append(esc(sentences(txt, 2)) + ref(n_rec))
     good = good[:2]
-    watch = ["No artifact, recipe or model family in this wiki is linked to this publisher yet."] if stub else []
+    watch = [("No artifact, recipe or model family in this wiki is linked to this publisher yet; "
+              "the %s it makes %s listed below." % (plural(len(my_builds), "build"),
+                                                    "is" if len(my_builds) == 1 else "are"))
+             if my_builds else
+             "No artifact, recipe or model family in this wiki is linked to this publisher yet."] if stub else []
 
     # the recorded recipes, as rows (this also registers their measurement sources)
     def rows_for(recs):
@@ -1729,6 +1806,27 @@ def publisher_page(data, pid):
                      '<div class="wp-see">%s</div></section>'
                      % "".join('<a class="wp-pill" href="/models/%s/">%s</a>'
                                % (esc(mid, quote=True), esc(models[mid].get("name") or mid)) for mid in fams))
+    if my_builds:
+        # One row per build: the name links to the build page, the second line
+        # carries the one-line summary from the build record.
+        b_rows = []
+        for bid in my_builds:
+            b = data["builds"][bid]
+            b_kind = b.get("kind") or "build"
+            summary = sentences(b.get("summary"), 1)
+            n_b_rec = sum(1 for s in setups if (s.get("engine") or {}).get("id") == bid)
+            b_rows.append(
+                '<a class="wp-trow" href="/builds/%s/"><span class="wp-trow-n">%s%s</span>'
+                '<span class="wp-trow-m">%s</span>%s<b class="wp-trow-v">%s</b>'
+                '<span class="wp-trow-s">%s</span></a>'
+                % (esc(bid, quote=True), esc(b.get("name") or bid), ref(n_bld),
+                   esc(KIND_WORD.get(b_kind, b_kind)), tag_html("derived"),
+                   esc(plural(n_b_rec, "recipe")) if n_b_rec else "none yet",
+                   esc(summary) if summary else "no summary recorded"))
+        parts.append('<section class="wp-sec" id="builds"><h2>Builds</h2>'
+                     '<p class="wp-note">Builds in this wiki whose GitHub owner is this publisher\'s '
+                     'GitHub owner; each summary is the build record\'s own.</p>%s</section>'
+                     % "".join(b_rows))
     try_html = "".join(parts) or ('<section class="wp-sec" id="try"><h2>What it ships</h2>'
                                   '<p>Nothing in this wiki is linked to this publisher yet.</p></section>')
     actions = '<div class="wp-actions">%s</div>' % "".join(
@@ -1740,14 +1838,19 @@ def publisher_page(data, pid):
     if p.get("url"):
         rows.append(("Home", link(p["url"], "home page", external=True)))
     rows += [("Model families", str(n_fam)), ("Artifacts published", str(n_art)),
-             ("Recipes maintained", str(n_build)), ("Sources", "%d, each with its tag" % len(src.items))]
+             ("Recipes maintained", str(n_build))]
+    if my_builds:
+        rows.append(("Builds", str(len(my_builds))))
+    rows.append(("Sources", "%d, each with its tag" % len(src.items)))
     see = [("All recipes", "/recipes/"), ("Models", "/models/"), ("People & publishers", "/publishers/")]
     see += [(models[mid].get("name") or mid, "/models/%s/" % mid) for mid in fams[:4]]
     hist = history_block([])
     sources_html = '<section class="wp-sec" id="sources"><h2>Sources</h2>%s</section>' % src.html()
     suggest = suggest_block("directory/data/publishers.json", "This publisher")
     stub_text = ("Nothing in this wiki is linked to this publisher yet: the record carries who they "
-                 "are; add an artifact or a recipe that names them and this page grows.")
+                 "are; add an artifact or a recipe that names them and this page grows.") if not my_builds else (
+        "No artifact, recipe or model family in this wiki is linked to this publisher yet: the "
+        "builds it makes are listed below.")
     return page("publisher", pid, "publishers", title, title, len(src.items), stub, stub_text, lead, nums,
                 "".join(figs_html), good, watch, try_html, actions, sources_html, hist, suggest,
                 infobox(title, rows, see), watch_kind="watch")

@@ -70,6 +70,10 @@ SHOTS = [
     ("article-quantization-390", "/wiki/quantization/", PHONE, "light", False),
     ("build-llamafile-1440", "/builds/llamafile/", DESK, "light", False),
     ("build-llamafile-390", "/builds/llamafile/", PHONE, "light", False),
+    # People linked to their builds: a publisher page with a Builds section
+    # and a build page carrying its "Made by" row.
+    ("pub-simonw-1440", "/publishers/simonw/", DESK, "light", False),
+    ("build-open-webui-made-1440", "/builds/open-webui/", DESK, "light", False),
     # SR-631 review: the tree front page itself. The 1440 shots open "Start
     # here" first so its "Open page" pill and the trunk line are visible.
     ("home-1440", "/", DESK, "light", False),
