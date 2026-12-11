@@ -587,6 +587,7 @@ BUILD_MAKER_ALIASES = {
     "strata": "strata-engine",
     "atomic-chat": "atomicchat",
     "cactus": "cactus-compute",
+    "tensorrt-llm": "nvidia",  # repo NVIDIA/TensorRT-LLM; nvidia's record points at huggingface.co/nvidia
 }
 
 
