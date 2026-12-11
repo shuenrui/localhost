@@ -1,0 +1,62 @@
+{
+  "id": "harbor",
+  "name": "Harbor",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/av/harbor",
+  "summary": "One command brings a complete pre-wired LLM stack with hundreds of services to explore.",
+  "summary_source": "https://api.github.com/repos/av/harbor",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 3298,
+      "source": "https://api.github.com/repos/av/harbor",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/av/harbor",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/av/harbor",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Linux and macOS (host-native Metal backends on macOS)",
+      "source": "https://raw.githubusercontent.com/av/harbor/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One command brings up a pre-wired local LLM stack",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/av/harbor/HEAD/README.md",
+      "quote": "Harbor is a CLI and companion app that lets you spin up a complete local LLM stack—backends like Ollama, llama.cpp, or vLLM, frontends like Open WebUI, plus supporting services like SearXNG for web search, Speaches for voice chat, and ComfyUI for image generation—all pre-wired to work together with a single `harbor up` command."
+    },
+    {
+      "text": "Host-native backends on macOS use Metal without containers",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/av/harbor/HEAD/README.md",
+      "quote": "# Host-native backends for macOS (Metal acceleration, no containers)"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Little to add if you already run Docker and Linux yourself",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/av/harbor/HEAD/README.md",
+      "quote": "If you're comfortable with Docker and Linux administration - you likely don't need Harbor to manage your local LLM environment."
+    }
+  ],
+  "checked": "2026-12-11"
+}

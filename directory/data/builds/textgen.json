@@ -1,0 +1,62 @@
+{
+  "id": "textgen",
+  "name": "TextGen",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/oobabooga/textgen",
+  "summary": "Open-source desktop app for local LLMs.",
+  "summary_source": "https://api.github.com/repos/oobabooga/textgen",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 47762,
+      "source": "https://api.github.com/repos/oobabooga/textgen",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/oobabooga/textgen",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-08-17",
+      "source": "https://api.github.com/repos/oobabooga/textgen",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Linux, Windows, macOS; CUDA, Vulkan, ROCm, and CPU-only builds",
+      "source": "https://raw.githubusercontent.com/oobabooga/textgen/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Portable builds ship all dependencies",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/oobabooga/textgen/HEAD/README.md",
+      "quote": "All dependencies included. Compatible with GGUF (llama.cpp) models."
+    },
+    {
+      "text": "Switch between backends without restarting",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/oobabooga/textgen/HEAD/README.md",
+      "quote": "Switch between backends and models without restarting."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Full installer needs about 10 GB disk and downloads PyTorch",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/oobabooga/textgen/HEAD/README.md",
+      "quote": "Requires ~10GB disk space and downloads PyTorch."
+    }
+  ],
+  "checked": "2026-12-11"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "open-webui",
+  "name": "Open WebUI",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/open-webui/open-webui",
+  "summary": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+  "summary_source": "https://api.github.com/repos/open-webui/open-webui",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 160780,
+      "source": "https://api.github.com/repos/open-webui/open-webui",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "NOASSERTION",
+      "source": "https://api.github.com/repos/open-webui/open-webui",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/open-webui/open-webui",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS, Windows, Linux; Docker with NVIDIA GPU access",
+      "source": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Self-hosted platform built to run entirely offline",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+      "quote": "<p>Open WebUI is <a href=\"https://docs.openwebui.com/\"><strong>a home for AI</strong></a>: an extensible, easy-to-use, self-hosted platform built to run entirely offline."
+    },
+    {
+      "text": "Connects local models through Ollama and OpenAI-compatible APIs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+      "quote": "Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models, or add agents through <a href=\"https://docs.openwebui.com/features/open-terminal/agents\">Agent Client Protocol (ACP)</a>.</p>"
+    },
+    {
+      "text": "Docker flag disables Hugging Face downloads for offline use",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+      "quote": "| `-e HF_HUB_OFFLINE=1`                                | Disable Hugging Face model downloads for offline use                                     |"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Custom licence requires preserving Open WebUI branding",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+      "quote": "Includes code under the Open WebUI License, which requires preserving the Open WebUI branding, and prior contributions under their original licenses."
+    }
+  ],
+  "checked": "2026-12-11"
+}

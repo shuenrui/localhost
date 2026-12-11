@@ -1,0 +1,55 @@
+{
+  "id": "chatbox",
+  "name": "Chatbox",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/chatboxai/chatbox",
+  "summary": "Powerful AI Client",
+  "summary_source": "https://api.github.com/repos/chatboxai/chatbox",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 42712,
+      "source": "https://api.github.com/repos/chatboxai/chatbox",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "GPL-3.0",
+      "source": "https://api.github.com/repos/chatboxai/chatbox",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-06",
+      "source": "https://api.github.com/repos/chatboxai/chatbox",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows, Mac (Intel and Apple Silicon), Linux",
+      "source": "https://raw.githubusercontent.com/chatboxai/chatbox/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Desktop client for ChatGPT, Claude and other LLMs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/chatboxai/chatbox/HEAD/README.md",
+      "quote": "<br />Chatbox is a desktop client for ChatGPT, Claude and other LLMs, available on Windows, Mac, Linux</em>"
+    },
+    {
+      "text": "Ships no-deployment installation packages",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/chatboxai/chatbox/HEAD/README.md",
+      "quote": "**No-Deployment Installation Packages**"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

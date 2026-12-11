@@ -1,0 +1,62 @@
+{
+  "id": "page-assist",
+  "name": "Page Assist",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/n4ze3m/page-assist",
+  "summary": "Use your locally running AI models to assist you in your web browsing",
+  "summary_source": "https://api.github.com/repos/n4ze3m/page-assist",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8379,
+      "source": "https://api.github.com/repos/n4ze3m/page-assist",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/n4ze3m/page-assist",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-06",
+      "source": "https://api.github.com/repos/n4ze3m/page-assist",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Chromium-based browsers (Chrome, Brave, Edge) and Firefox",
+      "source": "https://raw.githubusercontent.com/n4ze3m/page-assist/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Sidebar and web UI for a local model from any webpage",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/n4ze3m/page-assist/HEAD/README.md",
+      "quote": "Page Assist is an open-source browser extension that provides a sidebar and web UI for your local AI model."
+    },
+    {
+      "text": "Says it collects no personal data",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/n4ze3m/page-assist/HEAD/README.md",
+      "quote": "Page Assist does not collect any personal data. The only time the extension communicates with the server is when you are using the share feature, which can be disabled from the settings."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Cloud models come via a third-party switcher, AIHubMix",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/n4ze3m/page-assist/HEAD/README.md",
+      "quote": "Use Ollama for local AI, and switch to <a href=\"https://aihubmix.com/?aff=N9Wa\"><b>AIHubMix</b></a> in Page Assist whenever you need models like Claude, GPT, or Gemini."
+    }
+  ],
+  "checked": "2026-12-11"
+}

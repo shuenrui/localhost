@@ -1,0 +1,68 @@
+{
+  "id": "koboldcpp",
+  "name": "KoboldCpp",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/LostRuins/koboldcpp",
+  "summary": "KoboldCpp - Run GGUF AI models locally with a KoboldAI UI.",
+  "summary_source": "https://api.github.com/repos/LostRuins/koboldcpp",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 12500,
+      "source": "https://api.github.com/repos/LostRuins/koboldcpp",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/LostRuins/koboldcpp",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/LostRuins/koboldcpp",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows, Linux, macOS; CPU or GPU; other platforms if self-compiled",
+      "source": "https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Single standalone executable, no install or dependencies",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md",
+      "quote": "**Fully Portable** - Single standalone executable for Windows, Linux or macOS, with no installation required and no external dependencies."
+    },
+    {
+      "text": "A dedicated GPU is optional",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md",
+      "quote": "A dedicated GPU is optional; the model size and context length determine how much memory you need."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Models must be obtained separately",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md",
+      "quote": "Models must be [obtained separately](#obtaining-a-gguf-model)"
+    },
+    {
+      "text": "Official Docker image is intended for experts only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md",
+      "quote": "Caution: The [official KoboldCpp Docker image](https://hub.docker.com/r/koboldai/koboldcpp) is intended for experts only, primarily for cloud GPU rentals."
+    }
+  ],
+  "checked": "2026-12-11"
+}

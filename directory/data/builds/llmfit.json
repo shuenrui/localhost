@@ -1,0 +1,55 @@
+{
+  "id": "llmfit",
+  "name": "llmfit",
+  "kind": "tool",
+  "engine_id": null,
+  "url": "https://github.com/AlexsJones/llmfit",
+  "summary": "One command to find what runs on your hardware.",
+  "summary_source": "https://api.github.com/repos/AlexsJones/llmfit",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 39749,
+      "source": "https://api.github.com/repos/AlexsJones/llmfit",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/AlexsJones/llmfit",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/AlexsJones/llmfit",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS (Apple Silicon & Intel), Linux (x86_64 & ARM64), Windows (x86_64)",
+      "source": "https://raw.githubusercontent.com/AlexsJones/llmfit/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Detects CPU, RAM, GPUs and VRAM, then recommends models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AlexsJones/llmfit/HEAD/README.md",
+      "quote": "`llmfit` inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations."
+    },
+    {
+      "text": "Projects memory footprint and tokens-per-second per model",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AlexsJones/llmfit/HEAD/README.md",
+      "quote": "**Model Compatibility Engine**: Analyzes model parameter counts, context lengths, and quantization formats (GGUF, AWQ, GPTQ, EXL2) to project memory footprints and tokens-per-second performance."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

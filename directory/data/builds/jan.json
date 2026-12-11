@@ -1,0 +1,62 @@
+{
+  "id": "jan",
+  "name": "Jan",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/janhq/jan",
+  "summary": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+  "summary_source": "https://api.github.com/repos/janhq/jan",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 46597,
+      "source": "https://api.github.com/repos/janhq/jan",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "NOASSERTION",
+      "source": "https://api.github.com/repos/janhq/jan",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-23",
+      "source": "https://api.github.com/repos/janhq/jan",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS 13.6+, Windows 10+, most Linux distributions",
+      "source": "https://raw.githubusercontent.com/janhq/jan/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Runs 100% offline on your computer",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/janhq/jan",
+      "quote": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer."
+    },
+    {
+      "text": "Runs models with full control and privacy, per its README",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/janhq/jan/HEAD/README.md",
+      "quote": "Download and run LLMs with **full control** and **privacy**."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Named RAM sizes per model size for a decent experience",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/janhq/jan/HEAD/README.md",
+      "quote": "**macOS**: 13.6+ (8GB RAM for 3B models, 16GB for 7B, 32GB for 13B)"
+    }
+  ],
+  "checked": "2026-12-11"
+}

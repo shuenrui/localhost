@@ -1,0 +1,55 @@
+{
+  "id": "cherry-studio",
+  "name": "Cherry Studio",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/CherryHQ/cherry-studio",
+  "summary": "Your AI workspace for models, agents, and productivity.",
+  "summary_source": "https://api.github.com/repos/CherryHQ/cherry-studio",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 54336,
+      "source": "https://api.github.com/repos/CherryHQ/cherry-studio",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/CherryHQ/cherry-studio",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/CherryHQ/cherry-studio",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows, macOS, and Linux",
+      "source": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Chat, agents, knowledge bases, images and tasks in one app",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/README.md",
+      "quote": "Chat with multiple models, work with agents, build knowledge bases, create images, and automate everyday tasks in one place."
+    },
+    {
+      "text": "Can use local models through Ollama and LM Studio",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/README.md",
+      "quote": "💻 Use local models through Ollama and LM Studio."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}
