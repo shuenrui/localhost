@@ -3561,8 +3561,8 @@ function route() {
     ? "var(--rail-w) minmax(0,1fr)" : "minmax(0,1fr)";
 
   if (state.route === "tree") viewTree();
-  else if (state.route === "models-home") viewModelsHome();
-  else if (state.route === "directory") { viewDirectory(); writeHash(); }
+  else if (state.route === "models-home") { if (wikiPageHere()) enhanceWikiPage(); else viewModelsHome(); }
+  else if (state.route === "directory") { if (wikiPageHere()) enhanceWikiPage(); else { viewDirectory(); writeHash(); } }
   else if (state.route === "hardware") viewHardware();
   else if (state.route === "hardware-map") { if (wikiPageHere()) enhanceWikiPage(); else viewHardware(); }
   else if (state.route === "start") { if (wikiPageHere()) enhanceWikiPage(); else notFound("The start page is not available in this build."); }
@@ -3571,15 +3571,15 @@ function route() {
   else if (state.route === "recipe") { if (wikiPageHere()) enhanceWikiPage(); else viewRecipe(p[1]); }
   else if (state.route === "model") { if (wikiPageHere()) enhanceWikiPage(); else viewModel(p[1]); }
   else if (state.route === "publisher") { if (wikiPageHere()) enhanceWikiPage(); else viewPublisher(p[1]); }
-  else if (state.route === "methodology") viewMethodology();
-  else if (state.route === "contribute") viewContribute();
+  else if (state.route === "methodology") { if (wikiPageHere()) enhanceWikiPage(); else viewMethodology(); }
+  else if (state.route === "contribute") { if (wikiPageHere()) enhanceWikiPage(); else viewContribute(); }
   else if (state.route === "battle") viewBattle();
   else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
   else if (state.route === "build") { if (wikiPageHere()) enhanceWikiPage(); else viewBuild(p[1]); }
   else if (state.route === "technique") { if (wikiPageHere()) enhanceWikiPage(); else viewTechnique(p[1]); }
   else if (state.route === "builds-index") { if (wikiPageHere()) enhanceWikiPage(); else viewBuildsIndex(); }
-  else if (state.route === "publishers-index") viewPublishersIndex();
-  else if (state.route === "techniques-index") viewTechniquesIndex();
+  else if (state.route === "publishers-index") { if (wikiPageHere()) enhanceWikiPage(); else viewPublishersIndex(); }
+  else if (state.route === "techniques-index") { if (wikiPageHere()) enhanceWikiPage(); else viewTechniquesIndex(); }
   else notFound("The route “" + (MP ? location.pathname : location.hash) + "” does not exist in this directory.");
   renderRail();
   setDocTitle();

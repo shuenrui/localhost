@@ -75,6 +75,19 @@ SHOTS = [
     ("home-1440", "/", DESK, "light", False),
     ("home-1440-dark", "/", DESK, "dark", False),
     ("home-390", "/", PHONE, "light", False),
+    # The six section pages that used to render in the old look (part A).
+    ("old-models-1440", "/models/", DESK, "light", False),
+    ("old-models-390", "/models/", PHONE, "light", False),
+    ("old-recipes-1440", "/recipes/", DESK, "light", False),
+    ("old-recipes-390", "/recipes/", PHONE, "light", False),
+    ("old-publishers-1440", "/publishers/", DESK, "light", False),
+    ("old-publishers-390", "/publishers/", PHONE, "light", False),
+    ("old-techniques-1440", "/techniques/", DESK, "light", False),
+    ("old-techniques-390", "/techniques/", PHONE, "light", False),
+    ("old-methodology-1440", "/methodology/", DESK, "light", False),
+    ("old-methodology-390", "/methodology/", PHONE, "light", False),
+    ("old-contribute-1440", "/contribute/", DESK, "light", False),
+    ("old-contribute-390", "/contribute/", PHONE, "light", False),
 ]
 
 

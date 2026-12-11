@@ -54,6 +54,7 @@ import shutil
 
 from tools import build_tree
 from tools import wiki_entity
+from tools import wiki_index
 from tools import wiki_landing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -240,14 +241,14 @@ def page_specs(data: dict) -> list:
     # the model-family index moved to /models/ (single-file keeps it at #/).
     add("models", "models-home", "Models", "Models", home_desc, base_blob(data),
         fallback_links=[("All recipes", "/recipes/"), ("Check my hardware", "/hardware/"), ("Wiki", "/")],
-        data_src=DATA_SRC)
+        data_src=DATA_SRC, body=wiki_index.models_index_page(data))
 
     add("recipes", "directory",
         "Every recorded recipe for running open models on hardware you own", "All recipes",
         "Every recorded recipe for running open models on hardware you own, with sources, "
         "evidence and exact launch commands.", base_blob(data),
         fallback_links=[("Models", "/models/"), ("Check my hardware", "/hardware/")],
-        data_src=DATA_SRC)
+        data_src=DATA_SRC, body=wiki_index.recipes_index_page(data))
 
     # SR-629 part 2c (job B2a): /hardware/ is the machines -> engines map
     # (mockup C), a static wiki body. The "Check against my hardware" fit tool
@@ -285,12 +286,13 @@ def page_specs(data: dict) -> list:
         "How this directory records evidence: provenance tiers, four confidence dimensions, "
         "and what is not measured.", base_blob(data),
         fallback_links=[("All recipes", "/recipes/"), ("Contribute", "/contribute/")],
-        data_src=DATA_SRC)
+        data_src=DATA_SRC, body=wiki_index.methodology_page(data))
 
     add("contribute", "contribute", "Contribute a recipe", "Contribute",
         "Contribute a recipe: what an entry needs, what a measurement needs, and why a "
         "number without a source is deleted.", base_blob(data),
-        fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")])
+        fallback_links=[("Methodology", "/methodology/"), ("All recipes", "/recipes/")],
+        body=wiki_index.contribute_page(data))
 
     # SR-629 part 2b: wiki articles from data/articles/*.json. Served under
     # /wiki/<id>/ so the router's existing "wiki" route owns them; the whole
@@ -323,18 +325,16 @@ def page_specs(data: dict) -> list:
         "Individuals are listed by public handle only.",
         dict(base_blob(data), publishers=data["publishers"]),
         fallback_links=[("All recipes", "/recipes/"), ("Models", "/models/")],
-        fallback=index_fallback("People & publishers",
-                                "The attribution registry, grouped by kind. Individuals are listed by public handle only — no photos, no personal details.",
-                                publishers_index_body(data),
-                                [("All recipes", "/recipes/"), ("Models", "/models/")]))
+        body=wiki_index.publishers_index_page(data),
+        # The whole registry is in index.json (and in /assets/data.json); the
+        # HTML embeds only the shell slice, like the publisher pages do.
+        html_blob=slice_blob([], data))
     add("techniques", "techniques-index", "Techniques", "Techniques",
         "The techniques the recipes keep naming, one page each: the canonical identity of every recorded concept.",
         dict(base_blob(data), techniques=data["techniques"]),
         fallback_links=[("Wiki", "/"), ("Methodology", "/methodology/")],
-        fallback=index_fallback("Techniques",
-                                "The techniques the recipes keep naming, one page each.",
-                                techniques_index_body(data),
-                                [("Wiki", "/"), ("Methodology", "/methodology/")]))
+        body=wiki_index.techniques_index_page(data),
+        html_blob=slice_blob([], data))
 
     if data.get("battle"):
         b = data["battle"]
