@@ -1476,6 +1476,8 @@ def build_page(data, bid):
     for f, n in zip(b.get("facts") or [], fact_n):
         val = f.get("value")
         val = str(val) if val is not None else "not recorded"
+        if val == "NOASSERTION":  # GitHub API: licence file it cannot classify
+            val = "custom (see its repo)"
         fact_rows.append('<div class="wp-fact"><span class="wp-pill p-ink">%s</span>'
                          '<span class="wp-fact-v">%s</span>%s%s</div>'
                          % (esc(f.get("label") or "fact"), esc(val),
