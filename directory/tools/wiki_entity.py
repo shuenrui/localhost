@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Model and recipe pages in the wiki look (SR-629 part 2a).
+"""Model, recipe, machine and build pages in the wiki look (SR-629 part 2a/2b).
 
-Renders the whole static body of every model page and every recipe page: the
-short-page template from DESIGN.md (crumb chip > title + tabs > lead > three
-key numbers with source tags > figures > good for / watch out > try it >
+Renders the whole static body of every model, recipe, machine and build page:
+the short-page template from DESIGN.md (crumb chip > title + tabs > lead >
+three key numbers with source tags > figures > good for / watch out > try it >
 sources > history > suggest an edit, infobox on the right). Everything is
 generated from directory/data -- no number is typed here, and a figure whose
 data is missing is left out instead of being estimated.
@@ -503,7 +503,7 @@ def figure(svg, caption, fid):
             % (fid, svg, esc(caption)))
 
 
-def two_col(good, watch):
+def two_col(good, watch, watch_kind="ink"):
     def col(title, kind, items):
         if not items:
             return ""
@@ -511,7 +511,7 @@ def two_col(good, watch):
         return ('<section class="wp-card"><h2><span class="wp-pill p-%s">%s</span></h2><ul>%s</ul></section>'
                 % (kind, title, lis))
     return '<div class="wp-two">%s%s</div>' % (col("Good for", "good", good),
-                                               col("Watch out", "ink", watch))
+                                               col("Watch out", watch_kind, watch))
 
 
 def stub_banner(what):
@@ -534,7 +534,8 @@ def suggest_block(path, what):
 
 
 def page(kind, ident, section, here, title, n_sources, stub, stub_text, lead, nums, figs_html,
-         good, watch, try_html, actions_html, sources_html, history_html, suggest_html, infobox_html):
+         good, watch, try_html, actions_html, sources_html, history_html, suggest_html, infobox_html,
+         watch_kind="ink"):
     return (
         '<div class="wp" id="wiki-page" data-wiki="%s" data-id="%s" data-stub="%d">'
         "%s"
@@ -549,7 +550,7 @@ def page(kind, ident, section, here, title, n_sources, stub, stub_text, lead, nu
         "</div></div>"
         % (kind, esc(ident, quote=True), 1 if stub else 0, crumb(section, here, "/%s/" % section),
            esc(title), tabs(n_sources), stub_banner(stub_text) if stub else "",
-           lead, "".join(nums), figs_html, two_col(good, watch), try_html, actions_html,
+           lead, "".join(nums), figs_html, two_col(good, watch, watch_kind), try_html, actions_html,
            sources_html, history_html, suggest_html, infobox_html))
 
 
@@ -1044,3 +1045,443 @@ def article_page(data, aid):
                 bullets(a.get("good_for")), bullets(a.get("watch_out")),
                 go_html, "", sources_html, hist, suggest, inf)
     return body
+
+
+# ------------------------------------------------------------- machine page
+
+# Build-record tags are written in the data's own words; map them to the
+# site's four source tags (their docs / paper = blue, we tested = green,
+# user report = yellow, broke = red).
+BUILD_TAG = {"their-docs": "docs", "paper": "docs", "docs": "docs",
+             "we-tested": "we", "we": "we", "user-report": "user",
+             "user": "user", "broke": "broke"}
+KIND_WORD = {"engine": "inference engine", "community-build": "community build",
+             "guide": "guide", "category": "category of builds"}
+
+
+def _block_at(fig, cx, base, w, d, h, accent):
+    """Place an isometric block centred on screen x=cx with its footprint's
+    front (bottom) corner at screen y=base. Same projection as figs.box."""
+    yb = base - (w + d) * figs._S
+    x = (2 * yb + cx / figs._C) / 2.0
+    y = (2 * yb - cx / figs._C) / 2.0
+    return box(fig, x, y, 0, w, d, h, accent=accent)
+
+
+def _machine_fit(data, h, mine):
+    """The recipes that fit within 75% of this machine's memory, one row per
+    model (its fastest measured single-stream decode). Returns
+    (rows, qual_count, untested_qual); rows are (setup, rep, size_gb)."""
+    mem = h.get("memory_gb")
+    qual, untested = [], 0
+    for s in mine:
+        size = (s.get("variation") or {}).get("size_gb")
+        if size is None or mem is None or float(size) > 0.75 * float(mem):
+            continue
+        rep = rep_decode(s)
+        if not rep or rep.get("value") is None:
+            untested += 1
+            continue
+        qual.append((s, rep, float(size)))
+    best = {}
+    for s, rep, size in qual:
+        mid = s.get("model")
+        if mid not in best or float(rep["value"]) > float(best[mid][1]["value"]):
+            best[mid] = (s, rep, size)
+    rows = sorted(best.values(), key=lambda t: -float(t[1]["value"]))
+    return rows, len(qual), untested
+
+
+def fig_machine_numbers(data, h):
+    """Figure A: one block of the machine and the two numbers that decide
+    everything -- memory (with the usable share marked) and bandwidth. Each
+    bar has its own scale (GB vs GB/s); nothing is drawn to a shared scale."""
+    mem = h.get("memory_gb")
+    usable = h.get("memory_usable_gb")
+    bw = h.get("bandwidth_gbs")
+    if mem is None and bw is None:
+        return None
+    fig = Fig(760, 300, "The two numbers that decide everything: memory and bandwidth")
+    _block_at(fig, 100, 210, 64, 64, 120, "green")
+    fig.add(text(100, 234, fit(h.get("name") or h["id"], 190, 13, 800),
+                 fs=13, weight=800, anchor="middle"))
+    sub = " · ".join(x for x in (h.get("chip"), h.get("form_factor")) if x)
+    if sub:
+        fig.add(text(100, 252, fit(sub, 190, 11.5, 600), fs=11.5, weight=600,
+                     anchor="middle", fill=MUTE))
+    bx, bw_w = 250, 460
+    if mem is not None:
+        memory_bar(fig, bx, 64, bw_w, 30, total=float(mem),
+                   needs=float(usable) if usable is not None else None,
+                   total_label="%s memory" % gb(mem),
+                   needs_label=("%s usable" % gb(usable)) if usable is not None else "",
+                   verdict=("%s of %s usable" % (gb(usable), gb(mem))) if usable is not None
+                   else "usable share not recorded",
+                   verdict_kind="derived" if usable is not None else "untested",
+                   accent="green")
+    if bw is not None:
+        by = 200
+        fig.add('<rect x="%d" y="%d" width="%d" height="30" rx="6" '
+                'style="fill:%s;stroke:%s;stroke-width:2"/>' % (bx, by, bw_w, v("--w-green-tint"), INK))
+        fig.add('<rect x="%d" y="%d" width="%d" height="30" rx="6" style="fill:%s"/>'
+                % (bx, by, bw_w, v("--w-green")))
+        pill(fig, bx, by - 22, "bandwidth", kind="ink", fs=11.5, anchor="start")
+        fig.add(text(bx + bw_w, by + 50, "%s GB/s bandwidth" % num(bw, 0),
+                     fs=12, weight=700, anchor="end", fill=MUTE))
+    cap = ("One block of the machine; the two bars are its memory and its bandwidth. "
+           "Each bar has its own scale (GB vs GB/s)")
+    if mem is not None and usable is not None:
+        cap += "; the memory bar marks the %s usable after the system reserves its share" % gb(usable)
+    return fig.render(), cap + "."
+
+
+def fig_machine_fit(data, h, rows, qual_count, untested):
+    """Figure B: what fits within 75% of memory and how fast. One block per
+    model sized by its file size, labelled with size, measured tok/s and tag.
+    Untested recipes are not drawn as blocks; a pill counts them."""
+    if not rows:
+        return None
+    CAP = 10
+    drawn = rows[:CAP]
+    more = len(rows) - len(drawn)
+    max_size = max(t[2] for t in drawn) or 1.0
+    min_size = min(t[2] for t in drawn)
+    row_h, y0 = 52, 36
+    fig = Fig(720, y0 + len(drawn) * row_h + 70,
+              "What fits within 75% of this machine's memory, and how fast")
+    for i, (s, rep, size) in enumerate(drawn):
+        row_bottom = y0 + (i + 1) * row_h - 10
+        hpx = max(9.0, 28.0 * size / max_size)
+        _block_at(fig, 40, row_bottom, 20, 20, hpx, "green")
+        ly = row_bottom - 16
+        rv = s.get("variation") or {}
+        mname = (data["models"].get(s.get("model")) or {}).get("name") or s.get("model") or s["id"]
+        lab = fit("%s · %s" % (mname, quant_word(rv)), 250, 12.5, 600)
+        fig.add('<a href="/recipes/%s/" style="text-decoration:none">%s</a>'
+                % (esc(s["id"], quote=True),
+                   text(72, ly, lab, fs=12.5, weight=600)))
+        fig.add(text(392, ly, gb(size), fs=12.5, weight=800, anchor="end"))
+        fig.add(text(478, ly, "%s tok/s" % num(rep["value"]), fs=12.5, weight=800, anchor="end"))
+        pill(fig, 560, ly - 4, TAG_WORD.get(PROV_TAG.get(rep.get("provenance"), "docs"), "docs"),
+             kind=PROV_TAG.get(rep.get("provenance"), "docs"), fs=10.5)
+    sy = y0 + len(drawn) * row_h + 16
+    if more:
+        pill(fig, 20, sy, "+%d more models fit" % more, kind="ink", fs=11.5, anchor="start")
+    if untested:
+        pill(fig, 250 if more else 20, sy, "%d qualifying recipes untested" % untested,
+             kind="untested", fs=11.5, anchor="start")
+    cap = ("One block per model (its fastest measured recipe on this machine), block height is the "
+           "model file size; only recipes within 75%% of %s memory are drawn" % gb(h.get("memory_gb")))
+    if min_size < 0.1 * max_size:
+        cap += " (the smallest blocks have a minimum height: not to scale)"
+    cap += ". The %d fastest models are shown" % len(drawn)
+    if more:
+        cap += " of %d that fit" % len(rows)
+    if untested:
+        cap += "; %d qualifying recipes have no measured speed yet" % untested
+    return fig.render(), cap + "."
+
+
+def machine_page(data, hid):
+    h = data["hardware"][hid]
+    name = h.get("name") or hid
+    mine = [s for s in data["setups"]
+            if any((r if isinstance(r, str) else (r or {}).get("id")) == hid
+                   for r in (s.get("hardware") or []))]
+    mem, usable, bw = h.get("memory_gb"), h.get("memory_usable_gb"), h.get("bandwidth_gbs")
+    src = Sources()
+    when = "checked %s" % (date_word(h.get("updated")) or "date not recorded")
+    n_spec = src.add(h.get("url") or (REPO_BLOB + "/hardware/%s.json" % hid),
+                     "Vendor spec page: %s" % name, "docs", when) if h.get("url") else \
+        src.add(REPO_BLOB + "/hardware/%s.json" % hid, "The machine record: %s" % name, "docs", when)
+    rows_fit, qual_count, untested_qual = _machine_fit(data, h, mine)
+    # qual_count counts qualifying recipes WITH a measured speed; the total
+    # that fits within 75% of memory also includes the untested ones.
+    total_qual = qual_count + untested_qual
+    cite = {}
+    for s in mine:
+        rep = rep_decode(s)
+        if rep and rep.get("value") is not None:
+            cite[s["id"]] = src.measurement(s, rep, "/recipes/%s/" % s["id"])
+    box_measured = [s for s in mine
+                    if any(m.get("provenance") == "box" for m in (s.get("measurements") or []))]
+    untested_all = [s for s in mine if not (s.get("measurements") or [])]
+
+    nums = []
+    if mem is not None:
+        nums.append(key_number(gb(mem), "memory", "docs", n_spec))
+    if usable is not None:
+        nums.append(key_number(gb(usable), "usable after the system", "docs", n_spec))
+    if bw is not None:
+        nums.append(key_number("%s GB/s" % num(bw, 0), "memory bandwidth", "docs", n_spec))
+
+    s1 = "%s is a %s machine with %s memory" % (name, h.get("vendor") or "local",
+                                               gb(mem) if mem is not None else "an unrecorded amount of")
+    if usable is not None:
+        s1 += " (%s usable)" % gb(usable)
+    if bw is not None:
+        s1 += " and %s GB/s of bandwidth" % num(bw, 0)
+    s2 = ("This wiki records %s on it; %s fit within 75%% of its memory and %d of those have a measured speed"
+          % (plural(len(mine), "recipe"), plural(total_qual, "recipe"), qual_count))
+    lead = "%s. %s." % (s1, s2)
+
+    figs_html = []
+    fa = fig_machine_numbers(data, h)
+    if fa:
+        figs_html.append(figure(fa[0], fa[1], "fig-numbers"))
+    fb = fig_machine_fit(data, h, rows_fit, qual_count, untested_qual)
+    if fb:
+        figs_html.append(figure(fb[0], fb[1], "fig-fit"))
+
+    good, watch = [], []
+    if h.get("measured_by_us"):
+        good.append("We run this machine ourselves; %s were measured here."
+                    % plural(len(box_measured), "recipe"))
+    if total_qual:
+        good.append("%s fit within 75%% of its %s memory." % (plural(total_qual, "recipe"), gb(mem)))
+    if h.get("notes"):
+        watch.append(esc(sentences(h["notes"][0], 2)))
+    if untested_all:
+        watch.append("%s of its %s have no measurement yet."
+                     % (plural(len(untested_all), "recipe"), plural(len(mine), "recipe")))
+    good, watch = good[:2], watch[:2]
+    if len(good) + len(watch) > 3:
+        watch = watch[:1] if len(good) >= 2 else watch[:2]
+
+    # the recipes on this machine: only the fields a reader needs
+    def sort_key(s):
+        rep = rep_decode(s)
+        return (0, -float(rep["value"])) if rep and rep.get("value") is not None else (1, 0)
+    list_rows = []
+    for s in sorted(mine, key=sort_key):
+        rv = s.get("variation") or {}
+        eng = data["engines"].get((s.get("engine") or {}).get("id")) or {}
+        rep = rep_decode(s)
+        size = rv.get("size_gb")
+        meta = "%s · %s · %s" % (quant_word(rv) or "quant not recorded",
+                                 eng.get("name") or (s.get("engine") or {}).get("id") or "engine not recorded",
+                                 gb(size) if size is not None else "size not recorded")
+        if rep and rep.get("value") is not None:
+            tag = PROV_TAG.get(rep.get("provenance"), "docs")
+            val = "%s tok/s" % num(rep["value"])
+            r = ref(cite[s["id"]])
+        else:
+            tag, val, r = "untested", "untested", ""
+        list_rows.append(
+            '<a class="wp-trow" href="/recipes/%s/"><span class="wp-trow-n">%s%s</span>'
+            '<span class="wp-trow-m">%s</span>%s<b class="wp-trow-v">%s</b></a>'
+            % (esc(s["id"], quote=True), esc(s.get("title") or s["id"]), r,
+               esc(meta), tag_html(tag), esc(val)))
+    try_html = ('<section class="wp-sec" id="try"><h2>Recipes on this machine</h2>'
+                '<p class="wp-note">Every recorded recipe that lists this machine, fastest measured first. '
+                'Full records live in the recipe pages and in <code>/assets/data.json</code>.</p>%s</section>'
+                % "".join(list_rows)) if mine else \
+               ('<section class="wp-sec" id="try"><h2>Recipes on this machine</h2>'
+                '<p>No recipe in this wiki lists this machine yet.</p></section>')
+
+    rows = [("Type", h.get("form_factor") or "not recorded")]
+    if h.get("chip"):
+        rows.append(("Chip", h["chip"]))
+    if mem is not None:
+        rows.append(("Memory", "%s %s" % (gb(mem), h.get("memory_type") or "")))
+    if usable is not None:
+        rows.append(("Usable", gb(usable)))
+    if bw is not None:
+        rows.append(("Bandwidth", "%s GB/s" % num(bw, 0)))
+    if h.get("vendor"):
+        rows.append(("Vendor", h["vendor"]))
+    rows.append(("Measured by us", "yes" if h.get("measured_by_us") else "no"))
+    rows.append(("Record updated", date_word(h.get("updated")) or "not recorded"))
+    rows.append(("Sources", "%d, each with its tag" % len(src.items)))
+    see = [("Check against my hardware", "/hardware/"), ("All recipes", "/recipes/"),
+           ("The local AI wiki", "/wiki/")]
+    hist = history_block([
+        ("Record last updated", date_word(h.get("updated")) or "not recorded"),
+        ("Recipes on record", str(len(mine))),
+        ("Models with a measured speed", str(len(rows_fit))),
+        ("Measured on our own machine", str(len(box_measured))),
+    ])
+    sources_html = '<section class="wp-sec" id="sources"><h2>Sources</h2>%s</section>' % src.html()
+    suggest = suggest_block("directory/data/hardware/%s.json" % hid, "This machine")
+    stub = not any(rep_decode(s) for s in mine)
+    stub_text = ("No recipe on this machine has a measured speed yet: the parts below are the "
+                 "recorded specs and the recipes that list it.")
+    return page("machine", hid, "hardware", name, name, len(src.items), stub, stub_text, lead, nums,
+                "".join(figs_html), good, watch, try_html, "", sources_html, hist, suggest,
+                infobox(name, rows, see))
+
+
+# --------------------------------------------------------------- build page
+
+def fig_build_what(data, b, mine, machines):
+    """The build block (red) joined to the engine it is, and to the machines
+    its recipes run on. One idea per shape; the kind is a pill on the block."""
+    bid = b["id"]
+    kind = b.get("kind") or "build"
+    eng_id = b.get("engine_id")
+    eng = data["engines"].get(eng_id) if eng_id else None
+    CAP = 6
+    drawn = machines[:CAP]
+    more = len(machines) - len(drawn)
+    height = max(230, 70 + len(drawn) * 42 + 56)
+    fig = Fig(760, height, "What this build is: the build, the engine it is, and the machines it runs on")
+    _block_at(fig, 80, 160, 52, 52, 64, "red")
+    fig.add(text(80, 182, fit(b.get("name") or bid, 150, 13, 800), fs=13, weight=800, anchor="middle"))
+    pill(fig, 80, 204, KIND_WORD.get(kind, kind), kind="ink", fs=11.5)
+    src_cx = 80
+    if eng:
+        _block_at(fig, 250, 160, 52, 52, 64, "ink")
+        fig.add(text(250, 182, fit(eng.get("name") or eng_id, 150, 13, 800), fs=13, weight=800, anchor="middle"))
+        fig.add(text(250, 200, "the engine it is", fs=11, weight=600, anchor="middle", fill=MUTE))
+        arrow(fig, 130, 110, 200, 110)
+        src_cx = 250
+    if drawn:
+        # the arrow leaves the source block's right screen edge (half the
+        # block's screen width is (w+d)*cos30/2 = 52*cos30 for w=d=52)
+        sx = src_cx + 52 * figs._C + 8
+        for i, hid in enumerate(drawn):
+            base_y = 70 + i * 42
+            _block_at(fig, 440, base_y, 28, 28, 20, "green")
+            fig.add(text(480, base_y - 6, fit(hw_label(data, hid), 230, 12, 600), fs=12, weight=600))
+            arrow(fig, sx, 110, 410, base_y - 10)
+        if more:
+            pill(fig, 440, 70 + len(drawn) * 42 + 16, "+%d more machines" % more, kind="ink", fs=11.5)
+    elif not eng:
+        pill(fig, 250, 110, "no recipes linked yet", kind="untested", fs=11.5)
+    cap = "The build block is %s" % (KIND_WORD.get(kind, kind))
+    if eng:
+        cap += ", joined to the engine it is (%s)" % (eng.get("name") or eng_id)
+    if machines:
+        cap += ", and to the %s its recipes run on" % plural(len(machines), "machine")
+        if more:
+            cap += " (%d shown)" % len(drawn)
+    else:
+        cap += "; no recipe in this wiki links it to a machine yet"
+    return fig.render(), cap + "."
+
+
+def build_page(data, bid):
+    b = data["builds"][bid]
+    name = b.get("name") or bid
+    kind = b.get("kind") or "build"
+    eng_id = b.get("engine_id")
+    eng = data["engines"].get(eng_id) if eng_id else None
+    mine = [s for s in data["setups"] if (s.get("engine") or {}).get("id") == bid]
+    machines = sorted({r[0] for s in mine for r in hw_refs(s)})
+    # No build record carries an "ours" block today, so the count of recipes
+    # measured on our own machine is derived from the setups themselves: a
+    # recipe with a box-provenance measurement was measured on the owner's
+    # machine (AGENTS.md law 1). Derived, never typed.
+    measured = sum(1 for s in mine
+                   if any(m.get("provenance") == "box" for m in (s.get("measurements") or [])))
+    checked = "checked %s" % (date_word(b.get("checked")) or "date not recorded")
+    src = Sources()
+    n_docs = src.add(b["url"], "Build docs: %s" % name, "docs", checked) if b.get("url") else None
+    if b.get("summary_source") and b["summary_source"] != b.get("url"):
+        src.add(b["summary_source"], "Summary source for %s" % name, "docs", checked)
+    n_rec = src.add(REPO_BLOB + "/builds/%s.json" % bid,
+                    "The build record and the recipes linked to it in this wiki", "derived", checked)
+    fact_n = []
+    for f in b.get("facts") or []:
+        fact_n.append(src.add(f.get("source") or b.get("url") or (REPO_BLOB + "/builds/%s.json" % bid),
+                              "Fact: %s" % f.get("label"), BUILD_TAG.get(f.get("tag"), "docs"),
+                              date_word(f.get("date")) or checked))
+    pro_n = [src.add(it.get("source") or b.get("url"), "Pro: %s" % it.get("text"),
+                     BUILD_TAG.get(it.get("tag"), "docs"), checked) for it in (b.get("pros") or [])]
+    con_n = [src.add(it.get("source") or b.get("url"), "Con: %s" % it.get("text"),
+                     BUILD_TAG.get(it.get("tag"), "docs"), checked) for it in (b.get("cons") or [])]
+
+    nums = [key_number(str(len(mine)), "recipes in this wiki", "derived", n_rec),
+            key_number(str(measured), "measured on our own machine", "derived", n_rec)]
+    if machines:
+        nums.append(key_number(str(len(machines)), "machines it runs on", "derived", n_rec))
+
+    s1 = sentences(b.get("summary"), 1) or "%s is a %s" % (name, KIND_WORD.get(kind, kind))
+    if mine:
+        s2 = ("This wiki records %s served by it on %s; %d measured on our own machine"
+              % (plural(len(mine), "recipe"), plural(len(machines), "machine"), measured))
+    else:
+        s2 = "No recipe in this wiki is linked to this build yet"
+    lead = "%s. %s." % (s1.rstrip("."), s2)
+
+    figs_html = []
+    fw = fig_build_what(data, b, mine, machines)
+    if fw:
+        figs_html.append(figure(fw[0], fw[1], "fig-what"))
+
+    # facts become tagged pills (label + value + tag)
+    fact_rows = []
+    for f, n in zip(b.get("facts") or [], fact_n):
+        val = f.get("value")
+        val = str(val) if val is not None else "not recorded"
+        fact_rows.append('<div class="wp-fact"><span class="wp-pill p-ink">%s</span>'
+                         '<span class="wp-fact-v">%s</span>%s%s</div>'
+                         % (esc(f.get("label") or "fact"), esc(val),
+                            tag_html(BUILD_TAG.get(f.get("tag"), "docs")), ref(n)))
+    facts_html = ('<section class="wp-sec" id="facts"><h2>What its docs record</h2>%s</section>'
+                  % "".join(fact_rows)) if fact_rows else ""
+
+    good = ["%s%s%s" % (esc(it.get("text")), tag_html(BUILD_TAG.get(it.get("tag"), "docs")), ref(n))
+            for it, n in zip(b.get("pros") or [], pro_n)]
+    watch = ["%s%s%s" % (esc(it.get("text")), tag_html(BUILD_TAG.get(it.get("tag"), "docs")), ref(n))
+             for it, n in zip(b.get("cons") or [], con_n)]
+
+    # recipes served by it: only the fields a reader needs
+    cite = {}
+    for s in mine:
+        rep = rep_decode(s)
+        if rep and rep.get("value") is not None:
+            cite[s["id"]] = src.measurement(s, rep, "/recipes/%s/" % s["id"])
+
+    def sort_key(s):
+        rep = rep_decode(s)
+        return (0, -float(rep["value"])) if rep and rep.get("value") is not None else (1, 0)
+    list_rows = []
+    for s in sorted(mine, key=sort_key):
+        rv = s.get("variation") or {}
+        refs = hw_refs(s)
+        rep = rep_decode(s)
+        size = rv.get("size_gb")
+        meta = "%s · %s · %s" % (hw_label(data, refs[0][0], refs[0][1]) if refs else "machine not recorded",
+                                 quant_word(rv) or "quant not recorded",
+                                 gb(size) if size is not None else "size not recorded")
+        if rep and rep.get("value") is not None:
+            tag, val, r = PROV_TAG.get(rep.get("provenance"), "docs"), "%s tok/s" % num(rep["value"]), ref(cite[s["id"]])
+        else:
+            tag, val, r = "untested", "untested", ""
+        list_rows.append(
+            '<a class="wp-trow" href="/recipes/%s/"><span class="wp-trow-n">%s%s</span>'
+            '<span class="wp-trow-m">%s</span>%s<b class="wp-trow-v">%s</b></a>'
+            % (esc(s["id"], quote=True), esc(s.get("title") or s["id"]), r, esc(meta), tag_html(tag), esc(val)))
+    recipes_html = ('<section class="wp-sec" id="try"><h2>Recipes served by it</h2>'
+                    '<p class="wp-note">Every recorded recipe served by this build, fastest measured first.</p>%s</section>'
+                    % "".join(list_rows)) if mine else ""
+    try_html = facts_html + recipes_html
+
+    rows = [("Kind", KIND_WORD.get(kind, kind))]
+    if eng:
+        rows.append(("Engine", link("/builds/%s/" % eng_id, eng.get("name") or eng_id)))
+    if b.get("url"):
+        rows.append(("Docs", link(b["url"], "its own docs", external=True)))
+    rows.append(("Recipes in this wiki", str(len(mine))))
+    rows.append(("Measured on our machine", str(measured)))
+    lic = next((str(f.get("value")) for f in (b.get("facts") or [])
+                if (f.get("label") or "").lower() == "licence"), None)
+    if lic:
+        rows.append(("Licence", lic))
+    rows.append(("Docs checked", date_word(b.get("checked")) or "not recorded"))
+    rows.append(("Sources", "%d, each with its tag" % len(src.items)))
+    see = [("All builds", "/builds/"), ("All recipes", "/recipes/"), ("The local AI wiki", "/wiki/")]
+    hist = history_block([
+        ("Docs checked", date_word(b.get("checked")) or "not recorded"),
+        ("Recipes linked in this wiki", str(len(mine))),
+        ("Measured on our own machine", str(measured)),
+    ])
+    sources_html = '<section class="wp-sec" id="sources"><h2>Sources</h2>%s</section>' % src.html()
+    suggest = suggest_block("directory/data/builds/%s.json" % bid, "This build")
+    stub = not mine
+    stub_text = ("No recipe in this wiki is linked to this build yet: the parts below are what its "
+                 "own docs record.")
+    return page("build", bid, "builds", name, name, len(src.items), stub, stub_text, lead, nums,
+                "".join(figs_html), good, watch, try_html, "", sources_html, hist, suggest,
+                infobox(name, rows, see), watch_kind="watch")

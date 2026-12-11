@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screenshots of the wiki entity pages for the owner's review (SR-629 part 2a).
+"""Screenshots of the wiki entity pages for the owner's review (SR-629 2a/2b).
 
 Serves directory/site_pages on 127.0.0.1:8848 and writes PNGs into
 site_pages/_review/ (the folder the build keeps across rebuilds and that is
@@ -40,6 +40,12 @@ SHOTS = [
     ("model-qwen3-6-35b-a3b-1440x900-light-full", "/models/qwen3-6-35b-a3b/", DESK, "light", True),
     ("recipe-userrepgen-4b-q4-k-m-llama-cpp-bartowski-1440x900-light-full",
      "/recipes/userrepgen-4b-q4-k-m-llama-cpp-bartowski/", DESK, "light", True),
+    # SR-629 part 2b: machine and build pages in the same look.
+    ("hardware-dgx-spark-1440x900-light", "/hardware/dgx-spark/", DESK, "light", False),
+    ("hardware-dgx-spark-1440x900-dark", "/hardware/dgx-spark/", DESK, "dark", False),
+    ("hardware-dgx-spark-390x844-light", "/hardware/dgx-spark/", PHONE, "light", False),
+    ("hardware-gpu-8gb-1440x900-light", "/hardware/gpu-8gb/", DESK, "light", False),
+    ("builds-atlas-1440x900-light", "/builds/atlas/", DESK, "light", False),
 ]
 
 

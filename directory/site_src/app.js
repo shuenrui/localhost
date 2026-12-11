@@ -2863,13 +2863,13 @@ function viewModel(id) {
   el("main").innerHTML = h;
 }
 
-/* ------------------------------------------- wiki entity pages (SR-629 2a) */
-/* A model or recipe page of the multi-page build ships its whole body in the
-   HTML (tools/wiki_entity.py) and never re-renders #main. app.js only wires
-   the behaviours that need it: the compare button's label, the vote block,
-   and the citation preview. Everything else -- copy, tabs, figures -- works
-   without JavaScript. In the single-file build there is no #wiki-page, so
-   every branch below is inert and the old views still render. */
+/* ------------------------------------------- wiki entity pages (SR-629 2a/2b) */
+/* A model, recipe, machine or build page of the multi-page build ships its
+   whole body in the HTML (tools/wiki_entity.py) and never re-renders #main.
+   app.js only wires the behaviours that need it: the compare button's label,
+   the vote block, and the citation preview. Everything else -- copy, tabs,
+   figures -- works without JavaScript. In the single-file build there is no
+   #wiki-page, so every branch below is inert and the old views still render. */
 function wikiPageHere() { return MP && !!el("wiki-page"); }
 var wikiCounterStarted = false;
 function syncWikiCompare() {
@@ -3558,7 +3558,7 @@ function route() {
   else if (state.route === "models-home") viewModelsHome();
   else if (state.route === "directory") { viewDirectory(); writeHash(); }
   else if (state.route === "hardware") viewHardware();
-  else if (state.route === "machine") viewMachine(p[1]);
+  else if (state.route === "machine") { if (wikiPageHere()) enhanceWikiPage(); else viewMachine(p[1]); }
   else if (state.route === "compare") viewCompare();
   else if (state.route === "recipe") { if (wikiPageHere()) enhanceWikiPage(); else viewRecipe(p[1]); }
   else if (state.route === "model") { if (wikiPageHere()) enhanceWikiPage(); else viewModel(p[1]); }
@@ -3567,7 +3567,7 @@ function route() {
   else if (state.route === "contribute") viewContribute();
   else if (state.route === "battle") viewBattle();
   else if (state.route === "wiki") { if (wikiPageHere()) enhanceWikiPage(); else viewWiki(); }
-  else if (state.route === "build") viewBuild(p[1]);
+  else if (state.route === "build") { if (wikiPageHere()) enhanceWikiPage(); else viewBuild(p[1]); }
   else if (state.route === "technique") viewTechnique(p[1]);
   else if (state.route === "builds-index") viewBuildsIndex();
   else if (state.route === "publishers-index") viewPublishersIndex();
@@ -3626,13 +3626,13 @@ function currentView() {
     case "model": return wikiPageHere() ? function () {} : function () { viewModel(state.params.id); };
     case "publisher": return function () { viewPublisher(state.params.id); };
     case "hardware": return viewHardware;
-    case "machine": return function () { viewMachine(state.params.id); };
+    case "machine": return wikiPageHere() ? function () {} : function () { viewMachine(state.params.id); };
     case "compare": return viewCompare;
     case "methodology": return viewMethodology;
     case "contribute": return viewContribute;
     case "battle": return viewBattle;
     case "wiki": return viewWiki;
-    case "build": return function () { viewBuild(state.params.id); };
+    case "build": return wikiPageHere() ? function () {} : function () { viewBuild(state.params.id); };
     case "technique": return function () { viewTechnique(state.params.id); };
     case "builds-index": return viewBuildsIndex;
     case "publishers-index": return viewPublishersIndex;

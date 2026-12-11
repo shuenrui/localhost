@@ -1,15 +1,17 @@
-/* Wiki entity pages (SR-629 part 2a): every model page and every recipe page
-   in the house look of ~/work/wiki-ui-mockups (tree.html / e_short.html /
-   d_article.html) and DESIGN.md. Inter, grid paper, ink outlines, hard offset
-   shadows, pill labels, one accent per section, source-tag colours.
+/* Wiki entity pages (SR-629 part 2a/2b): every model, recipe, machine and
+   build page in the house look of ~/work/wiki-ui-mockups (tree.html /
+   e_short.html / d_article.html) and DESIGN.md. Inter, grid paper, ink
+   outlines, hard offset shadows, pill labels, one accent per section,
+   source-tag colours.
 
    Colours are the M2 "Pastel lab" / M3 "Dark neon" tokens already defined in
    app.css (--w-*), so the dark toggle and the system preference switch these
    pages with no extra rule. The figures are inline SVG that reads the same
    variables (tools/figs.py).
 
-   Loaded only by the model and recipe pages of the multi-page build; the
-   single-file site and the other catalogue pages are untouched. */
+   Loaded only by the model, recipe, machine and build pages of the
+   multi-page build; the single-file site and the other catalogue pages are
+   untouched. */
 
 body.wiki-entity{
   --font-display:var(--font-wiki); --font-body:var(--font-wiki); --font-ui:var(--font-wiki);
@@ -46,6 +48,8 @@ body.wiki-entity .skip{background:var(--w-card);color:var(--w-ink);border:2px so
   box-shadow:3px 3px 0 var(--w-ink)}
 .wp-chip.k-models{background:var(--w-blue);color:var(--w-on-blue)}
 .wp-chip.k-recipes{background:var(--w-yellow);color:var(--w-on-yellow)}
+.wp-chip.k-hardware{background:var(--w-green);color:var(--w-on-green)}
+.wp-chip.k-builds{background:var(--w-red);color:var(--w-on-red)}
 .wp-crumb-here{color:var(--w-ink);font-weight:700;overflow-wrap:anywhere}
 
 /* title + tabs */
@@ -94,6 +98,7 @@ body.wiki-entity .skip{background:var(--w-card);color:var(--w-ink);border:2px so
   border-radius:999px;border:1.5px solid var(--w-ink);background:var(--w-card);color:var(--w-ink);
   text-decoration:none}
 .wp-pill.p-good{background:var(--w-green);color:var(--w-on-green)}
+.wp-pill.p-watch{background:var(--w-red);color:var(--w-on-red)}
 .wp-pill.p-ink{background:var(--w-ink);color:var(--w-paper)}
 
 /* figures */
@@ -162,6 +167,14 @@ body.wiki-entity .skip{background:var(--w-card);color:var(--w-ink);border:2px so
 .wp-dl dd{font-weight:600}
 .wp-sec code{font-family:var(--font-mono);font-size:13px;background:var(--w-hatchbg);padding:1px 5px;
   border-radius:5px;overflow-wrap:anywhere}
+
+/* build facts (SR-629 part 2b): a recorded label pill, its value, the source
+   tag and the number of the source in the list. Wraps at phone width. */
+.wp-fact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;
+  border-bottom:1.5px dashed var(--w-hatch);font-size:14.5px}
+.wp-fact:last-child{border-bottom:none}
+.wp-fact-v{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.wp-fact .wp-tag{flex:none}
 
 /* infobox */
 .wp-infobox{position:sticky;top:86px;min-width:0}

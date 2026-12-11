@@ -25,7 +25,8 @@ switches the palette and survives a reload (localStorage). It also checks
 that every top-level folder except assets/ and _review/ has an index.html
 and that the home page's level-1 folder links all return 200.
 
-SR-629 part 2a adds the wiki-page checks, run on EVERY model and recipe page:
+SR-629 part 2a/2b adds the wiki-page checks, run on EVERY model, recipe,
+machine and build page:
   * the short-page template is all there: crumb chip, the four tabs, an
     infobox, at least one inline SVG figure with a caption, at least one
     source entry with a tag, and a Copy button on recipe pages;
@@ -33,7 +34,13 @@ SR-629 part 2a adds the wiki-page checks, run on EVERY model and recipe page:
     the computed font-family of h1 and body starts with Inter, and no serif
     web font is requested;
   * every number in the key-numbers block carries a source tag;
-  * a stub page (no measurement in its index.json) shows the stub banner;
+  * a stub page shows the stub banner exactly when its data is thin: no
+    measurement (model/recipe), no single-stream decode (machine), no linked
+    recipe (build);
+  * no model/recipe/machine/build page is over 150 KB of HTML: the full
+    records live in /assets/data.json and in each page's index.json, not in
+    the HTML (SR-629 part 2b). Front pages and publisher/technique pages are
+    outside this job's scope and keep their existing size;
   * every figure label sits inside its SVG's viewBox (2 px margin) and no two
     labels overlap, so a clipped or collided label cannot come back;
   * 390x844: no horizontal scroll, the infobox sits above the article, and
@@ -241,7 +248,20 @@ def contrast(a: str, b: str):
 
 
 def is_wiki_page(url_path: str, doc: dict | None) -> bool:
-    return bool(doc) and doc.get("route") in ("model", "recipe")
+    return bool(doc) and doc.get("route") in ("model", "recipe", "machine", "build")
+
+
+def has_rep_decode(s: dict) -> bool:
+    """Existence mirror of app.js repDecode / wiki_entity.rep_decode: a
+    single-stream decode measurement with a value. A machine page is a stub
+    exactly when none of the recipes on it has one."""
+    for m in s.get("measurements") or []:
+        if m.get("unit") != "tok/s" or not str(m.get("metric") or "").startswith("decode"):
+            continue
+        c = m.get("concurrency")
+        if (c is None or c <= 1) and m.get("value") is not None:
+            return True
+    return False
 
 
 def wiki_problems(info: dict, doc: dict, requests: list[str]) -> list[str]:
@@ -273,7 +293,12 @@ def wiki_problems(info: dict, doc: dict, requests: list[str]) -> list[str]:
     for n in info["nums"]:
         if n["hasNumber"] and not n["tag"]:
             p.append("key number without a source tag")
-    want_stub = not any(s.get("measurements") for s in (doc.get("setups") or []))
+    want_stub = {
+        "model": lambda: not any(s.get("measurements") for s in doc.get("setups") or []),
+        "recipe": lambda: not any(s.get("measurements") for s in doc.get("setups") or []),
+        "machine": lambda: not any(has_rep_decode(s) for s in doc.get("setups") or []),
+        "build": lambda: not (doc.get("setups") or []),
+    }[doc["route"]]()
     if want_stub != info["stub"]:
         p.append("data-stub=%s but the record says %s" % (info["stub"], want_stub))
     if info["stub"] and not info["stubBanner"]:
@@ -431,6 +456,7 @@ def main() -> int:
 
     opened = 0
     wiki_checked = 0
+    sizes: list[tuple[int, str]] = []
     try:
         with sync_playwright() as pw:
             kwargs = {}
@@ -512,6 +538,14 @@ def main() -> int:
                         continue
                     resp = page.goto(BASE + url_path, wait_until="domcontentloaded")
                     opened += 1
+                    # SIZE (SR-629 part 2b): the HTML ships the body and a
+                    # slim data slice; full records stay in data.json and
+                    # index.json. 150 KB of HTML is the ceiling.
+                    rel = url_path.lstrip("/")
+                    html_path = os.path.join(SITE, rel) if rel.endswith(".html") \
+                        else os.path.join(SITE, rel, "index.html")
+                    size = os.path.getsize(html_path)
+                    sizes.append((size, url_path))
                     status = resp.status if resp else 0
                     h1 = page.evaluate(
                         "() => { var h = document.querySelector('h1'); return h ? h.textContent.trim() : null; }")
@@ -522,6 +556,8 @@ def main() -> int:
                     problems = []
                     if status != 200:
                         problems.append("HTTP %s" % status)
+                    if is_wiki_page(url_path, doc) and size > 150 * 1024:
+                        problems.append("page is %.0f KB of HTML (limit 150 KB)" % (size / 1024.0))
                     if want is None:
                         problems.append("index.json missing")
                     elif h1 != want:
@@ -800,7 +836,13 @@ def main() -> int:
     finally:
         httpd.shutdown()
 
-    print("wiki pages checked: %d (model + recipe, desktop + dark + 390x844)" % wiki_checked, flush=True)
+    print("wiki pages checked: %d (model + recipe + machine + build, desktop + dark + 390x844)" % wiki_checked, flush=True)
+    if sizes:
+        import statistics
+        biggest = max(sizes)
+        print("html sizes: largest %s %.0f KB, median %.0f KB"
+              % (biggest[1], biggest[0] / 1024.0,
+                 statistics.median(s for s, _ in sizes) / 1024.0), flush=True)
     print("pages %d, fails %d" % (opened, len(fails)), flush=True)
     return 1 if fails else 0
 

@@ -357,18 +357,29 @@ def page_specs(data: dict) -> list:
                 if any((r if isinstance(r, str) else (r or {}).get("id")) == hid
                        for r in (s.get("hardware") or []))]
         name = hw.get("name") or hid
+        # SR-629 part 2b: the machine page ships its whole body static, like
+        # the model pages. The HTML embeds only the shell slice (the recipe
+        # list is already in the body); index.json keeps the full records.
         add("hardware/" + hid, "machine", name, name + " — machine",
             clip(name + ": recorded specs and every recipe run on it. " +
                  " ".join(str(hw.get(k)) for k in ("vendor", "chip") if hw.get(k))),
             slice_blob(mine, data, extra_hw=[hid]), ident=hid,
-            fallback_links=[("Check my hardware", "/hardware/"), ("Wiki", "/wiki/"), ("All recipes", "/recipes/")])
+            fallback_links=[("Check my hardware", "/hardware/"), ("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+            body=wiki_entity.machine_page(data, hid),
+            html_blob=slice_blob([], data, extra_hw=[hid]))
 
     for bid, b in data["builds"].items():
         name = b.get("name") or bid
+        mine = [s for s in data["setups"] if (s.get("engine") or {}).get("id") == bid]
+        # SR-629 part 2b: same static body as the machine pages. index.json
+        # keeps the same keys as before, with the recipes the page lists;
+        # the HTML embeds only the build record and the shell slice.
         add("builds/" + bid, "build", name, name + " — build",
             clip(b.get("summary") or name + " — what it is, according to its own docs."),
-            dict(base_blob(data), builds={bid: b}), ident=bid,
-            fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")])
+            dict(base_blob(data), builds={bid: b}, setups=mine), ident=bid,
+            fallback_links=[("Wiki", "/wiki/"), ("All recipes", "/recipes/")],
+            body=wiki_entity.build_page(data, bid),
+            html_blob=dict(base_blob(data), builds={bid: b}))
 
     for tid, t in data["techniques"].items():
         name = t.get("name") or tid
