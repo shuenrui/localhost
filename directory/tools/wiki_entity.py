@@ -1540,7 +1540,8 @@ def build_page(data, bid):
     lic = next((str(f.get("value")) for f in (b.get("facts") or [])
                 if (f.get("label") or "").lower() == "licence"), None)
     if lic:
-        rows.append(("Licence", lic))
+        # GitHub's API says NOASSERTION when it cannot classify the licence file.
+        rows.append(("Licence", "custom (see its repo)" if lic == "NOASSERTION" else lic))
     rows.append(("Docs checked", date_word(b.get("checked")) or "not recorded"))
     rows.append(("Sources", "%d, each with its tag" % len(src.items)))
     see = [("All builds", "/builds/"), ("All recipes", "/recipes/"), ("The local AI wiki", "/")]
