@@ -317,6 +317,12 @@
   "reason": "already in the directory",
   "seen": "2026-11-23"
  },
+ "dymoo/qwen4-35b-a3b-pi-hermes-concise-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-11"
+ },
  "edge0/edge0-145b-nvfp4": {
   "decision": "review",
   "radar_date": "2026-11-15",
@@ -394,6 +400,12 @@
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "google/magenta-realtime-3": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "out of scope for an LLM-hosting directory (pipeline audio-to-audio)",
+  "seen": "2026-12-11"
  },
  "google/medgemma-2-26b-a4b-it": {
   "decision": "review",
@@ -491,6 +503,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline image-to-image)",
   "seen": "2026-12-10"
  },
+ "ideogram-ai/ideogram-4.6-dev-comfy": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-image)",
+  "seen": "2026-12-11"
+ },
  "inclusionai/ling-3.2-air": {
   "decision": "add",
   "radar_date": "2026-12-03",
@@ -544,6 +562,12 @@
   "radar_date": "2026-12-06",
   "reason": "model+recipe",
   "seen": "2026-12-06"
+ },
+ "jamesarslan/qwen4-35b-a3b-freehand-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-11"
  },
  "jamesarslan/qwen4-35b-a3b-pi-agent-lora": {
   "decision": "skip",
@@ -875,6 +899,12 @@
   "reason": "derived",
   "seen": "2026-12-02"
  },
+ "occ-ai/occ-rag-2b": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-11"
+ },
  "occ-ai/qwen3.5-0.8b-unloop": {
   "decision": "skip",
   "radar_date": "2026-12-01",
@@ -904,6 +934,12 @@
   "radar_date": "2026-12-02",
   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
   "seen": "2026-12-02"
+ },
+ "oracomputing/qwen4-35b-a3b-ora-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-11"
  },
  "orcarouter/inkling-2-mini-abliterated-gguf": {
   "decision": "review",
@@ -953,11 +989,35 @@
   "reason": "sub-2B edge model (0.85B), outside the directory's stated scope",
   "seen": "2026-11-19"
  },
+ "qvac/transcribepsy2-0.6b": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
+  "seen": "2026-12-11"
+ },
+ "qvac/transcribepsy2-250m-eu-sub": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
+  "seen": "2026-12-11"
+ },
+ "qvac/transcribepsy2-250m-eu-sub-ggufs": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
+  "seen": "2026-12-11"
+ },
  "qwen/qwen3-0.6b": {
   "decision": "skip",
   "radar_date": "2026-11-26",
   "reason": "sub-2B edge model (0.75B), outside the directory's stated scope",
   "seen": "2026-11-26"
+ },
+ "qwen/qwen3-8b": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "already in the directory",
+  "seen": "2026-12-11"
  },
  "qwen/qwen3.6-35b-a3b": {
   "decision": "add",
@@ -1084,6 +1144,12 @@
   "radar_date": "2026-12-09",
   "reason": "derived",
   "seen": "2026-12-09"
+ },
+ "sergiogmn/qwen4-35b-a3b-cyber-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-11",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-11"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",

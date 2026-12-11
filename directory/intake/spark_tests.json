@@ -144,6 +144,7 @@
  },
  {
   "added": "2026-12-10",
+  "build": "12035",
   "command": "llama-server -hf bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF:Q4_K_M",
   "dispatched": "2026-12-10",
   "qid": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
@@ -151,6 +152,7 @@
   "repo": "bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
   "setup": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 36.13,
-  "status": "dispatched"
+  "status": "failed",
+  "tested": "2026-12-10"
  }
 ]

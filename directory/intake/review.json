@@ -1,5 +1,12 @@
 {
  "engines": {
+  "ALDRISE custom C++ engine": {
+   "count": 2,
+   "examples": [
+    "https://x.com/jmacftw/status/2131038298546331997"
+   ],
+   "first_seen": "2026-12-11"
+  },
   "Atomic Chat engine (polystrata fork)": {
    "count": 2,
    "examples": [
@@ -22,12 +29,12 @@
    ],
    "first_seen": "2026-11-26"
   },
-  "InklingEngine": {
-   "count": 1,
+  "EXL3 (RV1210 recipe)": {
+   "count": 2,
    "examples": [
-    "https://x.com/tensorfish/status/2124975715141689818"
+    "https://x.com/MiaAI_lab/status/2131051723963650399"
    ],
-   "first_seen": "2026-11-25"
+   "first_seen": "2026-12-11"
   },
   "Maya": {
    "count": 3,
@@ -50,6 +57,13 @@
    ],
    "first_seen": "2026-11-29"
   },
+  "SparkQwen": {
+   "count": 2,
+   "examples": [
+    "https://x.com/jmacftw/status/2131038298546331997"
+   ],
+   "first_seen": "2026-12-11"
+  },
   "Splash-M1 (MLX)": {
    "count": 1,
    "examples": [
@@ -71,19 +85,19 @@
    ],
    "first_seen": "2026-12-07"
   },
+  "TensorFold + DFlash2 drafter": {
+   "count": 2,
+   "examples": [
+    "https://x.com/niklaslenz_ai/status/2131022370387165501"
+   ],
+   "first_seen": "2026-12-11"
+  },
   "arcangel": {
    "count": 1,
    "examples": [
     "https://x.com/txl420/status/2125798275165102439"
    ],
    "first_seen": "2026-11-27"
-  },
-  "custom Zig + sm_120a CUDA engine": {
-   "count": 2,
-   "examples": [
-    "https://x.com/tensorfish/status/2124975715141689818"
-   ],
-   "first_seen": "2026-11-25"
   },
   "gr8": {
    "count": 1,
@@ -114,13 +128,13 @@
    "first_seen": "2026-12-03"
   },
   "magnitude": {
-   "count": 22,
+   "count": 19,
    "examples": [
     "https://x.com/tomgreenwald/status/2130096388117795168",
     "https://x.com/BrantsAsphalt/status/2130112472870773081",
     "https://x.com/tomgreenwald/status/2129388286355660860"
    ],
-   "first_seen": "2026-11-25"
+   "first_seen": "2026-11-26"
   },
   "maya-ik2": {
    "count": 3,
@@ -130,11 +144,11 @@
    "first_seen": "2026-11-30"
   },
   "mlx-serve": {
-   "count": 6,
+   "count": 8,
    "examples": [
+    "https://x.com/CerebralCoding_/status/2130963525702983788",
     "https://x.com/CerebralCoding_/status/2129573996630839495",
-    "https://x.com/pratikg/status/2126746038480535572",
-    "https://x.com/CerebralCoding_/status/2126593935338344826"
+    "https://x.com/pratikg/status/2126746038480535572"
    ],
    "first_seen": "2026-11-27"
   },
@@ -171,13 +185,13 @@
    "first_seen": "2026-12-02"
   },
   "strata": {
-   "count": 15,
+   "count": 11,
    "examples": [
     "https://x.com/DogukanUrker/status/2130286285990625316",
     "https://x.com/ItsmeAjayKV/status/2130055458203537613",
     "https://x.com/uctive/status/2128033992309985498"
    ],
-   "first_seen": "2026-11-25"
+   "first_seen": "2026-11-26"
   },
   "tqLLM": {
    "count": 2,
@@ -230,6 +244,13 @@
     "https://x.com/analogalok/status/2126219278655602902"
    ],
    "first_seen": "2026-11-28"
+  },
+  "A100 40GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/analogalok/status/2131014337427042798"
+   ],
+   "first_seen": "2026-12-11"
   },
   "A10G 24GB": {
    "count": 1,
@@ -366,12 +387,11 @@
    "first_seen": "2026-12-06"
   },
   "M5 Max": {
-   "count": 2,
+   "count": 1,
    "examples": [
-    "https://x.com/CerebralCoding_/status/2130608161543303515",
-    "https://x.com/crazyMLguy/status/2125003225288032408"
+    "https://x.com/CerebralCoding_/status/2130608161543303515"
    ],
-   "first_seen": "2026-11-25"
+   "first_seen": "2026-12-10"
   },
   "M5 Pro 48GB": {
    "count": 1,
@@ -412,13 +432,12 @@
    "first_seen": "2026-11-30"
   },
   "Mac mini M5 Pro 48GB": {
-   "count": 3,
+   "count": 2,
    "examples": [
     "https://x.com/CerebralCoding_/status/2129873079400583239",
-    "https://x.com/tomgreenwald/status/2127791383868063874",
-    "https://x.com/tomgreenwald/status/2125348896805175791"
+    "https://x.com/tomgreenwald/status/2127791383868063874"
    ],
-   "first_seen": "2026-11-25"
+   "first_seen": "2026-12-02"
   },
   "NVIDIA L4": {
    "count": 1,
@@ -426,13 +445,6 @@
     "https://x.com/CerebralCoding_/status/2128508223049064613"
    ],
    "first_seen": "2026-12-04"
-  },
-  "One RTX 5060 Ti 16GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/niklaslenz_ai/status/2125255622346310086"
-   ],
-   "first_seen": "2026-11-25"
   },
   "RTX 2060 6GB": {
    "count": 1,
@@ -463,8 +475,9 @@
    "first_seen": "2026-11-26"
   },
   "RTX 5060 Ti 16 GB": {
-   "count": 1,
+   "count": 3,
    "examples": [
+    "https://x.com/niklaslenz_ai/status/2131022370387165501",
     "https://x.com/coffeecup2020/status/2130065043668537689"
    ],
    "first_seen": "2026-12-08"
@@ -555,6 +568,13 @@
     "https://x.com/OpenBMB/status/2128481966773452987"
    ],
    "first_seen": "2026-12-04"
+  },
+  "single RTX 3060, 32GB RAM (24GB used)": {
+   "count": 2,
+   "examples": [
+    "https://x.com/DogukanUrker/status/2130951239705780253"
+   ],
+   "first_seen": "2026-12-11"
   }
  },
  "hold_days": 14,
@@ -741,5 +761,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }
