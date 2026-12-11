@@ -1,0 +1,68 @@
+{
+  "id": "nanbeige4-3-3b-q4-k-m-llama-cpp-nanbeige",
+  "title": "Nanbeige4.3-3B Q6_K on Ollama (Nanbeige)",
+  "slug_note": "3.72 GB GGUF from Nanbeige/Nanbeige4.3-3B-GGUF; untested.",
+  "model": "nanbeige4-3-3b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 8,
+    "checkpoint": "Nanbeige/Nanbeige4.3-3B-GGUF",
+    "publisher": "nanbeige",
+    "quant": "gguf-q6",
+    "quant_detail": "Q6_K, 3.72 GB (also published: BF16, Q4_K_M, Q8_0)",
+    "format": "gguf",
+    "size_gb": 3.72,
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+    "revision": "fe50591c889c2beeb957f0bc39a9bec23783846f",
+    "revision_note": "HF main at intake (2026-12-10)"
+  },
+  "engine": {
+    "id": "ollama",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-8gb",
+    "mac-8gb"
+  ],
+  "requirements": {
+    "memory_gb": 6,
+    "disk_gb": 3.72,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+    "command": "ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Ollama (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-10, story \"Nanbeige4.3-3B — the smartest open model under 20B is a 3B looped transformer\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-10",
+  "schema_version": 2
+}
