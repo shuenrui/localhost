@@ -1,0 +1,70 @@
+{
+  "id": "what-is-local-ai",
+  "title": "What is local AI",
+  "updated": "2026-12-11",
+  "summary": "Local AI means running a model on your own machine instead of sending your text to a company's server. You need a model file, an engine to run it, and enough memory — then your chats stay on your hardware.",
+  "key_numbers": [
+    {"value": "0.8B", "label": "parameters of the model in llama.cpp's quick-start command", "tag": "docs", "ref": 1}
+  ],
+  "sections": [
+    {
+      "h": "What running locally means",
+      "paras": [
+        "A cloud chat sends your words to a server you do not own, and the answer comes back over the internet. Local AI runs the model itself on your machine, so the text you type never has to leave it.",
+        "The engine — the program that reads the model and writes text — is what makes this practical. llama.cpp, one of the most common engines, states its goal this way:"
+      ],
+      "quotes": [0]
+    },
+    {
+      "h": "What you need",
+      "paras": [
+        "Three things: a model file (the trained weights, usually in a single-file format called GGUF), an engine such as Ollama or llama.cpp, and enough memory to hold the model while it works. The memory article in this wiki covers the sizing.",
+        "Engines make the first run one command. llama.cpp's quick start downloads and runs a small model straight from Hugging Face:"
+      ],
+      "quotes": [1]
+    },
+    {
+      "h": "Why people do it",
+      "paras": [
+        "Privacy is the first reason: a local engine does not send your prompts to a provider. Ollama's README and docs say it plainly:",
+        "Offline is the second: once the model file is on your disk, generation needs no connection. Cost is the third: there is no per-token bill — no charge for each chunk of text the model writes — only the hardware and electricity you already pay for."
+      ],
+      "quotes": [2, 3]
+    }
+  ],
+  "good_for": [
+    {"text": "Private work: when the engine runs locally, your prompts and answers stay on your machine.", "ref": 3},
+    "Offline use: once the model file is downloaded, generation needs no internet connection.",
+    "No per-token bill: you pay for hardware and electricity, then run it as much as you like."
+  ],
+  "watch_out": [
+    "Memory is the gate: the model file plus its working memory must fit on your machine, or it will not run well.",
+    "Local models are usually smaller than the biggest cloud models, so hard tasks may get weaker answers.",
+    "You are the operator: downloads, updates, and settings are yours to manage."
+  ],
+  "go_deeper": [
+    {"label": "The ladder: where to start", "href": "/start/"},
+    {"label": "Build: Ollama, a one-command local runner", "href": "/builds/ollama/"},
+    {"label": "A small first model: Qwen3-4B", "href": "/models/qwen3-0-4b/"}
+  ],
+  "links": [
+    "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md",
+    "https://raw.githubusercontent.com/ollama/ollama/main/README.md",
+    "https://docs.ollama.com/faq"
+  ],
+  "sources": [
+    {"url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md", "kind": "repo", "note": "ggml-org, llama.cpp README, master branch", "checked": "2026-12-11"},
+    {"url": "https://raw.githubusercontent.com/ollama/ollama/main/README.md", "kind": "repo", "note": "Ollama, Ollama README, main branch", "checked": "2026-12-11"},
+    {"url": "https://docs.ollama.com/faq", "kind": "docs", "note": "Ollama, Local FAQ (privacy and context defaults)", "checked": "2026-12-11"}
+  ],
+  "quotes": [
+    {"text": "The main goal of `llama.cpp` is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud.", "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md"},
+    {"text": "llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF", "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md"},
+    {"text": "Start building with open models. Access the latest releases locally or in the cloud with complete privacy.", "url": "https://raw.githubusercontent.com/ollama/ollama/main/README.md"},
+    {"text": "Ollama runs locally. We don't see your prompts or data when you run locally.", "url": "https://docs.ollama.com/faq"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-11"},
+    {"k": "Sources last checked", "v": "2026-12-11"}
+  ]
+}
