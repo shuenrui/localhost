@@ -1,0 +1,55 @@
+{
+  "id": "llama-swap",
+  "name": "llama-swap",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/mostlygeek/llama-swap",
+  "summary": "Proxy that hot-swaps any OpenAI-compatible local AI server between models on demand.",
+  "summary_source": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6450,
+      "source": "https://api.github.com/repos/mostlygeek/llama-swap",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/mostlygeek/llama-swap",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/mostlygeek/llama-swap",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS, Linux, Windows; Docker images for NVIDIA CUDA (amd64/arm64) and Vulkan",
+      "source": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Works with any OpenAI and Anthropic compatible server",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md",
+      "quote": "llama-swap works with any OpenAI and Anthropic API compatible server and is used by thousands of people to power their local AI workflows."
+    },
+    {
+      "text": "Reliable model swapping for any local AI server",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/mostlygeek/llama-swap",
+      "quote": "Reliable model swapping for any local AI server."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

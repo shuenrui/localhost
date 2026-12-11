@@ -1,0 +1,62 @@
+{
+  "id": "gpustack",
+  "name": "GPUStack",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/gpustack/gpustack",
+  "summary": "GPU cluster manager for high-performance model serving with vLLM and SGLang across heterogeneous nodes.",
+  "summary_source": "https://api.github.com/repos/gpustack/gpustack",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6214,
+      "source": "https://api.github.com/repos/gpustack/gpustack",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/gpustack/gpustack",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/gpustack/gpustack",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Worker nodes: Linux only, NVIDIA or AMD GPU; server: CPU-only machine works, Docker Desktop on Windows/macOS supported",
+      "source": "https://raw.githubusercontent.com/gpustack/gpustack/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Cluster manager for serving plus on-demand GPU SSH instances",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/gpustack/gpustack",
+      "quote": "A GPU cluster manager for high-performance AI model serving (vLLM, SGLang) and on-demand SSH-accessible GPU instances."
+    },
+    {
+      "text": "Server itself needs no GPU",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/gpustack/gpustack/HEAD/README.md",
+      "quote": "The GPUStack server does not require a GPU and can run on a CPU-only machine."
+    }
+  ],
+  "cons": [
+    {
+      "text": "macOS not supported for worker nodes",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/gpustack/gpustack/HEAD/README.md",
+      "quote": "macOS is not supported for GPUStack worker nodes."
+    }
+  ],
+  "checked": "2026-12-11"
+}

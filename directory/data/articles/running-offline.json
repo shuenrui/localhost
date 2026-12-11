@@ -1,0 +1,75 @@
+{
+  "id": "running-offline",
+  "title": "Running offline",
+  "updated": "2026-12-11",
+  "summary": "Once a model is downloaded, generating text happens entirely on your machine and needs no internet. The only online step is fetching the files, and you can prove nothing calls home by forcing cache-only mode.",
+  "key_numbers": [
+    {"value": "1", "label": "the HF_HUB_OFFLINE setting that makes Hugging Face tools cache-only", "tag": "docs", "ref": 1}
+  ],
+  "sections": [
+    {
+      "h": "What works with no internet",
+      "paras": [
+        "A local model is just files on your disk. The engine (the program that runs the model) loads them into memory and generates text on your own CPU or GPU, so chat, coding help and summarisation keep working with the network off.",
+        "What stops working: downloading new models, updating files, and any app feature that reaches a cloud service. Hugging Face's tools state the offline contract plainly:"
+      ],
+      "quotes": [0]
+    },
+    {
+      "h": "Where the files live",
+      "paras": [
+        "Hugging Face downloads default to ~/.cache/huggingface/hub, one folder per model, and you can point them elsewhere with HF_HOME or HF_HUB_CACHE. Ollama keeps pulled models in ~/.ollama/models on macOS, /usr/share/ollama/.ollama/models on Linux, and C:\\Users\\<you>\\.ollama\\models on Windows.",
+        "Ollama lets you move that folder to another disk with one environment variable:"
+      ],
+      "quotes": [1]
+    },
+    {
+      "h": "Download once, then prove it",
+      "paras": [
+        "Pre-download on a good connection. Ollama's CLI pulls a model with one command, and Hugging Face's CLI downloads repo files directly to the cache.",
+        "Then force offline mode and test with the network disabled. For Hugging Face-based tools, HF_HUB_OFFLINE=1 skips even the usual check for a newer version:"
+      ],
+      "quotes": [2, 3, 4]
+    }
+  ],
+  "good_for": [
+    "Privacy: while generating, prompts and outputs never leave the machine.",
+    "No connection needed: planes, field sites, locked-down networks.",
+    {"text": "Reproducibility: cache-only mode pins the exact files you downloaded, with no silent version checks.", "ref": 1}
+  ],
+  "watch_out": [
+    {"text": "The first download still needs internet, and by default Hugging Face tools re-check for newer versions even when a file is cached — HF_HUB_OFFLINE=1 stops that.", "ref": 1},
+    "Local engine, not necessarily local app: a desktop app may still use cloud features of its own, so check its settings.",
+    "Disk space: model files are large and stay on your disk until you delete them."
+  ],
+  "go_deeper": [
+    {"label": "Build page: Ollama", "href": "/builds/ollama/"},
+    {"label": "Build page: llama.cpp", "href": "/builds/llama-cpp/"},
+    {"label": "Start here: the local AI explainer", "href": "/start/"}
+  ],
+  "links": [
+    "https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables",
+    "https://huggingface.co/docs/huggingface_hub/guides/manage-cache",
+    "https://docs.ollama.com/faq",
+    "https://docs.ollama.com/cli",
+    "https://huggingface.co/docs/huggingface_hub/guides/download"
+  ],
+  "sources": [
+    {"url": "https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables", "kind": "docs", "note": "Hugging Face, huggingface_hub environment variables (HF_HUB_OFFLINE)", "checked": "2026-12-11"},
+    {"url": "https://huggingface.co/docs/huggingface_hub/guides/manage-cache", "kind": "docs", "note": "Hugging Face, Manage your cache system (default cache location)", "checked": "2026-12-11"},
+    {"url": "https://docs.ollama.com/faq", "kind": "docs", "note": "Ollama, FAQ (where models are stored, OLLAMA_MODELS)", "checked": "2026-12-11"},
+    {"url": "https://docs.ollama.com/cli", "kind": "docs", "note": "Ollama, CLI reference (ollama pull)", "checked": "2026-12-11"},
+    {"url": "https://huggingface.co/docs/huggingface_hub/guides/download", "kind": "docs", "note": "Hugging Face, Download files from the Hub (hf download CLI)", "checked": "2026-12-11"}
+  ],
+  "quotes": [
+    {"text": "If set, no HTTP calls will be made to the Hugging Face Hub. If you try to download files, only the cached files will be accessed.", "url": "https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables"},
+    {"text": "If a different directory needs to be used, set the environment variable OLLAMA_MODELS to the chosen directory.", "url": "https://docs.ollama.com/faq"},
+    {"text": "ollama pull gemma4", "url": "https://docs.ollama.com/cli"},
+    {"text": "You can use the hf download command from the terminal to directly download files from the Hub.", "url": "https://huggingface.co/docs/huggingface_hub/guides/download"},
+    {"text": "Setting HF_HUB_OFFLINE=1 will skip this call which speeds up your loading time.", "url": "https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-11"},
+    {"k": "Sources last checked", "v": "2026-12-11"}
+  ]
+}

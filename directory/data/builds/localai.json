@@ -1,0 +1,62 @@
+{
+  "id": "localai",
+  "name": "LocalAI",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/mudler/LocalAI",
+  "summary": "Open-source AI engine that runs any model — text, vision, voice, image — on any hardware, CPU only included.",
+  "summary_source": "https://api.github.com/repos/mudler/LocalAI",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 50803,
+      "source": "https://api.github.com/repos/mudler/LocalAI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/mudler/LocalAI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/mudler/LocalAI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "CPU only, NVIDIA, AMD, Intel, Apple Silicon, Vulkan, NVIDIA Jetson; macOS and Linux (Windows experimental)",
+      "source": "https://raw.githubusercontent.com/mudler/LocalAI/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Every model kind behind one OpenAI-format API",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mudler/LocalAI/HEAD/README.md",
+      "quote": "**Every kind of model, one API**: text, vision, speech to text, text to speech, images, video, music and sound, embeddings and reranking, in the OpenAI and Anthropic formats"
+    },
+    {
+      "text": "Runs on your hardware, files stay on your machines",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mudler/LocalAI/HEAD/README.md",
+      "quote": "NVIDIA, AMD, Intel, Apple Silicon, Vulkan, NVIDIA Jetson or CPU only. The server, the models and your files stay on your own machines."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Desktop app on Windows is experimental",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mudler/LocalAI/HEAD/README.md",
+      "quote": "it installs, updates, starts and stops the server for you and shows the web interface in its own window, on macOS and Linux (Windows is experimental)"
+    }
+  ],
+  "checked": "2026-12-11"
+}

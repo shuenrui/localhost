@@ -1,0 +1,55 @@
+{
+  "id": "openvino-genai",
+  "name": "OpenVINO GenAI",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/openvinotoolkit/openvino.genai",
+  "summary": "Library to run generative AI models locally with simple C++ and Python APIs using OpenVINO Runtime.",
+  "summary_source": "https://api.github.com/repos/openvinotoolkit/openvino.genai",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 643,
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino.genai",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino.genai",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino.genai",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Linux, Windows, macOS on PC/laptop CPUs, GPUs and NPUs via OpenVINO Runtime",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino.genai/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Self-contained: no external dependencies needed",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino.genai/HEAD/README.md",
+      "quote": "It requires no external dependencies to run generative models as it already includes all the core functionality"
+    },
+    {
+      "text": "CPU, GPU and NPU through OpenVINO Runtime",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino.genai/HEAD/README.md",
+      "quote": "All scenarios are run on top of OpenVINO Runtime that supports inference on CPU, GPU and NPU."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

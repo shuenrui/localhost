@@ -1,0 +1,68 @@
+{
+  "id": "mlx-vlm",
+  "name": "MLX-VLM",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/Neywa-Labs/mlx-vlm",
+  "summary": "Package for inference and fine-tuning of vision-language models on Apple Silicon Macs using MLX.",
+  "summary_source": "https://api.github.com/repos/Neywa-Labs/mlx-vlm",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 5998,
+      "source": "https://api.github.com/repos/Neywa-Labs/mlx-vlm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/Neywa-Labs/mlx-vlm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/Neywa-Labs/mlx-vlm",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS on Apple silicon; CUDA 12 backend on Linux and WSL2",
+      "source": "https://raw.githubusercontent.com/Neywa-Labs/mlx-vlm/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Multimodal in and out, built on MLX",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Neywa-Labs/mlx-vlm/HEAD/README.md",
+      "quote": "Run and fine-tune multimodal models on Apple Silicon."
+    },
+    {
+      "text": "Install the CUDA 12 backend for Linux or WSL2",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Neywa-Labs/mlx-vlm/HEAD/README.md",
+      "quote": "Install the CUDA 12 backend for MLX alongside MLX-VLM."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Positioned for running locally on your Mac",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Neywa-Labs/mlx-vlm/HEAD/README.md",
+      "quote": "Runs locally on your Mac."
+    },
+    {
+      "text": "Gradio chat UI needs an optional extra",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Neywa-Labs/mlx-vlm/HEAD/README.md",
+      "quote": "The Gradio chat UI requires the optional `ui` extra"
+    }
+  ],
+  "checked": "2026-12-11"
+}

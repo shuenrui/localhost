@@ -1,0 +1,62 @@
+{
+  "id": "tabbyapi",
+  "name": "TabbyAPI",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/theroyallab/tabbyAPI",
+  "summary": "Official OpenAI-compatible API server for ExLlamaV3, serving local models on NVIDIA or AMD GPUs.",
+  "summary_source": "https://api.github.com/repos/theroyallab/tabbyAPI",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 1559,
+      "source": "https://api.github.com/repos/theroyallab/tabbyAPI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/theroyallab/tabbyAPI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/theroyallab/tabbyAPI",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA GPU with CUDA (Linux or Windows) or AMD Radeon GPU with ROCm (Linux); Python 3.10-3.14",
+      "source": "https://raw.githubusercontent.com/theroyallab/tabbyAPI/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Official ExLlama server: OAI compatible, lightweight, fast",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/theroyallab/tabbyAPI",
+      "quote": "The official API server for Exllama. OAI compatible, lightweight, and fast."
+    },
+    {
+      "text": "First run detects GPU and installs prerequisites",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/theroyallab/tabbyAPI/HEAD/README.md",
+      "quote": "The first run creates a virtual environment, detects your GPU (NVIDIA: CUDA 12, or CUDA 13 on Python 3.14; AMD: ROCm, including the GPU target) and installs PyTorch and ExLlamaV3 for it."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Needs NVIDIA GPU, or AMD Radeon on Linux",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/theroyallab/tabbyAPI/HEAD/README.md",
+      "quote": "You need git, Python 3.10 to 3.14 (3.12 or newer for AMD) and an NVIDIA GPU, or an AMD Radeon GPU on Linux."
+    }
+  ],
+  "checked": "2026-12-11"
+}

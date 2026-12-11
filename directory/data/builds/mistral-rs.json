@@ -1,0 +1,61 @@
+{
+  "id": "mistral-rs",
+  "name": "mistral.rs",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/EricLBuehler/mistral.rs",
+  "summary": "Fast, flexible LLM inference engine in Rust with CUDA, Metal and CPU backends.",
+  "summary_source": "https://api.github.com/repos/EricLBuehler/mistral.rs",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7928,
+      "source": "https://api.github.com/repos/EricLBuehler/mistral.rs",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/EricLBuehler/mistral.rs",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-04",
+      "source": "https://api.github.com/repos/EricLBuehler/mistral.rs",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS, Linux, Windows; CUDA, Apple Metal, MKL/Accelerate CPU accelerators",
+      "source": "https://raw.githubusercontent.com/EricLBuehler/mistral.rs/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Continuous batching on by default on all devices",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/EricLBuehler/mistral.rs/HEAD/README.md",
+      "quote": "Continuous batching support by default on all devices."
+    },
+    {
+      "text": "PagedAttention batching on CUDA or Apple Silicon",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/EricLBuehler/mistral.rs/HEAD/README.md",
+      "quote": "for high throughput continuous batching on CUDA or Apple Silicon"
+    },
+    {
+      "text": "In-process Python inference, no server needed",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/EricLBuehler/mistral.rs/HEAD/README.md",
+      "quote": "In-process inference from Python: load a model with `Runner` and send OpenAI-shaped requests, no server required."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

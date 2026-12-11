@@ -1,0 +1,68 @@
+{
+  "id": "shimmy",
+  "name": "Shimmy",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/Michael-A-Kuykendall/shimmy",
+  "summary": "Pure-Rust WebGPU inference engine, OpenAI-compatible and GGUF native, in a single binary with no Python.",
+  "summary_source": "https://api.github.com/repos/Michael-A-Kuykendall/shimmy",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6052,
+      "source": "https://api.github.com/repos/Michael-A-Kuykendall/shimmy",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/Michael-A-Kuykendall/shimmy",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-12",
+      "source": "https://api.github.com/repos/Michael-A-Kuykendall/shimmy",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Any GPU over WebGPU/WGSL; certified path on Apple M1 Metal, NVIDIA/WSL Vulkan evidence, Windows executable available",
+      "source": "https://raw.githubusercontent.com/Michael-A-Kuykendall/shimmy/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Single binary, no Python, no llama.cpp",
+      "tag": "their-docs",
+      "source": "https://api.github.com/repos/Michael-A-Kuykendall/shimmy",
+      "quote": "Pure-Rust WebGPU inference engine"
+    },
+    {
+      "text": "OpenAI-compatible local GPU inference",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Michael-A-Kuykendall/shimmy/HEAD/README.md",
+      "quote": "Local GPU inference — Rust/WGSL application"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Physical M4 and Qwen3.5 remain untested or unsupported",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Michael-A-Kuykendall/shimmy/HEAD/README.md",
+      "quote": "physical M4, Qwen3.5 and other unexecuted hardware/models remain **NOT_RUN or unsupported**"
+    },
+    {
+      "text": "8K stall and WSL device-loss investigations remain open",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Michael-A-Kuykendall/shimmy/HEAD/README.md",
+      "quote": "The historical intermittent 8K stall root cause, watchdog cleanup, WSL device destruction and active-generation device-loss investigations remain open."
+    }
+  ],
+  "checked": "2026-12-11"
+}

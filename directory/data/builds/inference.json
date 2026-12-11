@@ -1,0 +1,68 @@
+{
+  "id": "inference",
+  "name": "Xinference",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/xorbitsai/inference",
+  "summary": "Open-source distributed inference platform for language, vision, audio and other models on heterogeneous hardware.",
+  "summary_source": "https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 9715,
+      "source": "https://api.github.com/repos/xorbitsai/inference",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/xorbitsai/inference",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/xorbitsai/inference",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Linux, macOS, Windows; CPU, GPUs, Apple Silicon and MLU depending on engine",
+      "source": "https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "400+ built-in models across many model types",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md",
+      "quote": "Xinference includes 400+ built-in models for language, vision, embeddings, reranking, image, audio, video, decision models (experimental), 3D generation (experimental), and world generation (experimental)."
+    },
+    {
+      "text": "Pick vLLM, SGLang, TRT-LLM, Transformers, llama.cpp or MLX",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md",
+      "quote": "Choose vLLM, SGLang, TRT-LLM, Transformers, llama.cpp, or MLX for supported LLMs."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Fine-tuning needs a separately configured training environment",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md",
+      "quote": "Fine-tuning requires a separately configured training environment on selected Workers."
+    },
+    {
+      "text": "Enterprise extensions require a commercial license",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md",
+      "quote": "Enterprise extensions require a commercial license."
+    }
+  ],
+  "checked": "2026-12-11"
+}

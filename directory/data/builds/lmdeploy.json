@@ -1,0 +1,56 @@
+{
+  "id": "lmdeploy",
+  "name": "LMDeploy",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/InternLM/lmdeploy",
+  "summary": "Toolkit for compressing, deploying and serving LLMs with high-performance CUDA kernels and persistent batching.",
+  "summary_source": "https://api.github.com/repos/InternLM/lmdeploy",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8175,
+      "source": "https://api.github.com/repos/InternLM/lmdeploy",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/InternLM/lmdeploy",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/InternLM/lmdeploy",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA GPUs from V100 up (prebuilt wheels on CUDA 12.8); Windows via TurboMind; Ascend and Jetson documented",
+      "source": "https://raw.githubusercontent.com/InternLM/lmdeploy/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Claims up to 1.8x the request throughput of vLLM",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/InternLM/lmdeploy/HEAD/README.md",
+      "quote": "LMDeploy delivers up to 1.8x higher request throughput than vLLM, by introducing key features like persistent batch(a.k.a. continuous batching), blocked KV cache, dynamic split&fuse, tensor parallelism, high-performance CUDA kernels and so on."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Windows support is single-GPU only (tp=1)",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/InternLM/lmdeploy/HEAD/README.md",
+      "quote": "TurboMind supports Windows (tp=1)"
+    }
+  ],
+  "checked": "2026-12-11"
+}

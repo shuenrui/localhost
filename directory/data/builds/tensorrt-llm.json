@@ -1,0 +1,56 @@
+{
+  "id": "tensorrt-llm",
+  "name": "TensorRT LLM",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/NVIDIA/TensorRT-LLM",
+  "summary": "NVIDIA library with a Python API and optimized kernels for fast LLM inference on NVIDIA GPUs.",
+  "summary_source": "https://api.github.com/repos/NVIDIA/TensorRT-LLM",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 15249,
+      "source": "https://api.github.com/repos/NVIDIA/TensorRT-LLM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0 for much of the package, NVIDIA Software License Agreement for some portions",
+      "source": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/NVIDIA/TensorRT-LLM",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA GPUs (CUDA 13.5, Python 3.12-3.14 per README badges)",
+      "source": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Specialized kernels, efficient runtime, pythonic framework",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/HEAD/README.md",
+      "quote": "TensorRT LLM optimizes inference for LLMs and Visual Gen models with specialized kernels for common operations, an efficient runtime, and a pythonic framework that enables you to customize and extend the system."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Some portions carry NVIDIA license terms",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/HEAD/README.md",
+      "quote": "Some portions of this package are available under the NVIDIA Software License Agreement with Product Specific Terms for NVIDIA AI products"
+    }
+  ],
+  "checked": "2026-12-11"
+}

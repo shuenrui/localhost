@@ -1,0 +1,62 @@
+{
+  "id": "omlx",
+  "name": "oMLX",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/jundot/omlx",
+  "summary": "LLM inference server for Apple Silicon with continuous batching, SSD caching and a macOS menu-bar manager.",
+  "summary_source": "https://api.github.com/repos/jundot/omlx",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 25421,
+      "source": "https://api.github.com/repos/jundot/omlx",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/jundot/omlx",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/jundot/omlx",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS 15.0+ (Sequoia), Apple Silicon M1-M5, Python 3.11-3.13",
+      "source": "https://raw.githubusercontent.com/jundot/omlx/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Continuous batching and tiered KV caching from the menu bar",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/jundot/omlx/HEAD/README.md",
+      "quote": "Continuous batching and tiered KV caching, managed directly from your menu bar."
+    },
+    {
+      "text": "Handles LLMs, VLMs, OCR, embeddings and rerankers",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/jundot/omlx/HEAD/README.md",
+      "quote": "Supports text LLMs, vision-language models (VLM), OCR models, embeddings, and rerankers on Apple Silicon."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Needs macOS 15+ on Apple Silicon only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/jundot/omlx/HEAD/README.md",
+      "quote": "Requires macOS 15.0+ (Sequoia), Python 3.11–3.13, and Apple Silicon (M1/M2/M3/M4/M5)."
+    }
+  ],
+  "checked": "2026-12-11"
+}

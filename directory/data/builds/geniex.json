@@ -1,0 +1,62 @@
+{
+  "id": "geniex",
+  "name": "GenieX",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/qualcomm/GenieX",
+  "summary": "Qualcomm on-device GenAI runtime for running LLMs and VLMs locally on Snapdragon NPU, GPU and CPU.",
+  "summary_source": "https://raw.githubusercontent.com/qualcomm/GenieX/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8599,
+      "source": "https://api.github.com/repos/qualcomm/GenieX",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "BSD-3-Clause",
+      "source": "https://api.github.com/repos/qualcomm/GenieX",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/qualcomm/GenieX",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Qualcomm Snapdragon devices: Windows ARM64 (Snapdragon X), Android (8 Elite), Linux ARM64 (Dragonwing); Hexagon NPU, Adreno GPU, CPU",
+      "source": "https://raw.githubusercontent.com/qualcomm/GenieX/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Almost any GGUF model, few lines of code, NPU/GPU/CPU",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/qualcomm/GenieX/HEAD/README.md",
+      "quote": "Bring almost any GGUF model from Hugging Face, ModelScope, or Docker Hub, or use a pre-compiled bundle from"
+    },
+    {
+      "text": "One C SDK, exposed via CLI, Python, Kotlin/Java, Docker, server",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/qualcomm/GenieX/HEAD/README.md",
+      "quote": "One C SDK underneath is exposed through a CLI, Python, Kotlin/Java, Docker, and an OpenAI-compatible server."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Runs only on Qualcomm Snapdragon hardware",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/qualcomm/GenieX/HEAD/README.md",
+      "quote": "GenieX runs **only on Qualcomm Snapdragon**."
+    }
+  ],
+  "checked": "2026-12-11"
+}

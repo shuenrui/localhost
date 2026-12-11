@@ -1,0 +1,62 @@
+{
+  "id": "exllamav3",
+  "name": "ExLlamaV3",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/turboderp-org/exllamav3",
+  "summary": "Quantization and inference library for running LLMs locally on modern consumer NVIDIA and AMD GPUs.",
+  "summary_source": "https://raw.githubusercontent.com/turboderp-org/exllamav3/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 1974,
+      "source": "https://api.github.com/repos/turboderp-org/exllamav3",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/turboderp-org/exllamav3",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/turboderp-org/exllamav3",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA CUDA on Linux and Windows (Turing sm_75+); AMD ROCm on Linux (RDNA gfx10+)",
+      "source": "https://raw.githubusercontent.com/turboderp-org/exllamav3/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "EXL3 quantization with tensor and expert parallelism",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/turboderp-org/exllamav3/HEAD/README.md",
+      "quote": "ExLlamaV3 is an inference library for running local LLMs on modern consumer GPUs (NVIDIA with CUDA, AMD with ROCm), with flexible quantization and parallel inference."
+    },
+    {
+      "text": "CPU offload runs big MoE on limited GPU memory",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/turboderp-org/exllamav3/HEAD/README.md",
+      "quote": "**CPU offloading** - Allows large MoE models to run with limited GPU resources. AVX2 and AVX512 support."
+    }
+  ],
+  "cons": [
+    {
+      "text": "AMD CDNA (Instinct) GPUs are not supported",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/turboderp-org/exllamav3/HEAD/README.md",
+      "quote": "The kernels require wave32, so CDNA (Instinct) GPUs are not supported."
+    }
+  ],
+  "checked": "2026-12-11"
+}

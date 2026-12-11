@@ -1,0 +1,75 @@
+{
+  "id": "which-engine",
+  "title": "Which engine should I use",
+  "updated": "2026-12-11",
+  "summary": "An engine is the program that loads a model and generates text; five cover most local setups. Pick by machine: llama.cpp or Ollama for one laptop, vLLM for a GPU server, MLX for Apple silicon, LM Studio for a click-to-run desktop app.",
+  "key_numbers": [
+    {"value": "11434", "label": "the local port Ollama's API listens on", "tag": "docs", "ref": 2},
+    {"value": "200+", "label": "model architectures vLLM supports on Hugging Face", "tag": "docs", "ref": 3}
+  ],
+  "sections": [
+    {
+      "h": "One laptop: llama.cpp or Ollama",
+      "paras": [
+        "llama.cpp is the C/C++ engine much of the local world builds on; it runs model files with minimal setup on a wide range of hardware, locally or in the cloud. Ollama's supported backend is llama.cpp, wrapped in a friendly command line and a local API, so one command downloads and runs a model.",
+        "Choose llama.cpp for maximum control over flags and hardware; choose Ollama for the shortest path from install to chat."
+      ],
+      "quotes": [0, 1]
+    },
+    {
+      "h": "A GPU server: vLLM",
+      "paras": [
+        "vLLM is built for throughput: it batches many requests at once and manages GPU memory efficiently, which is what you want when several people or apps share one server. For a single chat on a laptop it is more machinery than you need."
+      ],
+      "quotes": [2]
+    },
+    {
+      "h": "A Mac, or a desktop app: MLX and LM Studio",
+      "paras": [
+        "MLX is Apple's array framework, and mlx-lm is its package for generating text and fine-tuning on Apple silicon. LM Studio is a desktop app with a model browser and chat UI; its own page says it runs on the LM Studio runtime with MLX and llama.cpp under the hood.",
+        "All five have build pages in this directory with measured recipes and current gotchas."
+      ],
+      "quotes": [3, 4]
+    }
+  ],
+  "good_for": [
+    {"text": "llama.cpp: minimal-setup inference on a wide range of hardware, locally and in the cloud.", "ref": 1},
+    {"text": "Ollama: a local REST API on port 11434 that other apps can call.", "ref": 2},
+    {"text": "vLLM: high-throughput serving across 200+ Hugging Face model architectures.", "ref": 3}
+  ],
+  "watch_out": [
+    "Match the engine to the job: a serving engine on a laptop adds complexity you will not use, and a laptop engine on a busy server leaves throughput on the table.",
+    {"text": "MLX targets Apple silicon; it is not the path for an NVIDIA box.", "ref": 4},
+    "Engines change fast: check each build page for current gotchas before committing to one."
+  ],
+  "go_deeper": [
+    {"label": "All builds: Ollama, LM Studio, vLLM, MLX and more", "href": "/builds/"},
+    {"label": "Build page: llama.cpp", "href": "/builds/llama-cpp/"},
+    {"label": "Build page: Ollama", "href": "/builds/ollama/"}
+  ],
+  "links": [
+    "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md",
+    "https://raw.githubusercontent.com/ollama/ollama/main/README.md",
+    "https://raw.githubusercontent.com/vllm-project/vllm/main/README.md",
+    "https://raw.githubusercontent.com/ml-explore/mlx-lm/main/README.md",
+    "https://lmstudio.ai/"
+  ],
+  "sources": [
+    {"url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md", "kind": "repo", "note": "ggml-org, llama.cpp README", "checked": "2026-12-11"},
+    {"url": "https://raw.githubusercontent.com/ollama/ollama/main/README.md", "kind": "repo", "note": "Ollama, README (REST API, supported backends)", "checked": "2026-12-11"},
+    {"url": "https://raw.githubusercontent.com/vllm-project/vllm/main/README.md", "kind": "repo", "note": "vLLM project, README", "checked": "2026-12-11"},
+    {"url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/main/README.md", "kind": "repo", "note": "Apple ml-explore, mlx-lm README", "checked": "2026-12-11"},
+    {"url": "https://lmstudio.ai/", "kind": "docs", "note": "LM Studio, product page (runtime, MLX and llama.cpp)", "checked": "2026-12-11"}
+  ],
+  "quotes": [
+    {"text": "The main goal of `llama.cpp` is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud.", "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md"},
+    {"text": "Ollama has a REST API for running and managing models.", "url": "https://raw.githubusercontent.com/ollama/ollama/main/README.md"},
+    {"text": "vLLM is a fast and easy-to-use library for LLM inference and serving.", "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/README.md"},
+    {"text": "MLX LM is a Python package for generating text and fine-tuning large language models on Apple silicon with MLX.", "url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/main/README.md"},
+    {"text": "Powered by the LM Studio runtime, with MLX and llama.cpp under the hood.", "url": "https://lmstudio.ai/"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-11"},
+    {"k": "Sources last checked", "v": "2026-12-11"}
+  ]
+}

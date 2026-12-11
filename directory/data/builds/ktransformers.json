@@ -1,0 +1,55 @@
+{
+  "id": "ktransformers",
+  "name": "KTransformers",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/kvcache-ai/ktransformers",
+  "summary": "Framework for CPU-GPU heterogeneous inference and fine-tuning of large MoE models.",
+  "summary_source": "https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 19765,
+      "source": "https://api.github.com/repos/kvcache-ai/ktransformers",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/kvcache-ai/ktransformers",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/kvcache-ai/ktransformers",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "x86 CPUs with AMX/AVX512/AVX2 plus GPU; CUDA, AMD ROCm, Intel Arc; Linux and Windows",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "CPU-GPU hybrid inference for large MoE models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/README.md",
+      "quote": "CPU-GPU hybrid inference for large MoE models"
+    },
+    {
+      "text": "Keeps hot experts on GPU, cold experts on CPU",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/README.md",
+      "quote": "Heterogeneous expert placement (hot experts on GPU, cold experts on CPU)"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-11"
+}

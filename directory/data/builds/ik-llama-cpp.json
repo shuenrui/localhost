@@ -1,0 +1,68 @@
+{
+  "id": "ik-llama-cpp",
+  "name": "ik_llama.cpp",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/ikawrakow/ik_llama.cpp",
+  "summary": "llama.cpp fork with better CPU performance and additional state-of-the-art quantization types.",
+  "summary_source": "https://api.github.com/repos/ikawrakow/ik_llama.cpp",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 3517,
+      "source": "https://api.github.com/repos/ikawrakow/ik_llama.cpp",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/ikawrakow/ik_llama.cpp",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/ikawrakow/ik_llama.cpp",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "CPU (AVX2, AVX-512, NEON) and NVIDIA CUDA; Linux, Windows, Android (Termux)",
+      "source": "https://raw.githubusercontent.com/ikawrakow/ik_llama.cpp/HEAD/README.md",
+      "date": "2026-12-11",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "llama.cpp fork with better CPU performance",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ikawrakow/ik_llama.cpp/HEAD/README.md",
+      "quote": "ik_llama.cpp: llama.cpp fork with better CPU performance"
+    },
+    {
+      "text": "Fast CPU-only inference for DeepSeek models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ikawrakow/ik_llama.cpp/HEAD/README.md",
+      "quote": "FlashMLA-3: fastest CPU-only inference for DeepSeek models"
+    }
+  ],
+  "cons": [
+    {
+      "text": "No maintainer bandwidth for ROCm, Vulkan, Metal, old NVIDIA GPUs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ikawrakow/ik_llama.cpp/HEAD/README.md",
+      "quote": "Please do not enter issues related to ROCm, Vulkan, Metal, old Nvidia GPUs, `AVX` CPUs, etc."
+    },
+    {
+      "text": "FlashMLA-3 needs Ampere or newer NVIDIA GPU",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ikawrakow/ik_llama.cpp/HEAD/README.md",
+      "quote": "Caveat: Ampere or newer Nvidia GPU required"
+    }
+  ],
+  "checked": "2026-12-11"
+}
