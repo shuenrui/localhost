@@ -1,0 +1,55 @@
+{
+  "id": "semantic-router",
+  "name": "vLLM Semantic Router",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/vllm-project/semantic-router",
+  "summary": "Programmable decision layer in front of many models: routes or combines local, private and cloud backends behind one API; can serve standalone.",
+  "summary_source": "https://raw.githubusercontent.com/vllm-project/semantic-router/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6693,
+      "source": "https://api.github.com/repos/vllm-project/semantic-router",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/vllm-project/semantic-router",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/vllm-project/semantic-router",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Standalone gateway serving an inference API, decision model runnable on CPU; Go binary in front of configured backends",
+      "source": "https://raw.githubusercontent.com/vllm-project/semantic-router/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One API over many models, chosen by policy per call",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/vllm-project/semantic-router/HEAD/README.md",
+      "quote": "Give your agent harness one API for many models. vLLM Semantic Router selects or combines models for each call, guided by your policy."
+    },
+    {
+      "text": "Keeps your agent loop and task state; only swaps the model layer",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/vllm-project/semantic-router/HEAD/README.md",
+      "quote": "Your harness keeps the agent loop, tools, and task state. The Router chooses among configured backends across local, private, and cloud compute."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}

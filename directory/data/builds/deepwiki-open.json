@@ -1,0 +1,55 @@
+{
+  "id": "deepwiki-open",
+  "name": "DeepWiki-Open",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/AsyncFuncAI/deepwiki-open",
+  "summary": "Open-source DeepWiki-style tool that turns GitHub, GitLab or BitBucket repositories into interactive wikis with diagrams and codemaps.",
+  "summary_source": "https://api.github.com/repos/AsyncFuncAI/deepwiki-open",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 18594,
+      "source": "https://api.github.com/repos/AsyncFuncAI/deepwiki-open",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/AsyncFuncAI/deepwiki-open",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-11-26",
+      "source": "https://api.github.com/repos/AsyncFuncAI/deepwiki-open",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Automatically builds interactive wikis for any repo",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AsyncFuncAI/deepwiki-open/HEAD/README.md",
+      "quote": "automatically creates beautiful, interactive wikis for any GitHub, GitLab, or BitBucket repository!"
+    },
+    {
+      "text": "Explains code with visual diagrams and guided codemaps",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AsyncFuncAI/deepwiki-open/HEAD/README.md",
+      "quote": "Create visual diagrams to explain how everything works"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Deployment reads model provider keys, so it needs cloud APIs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/AsyncFuncAI/deepwiki-open/HEAD/README.md",
+      "quote": "reads provider keys from a Secret"
+    }
+  ],
+  "checked": "2026-12-12"
+}

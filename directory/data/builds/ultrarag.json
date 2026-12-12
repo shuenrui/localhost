@@ -1,0 +1,62 @@
+{
+  "id": "ultrarag",
+  "name": "UltraRAG",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/OpenBMB/UltraRAG",
+  "summary": "Low-code MCP framework for RAG pipelines: orchestrate retriever and generator servers in YAML, with a visual IDE that exports a chat web UI.",
+  "summary_source": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 5766,
+      "source": "https://api.github.com/repos/OpenBMB/UltraRAG",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/OpenBMB/UltraRAG",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/OpenBMB/UltraRAG",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Python (uv) from source or Docker container; works with DeepSeek, GPT and Hugging Face models",
+      "source": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Branches and loops in complex RAG logic via YAML only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/README.md",
+      "quote": "Developers can achieve precise orchestration of complex control structures such as conditional branches and loops simply through YAML configuration."
+    },
+    {
+      "text": "One command turns a pipeline into an interactive chat UI",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/README.md",
+      "quote": "With just one command, Pipeline logic can be instantly converted into an interactive conversational Web UI"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Positioned for research and prototyping, not stated as production serving",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/README.md",
+      "quote": "Designed for research exploration and industrial prototyping"
+    }
+  ],
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "locally-uncensored",
+  "name": "Locally Uncensored",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+  "summary": "Free local AI studio for chat, image and video generation and coding; local mode runs everything on your own machine, no Docker or terminal.",
+  "summary_source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8080,
+      "source": "https://api.github.com/repos/PurpleDoubleD/locally-uncensored",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "AGPL-3.0",
+      "source": "https://api.github.com/repos/PurpleDoubleD/locally-uncensored",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/PurpleDoubleD/locally-uncensored",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows 10/11, macOS 14+ (Apple Silicon, beta), Linux, Android 7+ (arm64)",
+      "source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "In local mode everything runs on your own machine",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+      "quote": "Free and open source. In local mode everything runs on your own machine. No Docker, no terminal, no config files."
+    },
+    {
+      "text": "Model manager marks which models fit your hardware",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+      "quote": "The model manager marks which models fit your hardware and downloads them in one click."
+    },
+    {
+      "text": "Works with engines you already have, Ollama and LM Studio",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+      "quote": "It works with the engine you already have (Ollama, LM Studio and others) and can link models those tools already store, without copying them."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Image generation wants a GPU with 6-8 GB VRAM, video 12 GB+",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+      "quote": "Images want a graphics card with 6 to 8 GB of VRAM, the bigger video models 12 GB or more."
+    },
+    {
+      "text": "Intel Macs are not supported",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/HEAD/README.md",
+      "quote": "Intel Macs are not supported."
+    }
+  ],
+  "checked": "2026-12-12"
+}

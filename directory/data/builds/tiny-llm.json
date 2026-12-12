@@ -1,0 +1,68 @@
+{
+  "id": "tiny-llm",
+  "name": "tiny-llm",
+  "kind": "guide",
+  "engine_id": null,
+  "url": "https://github.com/skyzh/tiny-llm",
+  "summary": "Four-week hands-on course: build a mini vLLM serving Qwen3 on Apple Silicon MLX, from raw matmuls to paged KV and an agent loop. Teaching code.",
+  "summary_source": "https://raw.githubusercontent.com/skyzh/tiny-llm/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 5848,
+      "source": "https://api.github.com/repos/skyzh/tiny-llm",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/skyzh/tiny-llm",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-05",
+      "source": "https://api.github.com/repos/skyzh/tiny-llm",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Apple Silicon with MLX arrays and the MLX extension runtime; unofficial community CUDA port exists",
+      "source": "https://raw.githubusercontent.com/skyzh/tiny-llm/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Learn the full inference path, implementation small enough to read",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/skyzh/tiny-llm/HEAD/README.md",
+      "quote": "tiny-llm is a hands-on course for systems engineers who want to understand LLM\ninference end to end."
+    },
+    {
+      "text": "Reference solutions plus tests and a benchmark appendix",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/skyzh/tiny-llm/HEAD/README.md",
+      "quote": "`tiny_llm_ref` contains the reference solution used by the tests and benchmark\nappendix."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Course still publishing chapters one reviewed day at a time",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/skyzh/tiny-llm/HEAD/README.md",
+      "quote": "Week 4 is publishing one reviewed day at a time; Days 1 through 9 are currently available to learners."
+    },
+    {
+      "text": "No quantized KV, cross-request prefix caching, fine-tuning or long-context topics",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/skyzh/tiny-llm/HEAD/README.md",
+      "quote": "Other topics not covered include quantized or compressed KV caches,\ncross-request prefix caching, fine-tuning, and long-context techniques."
+    }
+  ],
+  "checked": "2026-12-12"
+}

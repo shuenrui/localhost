@@ -1,0 +1,55 @@
+{
+  "id": "vane",
+  "name": "Vane",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/ItzCrazyKns/Vane",
+  "summary": "Privacy-focused AI answering engine that runs on your own hardware; answers with cited sources using local LLMs via Ollama or cloud providers.",
+  "summary_source": "https://raw.githubusercontent.com/ItzCrazyKns/Vane/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 38493,
+      "source": "https://api.github.com/repos/ItzCrazyKns/Vane",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/ItzCrazyKns/Vane",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-01",
+      "source": "https://api.github.com/repos/ItzCrazyKns/Vane",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Runs entirely on your own hardware, with cited sources",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ItzCrazyKns/Vane/HEAD/README.md",
+      "quote": "Vane is a **privacy-focused AI answering engine** that runs entirely on your own hardware."
+    },
+    {
+      "text": "Use local LLMs through Ollama or major cloud providers",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ItzCrazyKns/Vane/HEAD/README.md",
+      "quote": "Use local LLMs through Ollama or connect to OpenAI, Anthropic Claude, Google Gemini, Groq, and more."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Non-Docker install needs your own SearXNG with JSON enabled",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/ItzCrazyKns/Vane/HEAD/README.md",
+      "quote": "Install SearXNG and allow `JSON` format in the SearXNG settings."
+    }
+  ],
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "opencodex",
+  "name": "opencodex",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/lidge-jun/opencodex",
+  "summary": "Local gateway that lets Codex, Claude Code and other coding tools talk to any provider (Claude, Gemini, DeepSeek, Ollama) through one proxy.",
+  "summary_source": "https://raw.githubusercontent.com/lidge-jun/opencodex/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 19015,
+      "source": "https://api.github.com/repos/lidge-jun/opencodex",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/lidge-jun/opencodex",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/lidge-jun/opencodex",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS, Windows, Linux installers; Node 18+ CLI with bundled Bun; dashboard on localhost:10100",
+      "source": "https://raw.githubusercontent.com/lidge-jun/opencodex/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Translates between Responses, Chat Completions and Anthropic APIs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/lidge-jun/opencodex/HEAD/README.md",
+      "quote": "It\naccepts the Responses, Chat Completions and Anthropic Messages APIs and translates each request into\nwhatever your provider speaks"
+    },
+    {
+      "text": "40+ built-in providers, or any OpenAI-compatible endpoint",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/lidge-jun/opencodex/HEAD/README.md",
+      "quote": "add providers\n(40+ built-ins, or any OpenAI-compatible endpoint), pick models, manage accounts."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Anonymous daily usage telemetry on by default (opt-out)",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/lidge-jun/opencodex/HEAD/README.md",
+      "quote": "opencodex sends one anonymous daily usage summary (a per-day install hash that changes daily, version, release channel, platform, install channel, provider kind, coarse model family, active minutes and request, token and error counts; never prompts, model outputs, keys, accounts, hostnames or paths) to telemetry.opencodex.me"
+    }
+  ],
+  "checked": "2026-12-12"
+}

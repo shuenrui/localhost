@@ -1,0 +1,74 @@
+{
+  "id": "flashinfer",
+  "name": "FlashInfer",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/flashinfer-ai/flashinfer",
+  "summary": "Kernel library and generator for LLM serving (attention, GEMM, MoE); used inside vLLM, SGLang, TensorRT-LLM, TGI. Not a standalone server.",
+  "summary_source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7102,
+      "source": "https://api.github.com/repos/flashinfer-ai/flashinfer",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/flashinfer-ai/flashinfer",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/flashinfer-ai/flashinfer",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "NVIDIA GPUs from SM75 Turing through Blackwell, incl. RTX 50 series and DGX Spark",
+      "source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Unified attention/GEMM/MoE APIs, multiple backends",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+      "quote": "It provides unified APIs for attention, GEMM, and MoE operations with multiple backend implementations including FlashAttention-2/3, cuDNN, CUTLASS, and TensorRT-LLM."
+    },
+    {
+      "text": "Powers SGLang, vLLM, TensorRT-LLM and TGI in production",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+      "quote": "FlashInfer powers inference in:\n\n- [SGLang](https://github.com/sgl-project/sglang)\n- [vLLM](https://github.com/vllm-project/vllm)\n- [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)"
+    },
+    {
+      "text": "FP8 and FP4 compute for attention, GEMM and MoE",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+      "quote": "FP8 and FP4 quantization for attention, GEMM, and MoE operations"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Feature coverage varies by GPU compute capability",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+      "quote": "Not all features are supported across all compute capabilities."
+    },
+    {
+      "text": "Kernel wheels must match the package exactly, manual re-download on upgrade",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/flashinfer-ai/flashinfer/HEAD/README.md",
+      "quote": "the kernel wheels must match `flashinfer-python` exactly and are not upgraded with it"
+    }
+  ],
+  "checked": "2026-12-12"
+}
