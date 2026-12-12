@@ -1,0 +1,63 @@
+{
+  "id": "when-local-loses",
+  "title": "When local is the wrong tool",
+  "updated": "2026-12-12",
+  "summary": "Local is the wrong tool when the job needs more context, more parameters or more reliability than your hardware can hold. Cloud models win on very long documents, the biggest model class and rare tasks where accuracy is strict.",
+  "key_numbers": [
+    {"value": "671B", "label": "total parameters in DeepSeek-V3 (37B activated per token)", "tag": "docs", "ref": 1},
+    {"value": "10M", "label": "context tokens Gemini 1.5 reports near-perfect retrieval up to", "tag": "docs", "ref": 2},
+    {"value": "235B", "label": "total parameters in Qwen3-235B-A22B, listed in this directory", "tag": "docs", "ref": 3}
+  ],
+  "sections": [
+    {
+      "h": "Where cloud wins",
+      "paras": [
+        "Very long context: Gemini 1.5 reports near-perfect retrieval up to at least 10M tokens. Local models' native context is far smaller, and stretching it costs memory and quality. The biggest model class: DeepSeek-V3 has 671B total parameters; even as a MoE, all weights must be stored somewhere.",
+        "Rare tasks with strict accuracy: frontier models can learn a language with fewer than 200 speakers from one grammar manual. If your task is rare and errors are expensive, the biggest model is often the right tool, and it lives in the cloud."
+      ],
+      "quotes": [0, 1, 2]
+    },
+    {
+      "h": "Decide in one minute",
+      "paras": [
+        "Use the hardware fit check on this site: enter your memory and see what fits. If the model you need does not fit at any quant you accept, or the context you need exceeds what fits, rent the capability instead of buying hardware.",
+        "Qwen3-235B-A22B is in this directory, but it needs a big box; its own card advises against stretching context with YaRN when you do not need it. Do not buy a machine for a once-a-year job."
+      ],
+      "quotes": [3, 4]
+    }
+  ],
+  "good_for": [
+    {"text": "Honest sizing: DeepSeek-V3's 671B total parameters show a model class no single consumer box holds.", "ref": 1},
+    {"text": "Long-document work: Gemini 1.5 reports near-perfect retrieval up to at least 10M tokens.", "ref": 2}
+  ],
+  "watch_out": [
+    {"text": "Stretching a local model's context with YaRN can degrade quality; the Qwen3 card advises against it when you don't need it.", "ref": 3},
+    "Cloud wins are task-specific: for private data, offline use or steady daily volume, local still wins on cost and control."
+  ],
+  "go_deeper": [
+    {"label": "Hardware fit check", "href": "/hardware/"},
+    {"label": "Model page: Qwen3-235B-A22B", "href": "/models/qwen3-0-235b-a22b/"},
+    {"label": "All models in the directory", "href": "/models/"}
+  ],
+  "links": [
+    "https://arxiv.org/abs/2412.19437",
+    "https://arxiv.org/abs/2403.05530",
+    "https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/main/README.md"
+  ],
+  "sources": [
+    {"url": "https://arxiv.org/abs/2412.19437", "kind": "paper", "note": "DeepSeek-AI, DeepSeek-V3 Technical Report, arXiv:2412.19437 (2024)", "checked": "2026-12-12"},
+    {"url": "https://arxiv.org/abs/2403.05530", "kind": "paper", "note": "Gemini Team, Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context, arXiv:2403.05530 (2024)", "checked": "2026-12-12"},
+    {"url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/main/README.md", "kind": "card", "note": "Qwen team, Qwen3-235B-A22B model card (Hugging Face, fetched 2026-12-12)", "checked": "2026-12-12"}
+  ],
+  "quotes": [
+    {"text": "up to at least 10M tokens, a generational leap over existing models such as Claude 3.0 (200k) and GPT-4 Turbo (128k).", "url": "https://arxiv.org/abs/2403.05530"},
+    {"text": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token.", "url": "https://arxiv.org/abs/2412.19437"},
+    {"text": "when given a grammar manual for Kalamang, a language with fewer than 200 speakers worldwide, the model learns to translate English to Kalamang at a similar level to a person who learned from the same content.", "url": "https://arxiv.org/abs/2403.05530"},
+    {"text": "Number of Parameters: 235B in total and 22B activated", "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/main/README.md"},
+    {"text": "If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.", "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/main/README.md"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-12"},
+    {"k": "Sources last checked", "v": "2026-12-12"}
+  ]
+}

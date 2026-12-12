@@ -1,0 +1,70 @@
+{
+  "id": "multiple-gpus",
+  "title": "More than one GPU",
+  "updated": "2026-12-12",
+  "summary": "Two GPUs can hold a model that fits on neither, by splitting layers or splitting each layer's math across cards. The pooled memory is real, but the interconnect between cards becomes a new bottleneck and a new thing to debug.",
+  "key_numbers": [
+    {"value": "75 %", "label": "share GPU 0 gets with --tensor-split 3,1 in llama.cpp (GPU 1 gets 25 %)", "tag": "docs", "ref": 1},
+    {"value": "4", "label": "GPUs in vLLM's tensor-parallel example (tensor_parallel_size=4)", "tag": "docs", "ref": 2}
+  ],
+  "sections": [
+    {
+      "h": "Two ways to split",
+      "paras": [
+        "Layer split (pipeline parallel): each card holds a slice of the layers, and a token passes from card to card. Tensor split: every layer's math is divided across cards, and the cards synchronise after each layer. vLLM's rule of thumb: if the model fits on one node with several GPUs, use tensor parallel.",
+        "llama.cpp's --tensor-split sets the share per card: with 3,1 on two GPUs, the first gets 75 % and the second 25 %."
+      ],
+      "quotes": [0, 1, 2]
+    },
+    {
+      "h": "The memory math",
+      "paras": [
+        "Two cards from this site's 12 GB class pool their memory under layer split, so a model that needs more than 12 GB can run. A single 24 GB card holds the same weights with no cross-card traffic at all. Pooled memory is real, but it is not the same as one big card.",
+        "Layer split maximises batch throughput; tensor split minimises latency when the interconnect is fast. Without fast links between cards, tensor split's per-layer synchronisation becomes the bottleneck."
+      ],
+      "quotes": [3]
+    },
+    {
+      "h": "Extra moving parts",
+      "paras": [
+        "Tensor parallel needs a communication library: NVIDIA's NCCL provides the inter-GPU primitives. That adds drivers, build flags and peer-to-peer settings to debug, and some boards crash with peer-to-peer enabled.",
+        "One more card is one more thing that can fail before the model even loads. Start with the smallest split that fits, and keep the recipe's recorded settings."
+      ],
+      "quotes": [4]
+    }
+  ],
+  "good_for": [
+    {"text": "Models bigger than one card: llama.cpp's layer split pools VRAM across cards.", "ref": 1},
+    {"text": "Lower latency with tensor parallel when the interconnect is fast.", "ref": 2}
+  ],
+  "watch_out": [
+    {"text": "Tensor parallel is bottlenecked by interconnect speed; without fast links, layer split is often better.", "ref": 1},
+    {"text": "NCCL, drivers and peer-to-peer settings add failure modes a single card never has.", "ref": 3}
+  ],
+  "go_deeper": [
+    {"label": "Multi-GPU hardware class (~72 GB)", "href": "/hardware/gpu-multigpu-72gb/"},
+    {"label": "12 GB GPU class", "href": "/hardware/gpu-12gb/"},
+    {"label": "24 GB GPU class", "href": "/hardware/gpu-24gb/"}
+  ],
+  "links": [
+    "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/multi-gpu.md",
+    "https://raw.githubusercontent.com/vllm-project/vllm/main/docs/serving/parallelism_scaling.md",
+    "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"
+  ],
+  "sources": [
+    {"url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/multi-gpu.md", "kind": "docs", "note": "ggml-org, llama.cpp docs/multi-gpu.md (master, fetched 2026-12-12)", "checked": "2026-12-12"},
+    {"url": "https://raw.githubusercontent.com/vllm-project/vllm/main/docs/serving/parallelism_scaling.md", "kind": "docs", "note": "vLLM project, docs/serving/parallelism_scaling.md (main, fetched 2026-12-12)", "checked": "2026-12-12"},
+    {"url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html", "kind": "docs", "note": "NVIDIA, NCCL User Guide: Overview (fetched 2026-12-12)", "checked": "2026-12-12"}
+  ],
+  "quotes": [
+    {"text": "if the model is too large for a single GPU but fits on a single node with multiple GPUs, use *tensor parallelism*.", "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/docs/serving/parallelism_scaling.md"},
+    {"text": "Tensor-parallel splits each layer across GPUs and does multiple cross-GPU reductions per layer.", "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/multi-gpu.md"},
+    {"text": "With `3,1` on two GPUs, GPU 0 gets 75 %, GPU 1 gets 25 %.", "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/multi-gpu.md"},
+    {"text": "Pipeline-parallel maximizes batch throughput; tensor-parallel minimizes latency.", "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/multi-gpu.md"},
+    {"text": "The NVIDIA Collective Communications Library (NCCL, pronounced “Nickel”) is a library providing inter-GPU communication primitives that are topology-aware and can be easily integrated into applications.", "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-12"},
+    {"k": "Sources last checked", "v": "2026-12-12"}
+  ]
+}
