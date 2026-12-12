@@ -22,13 +22,6 @@
    ],
    "first_seen": "2026-12-04"
   },
-  "Basalt": {
-   "count": 1,
-   "examples": [
-    "https://x.com/WillSeettzz/status/2125540948192948513"
-   ],
-   "first_seen": "2026-11-26"
-  },
   "EXL3 (RV1210 recipe)": {
    "count": 2,
    "examples": [
@@ -128,13 +121,13 @@
    "first_seen": "2026-12-03"
   },
   "magnitude": {
-   "count": 19,
+   "count": 17,
    "examples": [
     "https://x.com/tomgreenwald/status/2130096388117795168",
     "https://x.com/BrantsAsphalt/status/2130112472870773081",
     "https://x.com/tomgreenwald/status/2129388286355660860"
    ],
-   "first_seen": "2026-11-26"
+   "first_seen": "2026-11-28"
   },
   "maya-ik2": {
    "count": 3,
@@ -153,11 +146,11 @@
    "first_seen": "2026-11-27"
   },
   "not stated": {
-   "count": 12,
+   "count": 19,
    "examples": [
-    "https://x.com/MiaAI_lab/status/2130430702164254944",
-    "https://x.com/atomic_chat_hq/status/2130041532032102627",
-    "https://x.com/superalesha/status/2130255494497329484"
+    "https://x.com/kyzoroX/status/2131321484131942515",
+    "https://x.com/kyzoroX/status/2131413865921393142",
+    "https://x.com/MaxKongerskov/status/2131396962931106080"
    ],
    "first_seen": "2026-11-27"
   },
@@ -185,13 +178,20 @@
    "first_seen": "2026-12-02"
   },
   "strata": {
-   "count": 11,
+   "count": 10,
    "examples": [
     "https://x.com/DogukanUrker/status/2130286285990625316",
     "https://x.com/ItsmeAjayKV/status/2130055458203537613",
     "https://x.com/uctive/status/2128033992309985498"
    ],
-   "first_seen": "2026-11-26"
+   "first_seen": "2026-12-01"
+  },
+  "tensorfold+dflash2": {
+   "count": 1,
+   "examples": [
+    "https://x.com/niklaslenz_ai/status/2131440878023487578"
+   ],
+   "first_seen": "2026-12-12"
   },
   "tqLLM": {
    "count": 2,
@@ -259,13 +259,6 @@
    ],
    "first_seen": "2026-11-27"
   },
-  "AMD EPYC 7642 (CPU-only)": {
-   "count": 2,
-   "examples": [
-    "https://x.com/superalesha/status/2125682626056839259"
-   ],
-   "first_seen": "2026-11-26"
-  },
   "AMD EPYC 7642 (CPU-only, 32 threads)": {
    "count": 1,
    "examples": [
@@ -280,12 +273,12 @@
    ],
    "first_seen": "2026-11-27"
   },
-  "AMD Radeon AI PRO R9700 32GB": {
+  "AMD Gorgon Halo": {
    "count": 1,
    "examples": [
-    "https://huggingface.co/Lucebox/Inkling-2-Mini-Fast-GGUF"
+    "https://x.com/PeasantSmith/status/2131414524641124544"
    ],
-   "first_seen": "2026-11-26"
+   "first_seen": "2026-12-12"
   },
   "Apple M5 Pro": {
    "count": 2,
@@ -293,6 +286,13 @@
     "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
    ],
    "first_seen": "2026-12-02"
+  },
+  "Apple M6 32 GB": {
+   "count": 1,
+   "examples": [
+    "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF"
+   ],
+   "first_seen": "2026-12-12"
   },
   "Apple Silicon Mac": {
    "count": 1,
@@ -351,6 +351,13 @@
    ],
    "first_seen": "2026-12-02"
   },
+  "Intel Arc B580, WSL2": {
+   "count": 2,
+   "examples": [
+    "https://x.com/PeasantSmith/status/2131414524641124544"
+   ],
+   "first_seen": "2026-12-12"
+  },
   "Intel i7 gen 11 with 32 Gb of ram": {
    "count": 1,
    "examples": [
@@ -401,13 +408,12 @@
    "first_seen": "2026-12-04"
   },
   "M5 Ultra": {
-   "count": 4,
+   "count": 2,
    "examples": [
     "https://x.com/ashxhart/status/2128052662851494316",
-    "https://x.com/CerebralCoding_/status/2126230441187213370",
-    "https://x.com/CerebralCoding_/status/2125590555124211835"
+    "https://x.com/CerebralCoding_/status/2126230441187213370"
    ],
-   "first_seen": "2026-11-26"
+   "first_seen": "2026-11-28"
   },
   "Mac M3 Ultra": {
    "count": 1,
@@ -439,6 +445,13 @@
    ],
    "first_seen": "2026-12-02"
   },
+  "NVIDIA A10G 24 GB": {
+   "count": 1,
+   "examples": [
+    "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF"
+   ],
+   "first_seen": "2026-12-12"
+  },
   "NVIDIA L4": {
    "count": 1,
    "examples": [
@@ -466,13 +479,6 @@
     "https://x.com/santmun__/status/2125816054991716365"
    ],
    "first_seen": "2026-11-27"
-  },
-  "RTX 4060 Ti 16GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/Lucaslobosarq/status/2125555480550617486"
-   ],
-   "first_seen": "2026-11-26"
   },
   "RTX 5060 Ti 16 GB": {
    "count": 3,
@@ -505,6 +511,13 @@
    ],
    "first_seen": "2026-12-03"
   },
+  "RTX 5070 Ti mobile + 32 GB RAM": {
+   "count": 1,
+   "examples": [
+    "https://x.com/fawnunwrap/status/2131388148773204276"
+   ],
+   "first_seen": "2026-12-12"
+  },
   "RTX 5080 16GB": {
    "count": 1,
    "examples": [
@@ -520,8 +533,9 @@
    "first_seen": "2026-12-03"
   },
   "RX 7900 XTX": {
-   "count": 1,
+   "count": 3,
    "examples": [
+    "https://x.com/PeasantSmith/status/2131414524641124544",
     "https://x.com/max06_b/status/2127912658540138872"
    ],
    "first_seen": "2026-12-02"
@@ -568,6 +582,27 @@
     "https://x.com/OpenBMB/status/2128481966773452987"
    ],
    "first_seen": "2026-12-04"
+  },
+  "one GPU (model not named)": {
+   "count": 1,
+   "examples": [
+    "https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree"
+   ],
+   "first_seen": "2026-12-12"
+  },
+  "one M5 Ultra": {
+   "count": 2,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2131332456402043159"
+   ],
+   "first_seen": "2026-12-12"
+  },
+  "one RTX 3060": {
+   "count": 6,
+   "examples": [
+    "https://x.com/DogukanUrker/status/2131333646204227781"
+   ],
+   "first_seen": "2026-12-12"
   },
   "single RTX 3060, 32GB RAM (24GB used)": {
    "count": 2,
@@ -646,6 +681,12 @@
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-26"
   },
+  "kaitchup/qwen4-35b-a3b-dondon-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-12",
+   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
+   "seen": "2026-12-12"
+  },
   "llmsforall/millie-2-q3": {
    "decision": "review",
    "radar_date": "2026-12-04",
@@ -681,6 +722,12 @@
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
    "seen": "2026-11-28"
+  },
+  "nanbeige/nanbeige4.3-3b-dflash2": {
+   "decision": "review",
+   "radar_date": "2026-12-12",
+   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+   "seen": "2026-12-12"
   },
   "nari-labs/qwen3.8-27b-nariq-gguf": {
    "decision": "review",
@@ -761,5 +808,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-12"
 }

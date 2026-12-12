@@ -154,5 +154,16 @@
   "size_gb": 36.13,
   "status": "failed",
   "tested": "2026-12-10"
+ },
+ {
+  "added": "2026-12-12",
+  "command": "llama-server -hf bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
+  "dispatched": "2026-12-12",
+  "qid": "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
+  "quant": "Q4_K_M",
+  "repo": "bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
+  "setup": "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski",
+  "size_gb": 36.13,
+  "status": "dispatched"
  }
 ]

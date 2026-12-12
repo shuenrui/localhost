@@ -143,6 +143,12 @@
   "reason": "model+recipe",
   "seen": "2026-12-06"
  },
+ "baguvics/qwen4-35b-a3b-langleak-fix-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-12",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-12"
+ },
  "baidu/ernie-5.5-flash-preview": {
   "decision": "add",
   "radar_date": "2026-11-25",
@@ -365,6 +371,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline mask-generation)",
   "seen": "2026-11-26"
  },
+ "facebook/universal-brain-base": {
+  "decision": "skip",
+  "radar_date": "2026-12-12",
+  "reason": "sub-2B edge model (0.13B), outside the directory's stated scope",
+  "seen": "2026-12-12"
+ },
  "firworks/ergo-iq2_s-gguf": {
   "decision": "skip",
   "radar_date": "2026-12-03",
@@ -418,6 +430,24 @@
   "radar_date": "2026-12-06",
   "reason": "gated repo: licence/access terms need a human read",
   "seen": "2026-12-06"
+ },
+ "gr0010/qwen4-35b-a3b-tablefree": {
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "derived",
+  "seen": "2026-12-12"
+ },
+ "gr0010/qwen4-35b-a3b-tablefree-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "model+recipe",
+  "seen": "2026-12-12"
+ },
+ "grafanalabs/o11y-1-flash": {
+  "decision": "skip",
+  "radar_date": "2026-12-12",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-12"
  },
  "harness-hub/inkling-2-mini-codex-adapted": {
   "decision": "skip",
@@ -551,6 +581,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline audio-to-audio)",
   "seen": "2026-11-26"
  },
+ "irtiqa-research/promptmate": {
+  "decision": "skip",
+  "radar_date": "2026-12-12",
+  "reason": "sub-2B edge model (0.6B), outside the directory's stated scope",
+  "seen": "2026-12-12"
+ },
  "ista-daslab/inkling-2-mini-gsq-rco-gguf": {
   "decision": "add",
   "radar_date": "2026-11-27",
@@ -592,6 +628,18 @@
   "radar_date": "2026-12-04",
   "reason": "recipe",
   "seen": "2026-12-04"
+ },
+ "kaitchup/nanbeige4.3-3b-dondon-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "recipe",
+  "seen": "2026-12-12"
+ },
+ "kaitchup/qwen4-35b-a3b-dondon-gguf": {
+  "decision": "review",
+  "radar_date": "2026-12-12",
+  "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
+  "seen": "2026-12-12"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -809,6 +857,12 @@
   "reason": "model",
   "seen": "2026-12-10"
  },
+ "nanbeige/nanbeige4.3-3b-dflash2": {
+  "decision": "review",
+  "radar_date": "2026-12-12",
+  "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+  "seen": "2026-12-12"
+ },
  "nanbeige/nanbeige4.3-3b-gguf": {
   "decision": "add",
   "radar_date": "2026-12-10",
@@ -994,6 +1048,12 @@
   "radar_date": "2026-12-11",
   "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
   "seen": "2026-12-11"
+ },
+ "qvac/transcribepsy2-0.6b-ggufs": {
+  "decision": "skip",
+  "radar_date": "2026-12-12",
+  "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
+  "seen": "2026-12-12"
  },
  "qvac/transcribepsy2-250m-eu-sub": {
   "decision": "skip",
@@ -1235,6 +1295,12 @@
   "reason": "model+recipe",
   "seen": "2026-11-26"
  },
+ "tensorfold/qwen4-35b-a3b-tfq-4.60": {
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "recipe",
+  "seen": "2026-12-12"
+ },
  "tenstrip/10eros-max": {
   "decision": "skip",
   "radar_date": "2026-11-24",
@@ -1247,6 +1313,12 @@
   "reason": "model",
   "seen": "2026-11-21"
  },
+ "thinkingmachines/inkling-2-mini-base": {
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "model",
+  "seen": "2026-12-12"
+ },
  "thinkingmachines/inkling-2-small": {
   "decision": "skip",
   "radar_date": "2026-11-13",
@@ -1258,6 +1330,12 @@
   "radar_date": "2026-12-03",
   "reason": "derived",
   "seen": "2026-12-03"
+ },
+ "ukisai/swift-qwen4-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "derived",
+  "seen": "2026-12-12"
  },
  "unsloth/inkling-2-mini-gguf": {
   "decision": "add",
