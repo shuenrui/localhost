@@ -12,8 +12,12 @@ import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-RUNDATE = "2026-11-30"
-ENGINE_PIN = "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+# wl271 (re-applied on main 2026-12-12 for wl311): RUNDATE/ENGINE_PIN/ENGINE_LABEL overridable
+# via env so a run on a DIFFERENT engine or date cannot be booked with the frozen-build
+# defaults (wl229 identity rule). Defaults are byte-identical to the previous constants.
+RUNDATE = os.environ.get("WL189_RUNDATE", "2026-11-30")
+ENGINE_PIN = os.environ.get("WL189_ENGINE_PIN", "version: 0.8.0-dev (build 12035, commit 4e910a86e)")
+ENGINE_LABEL = os.environ.get("WL189_ENGINE_LABEL", "llama.cpp build 12035")
 
 def sha(p):
     return subprocess.run(["sha256sum", p], capture_output=True, text=True).stdout.split()[0][:16]
@@ -116,7 +120,7 @@ def main():
         return
 
     pb = {"status": "selected", "setup": setup_id,
-          "rationale": (f"Measured as written on our own DGX Spark on {RUNDATE} (llama.cpp build 12035) — "
+          "rationale": (f"Measured as written on our own DGX Spark on {RUNDATE} ({ENGINE_LABEL}) — "
                         f"box tier beats the previously selected lane; quant {quant} meets the "
                         f"4-bit-or-better baseline rule; single-stream decode bar met. "
                         + (f"Card's own command needed the recorded llama-server deviation "

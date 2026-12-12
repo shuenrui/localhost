@@ -65,9 +65,14 @@ def fail(msg):
 
 
 def flag_list(cmd):
-    """The flags the RUNNER added on top of the card command (the recorded deviation)."""
-    asw = set(norm(RES.get("command_as_written")).split())
-    extra = [t for t in norm(RES.get("served_command")).split() if t not in asw]
+    """The flags the RUNNER added on top of the card command (the recorded deviation).
+    wl288c (7 Dec): the reference is the INTERSECTION of command_as_written and the card command.
+    Recovery rows (wl208) set AS_WRITTEN to the PINNED command, so served-minus-aswritten returned
+    [] and booked engine.flags=none while the whole point of the row was the pin. For every normal
+    row asw == card, so this changes nothing; for recovery rows the pin (absent from card) now
+    lands in PINS exactly once."""
+    aswset = set(norm(RES.get("command_as_written")).split()) & set(norm(cardcmd).split())
+    extra = [t for t in norm(RES.get("served_command")).split() if t not in aswset]
     out, i = [], 0
     while i < len(extra):
         if extra[i].startswith("--"):
@@ -269,14 +274,22 @@ if RES.get("bench_ok") is not True:
 IMAGE = norm(RES.get("engine_image") or RES.get("engine"))
 SERVED = norm(RES.get("served_command"))
 PINS = flag_list(SERVED)
-ENGINE_KIND = "vllm" if "vllm" in IMAGE.lower() else "sglang"
-bandwidth = round(D1 * float(SIZE), 1) if SIZE else None
+# wl306c (11 Dec): the old one-liner labelled every non-vllm image "sglang", which silently
+# mis-books a TensorFold / custom-engine boot (the print is what a human reads as the engine).
+# Order matters: most specific first, then fall back to the row's own declared engine.id.
+_match = next((k for k in ("vllm", "sglang", "tensorfold") if k in IMAGE.lower()), None)
+ENGINE_KIND = _match or (norm((setup.get("engine") or {}).get("id")) or "sglang").lower()
+bandwidth = (round(D1 * float(SIZE), 1) if (SIZE and not RES.get("moe_sparse")) else None)
+# wl306c: decode x TOTAL weight size is a bandwidth attribution only for a DENSE model that reads
+# every weight every token. A 288-expert / top-8 MoE reads ~3% of it, so the result file can opt out.
 
 RUNWHAT = ("Card command run verbatim" if MODE == "measured"
            else "DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran")
-method = (f"wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). "
+_head = (norm(RES.get("method_prefix")) if RES.get("method_prefix") else
+         (f"wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). "
           f"{RUNWHAT} inside the public container image {IMAGE} "
-          f"(docker run --gpus all --network host). Served: {SERVED}. "
+          f"(docker run --gpus all --network host)"))
+method = (_head.rstrip(". ") + f". Served: {SERVED}. "
           f"Engine readiness = /health 200 + a 1-request chat smoke "
           f"(answer tail {json.dumps((RES.get('functional_check') or {}).get('answer_tail'))[:60]}); "
           f"cold start to ready {RES.get('startup_s')} s, MemAvailable at ready "
@@ -306,17 +319,24 @@ meas = [
 ]
 
 caveats = [
-    f"Measured on our DGX Spark on {RUNDATE} in the public container {IMAGE} at digest "
-    f"{DIGEST.split(':')[-1][:16]}. The card's own context/request settings were overridden by the "
-    f"box's memory pins ({', '.join(PINS) if PINS else 'none'}), so this is a box measurement of the "
-    f"engine + weights, NOT a run of the unmodified card command.",
+    RES.get("caveat_override") or (
+        f"Measured on our DGX Spark on {RUNDATE} in the "
+        f"{'recipe-built' if RES.get('recipe_built_image') else 'public'} container {IMAGE} at digest "
+        f"{DIGEST.split(':')[-1][:16]}. The card's own context/request settings were overridden by the "
+        f"box's memory pins ({', '.join(PINS) if PINS else 'none'}), so this is a box measurement of the "
+        f"engine + weights, NOT a run of the unmodified card command."),
 ]
 if RES.get("works_as_written") is None:
-    caveats.append("works_as_written is unknown: the card command as published was never booted on "
-                   "this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph "
-                   "capture on GB10), so this row records the pinned configuration only. The runner's "
-                   "own flag was reset to null for exactly this reason (wl190 rule: a bench that "
-                   "succeeds after a deviation cannot certify the un-deviated command).")
+    if RES.get("why_not_as_written"):
+        caveats.append("works_as_written is null: " + norm(RES.get("why_not_as_written")) +
+                       " The runner's own flag was reset to null for exactly this reason (wl190 rule: a "
+                       "bench that succeeds after a deviation cannot certify the un-deviated command).")
+    else:
+        caveats.append("works_as_written is unknown: the card command as published was never booted on "
+                       "this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph "
+                       "capture on GB10), so this row records the pinned configuration only. The runner's "
+                       "own flag was reset to null for exactly this reason (wl190 rule: a bench that "
+                       "succeeds after a deviation cannot certify the un-deviated command).")
 if bandwidth:
     caveats.append(f"GPU attribution: decode x weight size = {mid('summ_1k')} tok/s x {SIZE} GB = "
                    f"~{bandwidth} GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident "

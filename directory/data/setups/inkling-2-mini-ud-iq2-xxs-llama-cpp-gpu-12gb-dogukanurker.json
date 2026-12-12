@@ -50,7 +50,8 @@
   "measurements": [],
   "provenance_tier": null,
   "caveats": [
-    "Shared on social: @DogukanUrker posted this command (2026-11-22); we have not run it. Picked up by the Local Hosting Radar."
+    "Shared on social: @DogukanUrker posted this command (2026-11-22); we have not run it. Picked up by the Local Hosting Radar.",
+    "Measured on our DGX Spark 2026-12-12 as the twin setup inkling-2-mini-ud-iq2-xxs-llama-cpp-dogukanurker-spark (box tier, decode ~52-54 tok/s single stream, llama.cpp-inkling side build). This row itself stays untested: it names a 12 GB consumer GPU, hardware we have not run it on."
   ],
   "sources": [
     {

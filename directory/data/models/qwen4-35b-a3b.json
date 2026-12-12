@@ -6,27 +6,36 @@
   "line": "Qwen4",
   "publisher": "qwen",
   "released": "2026-12-03",
-  "released_note": "HF repo created 2026-12-03 (API createdAt).",
+  "released_note": "HF repo created 2026-12-03 (API createdAt). GGUF repo (ggml-org) created 2026-12-04 (HF API createdAt); same-day release tracked by Radar as the day's biggest model.",
   "license": "Apache-2.0",
   "architecture": {
     "kind": "moe",
-    "params_total_b": 56.82
+    "params_total_b": 56.82,
+    "params_active_b": 3,
+    "hybrid": true,
+    "mtp_head": true
   },
   "context": {
     "native": 1048576,
-    "max": 1048576
+    "max": 1048576,
+    "extension": null
   },
   "modalities": [
     "text",
     "image"
   ],
   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-  "summary": "Qwen's Qwen4-35B-A3B: about 56.82B parameters (mixture of experts), licence Apache-2.0. About 37.5 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-07; nothing measured on our hardware yet.",
+  "summary": "Qwen's 4th-generation small-active MoE: 40-layer hybrid (3 Gated DeltaNet linear-attention layers : 1 Qwen Sparse Attention layer, 256 routed experts with 8 active + 1 shared, 4-branch hyper-connections), 35B total / 3B active plus a 20B n-gram per-layer token-embedding table, native 1M context, image+video input via an 0.9 GB mmproj, and an official 1-layer MTP draft head. Measured first on one DGX Spark 2026-12-04.",
   "practical_baseline": {
-    "status": "not_verified",
-    "setup": null,
-    "reason": "Added from the Radar; no reported or measured run recorded yet.",
-    "reviewed": "2026-12-07"
+    "status": "selected",
+    "setup": "qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark",
+    "rationale": "Measured as written on our own DGX Spark on 2026-12-04 (llama.cpp side build 59b7165, 4 Dec master) — box tier beats the previously selected lane; quant gguf-q4 meets the 4-bit-or-better baseline rule; single-stream decode bar met. ",
+    "reviewed": "2026-12-04"
   },
-  "updated": "2026-12-07"
+  "updated": "2026-12-07",
+  "notes": [
+    "Architecture name in GGUF is qwen4exp; llama.cpp needs a master build >= 4 Dec - PR #33626 (pre-tokenizer qwen4) merged 2026-12-03T18:18Z. Our frozen exam build 12035 and the 3fcb10c side build both fail at vocab load with 'unknown pre-tokenizer type: qwen4'.",
+    "Vision is card-claimed (pipeline_tag image-text-to-text, mmproj shipped); we have only measured text.",
+    "The 20B n-gram embedding table is why resident RAM exceeds 3B-active intuition: card says 21.9 GB resident for Q4_K_M."
+  ]
 }

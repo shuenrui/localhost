@@ -1,0 +1,183 @@
+{
+  "id": "qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-mtp-q8head",
+  "title": "Qwen4-35B-A3B Q4_K_M + official Q8_0 MTP head on llama.cpp",
+  "slug_note": "Current-main base (split Q4_K_M, snapshot a13293c9) plus ggml-org's own mtp-Qwen4-35B-A3B-Q8_0.gguf draft head via -md + --spec-type draft-mtp --spec-draft-n-max 3. This is the CONTROL leg of the wl307 head A/B against dymoo's retrained head. Measured on our DGX Spark 2026-12-12.",
+  "model": "qwen4-35b-a3b",
+  "status": "measured",
+  "sources": [
+    {
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "official ggml-org GGUF repo (base Q4_K_M split + mtp-Q8_0 draft)"
+    },
+    {
+      "url": "https://huggingface.co/dymoo/Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA",
+      "kind": "model",
+      "note": "the card whose retrained-head speed claim this A/B tests"
+    }
+  ],
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "publisher": "ggml-org",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M main (3-shard split) + mtp-Q8_0 draft head",
+    "format": "gguf",
+    "size_gb": 36.01,
+    "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+    "revision": "a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11",
+    "revision_note": "Base snapshot loaded verbatim from a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11 (current main of ggml-org/Qwen4-35B-A3B-GGUF); the Q4_K_M file is a 3-shard split there. Draft head is NOT from this repo for the pi-hermes leg (see sources)."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "side build 59b7165 (master 4 Dec) - frozen 12035 lacks pre-tokenizer qwen4 (PR #33626); context pinned on purpose (a zero-flag boot collapses GB10 unified memory, wl277); MTP draft head mtp-Qwen4-35B-A3B-Q8_0.gguf",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": "mtp-Qwen4-35B-A3B-Q8_0.gguf",
+    "spec_decode": "mtp",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja",
+      "--spec-draft-n-max 3",
+      "--spec-type draft-mtp (spec_decode=mtp)",
+      "-md mtp-Qwen4-35B-A3B-Q8_0.gguf"
+    ],
+    "version": "version: side build 59b7165 (llama.cpp master 2026-12-04, incl. PR #33626 qwen4 pre-tokenizer; frozen 12035 cannot load this arch)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 49,
+    "disk_gb": 35.4,
+    "min_vram_gb": null,
+    "notes": "Estimate 49 GB (weights x1.1 + KV headroom); measured on DGX Spark 2026-12-12: MemAvailable 78 GiB while serving at -c 32768, 128 GB unified."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+    "command": "/home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -md /home/severus/lab/wl307/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -c 32768 -np 1 --jinja",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Download the base Q4_K_M split AND keep the -00001-of-00003.gguf name: llama.cpp derives shards 2..N from the file name, so a symlink-resolved blob path fails with 'invalid split file name'."
+      },
+      {
+        "kind": "do",
+        "text": "Download the draft head mtp-Qwen4-35B-A3B-Q8_0.gguf."
+      },
+      {
+        "kind": "cmd",
+        "text": "/home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -md /home/severus/lab/wl307/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -c 32768 -np 1 --jinja"
+      }
+    ]
+  },
+  "provenance_tier": "box",
+  "schema_version": 2,
+  "measurements": [
+    {
+      "id": "box-2026-12-12-wl307q8head-01",
+      "metric": "decode_per_stream",
+      "value": 67.9,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl307 paired head A/B on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). One llama-server boot per leg, base snapshot a13293c9 split path verbatim, draft head mtp-Qwen4-35B-A3B-Q8_0.gguf; flags -md <head> --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -c 32768 -np 1 --jinja. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs; short prompt (~645-token prefill, 256-token probe). Draft accept rate over all 12 runs = 50.1 pct (2650 accepted of 5290 drafted).",
+      "range": [
+        62.48,
+        70.9
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl307q8head-02",
+      "metric": "decode_per_stream",
+      "value": 72.11,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl307 paired head A/B on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). One llama-server boot per leg, base snapshot a13293c9 split path verbatim, draft head mtp-Qwen4-35B-A3B-Q8_0.gguf; flags -md <head> --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -c 32768 -np 1 --jinja. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs; long prompt (~4,675-token prefill, 256-token probe). Draft accept rate over all 12 runs = 50.1 pct (2650 accepted of 5290 drafted).",
+      "range": [
+        70.52,
+        79.8
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl307q8head-03",
+      "metric": "decode_code",
+      "value": 73.25,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl307 paired head A/B on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). One llama-server boot per leg, base snapshot a13293c9 split path verbatim, draft head mtp-Qwen4-35B-A3B-Q8_0.gguf; flags -md <head> --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -c 32768 -np 1 --jinja. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs; code prompt (49-token prefill, 512 max_tokens). Draft accept rate over all 12 runs = 50.1 pct (2650 accepted of 5290 drafted).",
+      "range": [
+        73.03,
+        73.27
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl307q8head-04",
+      "metric": "decode_essay",
+      "value": 73.09,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl307 paired head A/B on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). One llama-server boot per leg, base snapshot a13293c9 split path verbatim, draft head mtp-Qwen4-35B-A3B-Q8_0.gguf; flags -md <head> --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -c 32768 -np 1 --jinja. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs; essay prompt (43-token prefill, 512 max_tokens). Draft accept rate over all 12 runs = 50.1 pct (2650 accepted of 5290 drafted).",
+      "range": [
+        71.61,
+        73.18
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl307q8head-05",
+      "metric": "ttft_ms",
+      "value": 2081,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl307 on our DGX Spark, same boot as the decode rows; openai_bench.py time-to-first-token, median of 3 runs; summ_8k prompt (4675-token prefill, cold)."
+    },
+    {
+      "id": "box-2026-12-12-wl307q8head-06",
+      "metric": "ttft_ms",
+      "value": 399,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl307 on our DGX Spark, same boot as the decode rows; openai_bench.py time-to-first-token, median of 3 runs; summ_1k prompt (644-token prefill, cold)."
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-12 (job wl307, both legs rc=0). Raw runs: spark:~/lab/queue/results/wl307-official.json (+ .bench.json, 12 rows) and OPi:~/.hermes/state/sr491/wl307/. Startup 40 s, MemAvailable at ready 78 GiB at -c 32768 -np 1.",
+    "PAIRED CONTROL: the twin row qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-mtp-pihermes ran the identical base snapshot, engine build and flags, with ONLY the -md draft head swapped (wl252 rule). This head vs that head: summ_1k +1.8 pct, summ_8k +2.6 pct, code -2.6 pct, essay -3.5 pct; draft accept rate 49.9 pct -> 50.1 pct (verification passes 1790 -> 1777).",
+    "BASE FILE MOVED: this row certifies snapshot a13293c9 (current main, Q4_K_M as a 3-shard split, 32,897,838,496 B). The 4 Dec row qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-mtp certifies 13973011, where the same quant was a single 36.01 GB file, and uses the Q4_K_M draft head - so the two rows are NOT repeat boots of one setup and must not be averaged.",
+    "ENGINE GAP (harness, recorded so a reader does not repeat it): a split GGUF must be passed by its SNAPSHOT path (-00001-of-00003.gguf), never by readlink -f to the content-hash blob - llama.cpp derives parts 2..N from the file name and aborts with 'invalid split file name'. The first launch died this way in 10 s on both legs. Also: /stats returned empty bodies at default verbosity, so the accept-rate figures above come from each response's server_timings (draft_n / draft_n_accepted), not from /stats.",
+    "ARTIFACT CHECK (wl218c): no summarise median crossed the 90 t/s empty-content line, and every summ row carried visible content. The code task returned EMPTY content on 3/3 runs on this leg (the answer stayed inside the 2,015-char reasoning block); the decode number is still a valid token-rate measurement because both legs and the twin behave the same way, but for quality-informed quoting prefer essay (content present on 3/3 runs).",
+    "VENDOR CLAIM TEST: the dymoo/Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA card says its retrained MTP drafter gives 108.80-116.34 tok/s against 81.05 for base+official (+34-43 pct). This row is the official-Q8_0 half of that A/B; the retrained half is qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-mtp-pihermes. On one Spark, one boot each, swapping ONLY -md moved code +2.6 pct / essay +3.7 pct and cost -1.7 pct (summ_1k) / -2.5 pct (summ_8k). The claim does not reproduce. The card's own mtp/live_mtp_bench.json is internally inconsistent at this point: inside one model variant (v3_0.75) its official head drafted 4554/accepted 2563 and its retrained head 4499/2583, i.e. verification passes 1533 -> 1513 (-1.3 pct), which cannot produce the +38.4 pct tok/s the same table claims. A 1-3 pct acceptance change buying 1-4 pct speed is exactly what we measured.",
+    "DRAFT ACCEPTANCE (both legs, all 12 runs each, from each response's server_timings): official Q8_0 head 2650 accepted of 5290 drafted = 50.1 pct, 2.49 output tokens per verification pass; retrained Pi-Hermes head 2658 of 5328 = 49.9 pct, 2.49 tokens per pass. The two heads are indistinguishable on acceptance (0.2 pct apart), which is why the speed delta stays at 2-4 pct. For contrast the card reports 60.23 pct / 2.8164 for base+official and 57.41-62.23 pct for the retrained head - its own table puts the retrained head BELOW official acceptance in two of three configs, so a +34-43 pct speed claim on top of equal-or-lower acceptance has no mechanism.",
+    "SUPERSEDED (single-boot control) - see the 2026-12-12 n=2 caveat below: 2026-12-12 SAME-REVISION CONTROL ADDED: the no-draft baseline for this exact base file is now measured - qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-2026-12 (job wl308; same snapshot a13293c9 split, same build 59b7165, same flags minus -md/--spec-type). MTP gain of this official Q8_0 head over that control: +18.7 pct summ_1k / +30.9 pct summ_8k / +31.0 pct code / +29.3 pct essay. That is far larger than +2.4 pct summ_1k / +14.3 pct summ_8k / +6.9 pct code / +9.4 pct essay from the 4 Dec pair (old base 13973011 + Q4_K_M head, row qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-mtp), so the earlier cross-revision comparison understated the gain (wl252 rule).",
+    "2026-12-12 CONTROL n=2: the paired no-draft control qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-2026-12 now carries two boots (jobs wl308 + wl309, worst per-task spread 4.11 pct, under the 5.55 pct wl218c bar). Against the n=2 mean this official Q8_0 head's same-revision MTP gain is +21.2 pct summ_1k / +31.1 pct summ_8k / +31.2 pct code / +29.4 pct essay - SUPERSEDES the single-boot figures in my SAME-REVISION CONTROL ADDED caveat above (boot 1 alone gave +18.7 pct summ_1k / +30.9 pct summ_8k / +31.0 pct code / +29.3 pct essay). This row's own values are untouched; the shift is the control's boot spread, which is why the control was replicated rather than averaged.",
+    "Qwen4's hidden RAM cost (note added 2026-12-12 from Radar story 3): Qwen4-35B-A3B is the 35B backbone PLUS a 20B n-gram (PLE) lookup table PLUS a 2B MTP head (official card https://huggingface.co/Qwen/Qwen4-35B-A3B; Ollama counts 56.8B). The table is a CPU-side lookup: it never uses VRAM but must live in system RAM or on disk. Card sizes by precision: 40.96 GB BF16 / 21.76 GB Q8_0 / 20.48 GB FP8 / 11.52 GB IQ4_NL (Unsloth's table file). Our header read of the snapshot this row runs (a13293c9, done 2026-12-12): the config keys qwen4exp.ple.* sit in shard 00001 (0.01 GB), the table tensors blk.N.ple_* (ple_conv1d/ple_key/ple_value/ple_norm_*) sit in shard 00003 = 4.90 GB, backbone in 00002 = 27.99 GB (HF tree-API sizes). So in this repo the table ships as the THIRD file, not 'file 2' as the Unsloth-style split does. The table was therefore resident in system RAM for this run (llama.cpp maps every tensor at load). On a discrete-GPU box that 4.90 GB shard is a SYSTEM-RAM requirement, never a VRAM one. (MTP row: ALSO loads the 2B draft head file -md ... (q8 head variant), disk total 35.4 GB, serving MemAvailable 78 GiB.)"
+  ],
+  "updated": "2026-12-12"
+}

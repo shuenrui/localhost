@@ -3,7 +3,7 @@
   "title": "Verre-26B-A3B-Preview-1203 BF16 on vLLM (moeru-ai)",
   "slug_note": "20.16 GB safetensors from moeru-ai/Verre-26B-A3B-Preview-1203; untested.",
   "model": "verre-26b-a3b-preview-1203",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 0,
@@ -52,7 +52,8 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-04, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-12-04, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet.",
+    "Engine gap proven on 2026-12-07 WITHOUT running the card: vLLM 0.34.0 (image digest 20fdb089454afbb3) does not register Inkling2LoopForConditionalGeneration, so this recipe cannot serve moeru-ai/Verre-26B-A3B-Preview-1203 on our DGX Spark with this image. No box numbers are claimed. Retry when an image registers the arch (grep registry.py in the new image first, wl197 rule). Evidence: directory/evidence/wl288-vllm0340-registry.txt."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,6 +63,21 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-04",
-  "schema_version": 2
+  "updated": "2026-12-07",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "verre26b-vllm-0340-arch-and-parser-gap-2026-12-07",
+      "stage": "load",
+      "trigger": "vLLM model-registry check inside vllm/vllm-openai:latest (vLLM 0.34.0, image sha256:20fdb089454a..., local copy re-grepped 2026-12-07 20:11 +08): the checkpoint moeru-ai/Verre-26B-A3B-Preview-1203 publishes architectures ['Inkling2LoopForConditionalGeneration'] / model_type inkling2_loop (HF raw config.json, 2026-12-07).",
+      "effect": "Inkling2LoopForConditionalGeneration is NOT in vllm/model_executor/models/registry.py in vLLM 0.34.0, so the card command (vllm serve moeru-ai/Verre-26B-A3B-Preview-1203 --trust-remote-code --enable-auto-tool-choice --tool-call-parser inkling2 --reasoning-parser inkling2...) cannot load this checkpoint on this engine.",
+      "quote": "grep -o of the registry file lists no Inkling2LoopForConditionalGeneration; model_type inkling2_loop grep count 0. Same arch gap as caveling-2-mini (grep -c = 0). SECOND blocker: the card names --reasoning-parser inkling2 --tool-call-parser inkling2, but no Python file in the image contains inkling2 — registered reasoning-parser names include only inkling (not inkling2) — so even a build with the arch registered would exit at serve start with an invalid-parser KeyError (the wl197 kolibri1 family). The card also passes --trust-remote-code, which does not rescue an unregistered arch on the V1 en",
+      "status": "open",
+      "observed_date": "2026-12-07",
+      "date": "2026-12-07",
+      "source": "spark:~/lab/wl288-registry-evidence.txt (2026-12-07)",
+      "locator": "directory/evidence/wl288-vllm0340-registry.txt",
+      "note": "Both blockers would have to be fixed upstream before this row can boot. No download was attempted and no boot was run for this row (zero-run evidence, not a failed run)."
+    }
+  ]
 }

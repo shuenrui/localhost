@@ -1,0 +1,50 @@
+== wl288 registry-gap evidence ==
+2026-12-07T20:11:02+08:00
+-- image id (local, NOT pulled):
+sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1 created=2026-11-16T05:02:58.045738956Z
+-- version + registry greps:
+vllm __version__: 0.34.0
+W1207 12:11:06.595000 28 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 12:11:06.595000 28 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 12:11:06.595000 28 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+registry file: /usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/registry.py
+--- MiniCPM archs registered:
+"MiniCPM3ForCausalLM"
+"MiniCPMForCausalLM"
+"MiniCPMOcrForConditionalGeneration"
+--- MiniCPM5MoE hits: 0
+--- minicpm5 (model_type form) hits: 0
+--- Inkling archs registered:
+"InklingForCausalLM"
+"InklingForConditionalGeneration"
+"InklingMTP"
+--- Inkling2Loop hits: 0
+--- inkling2 anywhere in vllm package: 1 files
+--- reasoning parser names mentioning inkling or qwen3:
+W1207 12:11:15.536000 60 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 12:11:15.537000 60 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 12:11:15.537000 60 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 12:11:18.373000 60 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+reasoning parsers: ['inkling', 'qwen3']
+tool parser introspection error: module 'vllm.tool_parsers' has no attribute 'tool_parser_registry'
+-- HF config architectures (as published today):
+[openbmb/MiniCPM5-15B-A2.5B]
+  architectures: ['MiniCPM5MoEForCausalLM'] | model_type: minicpm5_moe
+[caveman-so/caveling-2-mini]
+  architectures: ['Inkling2LoopForConditionalGeneration'] | model_type: inkling2_loop
+[moeru-ai/Verre-26B-A3B-Preview-1203]
+  architectures: ['Inkling2LoopForConditionalGeneration'] | model_type: inkling2_loop
+[occ-ai/OCC-4B]
+  architectures: ['Qwen3_5ForConditionalGeneration'] | model_type: qwen3_5
+
+== second pass 2026-12-07 20:14 +08 (same image, resolves the 'inkling2 anywhere: 1 file' count) ==
+$ docker run --rm --entrypoint bash vllm/vllm-openai:latest -c "grep -rl inkling2 /usr/local/lib/python3.12/dist-packages/vllm /opt"
+/usr/local/lib/python3.12/dist-packages/vllm/vllm-rs        <- ONLY a compiled Rust binary; substring noise
+$ grep -rn inkling2 /usr/local/lib/python3.12/dist-packages/vllm --include="*.py"
+(empty)                                                       <- no Python source anywhere names inkling2
+$ tool_parsers/__init__.py quoted tokens (inkling/qwen3/coder):
+['inkling', 'inkling_tool_parser', 'qwen3_coder', 'qwen3_engine_tool_parser', 'qwen3_json', 'qwen3_xml']
+$ reasoning parsers mentioning inkling or qwen3:
+['inkling', 'qwen3']
+=> inkling2 is NEITHER an arch nor a registered parser name in vLLM 0.34.0.
+=> OCC-4B's qwen3/qwen3_coder choices ARE registered (its fail was memory, not registry).

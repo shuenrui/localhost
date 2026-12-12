@@ -3,7 +3,7 @@
   "title": "OCC-4B BF16 on vLLM (occ-ai)",
   "slug_note": "9.32 GB safetensors from occ-ai/OCC-4B; untested.",
   "model": "occ-4b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 403,
@@ -19,12 +19,16 @@
   },
   "engine": {
     "id": "vllm",
-    "config": "as written on the model card",
-    "image": null,
+    "config": "vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6",
+    "image": "vllm/vllm-openai:latest",
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [
+      "--gpu-memory-utilization 0.6"
+    ],
+    "version": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_digest": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1"
   },
   "hardware": [
     "dgx-spark",
@@ -34,7 +38,7 @@
     "memory_gb": 12,
     "disk_gb": 9.32,
     "min_vram_gb": null,
-    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+    "notes": "Estimate 12 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-07 in-container at ctx default: MemAvailable 42 GiB while serving, weights 9.32 GB."
   },
   "run": {
     "repo": "https://huggingface.co/occ-ai/OCC-4B",
@@ -50,11 +54,108 @@
       }
     ]
   },
-  "measurements": [],
-  "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-01, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  "measurements": [
+    {
+      "id": "box-2026-12-07-wl192occ4bpin-01",
+      "metric": "decode_per_stream",
+      "value": 21.62,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-07",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 150 s, MemAvailable at ready 42 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, short prompt (632-token prefill)",
+      "range": [
+        21.59,
+        21.64
+      ]
+    },
+    {
+      "id": "box-2026-12-07-wl192occ4bpin-02",
+      "metric": "decode_per_stream",
+      "value": 21.36,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-07",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 150 s, MemAvailable at ready 42 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; summarise filler, long prompt (4664-token prefill)",
+      "range": [
+        21.32,
+        21.39
+      ]
+    },
+    {
+      "id": "box-2026-12-07-wl192occ4bpin-03",
+      "metric": "decode_code",
+      "value": 21.33,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-07",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 150 s, MemAvailable at ready 42 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; code prompt",
+      "range": [
+        21.33,
+        21.35
+      ]
+    },
+    {
+      "id": "box-2026-12-07-wl192occ4bpin-04",
+      "metric": "decode_essay",
+      "value": 21.33,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-07",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 150 s, MemAvailable at ready 42 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; essay prompt",
+      "range": [
+        21.32,
+        21.33
+      ]
+    },
+    {
+      "id": "box-2026-12-07-wl192occ4bpin-05",
+      "metric": "ttft_ms",
+      "value": 601,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-07",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 150 s, MemAvailable at ready 42 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 4664-token prefill"
+    },
+    {
+      "id": "box-2026-12-07-wl192occ4bpin-06",
+      "metric": "ttft_ms",
+      "value": 127,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-07",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl192_engine.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified LPDDR5). DEVIATION RUN (wl199/wl201): the published card command is broken as written; the substituted serve command below ran inside the public container image vllm/vllm-openai:latest (docker run --gpus all --network host). Served: vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.6. Engine readiness = /health 200 + a 1-request chat smoke (answer tail \"OK\"); cold start to ready 150 s, MemAvailable at ready 42 GiB. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = median of 3 runs.; time to first streamed token on the 632-token prefill"
+    }
   ],
-  "provenance_tier": null,
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-01, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet.",
+    "Card run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified) on 2026-12-07: it did not serve as written. Stage not-ready(mem-low-5GiB). Cause: memavail=5GiB; boot tail: (EngineCore pid=195) INFO 12-07 11:47:53 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out. (EngineCore pid=195) INFO 12-07 11:47:53 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']) (EngineCore pid=195) INFO 12-07 11:47:53 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant ",
+    "Raw run: spark:~/lab/queue/results/wl192-occ4bvllm.json; boot log spark:~/lab/wl192-jobs/occ4bvllm/boot.log; recipes.log line '2026-12-07 WL192 occ4bvllm FAIL'.",
+    "Card command BROKEN AS WRITTEN: 'vllm serve occ-ai/OCC-4B --port 8000 --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder' cannot run (see runner note and known_failures). The numbers on this row come from the substituted serve command with the card's own engine flags kept verbatim. wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command, so works_as_written is recorded false even though the result file's flag says true (that flag certifies only the substituted run).",
+    "Measured on our DGX Spark on 2026-12-07 in the public container vllm/vllm-openai:latest at digest 20fdb089454afbb3. The card's own context/request settings were overridden by the box's memory pins (--gpu-memory-utilization 0.6), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
+    "GPU attribution: decode x weight size = 21.62 tok/s x 9.32 GB = ~201.5 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.0+cu130 cuda True NVIDIA GB10).",
+    "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'not_verified'.",
+    "Runner note: wl288b pinned deviation rerun of occ-ai OCC-4B on vLLM. As-written boot booked broken 2026-12-07 19:48 not-ready mem-low-5GiB during graph capture: the card requests max-model-len 262144 and vLLM 0.34 defaults gpu_memory_utilization to 1.0, so it allocated 108 GiB KV on GB10 unified LPDDR5 and starved the host. This run adds gpu-memory-utilization 0.6 as the sole deviation to keep about 45 GiB host headroom. Purpose: wl208 recovery import broken to measured giving box numbers for directory row occ-4b-bf16-vllm-occ-ai. No HANDOFF.",
+    "wl208 RECOVERY PROOF (broken -> measured, as-written KF preserved): REMEDY BOOTS with --gpu-memory-utilization 0.6 only; as-written mem-low-5GiB boot 2026-12-07 19:48 spark:~/lab/queue/results/wl192-occ4bvllm.json; wl288b"
+  ],
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/occ-ai/OCC-4B",
@@ -62,7 +163,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "schema_version": 2,
   "capabilities": {
     "vision": true,
@@ -71,5 +172,20 @@
     "thinking": false,
     "long_context": 262144,
     "max_context": 262144
-  }
+  },
+  "known_failures": [
+    {
+      "id": "occ-4b-bf16-vllm-occ-ai-as-written-2026-12-07",
+      "stage": "oom",
+      "trigger": "card command run verbatim in vllm/vllm-openai:latest on our DGX Spark, 2026-12-07 (runner stage label: not-ready(mem-low-5GiB))",
+      "effect": "(EngineCore pid=195) INFO 12-07 11:47:53 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out. (EngineCore pid=195) INFO 12-07 11:47:53 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'n",
+      "quote": "(EngineCore pid=195) INFO 12-07 11:47:53 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out. (EngineCore pid=195) INFO 12-07 11:47:53 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']) (EngineCore pid=195) INFO 12-07 11:47:53 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant ",
+      "status": "open",
+      "observed_date": "2026-12-07",
+      "date": "2026-12-07",
+      "source": "spark:~/lab/queue/results/wl192-occ4bvllm.json",
+      "locator": "spark:~/lab/wl192-jobs/occ4bvllm/boot.log",
+      "note": ""
+    }
+  ]
 }

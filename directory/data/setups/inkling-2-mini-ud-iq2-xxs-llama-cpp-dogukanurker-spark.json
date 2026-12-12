@@ -1,0 +1,181 @@
+{
+  "id": "inkling-2-mini-ud-iq2-xxs-llama-cpp-dogukanurker-spark",
+  "title": "Inkling-2-Mini UD-IQ2_XXS on llama.cpp — our DGX Spark (card by @DogukanUrker, llama.cpp-inkling side build)",
+  "slug_note": "Same run.command as the untested gpu-12gb row (inkling-2-mini-ud-iq2-xxs-llama-cpp-gpu-12gb-dogukanurker), measured on our box 2026-12-12. We never ran it on a 12 GB consumer GPU; that row stays untested.",
+  "model": "inkling-2-mini",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 2445633,
+    "checkpoint": "unsloth/Inkling-2-Mini-GGUF",
+    "publisher": "unsloth",
+    "quant": "gguf-q2",
+    "quant_detail": "UD-IQ2_XXS, 8.49 GB",
+    "format": "gguf",
+    "size_gb": 8.49,
+    "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+    "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+    "revision_note": "PREP fetched this exact filename by resolve/ URL at this pinned snapshot spark-side (the tree-API glob 429s our IP, wl304 finding), asserted > 8.4 GB, du 8.0G at 12:31 2026-12-12."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "llama.cpp SIDE BUILD spark:~/lab/llama.cpp-inkling commit 3fcb10c0699 (same build as wl271's UD-Q4_K_XL row), NOT the frozen exam build 4e910a86e — that one logs 'unknown model architecture: inkling2_loop' (engine gap booked separately, wl269 3 Dec). Served the card's flags unchanged; the runner appended only --port 9997 (127.0.0.1).",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 1.1.0-dev (side build llama.cpp-inkling, commit 3fcb10c0699, upstream main 2026-12-02 clone; NOT the frozen exam build 4e910a86e, which cannot load arch inkling2_loop)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 14,
+    "disk_gb": 8.49,
+    "min_vram_gb": null,
+    "notes": "Estimate 14 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-12: MemAvailable 105 GiB while serving at -c 262144."
+  },
+  "run": {
+    "repo": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+    "command": "llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-12-wl189inkl2miq2xxs-01",
+      "metric": "decode_per_stream",
+      "value": 54.12,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (625-token prompt)",
+      "range": [
+        52.94,
+        54.18
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl189inkl2miq2xxs-02",
+      "metric": "decode_per_stream",
+      "value": 51.85,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4656-token prompt)",
+      "range": [
+        51.61,
+        52.44
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl189inkl2miq2xxs-03",
+      "metric": "decode_code",
+      "value": 53.13,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        52.69,
+        53.37
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl189inkl2miq2xxs-04",
+      "metric": "decode_essay",
+      "value": 53.53,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        53.46,
+        53.75
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl189inkl2miq2xxs-05",
+      "metric": "ttft_ms",
+      "value": 12927,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4656-token prompt"
+    },
+    {
+      "id": "box-2026-12-12-wl189inkl2miq2xxs-06",
+      "metric": "ttft_ms",
+      "value": 1787,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 625-token prompt"
+    }
+  ],
+  "provenance_tier": "box",
+  "caveats": [
+    "Twin of the gpu-12gb dogukanurker row, added 2026-12-12 because our box is a DGX Spark (GB10, 128 GB unified), not a 12 GB GPU — same-command twins get their own id per hardware (wl192 dedupe rule). The original row keeps status untested: we have not run it on 12 GB.",
+    "Engine deviation stated up front: ran on the llama.cpp-inkling side build 3fcb10c, because the frozen build 12035 cannot load this architecture. The card command is itself a server command, so the cli-as-written step is recorded as skipped rc=0 and numbers come from llama-server with the card's flags verbatim on 127.0.0.1:9997.",
+    "Measured on our DGX Spark on 2026-12-12. Card CLI command as written returned rc=0 (['card command is llama-cli/offline; benched through llama-server on 127.0.0.1:9997']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-inkl2miq2xxs.json",
+    "Startup timing split honestly: the weights download (resolve/ URL at pinned rev 8078d149, 8.49 GB) took 377 s (recipes.log 12:25:01->12:31:18); the server then reached ready in 10 s with MemAvailable 105 GiB. GPU attribution rests on the serve-ready backend line ('dev:  CUDA0: NVIDIA GB10 (124608 MiB, 107102 MiB free)'), NOT on decode x file-size arithmetic: Inkling-2-Mini is a MoE (26.39B total params per the model row), so a token does not read the whole 8.49 GB and the naive 54.12 x 8.49 ~= 459 GB/s figure would exceed this box's ~273 GB/s pool - do not cite it. Cross-check: our 3 Dec wl271 run of the heavier UD-Q4_K_XL quant on this same harness and side build measured 41.87 tok/s summ_1k (spark:~/lab/queue/results/wl189-inkl2mudq4xli.json) - direction consistent, not comparable per row."
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "kind": "model",
+      "note": "model files"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2124072810431537504",
+      "kind": "post",
+      "note": "@DogukanUrker's post with this command",
+      "lineage_id": "dogukanurker-810431537504",
+      "quote": "llama-server -m Inkling-2-Mini-UD-IQ2_XXS.gguf -ngl 99 -c 262144 -fa on --jinja -np 1 --cache-type-k q4_0 --cache-type-v q4_0 -b 2048 -ub 16 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 --reasoning on"
+    }
+  ],
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "dogukanurker-810431537504",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2124072810431537504"
+        ],
+        "locator": "post 2124072810431537504, Radar 2026-11-22",
+        "note": "Run command copied word-for-word from the post (checked against the Radar's saved sources)."
+      }
+    ]
+  },
+  "updated": "2026-12-12",
+  "schema_version": 2
+}

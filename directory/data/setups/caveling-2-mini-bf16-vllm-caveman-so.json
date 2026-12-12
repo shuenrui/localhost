@@ -3,7 +3,7 @@
   "title": "caveling-2-mini BF16 on vLLM (caveman-so)",
   "slug_note": "20.16 GB safetensors from caveman-so/caveling-2-mini; untested.",
   "model": "caveling-2-mini",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 867,
@@ -53,7 +53,8 @@
   "measurements": [],
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-12-03, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet.",
-    "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet."
+    "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet.",
+    "Engine gap proven on 2026-12-07 WITHOUT running the card: vLLM 0.34.0 (image digest 20fdb089454afbb3) does not register Inkling2LoopForConditionalGeneration, so this recipe cannot serve caveman-so/caveling-2-mini on our DGX Spark with this image. No box numbers are claimed. Retry when an image registers the arch (grep registry.py in the new image first, wl197 rule). Evidence: directory/evidence/wl288-vllm0340-registry.txt."
   ],
   "provenance_tier": null,
   "sources": [
@@ -63,6 +64,21 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-03",
-  "schema_version": 2
+  "updated": "2026-12-07",
+  "schema_version": 2,
+  "known_failures": [
+    {
+      "id": "caveling2-vllm-0340-arch-gap-2026-12-07",
+      "stage": "load",
+      "trigger": "vLLM model-registry check inside vllm/vllm-openai:latest (vLLM 0.34.0, image sha256:20fdb089454a..., local copy re-grepped 2026-12-07 20:11 +08): the checkpoint caveman-so/caveling-2-mini publishes architectures ['Inkling2LoopForConditionalGeneration'] / model_type inkling2_loop (HF raw config.json, 2026-12-07).",
+      "effect": "Inkling2LoopForConditionalGeneration is NOT in vllm/model_executor/models/registry.py in vLLM 0.34.0, so the card command (vllm serve caveman-so/caveling-2-mini --served-model-name caveling-2-mini --tensor-parallel-size 1 --max-model-len 262144 --gpu-memory-utilization 0.9 --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling...) cannot load this checkpoint on this engine.",
+      "quote": "grep -o of the registry file lists no Inkling2LoopForConditionalGeneration; model_type inkling2_loop grep count 0. Registered Inkling archs in this image are only InklingForCausalLM, InklingForConditionalGeneration, InklingMTP; grep -c of Inkling2LoopForConditionalGeneration in registry.py = 0.",
+      "status": "open",
+      "observed_date": "2026-12-07",
+      "date": "2026-12-07",
+      "source": "spark:~/lab/wl288-registry-evidence.txt (2026-12-07)",
+      "locator": "directory/evidence/wl288-vllm0340-registry.txt",
+      "note": "The card's parser flags themselves are valid in this image (inkling is in both the reasoning-parser names and tool_parsers/__init__.py), so the arch gap is the single blocker. No download was attempted and no boot was run for this row (zero-run evidence, not a failed run)."
+    }
+  ]
 }

@@ -1,0 +1,153 @@
+{
+  "id": "qwen4-35b-a3b-tablefree-q4-k-xl-llama-cpp-gr0010-spark",
+  "title": "Qwen4-35B-A3B TableFree fork Q4_K_XL on llama.cpp (no draft)",
+  "slug_note": "gr0010's table-free fork: deletes the 20B PLE n-gram table, keeps the same qwen4exp arch. Measured on our DGX Spark 2026-12-12 via wl314 (scout job downloaded the single 22.08 GB Q4_K_XL file; bench legs ran back-to-back under one lock).",
+  "model": "qwen4-35b-a3b",
+  "status": "measured",
+  "sources": [
+    {
+      "url": "https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree-GGUF",
+      "kind": "model",
+      "note": "community fork of the official Qwen4-35B-A3B GGUF (Radar 2026-12-12 story 3)"
+    }
+  ],
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "gr0010/Qwen4-35B-A3B-TableFree-GGUF",
+    "publisher": "gr0010",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_XL single file wolle-one-checkpoint-Q4_K_XL.gguf (22.08 GB); MTP head built into the checkpoint (qwen4exp.nextn_predict_layers=1), no separate draft file",
+    "format": "gguf",
+    "size_gb": 22.08,
+    "url": "https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree-GGUF",
+    "revision": "e78fb7302488b2a59c42cf4c7eb87b8208b61230",
+    "revision_note": "scout run.sh pinned this rev; HF API siblings + sha re-verified 2026-12-12."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "side build 59b7165 (llama.cpp master 2026-12-04, incl. PR #33626 qwen4 pre-tokenizer); the frozen exam build 12035 cannot load this arch. Same engine as the official ggml-org qwen4 spark rows. No draft (plain control).",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja"
+    ],
+    "version": "version: side build 59b7165 (llama.cpp master 2026-12-04; frozen 12035 cannot load qwen4exp)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 34,
+    "disk_gb": 22.1,
+    "min_vram_gb": null,
+    "notes": "Estimate 34 GB (file x1.15 + KV headroom at -c 32768); measured on DGX Spark 2026-12-12: MemAvailable at bench start 90.8 GiB with the model resident, box otherwise idle. No PLE table in system RAM - that is the fork's point."
+  },
+  "run": {
+    "repo": "https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree-GGUF",
+    "command": "/home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/scout/tablefreeq4/models/wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9964",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Download wolle-one-checkpoint-Q4_K_XL.gguf (22.08 GB) from the repo (no separate draft file - the MTP head is in-checkpoint)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja"
+      }
+    ]
+  },
+  "provenance_tier": "box",
+  "schema_version": 2,
+  "measurements": [
+    {
+      "id": "box-2026-12-12-wl314plain-01",
+      "metric": "decode_per_stream",
+      "value": 59.9,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl314_bench_tablefree.sh on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified). Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/scout/tablefreeq4/models/wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9964. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs. Quality pass first: scout suite 5/6 rule checks (see caveat).; decode on the short prompt (~644-token summarise filler)",
+      "range": [
+        59.45,
+        59.91
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl314plain-02",
+      "metric": "decode_per_stream",
+      "value": 58.68,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl314_bench_tablefree.sh on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified). Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/scout/tablefreeq4/models/wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9964. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs. Quality pass first: scout suite 5/6 rule checks (see caveat).; decode on the long prompt (~4672-token summarise filler)",
+      "range": [
+        58.31,
+        58.9
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl314plain-03",
+      "metric": "decode_code",
+      "value": 60.07,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl314_bench_tablefree.sh on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified). Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/scout/tablefreeq4/models/wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9964. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs. Quality pass first: scout suite 5/6 rule checks (see caveat).; decode on the code task",
+      "range": [
+        59.81,
+        60.4
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl314plain-04",
+      "metric": "decode_essay",
+      "value": 59.27,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl314_bench_tablefree.sh on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified). Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/scout/tablefreeq4/models/wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9964. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs. Quality pass first: scout suite 5/6 rule checks (see caveat).; decode on the essay task",
+      "range": [
+        53.06,
+        59.41
+      ]
+    },
+    {
+      "id": "box-2026-12-12-wl314plain-05",
+      "metric": "ttft_ms",
+      "value": 370,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-12",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl314_bench_tablefree.sh on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified). Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/scout/tablefreeq4/models/wolle-one-checkpoint-Q4_K_XL.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9964. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs. Quality pass first: scout suite 5/6 rule checks (see caveat).; time to first streamed token on the short summarise prompt"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark 2026-12-12 on the table-free FORK checkpoint gr0010/Qwen4-35B-A3B-TableFree-GGUF (rev e78fb730), not the official ggml-org GGUF: own setup ids, never merged into the official rows. Raw runs: spark:~/lab/queue/results/wl314-plain.bench.json + wl314-mtp.bench.json; scout quality pass: spark:~/lab/scout/tablefreeq4 (prompts.json sha16 554000a18daa7a24).",
+    "Quality read-out (rule checks only, no AI judge): 5/6 prompts passed. The single failure is the closed-book trivia probe: 4/5 correct - the miss is t2, it answered 'Charles Nordhoff' where the author of The Caine Mutiny is Herman Wouk. The card's claimed TriviaQA collapse 80.2 -> 57.3 is NOT visible on our 5-question sample (80 pct); n=5 is a smoke test, not a benchmark.",
+    "Qwen4's hidden RAM cost + why this fork exists (same 2026-12-12 note family as the five official rows): the official model carries a 20B n-gram (PLE) lookup table that lives in system RAM; this fork deletes it (distilled back into the backbone). Our GGUF header probe on the exact file measured here: general.architecture=qwen4exp, 905 tensors, NO ple/table keys, nextn_predict_layers=1 - the table really is gone and MTP is in-checkpoint.",
+    "Plain control: no draft. Decode is statistically at the official Q4_K_M level (code 60.07 vs the booked 59.95-61.42 band) despite the file being 22.08 GB vs 36.01 GB - consistent with MoE decode being dominated by active experts, not total file size. The fork's value on this box is the RAM the deleted PLE table would have occupied, not plain raw speed."
+  ],
+  "updated": "2026-12-12"
+}

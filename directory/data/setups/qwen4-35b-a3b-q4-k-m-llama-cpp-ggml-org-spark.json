@@ -1,0 +1,173 @@
+{
+  "id": "qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark",
+  "title": "Qwen4-35B-A3B Q4_K_M on llama.cpp (ggml-org official GGUF)",
+  "slug_note": "36.01 GB (33.53 GiB) GGUF from ggml-org/Qwen4-35B-A3B-GGUF. Measured on our DGX Spark 2026-12-04 via wl189 job qwen4pin. The card's own zero-flag '-hf' boot needs a llama.cpp master >= 4 Dec (see caveats).",
+  "model": "qwen4-35b-a3b",
+  "status": "measured",
+  "sources": [
+    {
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "official ggml-org GGUF repo (quants + mmproj + MTP drafts, files table)"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "model",
+      "note": "base model card"
+    }
+  ],
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "publisher": "ggml-org",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 36.0 GB, imatrix-calibrated (per_layer_token_embd at Q5_0; hc_*, ssm_beta, ssm_alpha, ple_conv1d kept BF16)",
+    "format": "gguf",
+    "size_gb": 36.01,
+    "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+    "revision": "139730111990ae9f6dee8c4660d15a3b7a127c95",
+    "revision_note": "HF main sha == the snapshot our run loaded (proven 2026-12-04)."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "side build 59b7165 (master 4 Dec) - frozen 12035 lacks pre-tokenizer qwen4 (PR #33626 merged 3 Dec); context pinned on purpose (zero-flag boot collapses GB10 unified memory, wl277)",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja"
+    ],
+    "version": "version: side build 59b7165 (llama.cpp master 2026-12-04, incl. PR #33626 qwen4 pre-tokenizer; frozen 12035 cannot load this arch)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 48,
+    "disk_gb": 36.01,
+    "min_vram_gb": null,
+    "notes": "Estimate 48 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-04: MemAvailable 82 GiB while serving at -c 32768."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+    "command": "/home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Build llama.cpp master >= 4 Dec (needs PR #33626 qwen4 pre-tokenizer). Download Qwen4-35B-A3B-Q4_K_M.gguf from ggml-org/Qwen4-35B-A3B-GGUF."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja"
+      }
+    ]
+  },
+  "provenance_tier": "box",
+  "schema_version": 2,
+  "measurements": [
+    {
+      "id": "box-2026-12-04-wl189qwen4pin-01",
+      "metric": "decode_per_stream",
+      "value": 61.22,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9998. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (643-token prompt)",
+      "range": [
+        61.0,
+        61.48
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189qwen4pin-02",
+      "metric": "decode_per_stream",
+      "value": 59.95,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9998. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4674-token prompt)",
+      "range": [
+        59.63,
+        60.17
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189qwen4pin-03",
+      "metric": "decode_code",
+      "value": 61.42,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9998. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        61.35,
+        61.44
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189qwen4pin-04",
+      "metric": "decode_essay",
+      "value": 61.83,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9998. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        61.72,
+        61.87
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189qwen4pin-05",
+      "metric": "ttft_ms",
+      "value": 1939,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9998. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4674-token prompt"
+    },
+    {
+      "id": "box-2026-12-04-wl189qwen4pin-06",
+      "metric": "ttft_ms",
+      "value": 375,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--ggml-org--Qwen4-35B-A3B-GGUF/snapshots/139730111990ae9f6dee8c4660d15a3b7a127c95/Qwen4-35B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9998. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 643-token prompt"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-04. Card CLI command as written returned rc=0 (['card command is llama-cli/offline; benched through llama-server on 127.0.0.1:9998']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-qwen4pin.json",
+    "Startup (load + health, weights already cached) took 40 s; MemAvailable at ready 82 GiB (~36 GiB footprint: weights + 32K KV + overhead; card claims 21.9 GB resident - the gap is KV + BF16 hyper-connection/embedding tensors). GPU attribution: CUDA0 GB10 backend line + full offload. Decode x total file size (~2205 GB/s) is NOT a bandwidth claim: MoE reads only ~3B active params + n-gram table per token; it means far less than 273 GB/s of real traffic.",
+    "Card's zero-flag 'llama-server -hf ...:Q4_K_M' does NOT work on builds before PR #33626 (merged 2026-12-03T18:18Z): 'unknown pre-tokenizer type qwen4' at vocab load - radar FAIL record queue/results/qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark.json carries the failure_analysis. Even on a new build, an unpinned boot requests the native 1M-context KV pool and collapses GB10 unified memory (wl277, 3/3 repros); the pinned shape above is the working form. Vision (mmproj) untested here.",
+    "Companion MTP row measured the same day: setup qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-mtp (wl189-qwen4mtp.json).",
+    "SUPERSEDED (single-boot control) - see the 2026-12-12 n=2 caveat below: 2026-12-12 BASE FILE MOVED: ggml-org re-published the repo - current main is snapshot a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11 and Q4_K_M now ships as a 3-shard split of 32,897,838,496 B (32.90 GB, 3.11 GB smaller than the single 36.01 GB file this row loaded). The same-revision no-draft control on the new file is qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-2026-12 (job wl308): -6.6 pct summ_1k / -8.1 pct summ_8k / -9.0 pct code / -8.6 pct essay versus this row, i.e. the new base is slower with no draft on every task. This row's numbers stay bound to 139730111990ae9f6dee8c4660d15a3b7a127c95 and must not be quoted as today's base speed.",
+    "2026-12-12 CONTROL IS NOW n=2: the same-revision no-draft control qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark-2026-12 was booted twice (jobs wl308 and wl309, worst per-task boot spread 4.11 pct, under the 5.55 pct wl218c bar). On the n=2 mean (56.03 summ_1k / 55.01 summ_8k / 55.81 code / 56.50 essay tok/s) the re-published base is -8.5 pct summ_1k / -8.2 pct summ_8k / -9.1 pct code / -8.6 pct essay versus this row - SUPERSEDES the single-boot pcts in my 2026-12-12 BASE FILE MOVED caveat above (boot 1's summ_1k 57.2 was the outlier boot). Nothing else in this row changes and its own numbers stay bound to 139730111990ae9f6dee8c4660d15a3b7a127c95.",
+    "Qwen4's hidden RAM cost (note added 2026-12-12 from Radar story 3): Qwen4-35B-A3B is the 35B backbone PLUS a 20B n-gram (PLE) lookup table PLUS a 2B MTP head (official card https://huggingface.co/Qwen/Qwen4-35B-A3B; Ollama counts 56.8B). The table is a CPU-side lookup: it never uses VRAM but must live in system RAM or on disk. Card sizes by precision: 40.96 GB BF16 / 21.76 GB Q8_0 / 20.48 GB FP8 / 11.52 GB IQ4_NL (Unsloth's table file). This row ran the earlier ggml-org snapshot 139730 as ONE 36.01 GB file (since purged from the box, so we claim no header read of it); at the LATER snapshot the same Q4_K_M quant provably carries the blk.N.ple_* table tensors in a separate 4.90 GB shard (our 12 Dec header read), and a 36.01 GB single file is consistent with the table inside it. Serving left MemAvailable at 82 GiB at -c 32768 - the whole file incl. whatever table it carries was resident, as llama.cpp maps every tensor at load."
+  ],
+  "updated": "2026-12-12"
+}

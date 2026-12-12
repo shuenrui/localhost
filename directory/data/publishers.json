@@ -1059,8 +1059,8 @@
     },
     "gr0010": {
       "name": "gr0010",
-      "kind": "builder",
-      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "kind": "individual",
+      "role": "Table-free fork of Qwen4-35B-A3B: deletes the 20B PLE n-gram table, distilled back into the backbone.",
       "url": "https://huggingface.co/gr0010"
     },
     "tensorfold": {

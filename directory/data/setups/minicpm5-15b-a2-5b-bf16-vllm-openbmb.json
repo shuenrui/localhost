@@ -3,7 +3,7 @@
   "title": "MiniCPM5-15B-A2.5B BF16 on vLLM (openbmb)",
   "slug_note": "30.01 GB safetensors from openbmb/MiniCPM5-15B-A2.5B; untested.",
   "model": "minicpm5-15b-a2-5b",
-  "status": "untested",
+  "status": "broken",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 15,
@@ -52,7 +52,8 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-04, story \"MiniCPM5-15B-A2.5B: ON-DEVICE AGENT MOE, MEASURED ON A 12GB CARD\"). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-12-04, story \"MiniCPM5-15B-A2.5B: ON-DEVICE AGENT MOE, MEASURED ON A 12GB CARD\"). Nothing on this page is measured yet.",
+    "Engine gap proven on 2026-12-07 WITHOUT running the card: vLLM 0.34.0 (image digest 20fdb089454afbb3) does not register MiniCPM5MoEForCausalLM, so this recipe cannot serve openbmb/MiniCPM5-15B-A2.5B on our DGX Spark with this image. No box numbers are claimed. Retry when an image registers the arch (grep registry.py in the new image first, wl197 rule). Evidence: directory/evidence/wl288-vllm0340-registry.txt."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,7 +63,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "schema_version": 2,
   "capabilities": {
     "vision": false,
@@ -71,5 +72,20 @@
     "thinking": false,
     "long_context": 524288,
     "max_context": 524288
-  }
+  },
+  "known_failures": [
+    {
+      "id": "minicpm5-vllm-0340-arch-gap-2026-12-07",
+      "stage": "load",
+      "trigger": "vLLM model-registry check inside vllm/vllm-openai:latest (vLLM 0.34.0, image sha256:20fdb089454a..., local copy re-grepped 2026-12-07 20:11 +08): the checkpoint openbmb/MiniCPM5-15B-A2.5B publishes architectures ['MiniCPM5MoEForCausalLM'] / model_type minicpm5_moe (HF raw config.json, 2026-12-07).",
+      "effect": "MiniCPM5MoEForCausalLM is NOT in vllm/model_executor/models/registry.py in vLLM 0.34.0, so the card command (vllm serve openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B...) cannot load this checkpoint on this engine.",
+      "quote": "grep -o of the registry file lists no MiniCPM5MoEForCausalLM; model_type minicpm5_moe grep count 0. Registered MiniCPM archs in this image are only MiniCPMForCausalLM, MiniCPM3ForCausalLM, MiniCPMOcrForConditionalGeneration (plus MiniCPMO/MiniCPMV/MiniCPMV4 multimodal entries in other registry blocks); grep -c of both MiniCPM5MoEForCausalLM and minicpm5 in registry.py = 0.",
+      "status": "open",
+      "observed_date": "2026-12-07",
+      "date": "2026-12-07",
+      "source": "spark:~/lab/wl288-registry-evidence.txt (2026-12-07)",
+      "locator": "directory/evidence/wl288-vllm0340-registry.txt",
+      "note": "Card command carries no parser flags, so the arch gap is the single blocker. No download was attempted and no boot was run for this row (zero-run evidence, not a failed run)."
+    }
+  ]
 }

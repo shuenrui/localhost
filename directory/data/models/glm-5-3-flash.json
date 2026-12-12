@@ -1,0 +1,37 @@
+{
+  "id": "glm-5-3-flash",
+  "name": "GLM-5.3-Flash",
+  "family": "GLM",
+  "generation": "glm5",
+  "line": "GLM-5.3",
+  "publisher": "mia-ai-lab",
+  "released": "2026-12-08",
+  "released_note": "HF repo createdAt 2026-12-08T13:48Z (API read 2026-12-11); the checkpoint's own LICENSE file is MIT, Copyright (c) 2026 Z.AI Co., Ltd - i.e. Mia's AI Lab quantisation of Z.AI's GLM-5.3-Flash, not a Z.AI release.",
+  "license": "MIT",
+  "architecture": {
+    "kind": "moe",
+    "params_total_b": 316.0,
+    "params_active_b": 9.5,
+    "layers": 45,
+    "experts_routed": 288,
+    "experts_active": 8,
+    "arch_note": "config.json on our box: model_type glm5_next_text, 45 layers, hidden 4096, 288 routed experts + 1 shared, top-8, 3 dense layers (intermediate 12288), MoE intermediate 2048, MLA kv_lora_rank 512, native context 1048576. params_total_b is OUR ESTIMATE (mean of a config-shape sum and the 103971338107 byte checkpoint at avg_bits 2.56); no official count is published. params_active_b counts expert + shared-expert weights only."
+  },
+  "context": {
+    "native": 1048576,
+    "max": null
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+  "summary": "Mia's AI Lab GLM-5.3-Flash as an EXL3 mixed-precision checkpoint (avg 2.56 bpw experts, mul1 codebook, 6-bit head, vision tower kept), 104.0 GB / 15 shards, MIT, served by TensorFold native on 1-2 DGX Sparks. About 316B total and about 9.5B active in expert weights (our estimate from config.json shapes plus the 104 GB checkpoint at 2.56 bpw; attention and the hyper-connection projections are not counted, so the active figure is a floor). Added from the Local Hosting Radar of 2026-12-11; single-Spark recipe measured on our box 2026-12-11.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "The only recorded run is an EXL3 2.5 bpw average quantization, below the directory's 4-bit-or-better baseline policy, so no setup is selected as the practical baseline.",
+    "reviewed": "2026-12-11"
+  },
+  "updated": "2026-12-11"
+}

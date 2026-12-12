@@ -1,0 +1,168 @@
+{
+  "id": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-openbmb",
+  "title": "MiniCPM5-15B-A2.5B Q4_K_M on llama.cpp (openbmb official GGUF)",
+  "slug_note": "9.12 GB GGUF from openbmb/MiniCPM5-15B-A2.5B-GGUF (official quant). Measured on our DGX Spark 2026-12-04 via wl189 job mc15bq4.",
+  "model": "minicpm5-15b-a2-5b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "publisher": "openbmb",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 9.12 GB (official openbmb quant)",
+    "format": "gguf",
+    "size_gb": 9.12,
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+    "revision_note": "HF main at booking (2026-12-04); the run downloaded --revision main at 12:30 MYT."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "side build 3fcb10c (2 Dec master) - frozen build 12035 has no minicpm5_moe arch; context pinned on purpose (zero-flag boot collapses GB10 unified memory, wl277)",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja"
+    ],
+    "version": "version: side build 3fcb10c (llama.cpp master 2026-12-02; frozen 12035 lacks minicpm5_moe arch)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 12,
+    "disk_gb": 9.12,
+    "min_vram_gb": null,
+    "notes": "Estimate 12 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-04: MemAvailable 107 GiB while serving at -c 32768."
+  },
+  "run": {
+    "repo": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "command": "/home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Build llama.cpp at a commit that knows the minicpm5_moe arch (frozen 12035 does not; any master >= 2 Dec works). Download MiniCPM5-15B-A2.5B-Q4_K_M.gguf from openbmb/MiniCPM5-15B-A2.5B-GGUF."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "provenance_tier": "box",
+  "measurements": [
+    {
+      "id": "box-2026-12-04-wl189mc15bq4-01",
+      "metric": "decode_per_stream",
+      "value": 105.17,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (623-token prompt)",
+      "range": [
+        104.36,
+        105.5
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189mc15bq4-02",
+      "metric": "decode_per_stream",
+      "value": 93.6,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4648-token prompt)",
+      "range": [
+        92.01,
+        96.72
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189mc15bq4-03",
+      "metric": "decode_code",
+      "value": 105.01,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        103.3,
+        105.14
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189mc15bq4-04",
+      "metric": "decode_essay",
+      "value": 105.16,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        104.36,
+        105.43
+      ]
+    },
+    {
+      "id": "box-2026-12-04-wl189mc15bq4-05",
+      "metric": "ttft_ms",
+      "value": 1199,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4648-token prompt"
+    },
+    {
+      "id": "box-2026-12-04-wl189mc15bq4-06",
+      "metric": "ttft_ms",
+      "value": 193,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-04",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-inkling/build/bin/llama-server -m /home/severus/lab/wl189-jobs/mc15bq4/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 9997. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 623-token prompt"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-04. Card CLI command as written returned rc=0 (['card command is llama-cli/offline; benched through llama-server on 127.0.0.1:9997']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-mc15bq4.json",
+    "Startup (load + health, weights already prefetched) took 10 s; MemAvailable at ready 107 GiB. GPU attribution: CUDA0 NVIDIA GB10 backend line in the serve log and full offload (-ngl 99) on the side build. Decode x total file size (~959 GB/s) EXCEEDS the 273 GB/s pool only because this is MoE - a token touches ~2.5B of the 15B params, not the whole file; treat it as an MoE active-weights signal, not bandwidth."
+  ],
+  "updated": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "kind": "model",
+      "note": "official openbmb GGUF repo (quant + files)"
+    },
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "kind": "model",
+      "note": "base model card"
+    }
+  ]
+}
