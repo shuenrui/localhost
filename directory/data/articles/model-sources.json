@@ -1,0 +1,73 @@
+{
+  "id": "model-sources",
+  "title": "Where model files come from",
+  "updated": "2026-12-12",
+  "summary": "Model weights live in repositories on the Hugging Face Hub: the author's original repo, plus community repos that publish smaller quantized copies. Judging a repo takes about 30 seconds — author, files, downloads, licence, date — because a random upload can be anything.",
+  "key_numbers": [
+    {"value": "8.2B", "label": "parameters in Qwen3-8B, as stated on its official card", "tag": "docs", "ref": 3},
+    {"value": "5.03GB", "label": "bartowski's Q4_K_M GGUF of Qwen3-8B, versus 16.39GB at full BF16", "tag": "docs", "ref": 4}
+  ],
+  "sections": [
+    {
+      "h": "The hub and the original repo",
+      "paras": [
+        "The Hugging Face Hub hosts models as Git repositories — versioned stores of files. The model's author publishes the original weights there: Qwen's own repo for Qwen3-8B carries a card stating its specs, like 8.2B parameters, and its licence.",
+        "Start from the original when you can. It is the reference every copy is made from, and its card is the author's own statement of what the model is."
+      ],
+      "quotes": [0, 4]
+    },
+    {
+      "h": "Community quant repos",
+      "paras": [
+        "A quant is a smaller, lower-precision copy of the weights, made so the model fits less memory. Community publishers like bartowski re-release models in GGUF, the file format llama.cpp and Ollama read.",
+        "A good quant repo shows its work: bartowski's Qwen3-8B repo names the original model, states the llama.cpp release used, and lists every file with its size — 5.03GB for Q4_K_M against 16.39GB for the full-precision copy."
+      ],
+      "quotes": [2, 3]
+    },
+    {
+      "h": "Judge a repo in 30 seconds",
+      "paras": [
+        "Check five things. Author: a known lab or quant shop, not a name you have never seen. Files: real weight files with plausible sizes. Downloads and likes: a weak popularity signal, not proof. Licence: present and readable. Date: recent commits or uploads.",
+        "The risk in a random upload is concrete: pickle-format weight files can run code on your machine when loaded. The Hub's own docs say not to unpickle data from untrusted sources; prefer safetensors or GGUF from authors you can trace."
+      ],
+      "quotes": [1]
+    }
+  ],
+  "good_for": [
+    {"text": "Finding the original: a good quant repo links its base model, like bartowski's link back to Qwen/Qwen3-8B.", "ref": 4},
+    {"text": "Sizing a download before you click: the repo's file table lists each quant's size.", "ref": 4}
+  ],
+  "watch_out": [
+    {"text": "Pickle-format weights can execute arbitrary code when loaded; the Hub's docs warn against unpickling untrusted data.", "ref": 2},
+    "Downloads and likes measure popularity, not correctness or safety.",
+    "A repo with no licence, no card and one recent upload is a gamble, not a source."
+  ],
+  "go_deeper": [
+    {"label": "All models in the directory", "href": "/models/"},
+    {"label": "Qwen3-8B model page", "href": "/models/qwen3-0-8b/"},
+    {"label": "How this site checks sources", "href": "/methodology/"}
+  ],
+  "links": [
+    "https://huggingface.co/docs/hub/repositories",
+    "https://huggingface.co/docs/hub/security-pickle",
+    "https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md",
+    "https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF/raw/main/README.md"
+  ],
+  "sources": [
+    {"url": "https://huggingface.co/docs/hub/repositories", "kind": "docs", "note": "Hugging Face, Hub docs: Repositories (fetched 2026-12-12)", "checked": "2026-12-12"},
+    {"url": "https://huggingface.co/docs/hub/security-pickle", "kind": "docs", "note": "Hugging Face, Hub docs: Pickle Scanning (fetched 2026-12-12)", "checked": "2026-12-12"},
+    {"url": "https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md", "kind": "card", "note": "Qwen, Qwen3-8B model card, Hugging Face (raw README, fetched 2026-12-12)", "checked": "2026-12-12"},
+    {"url": "https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF/raw/main/README.md", "kind": "card", "note": "bartowski, Qwen_Qwen3-8B-GGUF model card, Hugging Face (raw README, fetched 2026-12-12)", "checked": "2026-12-12"}
+  ],
+  "quotes": [
+    {"text": "Models, Spaces, and Datasets are hosted on the Hugging Face Hub as Git repositories , which means that version control and collaboration are core elements of the Hub.", "url": "https://huggingface.co/docs/hub/repositories"},
+    {"text": "There are dangerous arbitrary code execution attacks that can be perpetrated when you load a pickle file.", "url": "https://huggingface.co/docs/hub/security-pickle"},
+    {"text": "Original model: https://huggingface.co/Qwen/Qwen3-8B", "url": "https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF/raw/main/README.md"},
+    {"text": "| Q4_K_M | 5.03GB | false | Good quality, default size for most use cases, *recommended*. |", "url": "https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF/raw/main/README.md"},
+    {"text": "Number of Parameters: 8.2B", "url": "https://huggingface.co/Qwen/Qwen3-8B/raw/main/README.md"}
+  ],
+  "history": [
+    {"k": "Added to this wiki", "v": "2026-12-12"},
+    {"k": "Sources last checked", "v": "2026-12-12"}
+  ]
+}
