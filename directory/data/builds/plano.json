@@ -1,0 +1,55 @@
+{
+  "id": "plano",
+  "name": "Plano",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/katanemo/plano",
+  "summary": "Envoy-based AI proxy and data plane for agent apps: LLM routing, agent orchestration, guardrails and tracing, run out-of-process.",
+  "summary_source": "https://raw.githubusercontent.com/katanemo/plano/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7149,
+      "source": "https://api.github.com/repos/katanemo/plano",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/katanemo/plano",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-01",
+      "source": "https://api.github.com/repos/katanemo/plano",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Moves routing, guardrails and tracing out of app code",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/katanemo/plano/HEAD/README.md",
+      "quote": "Plano solves this by moving core delivery concerns into a unified, out-of-process dataplane."
+    },
+    {
+      "text": "Works with any language or AI framework",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/katanemo/plano/HEAD/README.md",
+      "quote": "Use any language or AI framework, and deliver agents faster to production."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Its hosted orchestrator LLMs are free only in US-central; production needs local run or keys",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/katanemo/plano/HEAD/README.md",
+      "quote": "Plano and the Plano family of LLMs (like Plano-Orchestrator) are hosted free of charge in the US-central region to give you a great first-run developer experience of Plano."
+    }
+  ],
+  "checked": "2026-12-12"
+}

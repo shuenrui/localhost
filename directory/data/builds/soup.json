@@ -1,0 +1,74 @@
+{
+  "id": "soup",
+  "name": "Soup",
+  "kind": "tool",
+  "engine_id": null,
+  "url": "https://github.com/MakazhanAlpamys/Soup",
+  "summary": "CLI that fine-tunes LLMs from one YAML on consumer GPUs; layer streaming claims an 8B LoRA run inside a 4 GB laptop GPU.",
+  "summary_source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 11183,
+      "source": "https://api.github.com/repos/MakazhanAlpamys/Soup",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/MakazhanAlpamys/Soup",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-05",
+      "source": "https://api.github.com/repos/MakazhanAlpamys/Soup",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Python 3.11-3.13; CUDA GPU (recommended), Apple Silicon (MPS), CPU (experimental); Apple Silicon MLX path",
+      "source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One config, one command, no SSH into GPU boxes",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+      "quote": "Soup turns the pain of LLM fine-tuning into a simple workflow. One config, one command, done."
+    },
+    {
+      "text": "Measured 8B fine-tune in 3.32 GB peak on an RTX 3050 4 GB (their table)",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+      "quote": "Llama-3.1-8B-Instruct + NF4 at **119.6 tok/s at 952 MHz, 3.32 GB peak**"
+    },
+    {
+      "text": "Verifiable claim: a Colab notebook re-checks the 4 GB run",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+      "quote": "then asserts a streamed model is bit-identical to a normal one"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Layer streaming is opt-in and still BETA",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+      "quote": "Opt-in (`stream_layers: true`)\nand still BETA"
+    },
+    {
+      "text": "CPU training is experimental and very slow",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MakazhanAlpamys/Soup/HEAD/README.md",
+      "quote": "GPU with CUDA (recommended), Apple Silicon (MPS), or CPU (experimental — very slow)"
+    }
+  ],
+  "checked": "2026-12-12"
+}

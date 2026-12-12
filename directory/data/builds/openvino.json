@@ -1,0 +1,68 @@
+{
+  "id": "openvino",
+  "name": "OpenVINO",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/openvinotoolkit/openvino",
+  "summary": "Intel's toolkit for optimizing and deploying AI inference on x86/ARM CPUs, Intel GPUs and Intel NPUs; GenAI pipelines live in a separate repo.",
+  "summary_source": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 13848,
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "CPU (x86, ARM), Intel integrated & discrete GPU, Intel NPU",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Consumes models from PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle, JAX/Flax",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+      "quote": "Use models trained with popular frameworks such as PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle, and JAX/Flax."
+    },
+    {
+      "text": "Deployable edge to cloud with a vLLM OpenVINO backend",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+      "quote": "enhance vLLM's fast and easy model serving with the OpenVINO backend"
+    }
+  ],
+  "cons": [
+    {
+      "text": "GPU and NPU targets are Intel hardware only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+      "quote": "OpenVINO™ supports inference on CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU)."
+    },
+    {
+      "text": "Collects telemetry by default; opt-out command exists",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+      "quote": "OpenVINO™ collects software performance and usage data for the purpose of improving OpenVINO™ tools."
+    }
+  ],
+  "checked": "2026-12-12"
+}

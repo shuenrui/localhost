@@ -1,0 +1,55 @@
+{
+  "id": "lmcache",
+  "name": "LMCache",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/LMCache/LMCache",
+  "summary": "KV cache management layer for LLM serving engines such as vLLM; offloads cache to CPU RAM, disk and remote backends to cut time-to-first-token.",
+  "summary_source": "https://raw.githubusercontent.com/LMCache/LMCache/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 12626,
+      "source": "https://api.github.com/repos/LMCache/LMCache",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/LMCache/LMCache",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/LMCache/LMCache",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "GPU-attached serving engines; stores KV in CPU RAM, local disk (SSD), Redis/Valkey, Mooncake, InfiniStore, S3, NIXL, GDS",
+      "source": "https://raw.githubusercontent.com/LMCache/LMCache/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Runs as its own daemon, so cache survives an engine crash",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LMCache/LMCache/HEAD/README.md",
+      "quote": "LMCache, as a standalone daemon process, manages KV cache independently from the inference engine process, so that KV cache will not be lost even if the inference engine crashes (i.e., no fate-sharing with engines)."
+    },
+    {
+      "text": "Vendor-neutral: switch serving engines and storage backends freely",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/LMCache/LMCache/HEAD/README.md",
+      "quote": "It can be used as a KV cache layer for a range of mainstream open-source serving engines, inference frameworks, hardware vendors, storage systems, and infrastructure providers."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}

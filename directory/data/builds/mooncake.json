@@ -1,0 +1,61 @@
+{
+  "id": "mooncake",
+  "name": "Mooncake",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/kvcache-ai/Mooncake",
+  "summary": "Moonshot AI's KVCache-centric serving infrastructure: a RDMA transfer engine and distributed KV store that SGLang, vLLM and TensorRT-LLM plug into.",
+  "summary_source": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7265,
+      "source": "https://api.github.com/repos/kvcache-ai/Mooncake",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/kvcache-ai/Mooncake",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/kvcache-ai/Mooncake",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "CUDA, MUSA, HIP, MACA, Cambricon MLU and Ascend environments over TCP, RDMA, EFA, NVLink, CXL transports",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Reported 75% more Kimi requests within SLOs",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/HEAD/README.md",
+      "quote": "enables Kimi to handle 75% more requests while adhering to SLOs."
+    },
+    {
+      "text": "Up to 87/190 GB/s over RoCE, 2.4-4.6x TCP",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/HEAD/README.md",
+      "quote": "delivers up to **87 GB/s** and **190 GB/s** of bandwidth in 4×200 Gbps and 8×400 Gbps RoCE networks respectively"
+    },
+    {
+      "text": "Deeply integrated with SGLang and vLLM",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/HEAD/README.md",
+      "quote": "Deeply integrated with ecosystems such as SGLang and vLLM, Mooncake helps LLM systems improve cache reuse, reduce serving latency, and scale efficiently across multi-node clusters."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}
