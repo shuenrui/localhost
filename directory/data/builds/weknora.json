@@ -1,0 +1,68 @@
+{
+  "id": "weknora",
+  "name": "WeKnora",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/Tencent/WeKnora",
+  "summary": "Tencent's open-source LLM knowledge platform: turns documents into RAG answers, agent tasks and a self-maintaining wiki; self-hosted with Docker or Kubernetes.",
+  "summary_source": "https://raw.githubusercontent.com/Tencent/WeKnora/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 39394,
+      "source": "https://api.github.com/repos/Tencent/WeKnora",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "NOASSERTION",
+      "source": "https://api.github.com/repos/Tencent/WeKnora",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/Tencent/WeKnora",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Self-hosted with Docker Compose or Kubernetes",
+      "source": "https://raw.githubusercontent.com/Tencent/WeKnora/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "31 built-in model vendors, including Ollama for local models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Tencent/WeKnora/HEAD/README.md",
+      "quote": "- **Models**: 31 built-in vendors with a generated model catalog, including OpenAI, DeepSeek, Qwen (Alibaba Cloud), Zhipu, Hunyuan, Gemini, MiniMax, NVIDIA, LiteLLM and Ollama."
+    },
+    {
+      "text": "Can drive answers from a local Ollama model",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Tencent/WeKnora/HEAD/README.md",
+      "quote": "To use a local Ollama model, run `ollama serve > /dev/null 2>&1 &` first."
+    },
+    {
+      "text": "Self-host and configure models, storage and networking yourself",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Tencent/WeKnora/HEAD/README.md",
+      "quote": "Deploy with Docker or Kubernetes and configure models, storage and networking yourself."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Docker Compose run needs Docker, Docker Compose and Git installed",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Tencent/WeKnora/HEAD/README.md",
+      "quote": "Requires [Docker](https://www.docker.com/), [Docker Compose](https://docs.docker.com/compose/) and [Git]"
+    }
+  ],
+  "checked": "2026-12-12"
+}

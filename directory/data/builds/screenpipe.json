@@ -1,0 +1,68 @@
+{
+  "id": "screenpipe",
+  "name": "Screenpipe",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/screenpipe/screenpipe",
+  "summary": "Local-first screen and audio recorder that finds recurring workflows and hands them to your agents; any model, including a local one via Ollama.",
+  "summary_source": "https://api.github.com/repos/screenpipe/screenpipe",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 22747,
+      "source": "https://api.github.com/repos/screenpipe/screenpipe",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "NOASSERTION",
+      "source": "https://api.github.com/repos/screenpipe/screenpipe",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/screenpipe/screenpipe",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS (Apple Silicon and Intel), Windows 10/11, Linux x86_64; 8 GB RAM recommended",
+      "source": "https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Capture history stays on your device by default",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/README.md",
+      "quote": "**local-first** - capture history stays on your device by default."
+    },
+    {
+      "text": "Any model, cloud or open source, including local Ollama",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/README.md",
+      "quote": "**Any model**: cloud or open source, including a local model through Ollama"
+    },
+    {
+      "text": "Local Whisper transcription of audio on your device",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/README.md",
+      "quote": "Real-time speech-to-text using Whisper (Large-V3-Turbo) running locally on your device"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Available features depend on your paid plan",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/README.md",
+      "quote": "Available features depend on your [plan](https://screenpipe.com/pricing)."
+    }
+  ],
+  "checked": "2026-12-12"
+}

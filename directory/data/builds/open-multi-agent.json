@@ -1,0 +1,61 @@
+{
+  "id": "open-multi-agent",
+  "name": "OMA",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/open-multi-agent/open-multi-agent",
+  "summary": "Self-hosted TypeScript agent runtime with human approval gates and offline run review; your keys and models, cloud or local via Ollama, vLLM, llama-server.",
+  "summary_source": "https://raw.githubusercontent.com/open-multi-agent/open-multi-agent/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7108,
+      "source": "https://api.github.com/repos/open-multi-agent/open-multi-agent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/open-multi-agent/open-multi-agent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/open-multi-agent/open-multi-agent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Node.js 22+ (TypeScript runtime, self-hosted)",
+      "source": "https://raw.githubusercontent.com/open-multi-agent/open-multi-agent/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "No telemetry, no hosted control plane; nothing breaks if authors leave",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-multi-agent/open-multi-agent/HEAD/README.md",
+      "quote": "No telemetry. No hosted control plane. Your keys, your models — cloud, local (Ollama, vLLM, llama-server), or Chinese providers — your environment. Nothing stops working when the people who built it leave."
+    },
+    {
+      "text": "Self-hosted runtime with approval gates and offline inspection",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-multi-agent/open-multi-agent/HEAD/README.md",
+      "quote": "OMA (Open Multi-Agent) is a self-hosted TypeScript agent runtime for coordinating agents, adding human approval gates, and inspecting runs offline."
+    },
+    {
+      "text": "Offline demo needs no API key and makes no model request",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/open-multi-agent/open-multi-agent/HEAD/README.md",
+      "quote": "The demo needs no API key and makes no model request"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}

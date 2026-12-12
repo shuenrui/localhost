@@ -1,0 +1,74 @@
+{
+  "id": "suparagent",
+  "name": "Suparagent",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/Anil-matcha/suparagent",
+  "summary": "Workspace for named AI coworker agents with memory, routines and approvals; desktop or self-hosted, bring your own engine and provider account.",
+  "summary_source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7301,
+      "source": "https://api.github.com/repos/Anil-matcha/suparagent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/Anil-matcha/suparagent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/Anil-matcha/suparagent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Desktop from source (Node.js 22+, uv); self-hosted on a Linux server with Docker",
+      "source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Conversations, memory, routines and approvals in one place",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+      "quote": "Suparagent keeps conversations, memory, routines, and approvals in one place."
+    },
+    {
+      "text": "Connects Ollama or LM Studio through an OpenAI-compatible API",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+      "quote": "OpenAI-compatible API such as Ollama or LM Studio."
+    },
+    {
+      "text": "Workspace data stays on your own computer or server",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+      "quote": "conversations, agent notes, routines, and settings are stored in that instance's local data folder or server database."
+    }
+  ],
+  "cons": [
+    {
+      "text": "No model included: you bring engine, account and pay usage",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+      "quote": "You bring the provider account, CLI sign-in, or API key; model usage may cost money."
+    },
+    {
+      "text": "Project is early; self-hosted server is experimental",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/Anil-matcha/suparagent/HEAD/README.md",
+      "quote": "Suparagent is early and changing. The self-hosted server is experimental."
+    }
+  ],
+  "checked": "2026-12-12"
+}

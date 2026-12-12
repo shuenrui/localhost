@@ -1,0 +1,54 @@
+{
+  "id": "codecompanion-nvim",
+  "name": "CodeCompanion.nvim",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/olimorris/codecompanion.nvim",
+  "summary": "Neovim AI coding assistant for chatting and editing with many LLMs, including Ollama, plus agents through ACP and MCP tools.",
+  "summary_source": "https://raw.githubusercontent.com/olimorris/codecompanion.nvim/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6975,
+      "source": "https://api.github.com/repos/olimorris/codecompanion.nvim",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/olimorris/codecompanion.nvim",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/olimorris/codecompanion.nvim",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Copilot Chat meets Zed AI, inside Neovim",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/olimorris/codecompanion.nvim/HEAD/README.md",
+      "quote": "[Copilot Chat](https://github.com/features/copilot) meets [Zed AI](https://zed.dev/blog/zed-ai), in Neovim"
+    },
+    {
+      "text": "Ollama among providers supported out of the box",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/olimorris/codecompanion.nvim/HEAD/README.md",
+      "quote": "[Ollama](https://ollama.com/), [OpenAI](https://developers.openai.com/api/docs/models), Azure OpenAI, [OpenRouter](https://openrouter.ai/), [Hugging Face](https://huggingface.co/) and [xAI](https://docs.x.ai/developers/models) out of the box"
+    },
+    {
+      "text": "Codes with CLI agents through Agent Client Protocol",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/olimorris/codecompanion.nvim/HEAD/README.md",
+      "quote": "Integrates Neovim with LLMs and Agents in the CLI"
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "open-codesign",
+  "name": "Open CoDesign",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/OpenCoworkAI/open-codesign",
+  "summary": "Open-source desktop design tool: prompt to prototype, slides or PDF; local-first, BYOK for cloud models or local Ollama.",
+  "summary_source": "https://raw.githubusercontent.com/OpenCoworkAI/open-codesign/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8346,
+      "source": "https://api.github.com/repos/OpenCoworkAI/open-codesign",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/OpenCoworkAI/open-codesign",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-08",
+      "source": "https://api.github.com/repos/OpenCoworkAI/open-codesign",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS 12+ (Apple Silicon), Windows 10+, Linux (glibc >= 2.31)",
+      "source": "https://raw.githubusercontent.com/OpenCoworkAI/open-codesign/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "MIT desktop app, local-first, BYOK for any model",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenCoworkAI/open-codesign/HEAD/README.md",
+      "quote": "An MIT-licensed desktop app, local-first from day one, with BYOK for any model (Claude, GPT, Gemini, DeepSeek, Kimi, GLM, Ollama, or any OpenAI-compatible endpoint)"
+    },
+    {
+      "text": "App state stays on the device",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenCoworkAI/open-codesign/HEAD/README.md",
+      "quote": "| Data privacy | ✅ On-device app state |"
+    },
+    {
+      "text": "Runs with local Ollama instead of a cloud key",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenCoworkAI/open-codesign/HEAD/README.md",
+      "quote": "**Requires:** one API key, ChatGPT subscription sign-in, or local Ollama"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Needs a model source: API key, subscription sign-in, or Ollama",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/OpenCoworkAI/open-codesign/HEAD/README.md",
+      "quote": "**Requires:** one API key, ChatGPT subscription sign-in, or local Ollama"
+    }
+  ],
+  "checked": "2026-12-12"
+}

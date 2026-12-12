@@ -1,0 +1,68 @@
+{
+  "id": "morphic",
+  "name": "Morphic",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/miurla/morphic",
+  "summary": "AI-powered search engine web app with generative UI and cited answers; self-hosts with Docker and works with Ollama among other providers.",
+  "summary_source": "https://raw.githubusercontent.com/miurla/morphic/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 9413,
+      "source": "https://api.github.com/repos/miurla/morphic",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/miurla/morphic",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/miurla/morphic",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Self-hosted web app; Docker Compose starts PostgreSQL, Redis, SearXNG",
+      "source": "https://raw.githubusercontent.com/miurla/morphic/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Grounded, cited answers with generative UI",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/miurla/morphic/HEAD/README.md",
+      "quote": "Generative UI — answers render rich inline components (source-credited images, grids, headings)"
+    },
+    {
+      "text": "Model selector includes Ollama and OpenAI-compatible providers",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/miurla/morphic/HEAD/README.md",
+      "quote": "Model selector with dynamic provider detection (OpenAI, Anthropic, Google, Ollama, Vercel AI Gateway, OpenAI-compatible providers)"
+    },
+    {
+      "text": "SearXNG included, so no extra search API key",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/miurla/morphic/HEAD/README.md",
+      "quote": "No additional search API key is needed — SearXNG is included."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Setup requires at least one AI provider API key",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/miurla/morphic/HEAD/README.md",
+      "quote": "Edit `.env.local` and set at least one AI provider API key:"
+    }
+  ],
+  "checked": "2026-12-12"
+}
