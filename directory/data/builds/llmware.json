@@ -1,0 +1,62 @@
+{
+  "id": "llmware",
+  "name": "llmware",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/llmware-ai/llmware",
+  "summary": "Framework for local, private RAG apps with small specialized models: 300+ model catalog served via GGUF, OpenVINO, ONNX and PyTorch backends.",
+  "summary_source": "https://raw.githubusercontent.com/llmware-ai/llmware/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 14816,
+      "source": "https://api.github.com/repos/llmware-ai/llmware",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/llmware-ai/llmware",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-10-01",
+      "source": "https://api.github.com/repos/llmware-ai/llmware",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows (x86, Arm64), macOS (Metal M1-M5), Linux (x86, aarch64); GGUF, OpenVINO, ONNXRuntime(-QNN), PyTorch backends",
+      "source": "https://raw.githubusercontent.com/llmware-ai/llmware/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "300+ prepackaged quantized models, one catalog API",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/llmware-ai/llmware/HEAD/README.md",
+      "quote": "Model catalog with 300+ models** - models prepackaged in quantized, optimized formats, to leverage on device GPU and NPU capabilities"
+    },
+    {
+      "text": "Everything can run on-device from a laptop",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/llmware-ai/llmware/HEAD/README.md",
+      "quote": "Virtually all of our examples and models can be run on device - get started right away on your laptop."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Linux support stated as Ubuntu 20+ (glibc 2.31+); other distros need an issue filed",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/llmware-ai/llmware/HEAD/README.md",
+      "quote": "Linux - support Ubuntu 20+  (glibc 2.31+)"
+    }
+  ],
+  "checked": "2026-12-12"
+}

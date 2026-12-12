@@ -1,0 +1,68 @@
+{
+  "id": "pr-agent",
+  "name": "PR-Agent",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/The-PR-Agent/pr-agent",
+  "summary": "Open-source AI PR reviewer and helper for GitHub, GitLab, BitBucket and Azure DevOps; runs with any model reachable through LiteLLM.",
+  "summary_source": "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 17030,
+      "source": "https://api.github.com/repos/The-PR-Agent/pr-agent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://api.github.com/repos/The-PR-Agent/pr-agent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-07",
+      "source": "https://api.github.com/repos/The-PR-Agent/pr-agent",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "CLI, GitHub Actions, Docker, self-hosted, webhooks",
+      "source": "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Any model reachable through LiteLLM, including Ollama",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/HEAD/README.md",
+      "quote": "any other model reachable through LiteLLM (Azure OpenAI, AWS Bedrock, Vertex AI, Databricks, OpenRouter, Ollama, and more)"
+    },
+    {
+      "text": "Works with many git providers: GitHub, GitLab, BitBucket, Azure DevOps, Gitea",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/HEAD/README.md",
+      "quote": "**Git Providers**: GitHub, GitLab, BitBucket, Azure DevOps, Gitea"
+    },
+    {
+      "text": "Small review requests can use a single LLM call",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/HEAD/README.md",
+      "quote": "Simple `/review` and `/ask` requests can use one LLM call"
+    }
+  ],
+  "cons": [
+    {
+      "text": "CLI quick start needs your own model and git tokens",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/HEAD/README.md",
+      "quote": "export OPENAI__KEY=your_openai_key"
+    }
+  ],
+  "checked": "2026-12-12"
+}

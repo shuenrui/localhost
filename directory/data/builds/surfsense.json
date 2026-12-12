@@ -1,0 +1,62 @@
+{
+  "id": "surfsense",
+  "name": "SurfSense",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/MODSetter/SurfSense",
+  "summary": "Air-gapped, private NotebookLM-style desktop app for confidential documents; the index stays on disk and you pick the model, local or remote.",
+  "summary_source": "https://raw.githubusercontent.com/MODSetter/SurfSense/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 17480,
+      "source": "https://api.github.com/repos/MODSetter/SurfSense",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/MODSetter/SurfSense",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-11",
+      "source": "https://api.github.com/repos/MODSetter/SurfSense",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Windows x64, macOS Apple Silicon, Linux x64",
+      "source": "https://raw.githubusercontent.com/MODSetter/SurfSense/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Free desktop AI that researches and edits documents on your machine",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MODSetter/SurfSense/HEAD/README.md",
+      "quote": "A private, NotebookLM-style AI agent that researches, transforms and edits your documents, on your machine."
+    },
+    {
+      "text": "Pick a local or remote model; no account needed",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MODSetter/SurfSense/HEAD/README.md",
+      "quote": "The index stays on your disk, you pick the model, local or remote, and there is no account."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Mac build is for Apple Silicon only",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/MODSetter/SurfSense/HEAD/README.md",
+      "quote": "| **macOS** Apple Silicon |"
+    }
+  ],
+  "checked": "2026-12-12"
+}

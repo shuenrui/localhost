@@ -1,0 +1,68 @@
+{
+  "id": "laya-mlx",
+  "name": "Laya-MLX",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/mizorewww/laya-mlx",
+  "summary": "Independent MLX port of the Laya typed-decision models: single-forward-choice answers in milliseconds on Apple silicon; no text generation.",
+  "summary_source": "https://raw.githubusercontent.com/mizorewww/laya-mlx/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 7154,
+      "source": "https://api.github.com/repos/mizorewww/laya-mlx",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/mizorewww/laya-mlx",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/mizorewww/laya-mlx",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Apple Silicon, macOS 14+, Python 3.11+ (MLX); no PyTorch, CUDA or cloud API",
+      "source": "https://raw.githubusercontent.com/mizorewww/laya-mlx/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Single-digit-millisecond local decisions",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mizorewww/laya-mlx/HEAD/README.md",
+      "quote": "**13.4 ms** median for a short English decision, **7.4 ms** with the multilingual checkpoint (M3 Max, FP16)."
+    },
+    {
+      "text": "Calibrated probabilities instead of parsed JSON",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mizorewww/laya-mlx/HEAD/README.md",
+      "quote": "Laya answers constrained questions (pick an option, score against a rubric, judge true or\nfalse) with calibrated probabilities from one bidirectional forward pass."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Decisions only: generates no tokens",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mizorewww/laya-mlx/HEAD/README.md",
+      "quote": "It generates no\ntokens and returns no JSON to parse."
+    },
+    {
+      "text": "Unofficial port; CUDA, ONNX, PyTorch and training out of scope",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/mizorewww/laya-mlx/HEAD/README.md",
+      "quote": "This is an independent port, not an official Convai Innovations release."
+    }
+  ],
+  "checked": "2026-12-12"
+}

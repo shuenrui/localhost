@@ -1,0 +1,61 @@
+{
+  "id": "langbot",
+  "name": "LangBot",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/langbot-app/LangBot",
+  "summary": "Self-hostable AI bot platform for Discord, Slack, Telegram, WeChat, QQ and more; connects cloud models or local ones through Ollama and LM Studio.",
+  "summary_source": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 23574,
+      "source": "https://api.github.com/repos/langbot-app/LangBot",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/langbot-app/LangBot",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/langbot-app/LangBot",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "macOS, Linux, Windows (one-line installer, native or Docker)",
+      "source": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "AI bots in many chat platforms, open source and self-hostable",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/README.md",
+      "quote": "Bring AI assistants into Slack, Discord, Telegram, WeChat, QQ, Lark and other chat apps"
+    },
+    {
+      "text": "Runs local models through Ollama and LM Studio",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/README.md",
+      "quote": "or run local models through Ollama and LM Studio."
+    },
+    {
+      "text": "One-line self-host, Python set up automatically, no admin rights",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/README.md",
+      "quote": "starts LangBot natively (Python is set up automatically) or with Docker. No admin rights are required."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}

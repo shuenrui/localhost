@@ -1,0 +1,68 @@
+{
+  "id": "openmed",
+  "name": "OpenMed",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/maziyarpanahi/openmed",
+  "summary": "Local-first healthcare AI SDK: clinical NER and PII de-identification with 2,200+ medical models on CPU, CUDA, MLX, Android or browser.",
+  "summary_source": "https://raw.githubusercontent.com/maziyarpanahi/openmed/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6209,
+      "source": "https://api.github.com/repos/maziyarpanahi/openmed",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/maziyarpanahi/openmed",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/maziyarpanahi/openmed",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Linux, macOS, Windows (CPU or CUDA); Apple Silicon (MLX); Android; browser (WebGPU)",
+      "source": "https://raw.githubusercontent.com/maziyarpanahi/openmed/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Extraction and de-identification on hardware you control",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/maziyarpanahi/openmed/HEAD/README.md",
+      "quote": "Turn clinical text into structured, de-identified insight on hardware you control."
+    },
+    {
+      "text": "MLX on Apple Silicon is 24-33 times faster than CPU PyTorch",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/maziyarpanahi/openmed/HEAD/README.md",
+      "quote": "MLX on Apple Silicon: 24–33× faster than CPU PyTorch"
+    },
+    {
+      "text": "After the one-time model download, the pipeline runs locally",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/maziyarpanahi/openmed/HEAD/README.md",
+      "quote": "After the one-time model download, run that pipeline locally on real notes"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Some paths may use the network: downloads, remote adapters, telemetry",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/maziyarpanahi/openmed/HEAD/README.md",
+      "quote": "Model downloads, remote-provider adapters, telemetry-enabled paths, and user-configured integrations may use a network"
+    }
+  ],
+  "checked": "2026-12-12"
+}

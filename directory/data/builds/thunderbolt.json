@@ -1,0 +1,61 @@
+{
+  "id": "thunderbolt",
+  "name": "Thunderbolt",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/thunderbird/thunderbolt",
+  "summary": "Thunderbird's open-source cross-platform AI client, deployable on-prem; works with frontier, local and on-prem models, with opt-in sync and E2EE.",
+  "summary_source": "https://raw.githubusercontent.com/thunderbird/thunderbolt/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 4837,
+      "source": "https://api.github.com/repos/thunderbird/thunderbolt",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "MPL-2.0",
+      "source": "https://api.github.com/repos/thunderbird/thunderbolt",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/thunderbird/thunderbolt",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Web, iOS, Android, Mac, Linux, Windows",
+      "source": "https://raw.githubusercontent.com/thunderbird/thunderbolt/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Choose your models, own your data, no vendor lock-in",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/thunderbird/thunderbolt/HEAD/README.md",
+      "quote": "AI You Control: Choose your models. Own your data. Eliminate vendor lock-in."
+    },
+    {
+      "text": "Compatible with frontier, local, and on-prem models",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/thunderbird/thunderbolt/HEAD/README.md",
+      "quote": "Compatible with frontier, local, and on-prem models."
+    },
+    {
+      "text": "Can be deployed on-prem anywhere",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/thunderbird/thunderbolt/HEAD/README.md",
+      "quote": "Thunderbolt is an open-source, cross-platform AI client that can be deployed on-prem anywhere."
+    }
+  ],
+  "cons": [],
+  "checked": "2026-12-12"
+}

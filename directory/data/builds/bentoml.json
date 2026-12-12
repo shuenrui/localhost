@@ -1,0 +1,62 @@
+{
+  "id": "bentoml",
+  "name": "BentoML",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/bentoml/BentoML",
+  "summary": "Python library for building online serving systems: turns model code into REST APIs with batching, then ships Docker containers or Kubernetes.",
+  "summary_source": "https://raw.githubusercontent.com/bentoml/BentoML/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 8976,
+      "source": "https://api.github.com/repos/bentoml/BentoML",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/bentoml/BentoML",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/bentoml/BentoML",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Python ≥3.9; local, Docker containers or Kubernetes; CPU and GPU",
+      "source": "https://raw.githubusercontent.com/bentoml/BentoML/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Few lines turn any inference script into an API server",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/bentoml/BentoML/HEAD/README.md",
+      "quote": "Turn any model inference script into a REST API server with just a few lines of code and standard Python type hints."
+    },
+    {
+      "text": "Dynamic batching and multi-model orchestration built in",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/bentoml/BentoML/HEAD/README.md",
+      "quote": "Build high performance inference APIs leveraging built-in serving optimization features like dynamic batching, model parallelism, multi-stage pipeline and multi-model inference-graph orchestration."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Collects anonymous usage data by default (opt-out flag exists)",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/bentoml/BentoML/HEAD/README.md",
+      "quote": "The BentoML framework collects anonymous usage data that helps our community improve the product."
+    }
+  ],
+  "checked": "2026-12-12"
+}

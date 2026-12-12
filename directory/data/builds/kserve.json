@@ -1,0 +1,62 @@
+{
+  "id": "kserve",
+  "name": "KServe",
+  "kind": "engine",
+  "engine_id": null,
+  "url": "https://github.com/kserve/kserve",
+  "summary": "CNCF platform for standardized model serving on Kubernetes: generative and predictive inference via vLLM, llm-d and multi-framework runtimes.",
+  "summary_source": "https://raw.githubusercontent.com/kserve/kserve/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 6315,
+      "source": "https://api.github.com/repos/kserve/kserve",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0",
+      "source": "https://api.github.com/repos/kserve/kserve",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-12",
+      "source": "https://api.github.com/repos/kserve/kserve",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Kubernetes (also Kubeflow, OpenShift); vLLM and llm-d backends for LLMs",
+      "source": "https://raw.githubusercontent.com/kserve/kserve/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "One platform for generative and predictive workloads",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kserve/kserve/HEAD/README.md",
+      "quote": "Single platform that unifies Generative and Predictive AI inference on Kubernetes."
+    },
+    {
+      "text": "OpenAI-compatible protocol, KV cache offloading, scale-to-zero",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kserve/kserve/HEAD/README.md",
+      "quote": "Advanced memory management with KV cache offloading to CPU/disk for handling longer sequences efficiently"
+    }
+  ],
+  "cons": [
+    {
+      "text": "Lightweight standard install drops canary rollout and scale-to-zero autoscaling",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/kserve/kserve/HEAD/README.md",
+      "quote": "However, this option does not support canary deployment and request based autoscaling with scale-to-zero."
+    }
+  ],
+  "checked": "2026-12-12"
+}

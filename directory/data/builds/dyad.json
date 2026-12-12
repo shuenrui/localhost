@@ -1,0 +1,68 @@
+{
+  "id": "dyad",
+  "name": "Dyad",
+  "kind": "app",
+  "engine_id": null,
+  "url": "https://github.com/dyad-sh/dyad",
+  "summary": "Local, open-source AI app builder running on your machine, like Lovable, v0 or Bolt; you bring your own AI API keys.",
+  "summary_source": "https://raw.githubusercontent.com/dyad-sh/dyad/HEAD/README.md",
+  "facts": [
+    {
+      "label": "GitHub stars",
+      "value": 22589,
+      "source": "https://api.github.com/repos/dyad-sh/dyad",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Licence",
+      "value": "NOASSERTION",
+      "source": "https://api.github.com/repos/dyad-sh/dyad",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Last code push",
+      "value": "2026-12-10",
+      "source": "https://api.github.com/repos/dyad-sh/dyad",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    },
+    {
+      "label": "Runs on",
+      "value": "Mac or Windows",
+      "source": "https://raw.githubusercontent.com/dyad-sh/dyad/HEAD/README.md",
+      "date": "2026-12-12",
+      "tag": "their-docs"
+    }
+  ],
+  "pros": [
+    {
+      "text": "Runs locally: fast, private, no lock-in",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/dyad-sh/dyad/HEAD/README.md",
+      "quote": "**Local**: Fast, private and no lock-in."
+    },
+    {
+      "text": "Bring your own AI API keys",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/dyad-sh/dyad/HEAD/README.md",
+      "quote": "**Bring your own keys**: Use your own AI API keys — no vendor lock-in."
+    },
+    {
+      "text": "No sign-up required to download",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/dyad-sh/dyad/HEAD/README.md",
+      "quote": "No sign-up required. Just download and go."
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only repo code outside src/pro is Apache 2.0; src/pro is fair-source",
+      "tag": "their-docs",
+      "source": "https://raw.githubusercontent.com/dyad-sh/dyad/HEAD/README.md",
+      "quote": "All the code in this repo within `src/pro` is fair-source and licensed under [Functional Source License 1.1 Apache 2.0]"
+    }
+  ],
+  "checked": "2026-12-12"
+}
