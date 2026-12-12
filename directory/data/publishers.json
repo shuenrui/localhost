@@ -1056,6 +1056,18 @@
       "kind": "individual",
       "role": "Makes ExLlamaV3; publishes 162 model repos on Hugging Face; most downloaded: Cat-Llama-3-70B-instruct",
       "url": "https://github.com/turboderp-org"
+    },
+    "gr0010": {
+      "name": "gr0010",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/gr0010"
+    },
+    "tensorfold": {
+      "name": "TensorFold",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/TensorFold"
     }
   }
 }

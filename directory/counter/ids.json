@@ -172,6 +172,7 @@
     "qwen38-flash-next-unsloth-gguf-llamacpp-rtx-pro-6000",
     "qwen38-flash-next-unsloth-ud-q2kxl-ollama-vulkan-strix-halo",
     "qwen4-35b-a3b-q4-k-m-llama-cpp-obliteratus",
+    "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski",
     "ternary-bonsai-2-5-27b-ptq1-0-llama-cpp-prism-fork-dgx-spark",
     "tess-4-5-26b-a3b-bf16-vllm-migtissera",
     "tev1-ollama",
