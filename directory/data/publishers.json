@@ -1068,6 +1068,24 @@
       "kind": "quant-shop",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/TensorFold"
+    },
+    "betelgeuse-ai": {
+      "name": "Betelgeuse-AI",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Betelgeuse-AI"
+    },
+    "pratikgx": {
+      "name": "pratikgx",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/pratikgx"
+    },
+    "baguvics": {
+      "name": "Baguvics",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Baguvics"
     }
   }
 }

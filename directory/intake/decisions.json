@@ -17,6 +17,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-image)",
   "seen": "2026-11-19"
  },
+ "ace-music/ace-music-v1-flash": {
+  "decision": "skip",
+  "radar_date": "2026-12-13",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-audio)",
+  "seen": "2026-12-13"
+ },
  "ai-sage/gigachat4-708b-a41b": {
   "decision": "skip",
   "radar_date": "2026-11-28",
@@ -113,6 +119,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline text-classification)",
   "seen": "2026-12-10"
  },
+ "atomicchat/inkling-2-mini-base-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "model+recipe",
+  "seen": "2026-12-13"
+ },
  "atomicchat/inkling-2-mini-hermes-agent-lora": {
   "decision": "skip",
   "radar_date": "2026-12-03",
@@ -143,6 +155,12 @@
   "reason": "model+recipe",
   "seen": "2026-12-06"
  },
+ "baguvics/qwen4-35b-a3b-langleak-fix-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "recipe",
+  "seen": "2026-12-13"
+ },
  "baguvics/qwen4-35b-a3b-langleak-fix-lora": {
   "decision": "skip",
   "radar_date": "2026-12-12",
@@ -166,6 +184,18 @@
   "radar_date": "2026-11-18",
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-19"
+ },
+ "betelgeuse-ai/sagittarius-a": {
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "derived",
+  "seen": "2026-12-13"
+ },
+ "bilgem-ai/bilge-9b-base": {
+  "decision": "review",
+  "radar_date": "2026-12-13",
+  "reason": "gated repo: licence/access terms need a human read",
+  "seen": "2026-12-13"
  },
  "black-forest-labs/flung-8b": {
   "decision": "add",
@@ -325,9 +355,9 @@
  },
  "dymoo/qwen4-35b-a3b-pi-hermes-concise-lora": {
   "decision": "skip",
-  "radar_date": "2026-12-11",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-11"
+  "radar_date": "2026-12-13",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-13"
  },
  "edge0/edge0-145b-nvfp4": {
   "decision": "review",
@@ -363,7 +393,7 @@
   "decision": "skip",
   "radar_date": "2026-11-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-11-26"
+  "seen": "2026-12-13"
  },
  "facebook/sam3": {
   "decision": "skip",
@@ -601,9 +631,9 @@
  },
  "jamesarslan/qwen4-35b-a3b-freehand-lora": {
   "decision": "skip",
-  "radar_date": "2026-12-11",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-11"
+  "radar_date": "2026-12-12",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-13"
  },
  "jamesarslan/qwen4-35b-a3b-pi-agent-lora": {
   "decision": "skip",
@@ -613,9 +643,9 @@
  },
  "jesdga/qwen4-35b-a3b-basalt": {
   "decision": "skip",
-  "radar_date": "2026-12-10",
+  "radar_date": "2026-12-12",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-10"
+  "seen": "2026-12-13"
  },
  "jstarks/inkling-2-mini-weight-space-programming": {
   "decision": "skip",
@@ -639,7 +669,7 @@
   "decision": "review",
   "radar_date": "2026-12-12",
   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-  "seen": "2026-12-12"
+  "seen": "2026-12-13"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -682,6 +712,12 @@
   "radar_date": "2026-11-25",
   "reason": "derived",
   "seen": "2026-11-26"
+ },
+ "llamaindex/ocria-nano": {
+  "decision": "skip",
+  "radar_date": "2026-11-25",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-13"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -737,6 +773,12 @@
   "reason": "too big for any listed hardware class (~599.48 GB at 4-bit)",
   "seen": "2026-12-03"
  },
+ "max77788990/qwen4-35b-a3b-german-fix-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-13",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-13"
+ },
  "maxwell-model/maxwell-v1-flash": {
   "decision": "skip",
   "radar_date": "2026-11-24",
@@ -779,6 +821,12 @@
   "reason": "derived",
   "seen": "2026-12-06"
  },
+ "microsoft/sico-gui-9b": {
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "derived",
+  "seen": "2026-12-13"
+ },
  "microsoft/userrepgen-4b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -795,7 +843,7 @@
   "decision": "review",
   "radar_date": "2026-11-28",
   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-  "seen": "2026-11-28"
+  "seen": "2026-12-13"
  },
  "migtissera/tess-4.5-594b-a17b": {
   "decision": "skip",
@@ -826,6 +874,12 @@
   "radar_date": "2026-11-23",
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-11-23"
+ },
+ "mlx-community/qwen4-35b-a3b-oq4e-mtp": {
+  "decision": "review",
+  "radar_date": "2026-12-13",
+  "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+  "seen": "2026-12-13"
  },
  "moeru-ai/verre-26b-a3b-preview-1203": {
   "decision": "add",
@@ -954,10 +1008,10 @@
   "seen": "2026-12-02"
  },
  "occ-ai/occ-rag-2b": {
-  "decision": "skip",
-  "radar_date": "2026-12-11",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-11"
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "model",
+  "seen": "2026-12-13"
  },
  "occ-ai/qwen3.5-0.8b-unloop": {
   "decision": "skip",
@@ -987,13 +1041,13 @@
   "decision": "review",
   "radar_date": "2026-12-02",
   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-  "seen": "2026-12-02"
+  "seen": "2026-12-13"
  },
  "oracomputing/qwen4-35b-a3b-ora-gguf": {
-  "decision": "skip",
-  "radar_date": "2026-12-11",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-11"
+  "decision": "review",
+  "radar_date": "2026-12-12",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-13"
  },
  "orcarouter/inkling-2-mini-abliterated-gguf": {
   "decision": "review",
@@ -1024,6 +1078,12 @@
   "radar_date": "2026-12-02",
   "reason": "model",
   "seen": "2026-12-02"
+ },
+ "pratikgx/inkling-2-mini-base-mlx-4bit": {
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "model+recipe",
+  "seen": "2026-12-13"
  },
  "prism-ml/ternary-bonsai-2.5-27b-gguf": {
   "decision": "add",
@@ -1206,10 +1266,10 @@
   "seen": "2026-12-09"
  },
  "sergiogmn/qwen4-35b-a3b-cyber-gguf": {
-  "decision": "skip",
-  "radar_date": "2026-12-11",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-11"
+  "decision": "add",
+  "radar_date": "2026-12-12",
+  "reason": "model+recipe",
+  "seen": "2026-12-13"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
@@ -1235,11 +1295,17 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline image-to-3d)",
   "seen": "2026-11-19"
  },
+ "steelmanlabs/dexter-1-0.8b": {
+  "decision": "skip",
+  "radar_date": "2026-12-13",
+  "reason": "out of scope for an LLM-hosting directory (pipeline robotics)",
+  "seen": "2026-12-13"
+ },
  "strata-engine/inkling-2-mini-strata": {
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-11-26"
+  "seen": "2026-12-13"
  },
  "strata-engine/qwen4-35b-a3b-strata": {
   "decision": "add",
@@ -1337,6 +1403,12 @@
   "reason": "derived",
   "seen": "2026-12-12"
  },
+ "ukisai/swift-qwen4-35b-a3b-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-13",
+  "reason": "recipe",
+  "seen": "2026-12-13"
+ },
  "unsloth/inkling-2-mini-gguf": {
   "decision": "add",
   "radar_date": "2026-11-21",
@@ -1355,6 +1427,12 @@
   "reason": "model+recipe",
   "seen": "2026-12-04"
  },
+ "weightspacelabs/theta-3b": {
+  "decision": "skip",
+  "radar_date": "2026-12-13",
+  "reason": "out of scope for an LLM-hosting directory (pipeline other)",
+  "seen": "2026-12-13"
+ },
  "wolfiesch/qwen4-35b-a3b-omp-v3-lora": {
   "decision": "skip",
   "radar_date": "2026-12-09",
@@ -1371,7 +1449,7 @@
   "decision": "skip",
   "radar_date": "2026-11-15",
   "reason": "no weights in the repo yet",
-  "seen": "2026-11-19"
+  "seen": "2026-12-13"
  },
  "zai-org/glm-5.3": {
   "decision": "skip",

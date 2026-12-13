@@ -85,12 +85,12 @@
    ],
    "first_seen": "2026-12-11"
   },
-  "arcangel": {
-   "count": 1,
+  "betelgeuse": {
+   "count": 7,
    "examples": [
-    "https://x.com/txl420/status/2125798275165102439"
+    "https://x.com/TeksEdge/status/2131766026056372301"
    ],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-12-13"
   },
   "gr8": {
    "count": 1,
@@ -137,22 +137,22 @@
    "first_seen": "2026-11-30"
   },
   "mlx-serve": {
-   "count": 8,
+   "count": 10,
    "examples": [
+    "https://x.com/bebuu_ai/status/2131757752334823755",
     "https://x.com/CerebralCoding_/status/2130963525702983788",
-    "https://x.com/CerebralCoding_/status/2129573996630839495",
-    "https://x.com/pratikg/status/2126746038480535572"
+    "https://x.com/CerebralCoding_/status/2129573996630839495"
    ],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-29"
   },
   "not stated": {
-   "count": 19,
+   "count": 18,
    "examples": [
     "https://x.com/kyzoroX/status/2131321484131942515",
     "https://x.com/kyzoroX/status/2131413865921393142",
     "https://x.com/MaxKongerskov/status/2131396962931106080"
    ],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-11-30"
   },
   "not stated (unofficial NVIDIA research build)": {
    "count": 2,
@@ -162,13 +162,13 @@
    "first_seen": "2026-12-09"
   },
   "oMLX": {
-   "count": 6,
+   "count": 4,
    "examples": [
+    "https://x.com/YH31377807/status/2131906494698492024",
     "https://x.com/RealVicHere/status/2129419811830821145",
-    "https://x.com/herbertyang/status/2127367286453641444",
-    "https://x.com/jundotkim/status/2125956304976114170"
+    "https://x.com/herbertyang/status/2127367286453641444"
    ],
-   "first_seen": "2026-11-27"
+   "first_seen": "2026-12-01"
   },
   "quill": {
    "count": 1,
@@ -178,11 +178,11 @@
    "first_seen": "2026-12-02"
   },
   "strata": {
-   "count": 10,
+   "count": 14,
    "examples": [
-    "https://x.com/DogukanUrker/status/2130286285990625316",
-    "https://x.com/ItsmeAjayKV/status/2130055458203537613",
-    "https://x.com/uctive/status/2128033992309985498"
+    "https://x.com/DogukanUrker/status/2131687368931369432",
+    "https://x.com/DogukanUrker/status/2131706106158166134",
+    "https://x.com/DogukanUrker/status/2130286285990625316"
    ],
    "first_seen": "2026-12-01"
   },
@@ -216,6 +216,13 @@
     "https://x.com/QwenAIFans/status/2129234638447194183"
    ],
    "first_seen": "2026-12-06"
+  },
+  "24GB Mac": {
+   "count": 1,
+   "examples": [
+    "https://x.com/machinestein/status/2131552554140221767"
+   ],
+   "first_seen": "2026-12-13"
   },
   "24GB VRAM laptop": {
    "count": 4,
@@ -251,27 +258,6 @@
     "https://x.com/analogalok/status/2131014337427042798"
    ],
    "first_seen": "2026-12-11"
-  },
-  "A10G 24GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/sahenjpn/status/2125929830718017728"
-   ],
-   "first_seen": "2026-11-27"
-  },
-  "AMD EPYC 7642 (CPU-only, 32 threads)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/superalesha/status/2126041962272690479"
-   ],
-   "first_seen": "2026-11-27"
-  },
-  "AMD EPYC 7642 (CPU-only, 4 threads)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/superalesha/status/2125682626056839259"
-   ],
-   "first_seen": "2026-11-27"
   },
   "AMD Gorgon Halo": {
    "count": 1,
@@ -379,13 +365,6 @@
    ],
    "first_seen": "2026-12-10"
   },
-  "M3 Ultra": {
-   "count": 1,
-   "examples": [
-    "https://x.com/pjain/status/2125982238894628992"
-   ],
-   "first_seen": "2026-11-27"
-  },
   "M5 Air 32GB": {
    "count": 1,
    "examples": [
@@ -422,6 +401,13 @@
    ],
    "first_seen": "2026-12-06"
   },
+  "Mac mini": {
+   "count": 2,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2131702457168458196"
+   ],
+   "first_seen": "2026-12-13"
+  },
   "Mac mini M4 Pro (48 GB)": {
    "count": 1,
    "examples": [
@@ -444,6 +430,13 @@
     "https://x.com/tomgreenwald/status/2127791383868063874"
    ],
    "first_seen": "2026-12-02"
+  },
+  "Mac mini M6 (32 GB)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/jtdavies/status/2131771226326474864"
+   ],
+   "first_seen": "2026-12-13"
   },
   "NVIDIA A10G 24 GB": {
    "count": 1,
@@ -472,13 +465,6 @@
     "https://x.com/bnjmn_marie/status/2128537219384389723"
    ],
    "first_seen": "2026-12-04"
-  },
-  "RTX 3080 10GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/santmun__/status/2125816054991716365"
-   ],
-   "first_seen": "2026-11-27"
   },
   "RTX 5060 Ti 16 GB": {
    "count": 3,
@@ -555,13 +541,6 @@
    ],
    "first_seen": "2026-12-06"
   },
-  "Tesla T4 16GB": {
-   "count": 2,
-   "examples": [
-    "https://x.com/sahenjpn/status/2125929830718017728"
-   ],
-   "first_seen": "2026-11-27"
-  },
   "Xeon, 8 vCPUs, 8 GB RAM, no GPU": {
    "count": 2,
    "examples": [
@@ -633,6 +612,12 @@
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-19"
   },
+  "bilgem-ai/bilge-9b-base": {
+   "decision": "review",
+   "radar_date": "2026-12-13",
+   "reason": "gated repo: licence/access terms need a human read",
+   "seen": "2026-12-13"
+  },
   "cactus-compute/nemotron-3.5-120b-cq": {
    "decision": "review",
    "radar_date": "2026-11-13",
@@ -685,7 +670,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-12"
+   "seen": "2026-12-13"
   },
   "llmsforall/millie-2-q3": {
    "decision": "review",
@@ -721,7 +706,13 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-11-28"
+   "seen": "2026-12-13"
+  },
+  "mlx-community/qwen4-35b-a3b-oq4e-mtp": {
+   "decision": "review",
+   "radar_date": "2026-12-13",
+   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+   "seen": "2026-12-13"
   },
   "nanbeige/nanbeige4.3-3b-dflash2": {
    "decision": "review",
@@ -757,7 +748,13 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-02"
+   "seen": "2026-12-13"
+  },
+  "oracomputing/qwen4-35b-a3b-ora-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-12",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-13"
   },
   "orcarouter/inkling-2-mini-abliterated-gguf": {
    "decision": "review",
@@ -808,5 +805,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-12"
+ "updated": "2026-12-13"
 }
