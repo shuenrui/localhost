@@ -185,15 +185,18 @@ def iso(f, cx, base, w, d, h, accent):
     return figs.box(f, X3 - w / 2, Y3 - d / 2, 0, w, d, h, accent=accent)
 
 
-def pill_svg(x, y, text, kind="ink"):
+def pill_svg(x, y, text, kind="ink", fs=12.5):
     """A standalone pill (for raw-SVG figures). Paint lives in landing.css
     (.ld-pill): the ink variant, plus .u for the neutral 'untested' tag.
-    Any other kind falls back to ink, exactly as figs.TAG.get did."""
+    Any other kind falls back to ink, exactly as figs.TAG.get did.
+    `fs` is the label size in SVG user units, so the rect is sized from the
+    same number the paint rule uses: .ld-pill text for the default 12.5 and
+    .ld-sky .ld-pill text for the skyline's own, larger size."""
     cls = "ld-pill u" if kind == "untested" else "ld-pill"
-    w = figs.text_w(text, 12.5, 800) + 24
+    w = figs.text_w(text, fs, 800) + 24
     return ('<g class="%s"><rect x="%g" y="%g" width="%g" height="24" rx="12"/>'
             '<text x="%g" y="%g" text-anchor="middle">%s</text></g>'
-            % (cls, x, y, w, x + w / 2, y + 16.5, esc(text)))
+            % (cls, x, y, w, x + w / 2, y + 12 + fs * 0.36, esc(text)))
 
 
 def island(payload):
@@ -717,11 +720,13 @@ def _build_panel(bid, b, fact):
             % (esc(b.get("name") or bid), esc(kind), stars, esc(b.get("summary") or ""), repo, esc(bid)))
 
 
-def _name_lines(name, avail, fs, min_fs):
+def _name_lines(name, avail, fs, min_fs, floor_fs=None):
     """[(line, font_size)] for a tower name, wrapped to `avail` px. Words stay
     whole; an over-wide word splits at its separators (- _ . /) and the pieces
     rejoin greedily without added spaces; a line that still cannot fit shrinks
-    (never below min_fs); only then is it hard split. Nothing is ellipsised,
+    (never below min_fs); a single unbreakable word that cannot fit even there
+    shrinks once more, to floor_fs, before it is hard split, so a long one-word
+    name stays on one line rather than breaking mid-word. Nothing is ellipsised,
     so no label is ever clipped."""
     def fits(s, size):
         return figs.text_w(s, size, 800) <= avail
@@ -758,12 +763,15 @@ def _name_lines(name, avail, fs, min_fs):
         size = fs
         while size > min_fs and not fits(ln, size):
             size -= 0.5
+        if floor_fs:
+            while size > floor_fs and not fits(ln, size):
+                size -= 0.5
         if fits(ln, size):
             out.append((ln, size))
         else:
-            step = max(1, int(avail / figs.text_w("n", min_fs, 800)))
+            step = max(1, int(avail / figs.text_w("n", size, 800)))
             for i in range(0, len(ln), step):
-                out.append((ln[i:i + step], min_fs))
+                out.append((ln[i:i + step], size))
     return out
 
 
@@ -796,7 +804,8 @@ def _compact_sky(svg):
     return _TNAME_RE.sub(r'\1 class="ld-tname" style="font-size:\2px">', svg)
 
 
-def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cls):
+def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cls, pill_fs=12.5,
+                  floor_fs=None):
     """One static skyline SVG: towers wrapped into rows of `per_row`, tallest
     first, row-major, so 60-70 builds never run off the viewBox. Every tower
     keeps its anchor (class ld-tower) for the panel and the no-JS links.
@@ -810,7 +819,7 @@ def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cl
     labels = {}
     maxlines = 1
     for bid, b, _fact in builds:
-        lines = _name_lines(b.get("name") or bid, avail, name_fs, min_fs)
+        lines = _name_lines(b.get("name") or bid, avail, name_fs, min_fs, floor_fs)
         labels[bid] = lines
         maxlines = max(maxlines, len(lines))
     line_h = name_fs * 1.35            # Inter's text box is ~1.21x fs; 1.35 keeps
@@ -844,13 +853,13 @@ def _skyline_rows(builds, maxs, per_row, W, margin, w, maxh, name_fs, min_fs, cl
         iso(f, x, base, w, d, h, color)   # figs.box already adds itself
         # Centre each pill on its tower, keep it inside the frame, and stack the
         # flat towers' pills in two rows so neighbours never overlap.
-        pw = figs.text_w(label, 12.5, 800) + 24
+        pw = figs.text_w(label, pill_fs, 800) + 24
         px = min(max(x - pw / 2, 4), W - pw - 4)
         py = base - h - 40
         if not fact:
             py -= 30 * (flat_i % 2)
             flat_i += 1
-        f.add(pill_svg(px, py, label, "ink" if fact else "untested"))
+        f.add(pill_svg(px, py, label, "ink" if fact else "untested", fs=pill_fs))
         for li, (ln, size) in enumerate(labels[bid]):
             f.add(txt(x, base + foot + 16 + li * line_h, ln, size, "middle", weight=800))
         f.add("</a>")
@@ -864,22 +873,25 @@ def _skyline(data, src):
         if fact:
             src.add(fact["source"], "%s: %s GitHub stars" % (b.get("name") or bid, num(fact["value"])),
                     FACT_TAG.get(fact.get("tag"), "docs"), "checked %s" % date_word(fact["date"]))
-    # Two static variants in one figure: desktop rows (>720px) and phone rows
-    # (<=720px); CSS shows exactly one. Both carry every tower's anchor, so the
-    # panel and the no-JS links work whichever is shown. Widths are the measured
-    # figure columns: at 1440 the page TOC (320px) and the build panel (320px)
-    # leave the skyline SVG 444px, so the desktop SVG is 444 units wide (1:1)
-    # and its 12.5px labels render at 12.5px (shrink floor 11px). At 390 the
-    # panel stacks below and the SVG gets 330px; the phone SVG is 346 units
-    # wide (~0.95 scale). Rows wrap, so 60-70 builds fit without overlap or
-    # clipped labels at either viewport.
-    desk = _skyline_rows(builds, maxs, per_row=4, W=444, margin=30, w=48,
-                         maxh=170, name_fs=12.5, min_fs=11.0, cls="ld-sky ld-sky-desk")
-    phone = _skyline_rows(builds, maxs, per_row=3, W=346, margin=41, w=40,
-                          maxh=150, name_fs=13.0, min_fs=10.0, cls="ld-sky ld-sky-phone")
+    # ONE static skyline, sized so the same SVG reads at both viewports. The
+    # figure column is 444px wide at desktop (page TOC 320px + panel 320px,
+    # .wp-fig padding) and 330px at 390 (panel stacks below, 12px padding), so
+    # a 444-unit viewBox renders 1:1 on desktop and at 0.743 on the phone.
+    # Label and pill sizes are therefore set in units that stay readable after
+    # that 0.743 shrink: 14.5/13.0 names render 10.8/9.7px on the phone and
+    # 14.5/13px on desktop, 14-unit pills render 10.4px and 14px. The 11.0
+    # floor is only reached by the two longest one-word names, which would
+    # otherwise break mid-word; they then sit on one line exactly as they did
+    # at the old desktop size. Two SVGs (a 4-per-row desktop one and a 3-per-row
+    # phone one) used to cost 144 KB of the 200 KB page budget for the same 103
+    # towers; one figure keeps every tower, its anchor and its label for half
+    # the bytes.
+    sky = _skyline_rows(builds, maxs, per_row=4, W=444, margin=30, w=48,
+                        maxh=170, name_fs=14.5, min_fs=13.0, cls="ld-sky", pill_fs=14.0,
+                        floor_fs=11.0)
     cap = ("Tower height = GitHub stars (log scale), their docs. Builds without a stars fact are "
            "drawn flat and labelled, never given a made-up height. All %d builds." % len(builds))
-    return we.figure(desk + phone, cap, "fig-skyline")
+    return we.figure(sky, cap, "fig-skyline")
 
 
 def _roster(data, counts):
