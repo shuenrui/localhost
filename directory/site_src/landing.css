@@ -141,14 +141,11 @@
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ld-artcount{font-size:13px;font-weight:700;color:var(--w-mute);margin:12px 0 0}
 
-/* ---- skyline: one figure, two static SVGs. Desktop rows (>720px) and phone
-   rows (<=720px); CSS shows exactly one. Both carry every tower's anchor.
-   Selectors outrank .wp-fig svg{display:block} in wiki.css. ---- */
-.wp-fig svg.ld-sky-phone{display:none}
-@media (max-width:720px){
-  .wp-fig svg.ld-sky-desk{display:none}
-  .wp-fig svg.ld-sky-phone{display:block}
-}
+/* ---- skyline: ONE static SVG for both viewports. The figure column is 444px
+   on desktop and 330px at 390, so the 444-unit viewBox renders 1:1 on desktop
+   and at 0.743 on the phone; the label sizes below are set in units that stay
+   readable after that shrink. ---- */
+.ld-sky .ld-pill text{font-size:14px}
 
 /* ---- phone / narrow ---- */
 @media (max-width:980px){
