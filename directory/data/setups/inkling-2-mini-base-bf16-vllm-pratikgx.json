@@ -1,0 +1,67 @@
+{
+  "id": "inkling-2-mini-base-bf16-vllm-pratikgx",
+  "title": "Inkling-2-Mini-Base BF16 on mlx-lm (pratikgx)",
+  "slug_note": "17.31 GB safetensors from pratikgx/Inkling-2-Mini-Base-MLX-4bit; untested.",
+  "model": "inkling-2-mini-base",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 23,
+    "checkpoint": "pratikgx/Inkling-2-Mini-Base-MLX-4bit",
+    "publisher": "pratikgx",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 17.31 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 17.31,
+    "url": "https://huggingface.co/pratikgx/Inkling-2-Mini-Base-MLX-4bit",
+    "revision": "b18831ba5e4b09a5fa6c1a4cb961b133d49fbd8f",
+    "revision_note": "HF main at intake (2026-12-13)"
+  },
+  "engine": {
+    "id": "mlx-lm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-24gb"
+  ],
+  "requirements": {
+    "memory_gb": 21,
+    "disk_gb": 17.31,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/pratikgx/Inkling-2-Mini-Base-MLX-4bit",
+    "command": "mlx_lm.generate --model pratikgx/Inkling-2-Mini-Base-MLX-4bit --prompt \"The capital of France is\" --ignore-chat-template --temp 0 --max-tokens 64",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install mlx-lm (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "mlx_lm.generate --model pratikgx/Inkling-2-Mini-Base-MLX-4bit --prompt \"The capital of France is\" --ignore-chat-template --temp 0 --max-tokens 64"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-13, story \"INKLING 2 MINI BASE (APACHE 2.0) IS OUT — COMMUNITY QUANTS LANDED INSIDE A DAY\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/pratikgx/Inkling-2-Mini-Base-MLX-4bit",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-13",
+  "schema_version": 2
+}

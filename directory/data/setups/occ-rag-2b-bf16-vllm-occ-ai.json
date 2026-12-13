@@ -1,0 +1,76 @@
+{
+  "id": "occ-rag-2b-bf16-vllm-occ-ai",
+  "title": "OCC-RAG-2B BF16 on vLLM (occ-ai)",
+  "slug_note": "4.43 GB safetensors from occ-ai/OCC-RAG-2B; untested.",
+  "model": "occ-rag-2b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 814,
+    "checkpoint": "occ-ai/OCC-RAG-2B",
+    "publisher": "occ-ai",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 4.43 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 4.43,
+    "url": "https://huggingface.co/occ-ai/OCC-RAG-2B",
+    "revision": "60f2a7ee3a5f7779a5db2c8eb67ae7a169bcb18a",
+    "revision_note": "HF main at intake (2026-12-13)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-8gb"
+  ],
+  "requirements": {
+    "memory_gb": 7,
+    "disk_gb": 4.43,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/occ-ai/OCC-RAG-2B",
+    "command": "vllm serve occ-ai/OCC-RAG-2B --reasoning-parser qwen3",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve occ-ai/OCC-RAG-2B --reasoning-parser qwen3"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from our model scout list (2026-12-13). Nothing on this page is measured yet.",
+    "Our DGX Spark scout test, job \"question + retrieved passages -> JSON answer with source ids, or UNANSWERABLE refusal\": TRY: 7/7 numerically (5/7 strict-string - both misses are unit suffixes '124 years'/'845 tonnes', value right); source ids exact incl [1,2] and [] for the UNANSWERABLE item; followed the counterfactual passage (Apollo 11 = 1971) over pretraining (1969); Russian item ok; 137 tok/s median, 1.7 s/answer on llama.cpp-b1308x. Caveat: build 12035 cannot load this qwen35 GGUF (fused ssm_beta_alpha) and the card's documents= Evidence: spark:~/lab/scout/occrag2b summary-retally.json sha16 7b5f496b."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/occ-ai/OCC-RAG-2B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-13",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}
