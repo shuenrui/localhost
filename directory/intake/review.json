@@ -22,6 +22,21 @@
    ],
    "first_seen": "2026-12-04"
   },
+  "Basalt": {
+   "count": 2,
+   "examples": [
+    "https://x.com/lasse_ai/status/2132199124346818826",
+    "https://x.com/lasse_ai/status/2131838311060901961"
+   ],
+   "first_seen": "2026-12-14"
+  },
+  "Basalt-Ampere": {
+   "count": 1,
+   "examples": [
+    "https://x.com/TeksEdge/status/2131849071715381598"
+   ],
+   "first_seen": "2026-12-14"
+  },
   "EXL3 (RV1210 recipe)": {
    "count": 2,
    "examples": [
@@ -64,6 +79,15 @@
    ],
    "first_seen": "2026-12-06"
   },
+  "Strata": {
+   "count": 16,
+   "examples": [
+    "https://x.com/DogukanUrker/status/2132117084511650173",
+    "https://x.com/DogukanUrker/status/2131687368931369432",
+    "https://x.com/DogukanUrker/status/2131706106158166134"
+   ],
+   "first_seen": "2026-12-01"
+  },
   "Strata (fork)": {
    "count": 1,
    "examples": [
@@ -85,19 +109,19 @@
    ],
    "first_seen": "2026-12-11"
   },
+  "Tessera": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2132063339786150394"
+   ],
+   "first_seen": "2026-12-14"
+  },
   "betelgeuse": {
    "count": 7,
    "examples": [
     "https://x.com/TeksEdge/status/2131766026056372301"
    ],
    "first_seen": "2026-12-13"
-  },
-  "gr8": {
-   "count": 1,
-   "examples": [
-    "https://x.com/mmastrac/status/2126366441087922318"
-   ],
-   "first_seen": "2026-11-28"
   },
   "kaiLLM": {
    "count": 2,
@@ -120,14 +144,21 @@
    ],
    "first_seen": "2026-12-03"
   },
+  "llm.asm (bare-metal UEFI)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2132171529647526190"
+   ],
+   "first_seen": "2026-12-14"
+  },
   "magnitude": {
-   "count": 17,
+   "count": 15,
    "examples": [
     "https://x.com/tomgreenwald/status/2130096388117795168",
     "https://x.com/BrantsAsphalt/status/2130112472870773081",
     "https://x.com/tomgreenwald/status/2129388286355660860"
    ],
-   "first_seen": "2026-11-28"
+   "first_seen": "2026-12-02"
   },
   "maya-ik2": {
    "count": 3,
@@ -137,11 +168,11 @@
    "first_seen": "2026-11-30"
   },
   "mlx-serve": {
-   "count": 10,
+   "count": 13,
    "examples": [
+    "https://x.com/CerebralCoding_/status/2132035453603790907",
     "https://x.com/bebuu_ai/status/2131757752334823755",
-    "https://x.com/CerebralCoding_/status/2130963525702983788",
-    "https://x.com/CerebralCoding_/status/2129573996630839495"
+    "https://x.com/CerebralCoding_/status/2130963525702983788"
    ],
    "first_seen": "2026-11-29"
   },
@@ -176,15 +207,6 @@
     "https://x.com/MatteoBonaldi/status/2127816635704606742"
    ],
    "first_seen": "2026-12-02"
-  },
-  "strata": {
-   "count": 14,
-   "examples": [
-    "https://x.com/DogukanUrker/status/2131687368931369432",
-    "https://x.com/DogukanUrker/status/2131706106158166134",
-    "https://x.com/DogukanUrker/status/2130286285990625316"
-   ],
-   "first_seen": "2026-12-01"
   },
   "tensorfold+dflash2": {
    "count": 1,
@@ -244,13 +266,6 @@
     "https://x.com/grantoverton/status/2126950352880816144"
    ],
    "first_seen": "2026-11-30"
-  },
-  "8GB laptop GPU": {
-   "count": 1,
-   "examples": [
-    "https://x.com/analogalok/status/2126219278655602902"
-   ],
-   "first_seen": "2026-11-28"
   },
   "A100 40GB": {
    "count": 1,
@@ -365,6 +380,13 @@
    ],
    "first_seen": "2026-12-10"
   },
+  "M2 Max 96GB (96 GB stated in same reply)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/jundotkim/status/2132097105623928970"
+   ],
+   "first_seen": "2026-12-14"
+  },
   "M5 Air 32GB": {
    "count": 1,
    "examples": [
@@ -373,8 +395,9 @@
    "first_seen": "2026-12-06"
   },
   "M5 Max": {
-   "count": 1,
+   "count": 2,
    "examples": [
+    "https://x.com/Machinedelusion/status/2131896882926612553",
     "https://x.com/CerebralCoding_/status/2130608161543303515"
    ],
    "first_seen": "2026-12-10"
@@ -387,12 +410,11 @@
    "first_seen": "2026-12-04"
   },
   "M5 Ultra": {
-   "count": 2,
+   "count": 1,
    "examples": [
-    "https://x.com/ashxhart/status/2128052662851494316",
-    "https://x.com/CerebralCoding_/status/2126230441187213370"
+    "https://x.com/ashxhart/status/2128052662851494316"
    ],
-   "first_seen": "2026-11-28"
+   "first_seen": "2026-12-03"
   },
   "Mac M3 Ultra": {
    "count": 1,
@@ -541,13 +563,6 @@
    ],
    "first_seen": "2026-12-06"
   },
-  "Xeon, 8 vCPUs, 8 GB RAM, no GPU": {
-   "count": 2,
-   "examples": [
-    "https://x.com/swarogan/status/2126320172617109737"
-   ],
-   "first_seen": "2026-11-28"
-  },
   "iPhone 18 Pro Max": {
    "count": 1,
    "examples": [
@@ -670,7 +685,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-13"
+   "seen": "2026-12-14"
   },
   "llmsforall/millie-2-q3": {
    "decision": "review",
@@ -706,7 +721,7 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-13"
+   "seen": "2026-12-14"
   },
   "mlx-community/qwen4-35b-a3b-oq4e-mtp": {
    "decision": "review",
@@ -748,7 +763,7 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-13"
+   "seen": "2026-12-14"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -805,5 +820,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }

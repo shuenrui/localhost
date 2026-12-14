@@ -170,6 +170,7 @@
  },
  {
   "added": "2026-12-13",
+  "build": "12035",
   "command": "llama-server -hf bartowski/Sico-GUI-9B-GGUF:Q4_K_M",
   "dispatched": "2026-12-13",
   "qid": "sico-gui-9b-q4-k-m-llama-cpp-bartowski-spark",
@@ -177,6 +178,7 @@
   "repo": "bartowski/Sico-GUI-9B-GGUF",
   "setup": "sico-gui-9b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 5.8,
-  "status": "dispatched"
+  "status": "failed",
+  "tested": "2026-12-13"
  }
 ]
