@@ -5133,5 +5133,129 @@
         "note": "ukisai tuned Qwen/Qwen4-35B-A3B and publishes it under its own name (HF base_model tag)."
       }
     }
+  },
+  {
+    "kind": "setup",
+    "id": "sico-gui-9b-q4-k-m-llama-cpp-bartowski",
+    "model": "sico-gui-9b",
+    "removed": "2026-12-14",
+    "rule": "R3-does-not-run",
+    "why": "ran as written on our DGX Spark on 2026-12-13: did not work (error loading model: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found). Raw: spark:~/lab/queue/results/sico-gui-9b-q4-k-m-llama-cpp-bartowski-spark.json",
+    "checkpoint": "bartowski/Sico-GUI-9B-GGUF",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "sico-gui-9b-q4-k-m-llama-cpp-bartowski",
+      "title": "Sico-GUI-9B Q4_K_M on llama.cpp (bartowski)",
+      "slug_note": "5.8 GB GGUF from bartowski/Sico-GUI-9B-GGUF; untested.",
+      "model": "sico-gui-9b",
+      "status": "untested",
+      "variation": {
+        "license": "MIT",
+        "downloads": 5655,
+        "checkpoint": "bartowski/Sico-GUI-9B-GGUF",
+        "publisher": "bartowski",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 5.8 GB (also published: BF16, IQ2_M, IQ3_M, IQ3_XS, IQ3_XXS, IQ4_NL)",
+        "format": "gguf",
+        "size_gb": 5.8,
+        "url": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
+        "revision": "5c0d30cd5d42a1b0dc71222ffe4e58bf53b117a7",
+        "revision_note": "HF main at intake (2026-12-13)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 8,
+        "disk_gb": 5.8,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
+        "command": "llama-server -hf bartowski/Sico-GUI-9B-GGUF:Q4_K_M",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf bartowski/Sico-GUI-9B-GGUF:Q4_K_M"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-12-13, Model scout section). Nothing on this page is measured yet."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-12-13",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "model",
+    "id": "sico-gui-9b",
+    "removed": "2026-12-14",
+    "rule": "R4-no-recipe-left",
+    "why": "its only recipe sico-gui-9b-q4-k-m-llama-cpp-bartowski was removed (R3-does-not-run)",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "sico-gui-9b",
+      "name": "Sico-GUI-9B",
+      "family": "Sico-GUI-9B",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "microsoft",
+      "released": "2026-12-04",
+      "released_note": "HF repo created 2026-12-04 (API createdAt).",
+      "license": "MIT",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 9.41,
+        "params_active_b": 9.41
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "summary": "microsoft's Sico-GUI-9B: about 9.41B parameters, licence MIT. About 6.2 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-13; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-12-13"
+      },
+      "updated": "2026-12-13",
+      "based_on": {
+        "model": "qwen3-5-9b",
+        "note": "microsoft tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
+      }
+    }
   }
 ]

@@ -184,7 +184,6 @@
     "qwen4-35b-a3b-q4-k-m-llama-cpp-obliteratus",
     "qwen4-35b-a3b-tablefree-q4-k-xl-llama-cpp-gr0010-spark",
     "qwen4-35b-a3b-tablefree-q4-k-xl-llama-cpp-gr0010-spark-mtp",
-    "sico-gui-9b-q4-k-m-llama-cpp-bartowski",
     "ternary-bonsai-2-5-27b-ptq1-0-llama-cpp-prism-fork-dgx-spark",
     "tess-4-5-26b-a3b-bf16-vllm-migtissera",
     "tev1-ollama",

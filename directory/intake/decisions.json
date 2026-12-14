@@ -53,6 +53,12 @@
   "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
   "seen": "2026-11-19"
  },
+ "akumaburn/swift-qwen4-35b-a3b-libershift": {
+  "decision": "add",
+  "radar_date": "2026-12-14",
+  "reason": "derived",
+  "seen": "2026-12-14"
+ },
  "aleph-alpha/kolibri-1.1": {
   "decision": "add",
   "radar_date": "2026-11-25",
@@ -299,6 +305,12 @@
   "reason": "derived",
   "seen": "2026-11-20"
  },
+ "cloudflare/clef-2": {
+  "decision": "add",
+  "radar_date": "2026-12-14",
+  "reason": "model",
+  "seen": "2026-12-14"
+ },
  "coherelabs/cohere-transcribe-2.0": {
   "decision": "skip",
   "radar_date": "2026-12-08",
@@ -389,11 +401,17 @@
   "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
   "seen": "2026-11-29"
  },
+ "facebook/grog3d": {
+  "decision": "skip",
+  "radar_date": "2026-12-14",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-3d)",
+  "seen": "2026-12-14"
+ },
  "facebook/sam-3d-body-dinov3": {
   "decision": "skip",
   "radar_date": "2026-11-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "facebook/sam3": {
   "decision": "skip",
@@ -643,9 +661,9 @@
  },
  "jesdga/qwen4-35b-a3b-basalt": {
   "decision": "skip",
-  "radar_date": "2026-12-12",
+  "radar_date": "2026-12-14",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "jstarks/inkling-2-mini-weight-space-programming": {
   "decision": "skip",
@@ -669,7 +687,7 @@
   "decision": "review",
   "radar_date": "2026-12-12",
   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -717,7 +735,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -843,7 +861,7 @@
   "decision": "review",
   "radar_date": "2026-11-28",
   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "migtissera/tess-4.5-594b-a17b": {
   "decision": "skip",
@@ -856,6 +874,12 @@
   "radar_date": "2026-12-10",
   "reason": "derived",
   "seen": "2026-12-10"
+ },
+ "mincofficial/minico-m2-1.7b": {
+  "decision": "skip",
+  "radar_date": "2026-12-14",
+  "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
+  "seen": "2026-12-14"
  },
  "minimaxai/minimax-h3-image": {
   "decision": "skip",
@@ -995,6 +1019,12 @@
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-19"
  },
+ "nvidia/qwen3.8-27b-solospec": {
+  "decision": "skip",
+  "radar_date": "2026-12-14",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-14"
+ },
  "obliteratus/qwen4-35b-a3b-obliterated": {
   "decision": "add",
   "radar_date": "2026-12-07",
@@ -1041,7 +1071,7 @@
   "decision": "review",
   "radar_date": "2026-12-02",
   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "oracomputing/qwen4-35b-a3b-ora-gguf": {
   "decision": "review",
@@ -1305,7 +1335,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "strata-engine/qwen4-35b-a3b-strata": {
   "decision": "add",
@@ -1439,6 +1469,18 @@
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-12-09"
  },
+ "wolledotai/qwen4-35b-a3b-tablefree": {
+  "decision": "add",
+  "radar_date": "2026-12-14",
+  "reason": "derived",
+  "seen": "2026-12-14"
+ },
+ "wolledotai/qwen4-35b-a3b-tablefree-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-14",
+  "reason": "model+recipe",
+  "seen": "2026-12-14"
+ },
  "xingchen-agi/xing4.1-preview-nvfp4": {
   "decision": "add",
   "radar_date": "2026-12-01",
@@ -1449,7 +1491,7 @@
   "decision": "skip",
   "radar_date": "2026-11-15",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-13"
+  "seen": "2026-12-14"
  },
  "zai-org/glm-5.3": {
   "decision": "skip",

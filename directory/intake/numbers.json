@@ -385,6 +385,18 @@
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
   "why": "engine 'magnitude' is not one the directory lists"
  },
+ "240124b0c4ba5216": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2132063339786150394",
+  "why": "engine 'Tessera' is not one the directory lists"
+ },
+ "240aab89112b4b42": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/jundotkim/status/2132097105623928970",
+  "why": "hardware 'M2 Max 96GB (96 GB stated in same reply)' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
  "263eb22d99e66410": {
   "date": "2026-12-04",
   "done": false,
@@ -405,9 +417,15 @@
  },
  "26b95055fd0b379f": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2127011116492464228",
   "why": "engine 'maya-ik2' is not one the directory lists"
+ },
+ "26ba37325b0041eb": {
+  "date": "2026-12-14",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2132105304124846547",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "27029fe1be4722c1": {
   "date": "2026-11-24",
@@ -434,7 +452,7 @@
  },
  "28ac1ecca643331d": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/JRB_AI/status/2126943493645869348",
   "why": "hardware 'Mac mini M5 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -446,7 +464,7 @@
  },
  "29a7b4a4a10dcd5b": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
  },
@@ -467,6 +485,12 @@
   "done": true,
   "src": "https://x.com/CerebralCoding_/status/2126230441187213370",
   "why": "the number is not in the quote"
+ },
+ "2a2e953383ef92e0": {
+  "date": "2026-12-14",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2132105304124846547",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "2a52efd101b3e5d1": {
   "date": "2026-12-11",
@@ -490,6 +514,12 @@
   "date": "2026-11-26",
   "done": true,
   "setup": "ternary-bonsai-2-5-27b-ptq1-0-llama-cpp-gpu-12gb-dogukanurker"
+ },
+ "2c830d332f2e0837": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
+  "why": "engine 'Strata' is not one the directory lists"
  },
  "2cb6c4db7f9c590c": {
   "date": "2026-11-25",
@@ -575,7 +605,7 @@
  },
  "33652b8ce679f431": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ashxhart/status/2127142376078512459",
   "why": "engine 'vulkan_tf' is not one the directory lists"
  },
@@ -596,6 +626,12 @@
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-dgx-spark-niklaslenz-ai"
  },
+ "35a591a2983af0b7": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
+  "why": "engine 'mlx-serve' is not one the directory lists"
+ },
  "36a419761205f725": {
   "date": "2026-12-08",
   "done": false,
@@ -613,6 +649,12 @@
   "done": false,
   "src": "https://x.com/bnjmn_marie/status/2128017150220906939",
   "why": "engine 'kaiLLM' is not one the directory lists"
+ },
+ "39b587c787691fc4": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/lasse_ai/status/2132199124346818826",
+  "why": "engine 'Basalt' is not one the directory lists"
  },
  "39c2be986f2ff700": {
   "date": "2026-12-12",
@@ -644,7 +686,7 @@
  },
  "3d13662f810f45ff": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
  },
@@ -690,6 +732,12 @@
   "src": "https://x.com/bnjmn_marie/status/2128017150220906939",
   "why": "engine 'kaiLLM' is not one the directory lists"
  },
+ "41a0cce208ecba80": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
+  "why": "engine 'mlx-serve' is not one the directory lists"
+ },
  "41f3a5564cedc1b6": {
   "date": "2026-12-11",
   "done": false,
@@ -698,7 +746,7 @@
  },
  "4205120def59018e": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2127011116492464228",
   "why": "hardware '3090' matches no directory hardware class"
  },
@@ -792,6 +840,12 @@
   "src": "https://x.com/cha0tik/status/2130287109231784041",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
+ "4d8b88f56219530e": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/lasse_ai/status/2131838311060901961",
+  "why": "engine 'Basalt' is not one the directory lists"
+ },
  "4db1243a561fc400": {
   "date": "2026-12-13",
   "done": false,
@@ -802,6 +856,12 @@
   "date": "2026-11-25",
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-rtx-5090-niklaslenz-ai"
+ },
+ "4e19b0ea156753cf": {
+  "date": "2026-12-14",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4e816589a3673f5b": {
   "date": "2026-12-06",
@@ -973,7 +1033,7 @@
  },
  "5e58a81d13e59030": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
  },
@@ -1000,6 +1060,12 @@
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
   "why": "hardware 'GTX 1650 4GB' matches no directory hardware class"
+ },
+ "6263aa1d478a8c27": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/superalesha/status/2132171529647526190",
+  "why": "engine 'llm.asm (bare-metal UEFI)' is not one the directory lists"
  },
  "638cb0f7db29a254": {
   "date": "2026-12-09",
@@ -1116,7 +1182,7 @@
  },
  "6c13e95971c05b83": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/grantoverton/status/2126950352880816144",
   "why": "hardware '64-core M5 Ultra Mac Studio' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1158,7 +1224,7 @@
  },
  "715da296bbcf9067": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2127011116492464228",
   "why": "engine 'maya-ik2' is not one the directory lists"
  },
@@ -1213,6 +1279,12 @@
   "date": "2026-11-24",
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-rtx-5090-niklaslenz-ai"
+ },
+ "7529dd72dea37578": {
+  "date": "2026-12-14",
+  "done": true,
+  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "75c27825144dffaf": {
   "date": "2026-11-27",
@@ -1299,6 +1371,12 @@
   "done": true,
   "src": "https://x.com/jundotkim/status/2125956304976114170",
   "why": "engine 'oMLX' is not one the directory lists"
+ },
+ "7f69bacd29adfc0f": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/Machinedelusion/status/2131896882926612553",
+  "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "806a4ed33ee75eca": {
   "date": "2026-12-07",
@@ -1391,7 +1469,7 @@
  },
  "88060c9e6c83db5b": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2126851638811910328",
   "why": "hardware 'Intel i7 gen 11 with 32 Gb of ram' matches no directory hardware class"
  },
@@ -1628,6 +1706,12 @@
   "src": "https://x.com/superalesha/status/2125682626056839259",
   "why": "hardware 'AMD EPYC 7642 (CPU-only)' matches no directory hardware class"
  },
+ "9bd13fa989921e93": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/TeksEdge/status/2131849071715381598",
+  "why": "engine 'Basalt-Ampere' is not one the directory lists"
+ },
  "9c19ada2f0be124e": {
   "date": "2026-12-11",
   "done": false,
@@ -1733,6 +1817,12 @@
   "done": false,
   "src": "https://x.com/axellabsinc/status/2128582141072351693",
   "why": "engine 'Axel Engine' is not one the directory lists"
+ },
+ "a210090f982ae160": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
+  "why": "engine 'Strata' is not one the directory lists"
  },
  "a37891c349e7985d": {
   "date": "2026-11-29",
@@ -1860,13 +1950,13 @@
  },
  "acff2dd98de8e040": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ashxhart/status/2127142376078512459",
   "why": "engine 'vulkan_tf' is not one the directory lists"
  },
  "ad856c40f164e427": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2127011116492464228",
   "why": "engine 'maya-ik2' is not one the directory lists"
  },
@@ -1878,7 +1968,7 @@
  },
  "ae68a4ca12b68c91": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/JRB_AI/status/2126943493645869348",
   "why": "hardware 'Mac mini M5 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2140,7 +2230,7 @@
  },
  "c905f96846bc6e4f": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
  },
@@ -2239,6 +2329,12 @@
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2130286285990625316",
   "why": "engine 'strata' is not one the directory lists"
+ },
+ "d7983d5f4b6710bf": {
+  "date": "2026-12-14",
+  "done": true,
+  "src": "https://x.com/u1tra_instinct/status/2132129521935470971",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "d7cb05c230bf2e98": {
   "date": "2026-12-01",
@@ -2370,7 +2466,7 @@
  },
  "e5d056a53e8032cf": {
   "date": "2026-11-30",
-  "done": false,
+  "done": true,
   "src": "https://x.com/grantoverton/status/2126950352880816144",
   "why": "hardware '64-core M5 Ultra Mac Studio' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2600,6 +2696,12 @@
   "done": true,
   "src": "https://x.com/wei_wang/status/2125065880698495103",
   "why": "4-GPU run; the directory's hardware classes are single boxes"
+ },
+ "fc62a76ef9f13bf2": {
+  "date": "2026-12-14",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
+  "why": "engine 'mlx-serve' is not one the directory lists"
  },
  "fde98e67bf481397": {
   "date": "2026-12-09",
