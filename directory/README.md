@@ -172,7 +172,10 @@ to verify a deployed copy:
 Live at **https://local.innstance.app/**, a static Innstance site owned by the Pro account
 `shuenrui0003@gmail.com`. Publishing replaces the whole site:
 
-    innstance publish --name local directory/site/index.html
+    innstance publish --name local directory/site_pages
+
+Since 2026-12-11 (v3) the live site is the **folder** `site_pages/`; the single
+file `site/index.html` is a legacy artifact and is no longer published.
 
 (`ifhost` is the same binary under its old name.) The old address local.host.impossibuild.ai now
 redirects here. After publishing, fetch the page with a cache-buster and compare the bytes with the

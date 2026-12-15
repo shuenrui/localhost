@@ -47,9 +47,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 SRC = os.path.join(HERE, "site_src")
 DEFAULT_OUT = os.path.join(HERE, "site", "index.html")
-# The live host serves one file; the tree front page (SR-629 part 1b) must not
-# push the single file past 2.8 MB.
-SINGLE_FILE_LIMIT = int(2.8 * 1024 * 1024)
+# HISTORY: until 2026-12-11 the live site WAS this single file and SR-629 part
+# 1b set a hard 2.8 MB shipping budget. The live site is now the MULTI-PAGE
+# FOLDER site_pages/ (measured 2026-12-15: `local` is a folder publish, 1272
+# files / 29.5 MB, root page 278 KB) and no cron ships this file any more.
+# The number stays as a WARN threshold: past it the single file grows toward
+# sizes nobody asked for, so the builder says so out loud -- but it must not
+# abort: this legacy artifact cannot be allowed to block the folder build
+# below it, which IS the live site (the intake crash of 2026-12-15).
+SINGLE_FILE_WARN_LIMIT = int(2.8 * 1024 * 1024)
 
 
 def load_dir(rel: str) -> list[dict]:
@@ -270,13 +276,15 @@ def main() -> int:
     data = collect()
     html = render(data)
 
-    # The live host serves exactly one HTML file, so its size is a hard budget
-    # (SR-629 part 1b). Stop rather than ship a bigger file.
+    # The single file is the legacy artifact (see SINGLE_FILE_WARN_LIMIT above):
+    # it is still written so the dev tools that read it stay honest, but an
+    # oversized one only WARNS -- the live site is the site_pages folder built
+    # below, and aborting here used to kill that build with it (2026-12-15).
     size = len(html.encode("utf-8"))
-    if size > SINGLE_FILE_LIMIT:
-        print("single file would be %d bytes (> %d limit) -- not written"
-              % (size, SINGLE_FILE_LIMIT), file=sys.stderr)
-        return 1
+    if size > SINGLE_FILE_WARN_LIMIT:
+        print("WARN: single file is %d bytes (> %d legacy warn limit) -- "
+              "written anyway; it is not the shipped site (site_pages/ is)"
+              % (size, SINGLE_FILE_WARN_LIMIT), file=sys.stderr)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
@@ -296,7 +304,7 @@ def main() -> int:
 
     c = data["counts"]
     print(
-        f"wrote {args.out}  ({size:,} bytes, limit {SINGLE_FILE_LIMIT:,})\n"
+        f"wrote {args.out}  ({size:,} bytes, warn limit {SINGLE_FILE_WARN_LIMIT:,})\n"
         f"  {c['setups']} setups, {c['models']} model families, "
         f"{c['hardware']} hardware classes, {c['engines']} engines, "
         f"{c['builds']} builds, {c['publishers']} publishers\n"
