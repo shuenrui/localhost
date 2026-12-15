@@ -148,5 +148,12 @@
     }
   ],
   "updated": "2026-09-05",
-  "builder": "pipenetwork"
+  "builder": "pipenetwork",
+  "community_interest": {
+    "kind": "github_repository",
+    "stars": 4,
+    "forks": 1,
+    "checked": "2026-10-08",
+    "source": "https://github.com/PipeNetwork/qwen38-flash-next-mlx"
+  }
 }

@@ -399,8 +399,10 @@ V2_SETUP_KEYS = {
 }
 ALLOWED_SETUP_KEYS = set(REQUIRED_SETUP) | {
     "slug_note", "capabilities", "measurements", "caveats",
-    "provenance_tier", "updated", "builder", "device",
+    "provenance_tier", "updated", "builder", "device", "community_interest",
+    "superseded_by",
 } | V2_SETUP_KEYS
+COMMUNITY_INTEREST_KEYS = {"kind", "stars", "forks", "checked", "source"}
 
 
 class Report:
@@ -753,7 +755,7 @@ def collect_setup_v2_urls(setup: dict, sid: str) -> dict:
     base = f"setups/{sid}"
     for key in ("variation", "engine", "run", "requirements", "interconnect",
                 "serving", "correctness", "known_failures",
-                "capability_observations", "evidence"):
+                "capability_observations", "evidence", "community_interest"):
         if key in setup:
             _collect_urls_from_value(setup[key], f"{base}.{key}", out)
     for i, m in enumerate(setup.get("measurements") or []):
@@ -951,6 +953,17 @@ def check_setup_v2(rep: Report, sid: str, s: dict, techniques: dict,
                    hardware: dict, pub_ids: set, legacy_pin_warnings: bool = False) -> None:
     w = f"setups/{sid}"
     check_keys(rep, w, s, ALLOWED_SETUP_KEYS, label="setup")
+    check_nonempty_str(rep, w, "superseded_by", s.get("superseded_by"))
+    interest = s.get("community_interest")
+    if interest is not None and check_keys(
+            rep, f"{w}.community_interest", interest, COMMUNITY_INTEREST_KEYS,
+            required=("kind", "checked", "source"), label="community interest"):
+        iw = f"{w}.community_interest"
+        check_enum(rep, iw, "kind", interest.get("kind"), {"github_repository"})
+        check_date_field(rep, iw, "checked", interest.get("checked"), required=True)
+        check_optional_url(rep, iw, "source", interest.get("source"))
+        check_number(rep, iw, "stars", interest.get("stars"), integer=True, minimum=0)
+        check_number(rep, iw, "forks", interest.get("forks"), integer=True, minimum=0)
     schema_version = s.get("schema_version")
     if schema_version is not None and schema_version != SCHEMA_VERSION:
         rep.err(w, f"schema_version {schema_version!r} must be {SCHEMA_VERSION} when present")
@@ -2175,6 +2188,11 @@ def main(data_dir: str | None = None, strict: bool | None = None,
 
         check_setup_v2(rep, sid, s, techniques, hardware, pub_ids,
                        legacy_pin_warnings=legacy_pin_warnings)
+
+    for sid, s in setups.items():
+        target = s.get("superseded_by")
+        if target and target not in setups:
+            rep.err(f"setups/{sid}", f"superseded_by references unknown setup {target!r}")
 
     for m in models.values():
         used = any(s.get("model") == m["id"] for s in setups.values())

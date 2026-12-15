@@ -77,7 +77,7 @@ body{
 }
 /* Figures set tabular; running prose keeps its text figures. Lora's tabular
    feature also widens word-spaces and punctuation, which loosens the prose. */
-.num,.mono,.lbl,table,.dec-v,.kept-tok,.mi-rel,.mi-par,.mi-ctx,.toc-fig{
+.num,.mono,.lbl,table,.dec-v,.kept-tok,.toc-fig{
   font-variant-numeric:tabular-nums}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -522,21 +522,26 @@ a.btn{text-decoration:none}
 .model-page-baseline .model-preview-actions a:first-child{display:none}
 
 /* ---------- compact featured builds on model-family pages ---------- */
-.mi-family-featured{margin:0 0 14px 72px;padding:8px 13px 12px;border-bottom:1px solid var(--rule-2)}
+.mi-family-featured{margin:0 0 13px 72px;padding:7px 12px 10px;border-top:1px dotted var(--rule-3);border-bottom:0}
 .mi-family-featured .model-featured{margin-top:0}
 .model-family-page>h1{margin:2px 0 0;font:620 30px/1.15 var(--font-display);letter-spacing:-.015em}
 .model-featured{margin-top:15px}
 .model-featured>h2{margin:0 0 7px;font:620 14px/1.3 var(--font-ui)}
+.featured-method{margin:-2px 0 8px;color:var(--muted);font:400 11px/1.4 var(--font-ui)}
 .featured-table-scroll{overflow-x:auto;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .featured-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .featured-table caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .featured-table thead{color:var(--ink-3);font:620 9px/1.2 var(--font-ui);letter-spacing:.11em;text-transform:uppercase}
 .featured-table th,.featured-table td{padding:7px 9px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
 .featured-table thead th{border-bottom:1px solid var(--rule);font-weight:620}
-.featured-table tbody tr+tr{border-top:1px solid var(--rule)}
+.featured-table tbody tr+tr{border-top:1px dotted var(--rule-3)}
 .featured-table tbody th{width:29%;font-size:12px;font-weight:520}
 .featured-table tbody th a{color:var(--ink);text-decoration:none}
 .featured-table tbody th a:hover{text-decoration:underline;text-underline-offset:2px}
+.featured-recipe-name{display:block;min-width:0}
+.featured-recipe-name>a{display:block;font-weight:650;line-height:1.25}
+.featured-builder{display:block;margin-top:3px;color:var(--ink-3);font:400 10.5px/1.3 var(--font-ui)}
+.featured-builder>a{color:var(--sel);text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:2px}
 .featured-table tbody td{font-size:11.5px;line-height:1.3;color:var(--ink-2)}
 .featured-table thead th:nth-child(2){width:12%}
 .featured-table thead th:nth-child(3){width:21%}
@@ -559,7 +564,7 @@ a.btn{text-decoration:none}
   .featured-table-scroll{overflow:visible;border:0}
   .featured-table,.featured-table tbody{display:block;width:100%}
   .featured-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .featured-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border-top:1px solid var(--rule-2)}
+  .featured-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border-top:1px dotted var(--rule-3)}
   .featured-table tbody th{grid-column:1/-1;width:auto;padding:8px 2px 4px;font-size:12px}
   .featured-table tbody td{display:flex;justify-content:space-between;gap:8px;padding:3px 2px;font-size:10.5px}
   .featured-table tbody td::before{content:attr(data-label);flex:none;color:var(--ink-3);font:600 8px/1.4 var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
@@ -619,25 +624,18 @@ a.btn{text-decoration:none}
 .mi-kicker{font:700 11px/1.3 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sel)}
 .mi-title{font:400 clamp(24px,3vw,34px)/1.04 var(--font-display);letter-spacing:-.015em}
 .mi-intro{margin:0;color:var(--ink-2);font-size:13px;line-height:1.45}
-/* The column words are printed once, at the head of the table, the way a
-   contents page names its columns -- they do not follow the reader down. */
-.mi-head{display:grid;grid-template-columns:var(--mi-rail) minmax(0,1fr);gap:0 16px;
-  margin-top:14px;border-bottom:0;background:var(--paper)}
-.mi-full{display:block!important}.mi-full .mh-index{position:static;max-height:none;min-height:0;display:block}.mi-scrollx{overflow-x:auto;overflow-y:visible}.mi-table{min-width:900px}
-.mi-head-g,.mi-grid{display:grid;grid-template-columns:minmax(180px,1.45fr) minmax(155px,1fr) 92px 104px 84px 68px;gap:10px;align-items:center}
-.mi-head-g{margin-left:72px;padding:10px 10px 6px 0;font:700 10px/1.3 var(--font-ui);
-  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.mi-head-g .r{text-align:right}
+.mi-full{display:block!important}.mi-full .mh-index{position:static;max-height:none;min-height:0;display:block}.mi-scrollx{overflow-x:auto;overflow-y:visible}.mi-table{min-width:0}
 /* Series rail: the running head of each chapter, set beside its rows. */
-.mi-rail{padding:18px 0 10px;border-top:1px solid var(--rule-2);color:var(--ink-2)}
-.mi-rail-t{font:700 14px/1.3 var(--font-ui);letter-spacing:.01em;color:var(--ink)}
-.mi-rail-m{margin-top:3px;font:400 12.5px/1.4 var(--font-ui);color:var(--ink-3)}
-.mi-rail-d{margin-top:8px;font:400 11.5px/1.4 var(--font-mono);color:var(--ink-3)}
-.mi-fams{border-top:1px solid var(--rule-2);padding-top:6px}
-.mi-fam{border-bottom:0}
+.mi-rail{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 0 10px;border-top:2px solid var(--ink);color:var(--ink-2)}
+.mi-rail-t{display:flex;align-items:baseline;gap:9px;font:600 21px/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
+.mi-rail-t::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.mi-rail-m{margin-left:auto;font:500 11.5px/1.4 var(--font-ui);color:var(--ink-3)}
+.mi-rail-d{font:400 11px/1.4 var(--font-mono);color:var(--ink-3)}
+.mi-fams{border-top:1px solid var(--rule-2);padding-top:4px}
+.mi-fam{border-bottom:1px solid var(--rule);padding:3px 0 5px}
 /* One model, one line: number, sign, name, then a dot leader to the figures.
    Everything sits on a single baseline -- the sign never drops to its own row. */
-.mi-row{display:grid;grid-template-columns:28px 44px minmax(0,1fr);align-items:baseline;min-width:0;padding:0}
+.mi-row{display:grid;grid-template-columns:28px 44px minmax(0,1fr);align-items:center;min-width:0;padding:0}
 .mi-cbx{width:16px;height:16px;margin:0 0 0 2px;accent-color:var(--gold);align-self:center}
 .mi-caret{display:inline-flex;align-items:baseline;gap:7px;width:44px;min-height:var(--ctl-h);
   padding:0;background:none;border:1px solid transparent;border-radius:4px;
@@ -645,7 +643,7 @@ a.btn{text-decoration:none}
 .mi-caret:hover{border-color:var(--sel-line);background:var(--sel-bg)}
 .mi-num{font:400 11.5px/1 var(--font-mono);letter-spacing:.04em;color:var(--sel)}
 .mi-glyph{font:400 12px/1 var(--font-mono);color:var(--ink-3)}
-.mi-row>.toc-item{min-width:0;display:grid;grid-template-columns:minmax(180px,1.45fr) minmax(155px,1fr) 92px 104px 84px 68px;gap:10px;align-items:baseline;min-height:var(--ctl-h);padding:5px 10px 5px 0;color:var(--ink);text-decoration:none}
+.mi-row>.toc-item{min-width:0;display:block;min-height:var(--ctl-h);padding:8px 10px 7px 0;color:var(--ink);text-decoration:none}
 .mi-row>.toc-item:hover{background:rgb(0 0 0 / .035)}
 :root[data-theme="dark"] .mi-row>.toc-item:hover{background:rgb(255 255 255 / .05)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mi-row>.toc-item:hover{background:rgb(255 255 255 / .05)}}
@@ -655,17 +653,15 @@ a.btn{text-decoration:none}
 .mi-row>.toc-item.is-sel::before{display:none}
 .mi-row>.toc-item.is-sel .mi-nm{text-decoration:underline;
   text-decoration-color:var(--gold);text-underline-offset:5px;text-decoration-thickness:1px}
-.mi-cell{min-width:0;color:var(--ink-3);font:400 12.5px/1.4 var(--font-ui)}
-.mi-name{display:flex;align-items:baseline;min-width:0;gap:8px}
-.mi-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 18px/1.2 var(--font-display);color:var(--ink)}
+.mi-primary{display:flex;align-items:baseline;min-width:0;gap:10px}
+.mi-nm{min-width:0;overflow-wrap:anywhere;font:650 20px/1.2 var(--font-display);color:var(--ink)}
 .mi-leader{flex:1;border-bottom:1px dotted var(--rule-3);min-width:14px;margin-bottom:5px}
-.mi-type{font:400 12.5px/1.4 var(--font-ui);color:var(--ink-3)}
-.mi-rel,.mi-par,.mi-ctx,.toc-fig{text-align:right;font:400 11.5px/1.4 var(--font-mono);font-variant-numeric:tabular-nums}
-.mi-par b,.toc-fig b{font-weight:600;color:var(--ink)}
-.mi-act{color:var(--ink-3);white-space:nowrap}
-.toc-fig small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.toc-fig{text-align:right;white-space:nowrap;font:400 11.5px/1.4 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.toc-fig b{font-weight:600;color:var(--ink)}
 .mi-fig-none{color:var(--ink-4);font:italic 11px/1.3 var(--font-body)}
-.mi-mmeta{display:none}
+.mi-mmeta{display:flex;flex-wrap:wrap;gap:3px 12px;margin:4px 0 0;color:var(--ink-3);font:400 11px/1.35 var(--font-ui)}
+.mi-mmeta span:empty{display:none}
+.mi-mmeta span+span:not(:empty)::before{content:"·";margin-right:12px;color:var(--ink-4)}
 /* An opened family. The column head is a printed association band -- solid
    ink, paper-white caps -- and the rows sit on the ground beneath it. */
 .kept{margin:2px 0 18px 72px}
@@ -704,12 +700,12 @@ a.btn{text-decoration:none}
 .model-compare-bar .btn-p{background:transparent;color:var(--gold);border-color:var(--gold)}
 .model-compare-bar .btn-p:hover{background:transparent;color:var(--gold)}
 @media (max-width:1179px){
-  .mi-table{min-width:0}.mi-grid,.mi-row>.toc-item{grid-template-columns:minmax(160px,1.3fr) minmax(130px,1fr) 82px 94px 78px 62px}.kept{margin-left:64px}
+  .mi-table{min-width:0}.kept{margin-left:64px}
 }
 @media (max-width:719px){
   .mi-table{min-width:0}
   .mi-band{gap:4px 12px;padding:9px 0 12px}.mi-band-title{gap:8px}.mi-title{font-size:28px}.mi-intro{flex-basis:100%;font-size:11px;line-height:1.35}
-  .mi-head{display:none}.mi-rail{padding:11px 0 6px}.mi-row{grid-template-columns:24px 32px minmax(0,1fr);padding:9px 0}.mi-row>.toc-item{display:block;padding:3px 0}.mi-row>.toc-item .mi-type,.mi-row>.toc-item .mi-rel,.mi-row>.toc-item .mi-par,.mi-row>.toc-item .mi-ctx,.mi-row>.toc-item .toc-fig{display:none}.mi-nm{font-size:17px}.mi-mmeta{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:4px;font:450 9.5px/1.3 var(--font-mono);color:var(--ink-3)}.mm-t{color:var(--ink-2)}.mi-mmeta span:empty{display:none}
+  .mi-rail{gap:5px 9px;padding:14px 0 8px}.mi-rail-t{font-size:19px}.mi-rail-m{font-size:10.5px}.mi-rail-d{font-size:9.5px}.mi-row{grid-template-columns:24px 32px minmax(0,1fr);padding:7px 0}.mi-row>.toc-item{padding:5px 0}.mi-nm{font-size:17px}.mi-mmeta{gap:3px 8px;margin-top:4px;font-size:10px}.mi-mmeta span+span:not(:empty)::before{margin-right:8px}.mm-t{color:var(--ink-2)}
   .kept{margin-left:56px}.kept-head{display:none}.kept-row{grid-template-columns:1fr 1fr;gap:9px}.kept-who{grid-column:1/-1}.kept-tok{text-align:left}.kept-ctx,.kept-ver{text-align:left}.mi-reading{display:block}.mi-reading-k{margin-bottom:7px}.model-compare-bar{display:block;bottom:8px}.model-compare-actions{margin-top:8px}.model-compare-actions .btn{flex:1}
 }
 
@@ -946,8 +942,8 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .crumb{font:400 13px/1.5 var(--font-ui);color:var(--ink-3);margin-bottom:20px}
 .crumb a{color:var(--ink-3)}
 /* A numbered section: the sequence is the argument, so it carries a number. */
-.psec{margin-top:40px;border-top:1px solid var(--rule-2);padding-top:18px}
-.psec>h2{font:400 30px/1.15 var(--font-display);letter-spacing:-.01em;margin-bottom:14px}
+.psec{margin-top:28px;border-top:1px solid var(--rule-2);padding-top:16px}
+.psec>h2{font:400 26px/1.18 var(--font-display);letter-spacing:-.01em;margin-bottom:11px}
 .psec>h2 .g{font-family:var(--font-ui);font-weight:400;font-size:13px}
 .psec-n{display:flex;align-items:baseline;gap:13px;margin-bottom:4px}
 .psec-n i{font:400 12px/1 var(--font-mono);font-style:normal;color:var(--sel)}
@@ -965,7 +961,7 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
   gap:var(--recipe-column-gap);align-items:start;margin-top:28px}
 .recipe-main{min-width:0}
 .recipe-rail{position:sticky;top:112px;border-top:2px solid var(--ink);padding-top:14px}
-.recipe-rail section+section{border-top:1px solid var(--rule-2);margin-top:24px;padding-top:15px}
+.recipe-rail section+details{border-top:1px solid var(--rule-2);margin-top:18px;padding-top:12px}
 .recipe-rail h2{font:700 10.5px/1.35 var(--font-ui);letter-spacing:.14em;
   text-transform:uppercase;color:var(--sel);margin-bottom:11px}
 .recipe-rail dl{display:grid;gap:8px}
@@ -974,6 +970,11 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .recipe-rail p{margin-top:12px;color:var(--ink-3);font:400 12.5px/1.55 var(--font-ui)}
 /* The tier is carried by the drawn mark, not by a tinted first letter. */
 .recipe-rail ul{display:grid;gap:9px;color:var(--ink-2);font:400 12.5px/1.45 var(--font-ui)}
+.recipe-provenance>summary{cursor:pointer;list-style:none;color:var(--ink-3);font:700 10px/1.4 var(--font-ui);letter-spacing:.1em;text-transform:uppercase}
+.recipe-provenance>summary::-webkit-details-marker{display:none}
+.recipe-provenance>summary::after{content:"＋";float:right;color:var(--sel)}
+.recipe-provenance[open]>summary::after{content:"−"}
+.recipe-provenance .pkey{margin-top:12px}
 /* The collation statement: the one place the product asserts identity.
    Change any part and it is a different record with a different id. */
 .collation{display:grid;grid-template-columns:minmax(0,1fr);
@@ -991,11 +992,11 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
 .recipe-actions .copy{min-height:var(--ctl-h);padding:0 15px;background:transparent;
   color:var(--sel);border:1px solid var(--gold);border-radius:4px;font:400 13px var(--font-ui)}
 .recipe-actions .copy:hover{background:var(--sel-bg);color:var(--sel);border-color:var(--gold)}
-.recipe-meta{display:flex;flex-wrap:wrap;gap:8px 22px;padding:16px 0 0;
-  color:var(--ink-3);font:400 13px/1.5 var(--font-ui)}
-.recipe-meta b{font:400 13px var(--font-ui);letter-spacing:0;text-transform:none;
+.recipe-meta{display:flex;flex-wrap:wrap;gap:5px 16px;padding:10px 0 0;
+  color:var(--ink-3);font:400 11.5px/1.45 var(--font-ui)}
+.recipe-meta b{font:600 11.5px var(--font-ui);letter-spacing:0;text-transform:none;
   color:var(--ink-3);margin-right:4px}
-.recipe-status{margin-top:0}
+.recipe-status{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule-2);gap:7px 13px}
 
 /* ---------- Lite/Pro recipe composer ---------------------------------- */
 /* Lite renders as a reading copy: section titles move to the book serif,
@@ -1223,7 +1224,7 @@ tr.det>td{padding:0;border-bottom:1px solid var(--rule-2)}
   .recipe-heading-copy>h1{font-size:39px;max-width:15ch}
   .recipe-heading-copy>p.lede{margin-top:11px;font-size:15px}
   .recipe-rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule-2);padding-top:13px}
-  .recipe-rail section+section{border-top:0;margin-top:0;padding-top:0}
+  .recipe-rail section+details{border-top:0;margin-top:0;padding-top:0}
   .recipe-actions .copy{width:100%}
   .det-grid{grid-template-columns:minmax(0,1fr)}
   .assump{padding:9px}

@@ -235,5 +235,12 @@
     }
   ],
   "updated": "2026-09-07",
-  "builder": "blazux"
+  "builder": "blazux",
+  "community_interest": {
+    "kind": "github_repository",
+    "stars": 409,
+    "forks": 60,
+    "checked": "2026-10-08",
+    "source": "https://github.com/blazux/qwen3.8-Flash-DGX"
+  }
 }

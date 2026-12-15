@@ -90,5 +90,12 @@
     }
   ],
   "updated": "2026-09-05",
-  "builder": "azampatti"
+  "builder": "azampatti",
+  "community_interest": {
+    "kind": "github_repository",
+    "stars": 35,
+    "forks": 2,
+    "checked": "2026-10-08",
+    "source": "https://github.com/azampatti/GB10-3.8-Flash-Next"
+  }
 }

@@ -313,21 +313,42 @@ function featureNovelty(s, chosen) {
   });
   return (newHardware ? 2 : 0) + (newEngine ? 1 : 0);
 }
+function featureCommunityScore(s) {
+  var c = s.community_interest || {};
+  var count = (c.stars || 0) + (c.forks || 0);
+  // Dated cumulative popularity helps break close quality rankings; it is not
+  // treated as growth or a trending rate.
+  return count > 0 ? Math.min(1.5, Math.log(1 + count) / Math.LN10 * 0.5) : 0;
+}
+function featureRecipeScore(s) {
+  var caps = s.capabilities || {}, run = s.run || {}, steps = run.steps || [];
+  var tier = { box: 3, forum: 2, vendor: 1, none: 0 };
+  var context = caps.max_context || caps.long_context || 0;
+  var capabilityCount = ["vision", "video", "tools", "thinking"].filter(function (key) {
+    return caps[key] === true;
+  }).length;
+  return (tier[s.provenance_tier] || 0) + featureCommunityScore(s) +
+    Math.min(speeds(s).length, 5) * 0.55 +
+    (repDecode(s) ? 0.8 : 0) +
+    (run.command ? 0.7 : 0) +
+    (steps.length >= 2 ? 0.3 : 0) +
+    (context >= 524288 ? 1.2 : context >= 262144 ? 0.4 : 0) +
+    capabilityCount * 0.18 - complexity(s) * 0.08;
+}
 function featuredRecipes(m, list) {
+  var eligible = list.filter(function (s) { return !s.superseded_by; });
   var chosen = [], baseline = baselineSetup(m);
-  if (baseline && list.some(function (s) { return s.id === baseline.id; })) chosen.push(baseline);
-  while (chosen.length < 5 && chosen.length < list.length) {
-    var candidates = list.filter(function (s) {
+  if (baseline && eligible.some(function (s) { return s.id === baseline.id; })) chosen.push(baseline);
+  while (chosen.length < 5 && chosen.length < eligible.length) {
+    var candidates = eligible.filter(function (s) {
       return !chosen.some(function (x) { return x.id === s.id; });
     });
     candidates.sort(function (a, b) {
-      var d = featureEvidenceRank(a) - featureEvidenceRank(b);
+      var d = featureRecipeScore(b) - featureRecipeScore(a);
+      if (d) return d;
+      d = featureEvidenceRank(a) - featureEvidenceRank(b);
       if (d) return d;
       d = featureNovelty(b, chosen) - featureNovelty(a, chosen);
-      if (d) return d;
-      d = (repDecode(b) ? 1 : 0) - (repDecode(a) ? 1 : 0);
-      if (d) return d;
-      d = ((b.run || {}).command ? 1 : 0) - ((a.run || {}).command ? 1 : 0);
       if (d) return d;
       d = complexity(a) - complexity(b);
       if (d) return d;
@@ -351,7 +372,15 @@ function featuredContext(s) {
 }
 function featuredRecipeLabel(s) {
   var v = s.variation || {}, quant = v.quant_detail || v.quant || v.format || "Build";
-  return pubName(v.publisher) + " · " + String(quant).split(/[;,]/)[0].trim();
+  var descriptor = String(quant).split(/[;,：:\u2014]/)[0].trim();
+  if (!descriptor || descriptor.length > 34) descriptor = String(v.quant || v.format || "Build").trim();
+  var publisher = pubName(v.publisher), label = [publisher, descriptor].filter(Boolean).join(" · ");
+  return label.length > 44 ? descriptor : label;
+}
+function featuredBuilderCredit(s) {
+  if (!s.builder) return "";
+  return '<span class="featured-builder">by <a href="#/publishers/' + esc(s.builder) + '">' +
+    esc(pubName(s.builder)) + "</a></span>";
 }
 function modelSearchBlob(m) {
   var a = m.architecture || {};
@@ -1323,31 +1352,16 @@ function typeWord(m) {
   });
   return mods.length ? w + " \u00b7 " + mods.join(" \u00b7 ") : w;
 }
-function paramsCell(a) {
-  if (a.params_total_b == null) return na();
-  var t = "<b>" + esc(a.params_total_b + "B") + "</b>";
-  if (a.params_active_b != null && a.params_active_b !== a.params_total_b)
-    t += ' <span class="mi-act">\u00b7 ' + esc(a.params_active_b + "B") + "</span>";
-  else if (a.params_active_b == null && a.kind !== "dense")
-    t += ' <span class="mi-act">\u00b7 ' + esc("active not recorded") + "</span>";
-  return t;
-}
 function miBand() {
   var gens = seriesOf(D.model_order.map(function (id) { return MODELS[id]; }));
   return '<section class="mi-band">' +
-    '<div class="mi-band-title"><span class="mi-kicker">' + esc("Index") + "</span>" +
+    '<div class="mi-band-title"><span class="mi-kicker">' + esc("Contents") + "</span>" +
     '<h1 class="mi-title">' + esc("Models") + "</h1></div>" +
     '<p class="mi-intro">' +
       esc(D.model_order.length + " model families · " + gens.length +
         " released series · " + SETUPS.length +
         " recipes. Select a family to preview featured builds.") +
     "</p></section>";
-}
-function miHead() {
-  return '<div class="mi-head"><span class="mi-head-sp" aria-hidden="true"></span>' +
-    '<div class="mi-head-g mi-grid"><div>' + esc("Model") + '</div><div>' + esc("Type") + "</div>" +
-    '<div class="r">' + esc("Released") + '</div><div class="r">' + esc("Params \u00b7 active") + "</div>" +
-    '<div class="r">' + esc("Context") + '</div><div class="r r0">' + esc("Recipes") + "</div></div></div>";
 }
 function miGroups(list, sel) {
   var n = 0;
@@ -1369,14 +1383,12 @@ function miFam(m, num, on) {
   var a = m.architecture || {}, c = m.context || {}, recs = modelRecipes(m.id).length;
   var open = !!state.mopen[m.id], cmp = state.mcompare.indexOf(m.id) >= 0;
   var previewOpen = state.modelOpen === m.id;
-  var bits = [a.kind === "moe" ? "MoE" : (a.kind || "architecture not recorded")];
-  if (a.params_total_b != null) bits.push(a.params_total_b + "B total");
-  if (a.params_active_b != null) bits.push(a.params_active_b + "B active");
-  else if (a.kind === "dense") bits.push("all active");
-  var rel = releasedWord(m.released);
-  bits.push(rel ? "released " + rel : "launch date not recorded");
   var intro = introText(m.summary, 168);
-  var mmeta = [typeWord(m), a.params_total_b != null ? a.params_total_b + "B" : null,
+  var paramSummary = a.params_total_b == null ? null : a.params_total_b + "B total" +
+    (a.params_active_b != null && a.params_active_b !== a.params_total_b
+      ? " / " + a.params_active_b + "B active"
+      : (a.kind === "dense" || a.params_active_b === a.params_total_b ? " / all active" : " / active not stated"));
+  var mmeta = [typeWord(m), paramSummary,
     m.released || null, c.native != null ? ctx(c.native) : null].filter(Boolean);
   return '<li class="mi-fam' + (cmp ? " is-cmp" : "") + '" data-fam="' + esc(m.id) + '">' +
     '<div class="mi-row">' +
@@ -1390,19 +1402,13 @@ function miFam(m, num, on) {
     '<a class="toc-item' + (on ? " is-sel" : "") + '" href="#/models/' + esc(m.id) +
       '" data-model-select="' + esc(m.id) + '" aria-expanded="' + previewOpen + '" aria-controls="featured-' + esc(m.id) + '"' +
       (on ? ' data-toc-selected="true" aria-current="true"' : "") + '>' +
-      '<span class="mi-cell mi-name"><span class="mi-nm">' + esc(m.name) +
-        '</span><span class="mi-leader" aria-hidden="true"></span></span>' +
-      '<span class="mi-cell mi-type">' + esc(typeWord(m)) + "</span>" +
-      '<span class="mi-cell mi-rel">' + (m.released ? esc(m.released) : na()) + "</span>" +
-      '<span class="mi-cell mi-par">' + paramsCell(a) + "</span>" +
-      '<span class="mi-cell mi-ctx">' + (c.native != null ? esc(ctx(c.native)) : na("not stated")) + "</span>" +
-      '<span class="toc-fig">' + (recs
-        ? "<b>" + recs + "</b><small>" + esc(recs === 1 ? "recipe" : "recipes") + "</small>"
-        : '<span class="mi-fig-none">' + esc("none yet") + "</span>") + "</span>" +
-      '<span class="mi-mmeta" aria-hidden="true">' +
+      '<span class="mi-primary"><span class="mi-nm">' + esc(m.name) +
+        '</span><span class="mi-leader" aria-hidden="true"></span><span class="toc-fig">' + (recs
+          ? "<b>" + recs + "</b> " + esc(recs === 1 ? "recipe" : "recipes")
+          : '<span class="mi-fig-none">' + esc("no recipes yet") + "</span>") + "</span></span>" +
+      '<span class="mi-mmeta">' +
         '<span class="mm-t">' + esc(mmeta[0]) + '</span><span class="mm-p">' + esc(mmeta[1] || "") + "</span>" +
         '<span class="mm-r">' + esc(mmeta[2] || "") + '</span><span class="mm-c">' + esc(mmeta[3] || "") + "</span></span>" +
-      '<span class="toc-meta sr">' + esc(bits.join(" \u00b7 ")) + "</span>" +
       (intro ? '<span class="toc-intro sr">' + esc(intro) + "</span>" : "") +
     "</a></div>" +
     '<div class="kept' + (open && !baselineSetup(m) ? " kept-empty" : "") + '" id="kept-' + esc(m.id) + '"' +
@@ -1524,7 +1530,7 @@ function viewModelsHome() {
 
   h += '<div class="model-master mh-split mi-full">' +
     '<div class="mh-index">' +
-      '<div class="mi-scrollx"><div class="mi-table">' + miHead() + miGroups(list, sel) + miReading() + "</div></div>" +
+      '<div class="mi-scrollx"><div class="mi-table">' + miGroups(list, sel) + miReading() + "</div></div>" +
     "</div>" +
   "</div></div>";
   el("main").innerHTML = h;
@@ -2297,7 +2303,7 @@ function viewRecipe(id) {
      '<span class="mark m-none">' + esc(READY_GLYPH[readiness(s)] + " " + READY_WORD[readiness(s)]) + "</span>" +
      '<span class="mark m-none">' + esc(s.status || "status unrecorded") + "</span>" +
      '<span class="mark m-none">' + esc("updated " + (s.updated || "—") + " · " + freshness(s).word) + "</span></div>";
-  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div></div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><section><h2>PROVENANCE KEY</h2><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></section></aside></div></div>';
+  h += '<div class="psec">' + detailBody(s, { page: true }) + '</div></div><aside class="recipe-rail" aria-label="Recipe summary"><section><h2>CONDITION SUMMARY</h2><dl><dt>Headline</dt><dd>' + esc(condition) + '</dd><dt>Memory</dt><dd>' + esc(req.memory_gb == null ? "not recorded" : gb(req.memory_gb)) + '</dd><dt>Hardware</dt><dd>' + esc(hwFirstLabel(s) || "not recorded") + '</dd></dl><p>Compatibility is checked only in My Hardware; this recipe is not a bare fits claim.</p></section><details class="recipe-provenance"><summary>How to read evidence</summary><ul class="pkey">' + provenance.map(function (x) { return '<li><span class="pmark" data-tier="' + x.tier + '" aria-hidden="true"></span>' + esc(x.t) + '</li>'; }).join("") + '</ul><p>Confidence dimensions remain separate; they are not a ranking.</p></details></aside></div></div>';
   el("main").innerHTML = h;
 }
 function featuredRecipeTable(m, list) {
@@ -2306,13 +2312,14 @@ function featuredRecipeTable(m, list) {
     var r = repDecode(s), verify = featuredVerification(s);
     var device = hwLabels(s).join(" · ") || "Not recorded";
     var engine = (ENG[(s.engine || {}).id] || {}).name || (s.engine || {}).id || "Not recorded";
-    return '<tr><th scope="row"><a href="#/recipes/' + esc(s.id) + '" title="' + esc(s.title) + '">' +
-      esc(featuredRecipeLabel(s)) + '</a></th><td data-label="TOK/s">' + (r ? esc(r.value + " " + r.unit) : "Not reported") +
+    return '<tr><th scope="row"><span class="featured-recipe-name"><a href="#/recipes/' + esc(s.id) + '" title="' + esc(s.title) + '">' +
+      esc(featuredRecipeLabel(s)) + '</a>' + featuredBuilderCredit(s) + '</span></th><td data-label="TOK/s">' + (r ? esc(r.value + " " + r.unit) : "Not reported") +
       '</td><td data-label="Device">' + esc(device) + '</td><td data-label="Engine">' + esc(engine) +
       '</td><td data-label="Context">' + esc(featuredContext(s)) +
       '</td><td data-label="Verified"><span class="featured-verification" title="' + esc(verify[1]) + '">' + esc(verify[0]) + "</span></td></tr>";
   }).join("");
   return '<section class="model-featured" aria-labelledby="featured-title-' + esc(m.id) + '"><h2 id="featured-title-' + esc(m.id) + '">Featured recipes</h2>' +
+    '<p class="featured-method">' + esc("Ranked by evidence, reproducibility and useful range; dated stars and forks add a popularity signal, not a growth rate.") + "</p>" +
     '<div class="featured-table-scroll"><table class="featured-table"><caption>' + esc("Featured builds for " + m.name) +
     '</caption><thead><tr><th scope="col">Recipe</th><th scope="col">TOK/s</th><th scope="col">Device</th>' +
     '<th scope="col">Engine</th><th scope="col">Context</th><th scope="col">Verified</th></tr></thead><tbody>' + rows +

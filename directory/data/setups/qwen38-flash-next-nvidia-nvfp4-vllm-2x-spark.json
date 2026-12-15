@@ -334,6 +334,13 @@
   ],
   "provenance_tier": "forum",
   "builder": "mia-ai-lab",
+  "community_interest": {
+    "kind": "github_repository",
+    "stars": 404,
+    "forks": 49,
+    "checked": "2026-10-08",
+    "source": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Dual-DGX-Sparks"
+  },
   "sources": [
     {
       "url": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Dual-DGX-Sparks",

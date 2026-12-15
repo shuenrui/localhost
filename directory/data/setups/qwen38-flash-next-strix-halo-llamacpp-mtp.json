@@ -318,6 +318,13 @@
   ],
   "provenance_tier": "forum",
   "builder": "drluoto",
+  "community_interest": {
+    "kind": "github_repository",
+    "stars": 10,
+    "forks": 0,
+    "checked": "2026-10-08",
+    "source": "https://github.com/drluoto/flash-next-strix-halo"
+  },
   "sources": [
     {
       "url": "https://github.com/ggml-org/llama.cpp/discussions/27950",

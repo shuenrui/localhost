@@ -120,6 +120,15 @@ Required: `id`, `title`, `model`, `variation`, `engine`, `hardware`,
                                      // team whose recipe/numbers this setup is,
                                      // when different from the checkpoint publisher
 
+  "community_interest": {           // optional dated popularity snapshot
+    "kind": "github_repository",
+    "stars": 123,
+    "forks": 45,
+    "checked": "2026-10-08",
+    "source": "https://github.com/org/repo"
+  },                                  // cumulative counts; not a growth/trend rate
+  "superseded_by": "setup-id"       // optional -> setups/: retained history, excluded from featured picks
+
   "requirements": {
     "memory_gb": 30,                 // resident: weights + KV + draft
     "disk_gb": 27,                   // download footprint

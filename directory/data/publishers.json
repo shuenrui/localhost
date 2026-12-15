@@ -54,6 +54,12 @@
       "role": "DGX Spark serving recipes: the 27B SGLang stack and the single-Spark Flash-Next build.",
       "url": "https://github.com/MiaAI-Lab"
     },
+    "tensorfold": {
+      "name": "TensorFold",
+      "kind": "quant-shop",
+      "role": "MLX model conversions, including the Qwen3.8-Flash-Next 4-bit checkpoint with native MTP.",
+      "url": "https://huggingface.co/TensorFold"
+    },
     "albond": {
       "name": "Albond",
       "kind": "builder",
