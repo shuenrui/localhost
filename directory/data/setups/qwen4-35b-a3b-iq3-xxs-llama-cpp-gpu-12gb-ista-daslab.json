@@ -1,0 +1,100 @@
+{
+  "id": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab",
+  "title": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS on llama.cpp (RTX 3060 12 GB class)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "15.54 GB IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 + the n-gram table as shard 2 (BF16 40.96 GB or Q8_0 21.76 GB, the card's quick start symlinks it) from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 4766974,
+    "checkpoint": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "publisher": "ista-daslab",
+    "quant": "gguf-q3",
+    "quant_detail": "IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 + the n-gram table as shard 2 (BF16 40.96 GB or Q8_0 21.76 GB, the card's quick start symlinks it)",
+    "format": "gguf",
+    "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "revision": "6a7eea27f3085e7e74834fc20e4267ef8665f4db",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 15.54
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "gpu-12gb"
+  ],
+  "requirements": {
+    "memory_gb": 18,
+    "disk_gb": 15.54,
+    "min_vram_gb": 12,
+    "notes": "Estimate: model shard x 1.1 plus KV headroom; the n-gram table is read from SSD/RAM per the card. Not measured.",
+    "offload": {
+      "strategy": "pageable_ple",
+      "components": [
+        "cache_table"
+      ],
+      "intentional": true,
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "locator": "card quick start: \"The table is read with one lookup per token from the SSD, so its type changes neither VRAM nor speed.\" + the ln -s step that makes shard 2 the table",
+      "provenance": "vendor",
+      "date": "2026-12-16",
+      "note": "Model-author design: the n-gram (PLE) table is shard 2 by symlink and is read from SSD, so the file set is larger than the card class on purpose. The weight shard itself (15.54 GB) is not covered by that statement, which is booked as an open fit question instead."
+    }
+  },
+  "run": {
+    "repo": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "command": "llama-cli -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf -p \"Explain mixed-precision quantization.\" -ngl 99",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (build from source, or use a release binary)."
+      },
+      {
+        "kind": "do",
+        "text": "Download the quant and the n-gram table, then symlink the table into the shard slot, exactly as the card says:\nhf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF \\\n  --include \"*IQ3_XXS*.gguf\" \"ngram/*BF16*\" --local-dir .\nln -s ngram/Qwen4-35B-A3B-ngram-BF16.gguf Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-cli -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf -p \"Explain mixed-precision quantization.\" -ngl 99"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 from the Local Hosting Radar numbers held under SCHEMA social-ladder rung 3 (a post number needs a recipe with a run command). Nothing on this row is measured.",
+    "The card's quick start runs the IQ3_XXS build as a two-shard file: shard 1 is the model, shard 2 is a symlink to the n-gram (PLE) table. Size shown is shard 1 only; the symlinked table adds 40.96 GB (BF16) or 21.76 GB (Q8_0) on disk.",
+    "Hardware class gpu-12gb is the card's own target range (the community runs posted for this file used an RTX 3060 12 GB and 8 GB laptop/desktop cards); no memory figure here is measured."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "kind": "model",
+      "note": "model card (Text quick start): the download commands, the symlink and the llama-cli command are copied verbatim (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2,
+  "evidence": {
+    "open_questions": [
+      {
+        "id": "fit-12gb-weight-shard",
+        "type": "other",
+        "question": "No source says how much of the 15.54 GB IQ3_XXS weight shard sits in VRAM on a 12 GB card with -ngl 99; the card only documents the SSD-pageable table. Community runs report it starts on an RTX 3060 12 GB.",
+        "blocks": [
+          "fit_claim"
+        ],
+        "owner": "severus",
+        "status": "open",
+        "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "locator": "see the cited artifact + this row's caveats"
+      }
+    ]
+  }
+}

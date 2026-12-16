@@ -1,0 +1,110 @@
+{
+  "id": "qwen4-35b-a3b-ud-iq4-xs-betelgeuse-gpu-12gb-unsloth",
+  "title": "Qwen4-35B-A3B (UD-IQ4_XS (Unsloth Dynamic)) on Betelgeuse (RTX 3060 class)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "21.0 GB UD-IQ4_XS (Unsloth Dynamic), ~21 GB; the fork picks the build from the repository from unsloth/Qwen4-35B-A3B-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 31858394,
+    "checkpoint": "unsloth/Qwen4-35B-A3B-GGUF",
+    "publisher": "unsloth",
+    "quant": "gguf-q4",
+    "quant_detail": "UD-IQ4_XS (Unsloth Dynamic), ~21 GB; the fork picks the build from the repository",
+    "format": "gguf",
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 21.0
+  },
+  "engine": {
+    "id": "betelgeuse",
+    "config": "as documented in the Betelgeuse README at v0.10.0",
+    "image": null,
+    "requires_fork": true,
+    "draft_model": null,
+    "spec_decode": "other",
+    "flags": [],
+    "fork_revision": {
+      "repo": "https://github.com/Betelgeuse-AI/Betelgeuse",
+      "branch": "main",
+      "commits": [
+        "c4a4d2fb0e77171046e83e90717ae90d179ae30a"
+      ],
+      "resolution": "exact",
+      "anchor_date": "2026-12-16",
+      "source": "https://api.github.com/repos/Betelgeuse-AI/Betelgeuse/git/ref/tags/v0.10.0",
+      "retrieved": "2026-12-16",
+      "note": "tag v0.10.0 peeled to this commit via the GitHub API; the README and docs/hardware.md quoted in this row were read at that commit"
+    }
+  },
+  "hardware": [
+    "gpu-12gb"
+  ],
+  "requirements": {
+    "memory_gb": 18,
+    "disk_gb": 21.0,
+    "min_vram_gb": 12,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured. The fork's whole point is streaming routed experts from NVMe into a bounded VRAM pool.",
+    "offload": {
+      "strategy": "hybrid",
+      "components": [
+        "weights",
+        "kv_pool"
+      ],
+      "intentional": true,
+      "source": "https://github.com/Betelgeuse-AI/Betelgeuse/blob/c4a4d2fb0e77171046e83e90717ae90d179ae30a/docs/hardware.md",
+      "locator": "docs/hardware.md at the pinned commit: \"Minimums for the validated profiles: 12 GiB VRAM, 16 GB system RAM, NVIDIA driver 580+\"",
+      "provenance": "vendor",
+      "date": "2026-12-16",
+      "note": "Same validated host-RAM profile; the unsloth UD-IQ4_XS file is bigger than the VRAM class, so the split between pinned experts and host memory is untested on our side."
+    }
+  },
+  "run": {
+    "repo": "https://github.com/Betelgeuse-AI/Betelgeuse",
+    "command": "betelgeuse serve unsloth/Qwen4-35B-A3B-GGUF",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Betelgeuse (the README's one-line installer):\ncurl -fsSL https://github.com/Betelgeuse-AI/Betelgeuse/releases/latest/download/install.sh -o install.sh && sh install.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "betelgeuse serve unsloth/Qwen4-35B-A3B-GGUF"
+      }
+    ],
+    "repo_commit": "c4a4d2fb0e77171046e83e90717ae90d179ae30a"
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
+    "The README writes the argument as a placeholder (<org/hf-repository>); this row fills it with the repository the community numbers were posted for. No variant flag from the fork is added here.",
+    "The community runs behind these numbers used the fork's adaptive DFlash2 speculative decode, which is why spec_decode is not 'none'."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://github.com/Betelgeuse-AI/Betelgeuse/blob/c4a4d2fb0e77171046e83e90717ae90d179ae30a/README.md",
+      "kind": "docs",
+      "note": "README at tag v0.10.0: the generic form 'betelgeuse serve <org/hf-repository>' is used with this repository substituted; the same README lists qwen4-35b-a3b as a supported model"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2,
+  "evidence": {
+    "open_questions": [
+      {
+        "id": "fit-12gb-unsloth-file-size",
+        "type": "other",
+        "question": "The UD-IQ4_XS quant of this repository is a multi-shard file above the 12 GB VRAM class; the fork documents a 12 GiB VRAM + 16 GB RAM validated profile but not this file's split, so the size booked here is the shard-1 figure and stays untested.",
+        "blocks": [
+          "fit_claim"
+        ],
+        "owner": "severus",
+        "status": "open",
+        "source": "https://github.com/Betelgeuse-AI/Betelgeuse/blob/c4a4d2fb0e77171046e83e90717ae90d179ae30a/README.md",
+        "locator": "see the cited artifact + this row's caveats"
+      }
+    ]
+  }
+}

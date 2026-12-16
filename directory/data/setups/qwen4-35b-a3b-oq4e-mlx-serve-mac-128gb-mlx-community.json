@@ -1,0 +1,78 @@
+{
+  "id": "qwen4-35b-a3b-oq4e-mlx-serve-mac-128gb-mlx-community",
+  "title": "Qwen4-35B-A3B oQ4e-mtp on mlx-serve (128 GB Mac)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "35.22 GB oQ4e mixed-precision MLX (4.958 bits/weight average), 35.22 GB total including the 12.8 GB n-gram table and the 0.51 GB MTP head from mlx-community/Qwen4-35B-A3B-oQ4e-mtp; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 121141,
+    "checkpoint": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "publisher": "mlx-community",
+    "quant": "mlx-4",
+    "quant_detail": "oQ4e mixed-precision MLX (4.958 bits/weight average), 35.22 GB total including the 12.8 GB n-gram table and the 0.51 GB MTP head",
+    "format": "mlx",
+    "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 35.22
+  },
+  "engine": {
+    "id": "mlx-serve",
+    "config": "as documented in mlx-serve docs/cli.md at v26.12.4",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": []
+  },
+  "hardware": [
+    "mac-128gb"
+  ],
+  "requirements": {
+    "memory_gb": 40,
+    "disk_gb": 35.22,
+    "min_vram_gb": null,
+    "notes": "Card states 35.2 GB weights resident (or 22.4 GB with SSD n-gram offload); KV and runtime buffers come on top. Not measured."
+  },
+  "run": {
+    "repo": "https://github.com/ddalcu/mlx-serve",
+    "command": "mlx-serve --model ~/.mlx-serve/models/mlx-community/Qwen4-35B-A3B-oQ4e-mtp --serve --port 11234",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install the mlx-serve command-line server:\nbrew install mlx-serve"
+      },
+      {
+        "kind": "do",
+        "text": "Fetch the checkpoint into the mlx-serve model directory (the card warns this repo needs Trust Remote Code)."
+      },
+      {
+        "kind": "cmd",
+        "text": "mlx-serve --model ~/.mlx-serve/models/mlx-community/Qwen4-35B-A3B-oQ4e-mtp --serve --port 11234"
+      }
+    ],
+    "repo_commit": "83e69b6f65749c5e677364985e0c1334648226ad"
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3 (an M5 Max 128 GB). Nothing on this row is measured.",
+    "docs/cli.md writes the model argument as a PATH; this row fills it with the mlx-community snapshot directory under the engine's own model dir. No tuning flag is added.",
+    "The card marks this checkpoint as needing Trust Remote Code: loading runs Python shipped in the repository."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://github.com/ddalcu/mlx-serve/blob/83e69b6f65749c5e677364985e0c1334648226ad/docs/cli.md",
+      "kind": "docs",
+      "note": "CLI and server flags at tag v26.12.4: 'mlx-serve --model PATH --serve --port N' with PATH a model directory; the example path shape ~/.mlx-serve/models/<org>/<repo> is the docs' own"
+    },
+    {
+      "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "kind": "model",
+      "note": "model card: sizes (35.215 GB / 32.797 GiB), the Trust Remote Code warning and the SSD n-gram offload (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

@@ -1,0 +1,71 @@
+{
+  "id": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-gpu-12gb-openbmb",
+  "title": "MiniCPM5-15B-A2.5B Q4_K_M on llama.cpp (RTX 3060 class)",
+  "model": "minicpm5-15b-a2-5b",
+  "status": "untested",
+  "slug_note": "9.12 GB Q4_K_M GGUF, 9.12 GB (the card's llama.cpp section runs this file; the model repo itself ships safetensors) from openbmb/MiniCPM5-15B-A2.5B; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 61401,
+    "checkpoint": "openbmb/MiniCPM5-15B-A2.5B",
+    "publisher": "openbmb",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M GGUF, 9.12 GB (the card's llama.cpp section runs this file; the model repo itself ships safetensors)",
+    "format": "gguf",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "revision": "060a32668a2363f99451509bac436c103e7c5268",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 9.12
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "gpu-12gb"
+  ],
+  "requirements": {
+    "memory_gb": 12,
+    "disk_gb": 9.12,
+    "min_vram_gb": 12,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom at the card's -c 8192. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "command": "./llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Build llama.cpp b12847 or later with -DGGML_CUDA=ON (the card's install block)."
+      },
+      {
+        "kind": "do",
+        "text": "Take MiniCPM5-15B-A2.5B-Q4_K_M.gguf from the MiniCPM5 GGUF release the card links."
+      },
+      {
+        "kind": "cmd",
+        "text": "./llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
+    "The command uses -m on a local file, so the GGUF has to be on disk first; the card's own download step names the sibling GGUF release, and the repository in this row is the model the card documents."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "kind": "model",
+      "note": "model card, Llama.cpp section: the ./llama-server command is copied verbatim (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

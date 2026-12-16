@@ -1,0 +1,90 @@
+{
+  "id": "qwen4-35b-a3b-nvfp4-basalt-rtx-5090-jesdga",
+  "title": "Qwen4-35B-A3B NVFP4 pack on Basalt (RTX 5090)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "34.38 GB Qwen4-35B-A3B-NVFP4.basalt, 34.38 GB (the repo also ships MXFP8.basalt 61.87 GB) from jesdga/Qwen4-35B-A3B-Basalt; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 4162992,
+    "checkpoint": "jesdga/Qwen4-35B-A3B-Basalt",
+    "publisher": "jesdga",
+    "quant": "nvfp4",
+    "quant_detail": "Qwen4-35B-A3B-NVFP4.basalt, 34.38 GB (the repo also ships MXFP8.basalt 61.87 GB)",
+    "format": "unknown",
+    "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+    "revision": "e986e975935d96b01f491dd9f9bf4ca9dce112d5",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 34.38
+  },
+  "engine": {
+    "id": "basalt",
+    "config": "as documented in the Basalt README at v0.8.0",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "other",
+    "flags": []
+  },
+  "hardware": [
+    "rtx-5090"
+  ],
+  "requirements": {
+    "memory_gb": 40,
+    "disk_gb": 34.38,
+    "min_vram_gb": 32,
+    "notes": "Estimate: file size x 1.1 plus KV headroom at the README's int8 KV. Not measured.",
+    "offload": {
+      "strategy": "hybrid",
+      "components": [
+        "weights"
+      ],
+      "intentional": true,
+      "source": "https://github.com/jesdga95/basalt/blob/v0.8.0/README.md",
+      "locator": "README at tag v0.8.0: keeps the parts that fit in VRAM \"with what does not fit in VRAM (the experts of a mixture-of-experts model) in system RAM, and optionally on more GPUs\" + \"Enough system RAM for the experts that do not fit in VRAM.\"",
+      "provenance": "vendor",
+      "date": "2026-12-16",
+      "note": "Engine author design: experts that do not fit in VRAM live in system RAM, which is why a 34.4 GB pack runs on a 32 GB card."
+    }
+  },
+  "run": {
+    "repo": "https://github.com/jesdga95/basalt",
+    "command": "bin/basalt serve --config basalt_config.json",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Build or install Basalt (README: cmake --workflow --preset release, or grab the release folder and uv sync)."
+      },
+      {
+        "kind": "cmd",
+        "text": "uv tool run --from huggingface-hub hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models"
+      },
+      {
+        "kind": "do",
+        "text": "Write basalt_config.json exactly as the README example (models/Qwen4-35B-A3B-NVFP4.basalt, alias qwen4, gpu 0, kv int8, max-context 8192, server port 8080)."
+      },
+      {
+        "kind": "cmd",
+        "text": "bin/basalt serve --config basalt_config.json"
+      }
+    ],
+    "repo_commit": "v0.8.0"
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3 (single Blackwell card). Nothing on this row is measured.",
+    "The README's Qwen4 example is written for one Blackwell card with kv int8 and max-context 8192; larger contexts are not what the docs book.",
+    "Basalt packs are their own file format (.basalt), so the format field is 'unknown' rather than gguf or safetensors.",
+    "Our own DGX Spark measurement of this engine exists (setup qwen4-35b-a3b-nvfp4-basalt-spark) — it is a different hardware class and is not carried onto this row."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://github.com/jesdga95/basalt/blob/v0.8.0/README.md",
+      "kind": "docs",
+      "note": "README at tag v0.8.0: the download command, the config example and 'bin/basalt serve --config basalt_config.json' are copied verbatim"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

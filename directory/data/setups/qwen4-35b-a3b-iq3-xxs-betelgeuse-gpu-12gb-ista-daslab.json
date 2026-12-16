@@ -1,0 +1,94 @@
+{
+  "id": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab",
+  "title": "Qwen4-35B-A3B (IQ3_XXS (GSQ-RCO)) on Betelgeuse (RTX 3060 class)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "15.54 GB IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 (+ symlinked n-gram table) from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 4766974,
+    "checkpoint": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "publisher": "ista-daslab",
+    "quant": "gguf-q3",
+    "quant_detail": "IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 (+ symlinked n-gram table)",
+    "format": "gguf",
+    "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "revision": "6a7eea27f3085e7e74834fc20e4267ef8665f4db",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 15.54
+  },
+  "engine": {
+    "id": "betelgeuse",
+    "config": "as documented in the Betelgeuse README at v0.10.0",
+    "image": null,
+    "requires_fork": true,
+    "draft_model": null,
+    "spec_decode": "other",
+    "flags": [],
+    "fork_revision": {
+      "repo": "https://github.com/Betelgeuse-AI/Betelgeuse",
+      "branch": "main",
+      "commits": [
+        "c4a4d2fb0e77171046e83e90717ae90d179ae30a"
+      ],
+      "resolution": "exact",
+      "anchor_date": "2026-12-16",
+      "source": "https://api.github.com/repos/Betelgeuse-AI/Betelgeuse/git/ref/tags/v0.10.0",
+      "retrieved": "2026-12-16",
+      "note": "tag v0.10.0 peeled to this commit via the GitHub API; the README and docs/hardware.md quoted in this row were read at that commit"
+    }
+  },
+  "hardware": [
+    "gpu-12gb"
+  ],
+  "requirements": {
+    "memory_gb": 26,
+    "disk_gb": 15.54,
+    "min_vram_gb": 12,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured. The fork's whole point is streaming routed experts from NVMe into a bounded VRAM pool.",
+    "offload": {
+      "strategy": "hybrid",
+      "components": [
+        "weights",
+        "kv_pool"
+      ],
+      "intentional": true,
+      "source": "https://github.com/Betelgeuse-AI/Betelgeuse/blob/c4a4d2fb0e77171046e83e90717ae90d179ae30a/docs/hardware.md",
+      "locator": "docs/hardware.md at the pinned commit: \"Minimums for the validated profiles: 12 GiB VRAM, 16 GB system RAM, NVIDIA driver 580+\" and \"host-backed KV at 512K capacity needs ~3 GiB of history RAM ... on top of pinned experts\"",
+      "provenance": "vendor",
+      "date": "2026-12-16",
+      "note": "Engine author states the validated profile is 12 GiB VRAM plus 16 GB system RAM: experts are pinned, the rest is host-backed. The larger 15.54 GB GGUF is why the row stays untested."
+    }
+  },
+  "run": {
+    "repo": "https://github.com/Betelgeuse-AI/Betelgeuse",
+    "command": "betelgeuse serve ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Betelgeuse (the README's one-line installer):\ncurl -fsSL https://github.com/Betelgeuse-AI/Betelgeuse/releases/latest/download/install.sh -o install.sh && sh install.sh"
+      },
+      {
+        "kind": "cmd",
+        "text": "betelgeuse serve ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+      }
+    ],
+    "repo_commit": "c4a4d2fb0e77171046e83e90717ae90d179ae30a"
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
+    "The README writes the argument as a placeholder (<org/hf-repository>); this row fills it with the repository the community numbers were posted for. No variant flag from the fork is added here.",
+    "The community runs behind these numbers used the fork's adaptive DFlash2 speculative decode, which is why spec_decode is not 'none'."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://github.com/Betelgeuse-AI/Betelgeuse/blob/c4a4d2fb0e77171046e83e90717ae90d179ae30a/README.md",
+      "kind": "docs",
+      "note": "README at tag v0.10.0: the generic form 'betelgeuse serve <org/hf-repository>' is used with this repository substituted; the same README lists qwen4-35b-a3b as a supported model"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

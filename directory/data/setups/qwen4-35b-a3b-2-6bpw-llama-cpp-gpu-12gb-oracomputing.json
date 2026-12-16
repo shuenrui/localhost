@@ -1,0 +1,80 @@
+{
+  "id": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing",
+  "title": "Qwen4-35B-A3B Ora 2.6bpw on llama.cpp (RTX 3060 class)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "23.39 GB 2.6bpw Ora quant, 23.39 GB (two shards 11.87 + 11.52 GB) from oracomputing/Qwen4-35B-A3B-Ora-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 118305,
+    "checkpoint": "oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+    "publisher": "oracomputing",
+    "quant": "gguf-q2",
+    "quant_detail": "2.6bpw Ora quant, 23.39 GB (two shards 11.87 + 11.52 GB)",
+    "format": "gguf",
+    "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+    "revision": "9ec7eff2ded6ad0ed4b62ed43c0de63f1065e07b",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 23.39
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": []
+  },
+  "hardware": [
+    "gpu-12gb"
+  ],
+  "requirements": {
+    "memory_gb": 28,
+    "disk_gb": 23.39,
+    "min_vram_gb": 12,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom (KV is q8_0 per the card). Not measured.",
+    "offload": {
+      "strategy": "pageable_ple",
+      "components": [
+        "cache_table",
+        "weights"
+      ],
+      "intentional": true,
+      "source": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+      "locator": "card: \"The token embedding and the n-gram table stay in system RAM: 11.8 GB (2.6bpw) or 12.6 GB (3.5bpw).\" and \"--lazy-mode off keeps the n-gram table in system RAM, which needs about 12 GB of free RAM.\"",
+      "provenance": "vendor",
+      "date": "2026-12-16",
+      "note": "Model-author statement: ~11.8 GB of embedding + n-gram table lives in host RAM by design; the quantised experts are what the 12 GB card holds."
+    }
+  },
+  "run": {
+    "repo": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+    "command": "llama-server -hf oracomputing/Qwen4-35B-A3B-Ora-GGUF:2.6bpw -ngl 999 -fa on -c 65536 -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --lazy-mode off --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (the card's own requirement)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf oracomputing/Qwen4-35B-A3B-Ora-GGUF:2.6bpw -ngl 999 -fa on -c 65536 -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --lazy-mode off --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
+    "The card command carries --spec-type draft-mtp (MTP self-draft) and a 65536-token context with quantised KV (-ctk/-ctv q8_0), which is how it fits an 12 GB card."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+      "kind": "model",
+      "note": "model card: the llama-server command is copied verbatim (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

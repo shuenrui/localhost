@@ -1,0 +1,77 @@
+{
+  "id": "qwen4-35b-a3b-oq4e-omlx-mac-64gb-mlx-community",
+  "title": "Qwen4-35B-A3B oQ4e-mtp on oMLX (64 GB Mac)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "35.22 GB oQ4e mixed-precision MLX, 35.22 GB (quantized by oMLX v0.8.5 itself) from mlx-community/Qwen4-35B-A3B-oQ4e-mtp; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 121141,
+    "checkpoint": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "publisher": "mlx-community",
+    "quant": "mlx-4",
+    "quant_detail": "oQ4e mixed-precision MLX, 35.22 GB (quantized by oMLX v0.8.5 itself)",
+    "format": "mlx",
+    "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 35.22
+  },
+  "engine": {
+    "id": "omlx",
+    "config": "as documented in the oMLX README at v0.8.6rc2",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": []
+  },
+  "hardware": [
+    "mac-64gb"
+  ],
+  "requirements": {
+    "memory_gb": 40,
+    "disk_gb": 35.22,
+    "min_vram_gb": null,
+    "notes": "Card states 35.2 GB resident (22.4 GB with SSD n-gram offload). Not measured."
+  },
+  "run": {
+    "repo": "https://github.com/jundot/omlx",
+    "command": "omlx serve --model-dir ~/models",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install oMLX:\nbrew tap jundot/omlx https://github.com/jundot/omlx\nbrew install jundot/omlx/omlx"
+      },
+      {
+        "kind": "do",
+        "text": "Put the mlx-community snapshot in the model directory (the README's ~/models layout)."
+      },
+      {
+        "kind": "cmd",
+        "text": "omlx serve --model-dir ~/models"
+      }
+    ],
+    "repo_commit": "v0.8.6rc2"
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
+    "The README serves every model found in --model-dir; the directory placeholder is filled with the engine's own documented ~/models path, with the mlx-community snapshot placed inside it."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://github.com/jundot/omlx/blob/v0.8.6rc2/README.md",
+      "kind": "docs",
+      "note": "README at tag v0.8.6rc2: 'omlx serve --model-dir ~/models' is copied verbatim; the README also shows the ~/models directory layout"
+    },
+    {
+      "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "kind": "model",
+      "note": "model card: quantization provenance (oMLX oQe) and the SSD n-gram offload setting"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

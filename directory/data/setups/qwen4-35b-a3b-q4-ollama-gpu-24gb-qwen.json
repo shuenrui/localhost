@@ -1,0 +1,80 @@
+{
+  "id": "qwen4-35b-a3b-q4-ollama-gpu-24gb-qwen",
+  "title": "Qwen4-35B-A3B default tag on Ollama (RTX 4090 class)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "None GB ollama run qwen4 (the library's default tag; the community run that produced these numbers was a Q4 build) from Qwen/Qwen4-35B-A3B; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 331870,
+    "checkpoint": "Qwen/Qwen4-35B-A3B",
+    "publisher": "qwen",
+    "quant": "gguf-q4",
+    "quant_detail": "ollama run qwen4 -> qwen4:latest, 37 GB on the Ollama library page (the community run named a Q4 build; qwen4:35b-a3b-q4 is also 37 GB)",
+    "format": "gguf",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "revision_note": "source model HF main at 2026-12-16",
+    "size_gb": 37.0
+  },
+  "engine": {
+    "id": "ollama",
+    "config": "as published on the Ollama model page",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "gpu-24gb"
+  ],
+  "requirements": {
+    "memory_gb": 24,
+    "disk_gb": 37.0,
+    "min_vram_gb": 24,
+    "notes": "Not measured. Ollama picks its own context on a 24 GB card, so memory use is file size plus that KV.",
+    "offload": {
+      "strategy": "mmap",
+      "components": [
+        "weights"
+      ],
+      "intentional": false,
+      "source": "https://x.com/kyzoroX/status/2131405111817646314",
+      "locator": "post text: \"one 4090 test got 21 tok/s out of the box because it spilled into ram, then 146 once it ran fully on gpu\"",
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "note": "Reporter-stated, not engine-documented: at Ollama defaults the 37 GB tag spilled into system RAM on a 24 GB card. intentional=false because it is the default spill, not a configured offload."
+    }
+  },
+  "run": {
+    "repo": "https://ollama.com/library/qwen4",
+    "command": "ollama run qwen4",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Ollama."
+      },
+      {
+        "kind": "cmd",
+        "text": "ollama run qwen4"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3 (one RTX 4090, Q4). Nothing on this row is measured.",
+    "The held numbers are the spill story: 21 tok/s at Ollama's default (spilling into RAM) and 146 tok/s once fully on GPU. The default context Ollama picks on a big box drives that difference, so the recipe is untested until both settings are pinned.",
+    "File size is not stated on the model page for this tag, so no size is booked."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://ollama.com/library/qwen4",
+      "kind": "docs",
+      "note": "Ollama library page for qwen4: 'ollama run qwen4' is copied verbatim (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

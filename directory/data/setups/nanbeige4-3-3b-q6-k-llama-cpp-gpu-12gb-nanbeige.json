@@ -1,0 +1,67 @@
+{
+  "id": "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige",
+  "title": "Nanbeige4.3-3B Q6_K on llama.cpp (RTX 3060 class)",
+  "model": "nanbeige4-3-3b",
+  "status": "untested",
+  "slug_note": "3.72 GB Q6_K, 3.72 GB (also published: BF16, Q8_0, Q4_K_M) from Nanbeige/Nanbeige4.3-3B-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 150699,
+    "checkpoint": "Nanbeige/Nanbeige4.3-3B-GGUF",
+    "publisher": "nanbeige",
+    "quant": "gguf-q6",
+    "quant_detail": "Q6_K, 3.72 GB (also published: BF16, Q8_0, Q4_K_M)",
+    "format": "gguf",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+    "revision": "fe50591c889c2beeb957f0bc39a9bec23783846f",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 3.72
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "gpu-12gb"
+  ],
+  "requirements": {
+    "memory_gb": 6,
+    "disk_gb": 3.72,
+    "min_vram_gb": 12,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured (the card's -c 65536 needs more with quantised KV off)."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+    "command": "llama-cli -hf Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K --jinja -ngl 99 -fa on -c 65536 --temp 0.6 --top-p 0.95 --top-k 20",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp v0.4.0 or later (the card's requirement for the nanbeige architecture)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-cli -hf Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K --jinja -ngl 99 -fa on -c 65536 --temp 0.6 --top-p 0.95 --top-k 20"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
+    "The card wraps the same command over several lines; flags are kept in the card's order and joined to one line."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+      "kind": "model",
+      "note": "model card, CLI (llama-cli) section: the command is copied verbatim (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

@@ -1,0 +1,84 @@
+{
+  "id": "qwen4-35b-a3b-nvfp4-magnitude-gpu-8gb-magnitudedev",
+  "title": "Qwen4-35B-A3B NVFP4 on Magnitude (4-8 GB card class)",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "slug_note": "43.89 GB NVFP4 directory, 43.9 GB (two shards 22.13 + 21.76 GB); the card also ships an mmproj and a DFlash2 drafter from magnitudedev/Qwen4-35B-A3B-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 225621,
+    "checkpoint": "magnitudedev/Qwen4-35B-A3B-GGUF",
+    "publisher": "magnitudedev",
+    "quant": "nvfp4",
+    "quant_detail": "NVFP4 directory, 43.9 GB (two shards 22.13 + 21.76 GB); the card also ships an mmproj and a DFlash2 drafter",
+    "format": "gguf",
+    "url": "https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF",
+    "revision": "8cc98e98b3d032819822cb24e6f1c3053e81af16",
+    "revision_note": "HF main at 2026-12-16",
+    "size_gb": 43.89
+  },
+  "engine": {
+    "id": "magnitude",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "other",
+    "flags": []
+  },
+  "hardware": [
+    "gpu-8gb"
+  ],
+  "requirements": {
+    "memory_gb": 48,
+    "disk_gb": 43.89,
+    "min_vram_gb": 8,
+    "notes": "Estimate: NVFP4 weights stream from RAM/SSD, so system memory above the file size matters more than VRAM. Not measured.",
+    "offload": {
+      "strategy": "hybrid",
+      "components": [
+        "weights"
+      ],
+      "intentional": true,
+      "source": "https://github.com/magnitudedev/magnitude/blob/96b21b6e9585259e8ee2f5c38809aaa9173873fe/README.md",
+      "locator": "README at the pinned commit: \"Use your whole machine: streams experts from RAM and SSD, not just your GPU\" + the FAQ answer \"Streaming model weights from your SSD is strictly read-only ... direct uncached reads instead of OS disk swap\"",
+      "provenance": "vendor",
+      "date": "2026-12-16",
+      "note": "Engine author design: MoE experts stream from RAM and SSD, which is how a 43.9 GB NVFP4 pack runs on a 4 GB card. Speed then depends on the stream, so the vendor numbers are not box-tier."
+    }
+  },
+  "run": {
+    "repo": "https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF",
+    "command": "magnitude models pull magnitudedev/Qwen4-35B-A3B-GGUF",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install the Magnitude CLI or Desktop (the card links docs.magnitude.dev/installation/cli-only)."
+      },
+      {
+        "kind": "cmd",
+        "text": "magnitude models pull magnitudedev/Qwen4-35B-A3B-GGUF"
+      },
+      {
+        "kind": "cmd",
+        "text": "magnitude serve"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3 (a GTX 1650 4 GB and an RTX 2050 4 GB + 12 GB RAM laptop). Nothing on this row is measured.",
+    "The engine's own page asks for `magnitude models show magnitudedev/Qwen4-35B-A3B-GGUF` to estimate tok/s per device; that is a vendor estimate, not a measurement.",
+    "The vendor publishes these numbers and sells the engine — treat the speed claims as vendor-sourced."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "model card: 'magnitude models pull magnitudedev/Qwen4-35B-A3B-GGUF' and 'magnitude serve' (port 10100) are copied verbatim (2026-12-16)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}
