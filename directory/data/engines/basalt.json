@@ -1,0 +1,19 @@
+{
+  "id": "basalt",
+  "name": "Basalt",
+  "kind": "server",
+  "url": "https://github.com/jesdga95/basalt",
+  "aliases": [
+    "basalt",
+    "jesdga95/basalt"
+  ],
+  "summary": "Local inference engine optimized for NVIDIA Blackwell (incl. DGX Spark); ships NVFP4 model packs.",
+  "license": "MIT",
+  "latest_release": "v0.8.0",
+  "checked": "2026-12-16",
+  "arm64": true,
+  "notes": [
+    "Added 16 Dec 2026 so community numbers the Local Hosting Radar holds for this engine can be listed (as reported, never as our measurement). Facts from the GitHub repo on 16 Dec: 7483 stars, last push 2026-12-16, release v0.8.0."
+  ],
+  "updated": "2026-12-16"
+}

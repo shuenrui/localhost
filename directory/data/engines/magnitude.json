@@ -1,0 +1,19 @@
+{
+  "id": "magnitude",
+  "name": "Magnitude",
+  "kind": "server",
+  "url": "https://github.com/magnitudedev/magnitude",
+  "aliases": [
+    "magnitude",
+    "magnitudedev/magnitude"
+  ],
+  "summary": "Open-source engine that spreads a model across GPU, RAM and SSD so large models run on everyday Macs and PCs.",
+  "license": "Apache-2.0",
+  "latest_release": "@magnitudedev/cli@0.3.34",
+  "checked": "2026-12-16",
+  "arm64": true,
+  "notes": [
+    "Added 16 Dec 2026 so community numbers the Local Hosting Radar holds for this engine can be listed (as reported, never as our measurement). Facts from the GitHub repo on 16 Dec: 20709 stars, last push 2026-12-16, release @magnitudedev/cli@0.3.34."
+  ],
+  "updated": "2026-12-16"
+}

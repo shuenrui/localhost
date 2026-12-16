@@ -1,0 +1,19 @@
+{
+  "id": "mlx-serve",
+  "name": "mlx-serve",
+  "kind": "server",
+  "url": "https://github.com/ddalcu/mlx-serve",
+  "aliases": [
+    "mlx-serve",
+    "ddalcu/mlx-serve"
+  ],
+  "summary": "Native LLM server for Apple Silicon (Zig backend, no Python), OpenAI + Anthropic compatible API.",
+  "license": "not stated in the repo metadata",
+  "latest_release": "v26.12.4",
+  "checked": "2026-12-16",
+  "arm64": false,
+  "notes": [
+    "Added 16 Dec 2026 so community numbers the Local Hosting Radar holds for this engine can be listed (as reported, never as our measurement). Facts from the GitHub repo on 16 Dec: 2897 stars, last push 2026-12-16, release v26.12.4."
+  ],
+  "updated": "2026-12-16"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "omlx",
+  "name": "oMLX",
+  "kind": "server",
+  "url": "https://github.com/jundot/omlx",
+  "aliases": [
+    "omlx",
+    "jundot/omlx"
+  ],
+  "summary": "Apple Silicon LLM server with continuous batching and SSD KV caching, managed from the macOS menu bar.",
+  "license": "Apache-2.0",
+  "latest_release": "v0.8.6rc2",
+  "checked": "2026-12-16",
+  "arm64": false,
+  "notes": [
+    "Added 16 Dec 2026 so community numbers the Local Hosting Radar holds for this engine can be listed (as reported, never as our measurement). Facts from the GitHub repo on 16 Dec: 25819 stars, last push 2026-12-16, release v0.8.6rc2."
+  ],
+  "updated": "2026-12-16"
+}
