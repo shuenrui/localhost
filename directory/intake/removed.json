@@ -4520,7 +4520,8 @@
       ],
       "updated": "2026-12-02",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "setup",
@@ -4598,7 +4599,8 @@
       ],
       "updated": "2026-12-03",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "model",
@@ -4643,7 +4645,8 @@
         "model": "qwen3-5-4b",
         "note": "allenai tuned Qwen/Qwen3.5-4B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "setup",
@@ -4841,7 +4844,8 @@
       ],
       "updated": "2026-12-09",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "model",
@@ -4886,7 +4890,8 @@
         "model": "qwen3-5-9b",
         "note": "abhisheke203 tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "setup",
@@ -4964,7 +4969,8 @@
       ],
       "updated": "2026-12-10",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "model",
@@ -5009,7 +5015,8 @@
         "model": "qwen4-35b-a3b",
         "note": "bottlecapai tuned Qwen/Qwen4-35B-A3B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "setup",
@@ -5087,7 +5094,8 @@
       ],
       "updated": "2026-12-12",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "model",
@@ -5132,7 +5140,8 @@
         "model": "qwen4-35b-a3b",
         "note": "ukisai tuned Qwen/Qwen4-35B-A3B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "setup",
@@ -5210,7 +5219,8 @@
       ],
       "updated": "2026-12-13",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-16"
   },
   {
     "kind": "model",
@@ -5256,6 +5266,7 @@
         "model": "qwen3-5-9b",
         "note": "microsoft tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-16"
   }
 ]

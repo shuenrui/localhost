@@ -147,38 +147,41 @@
   "build": "12035",
   "command": "llama-server -hf bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF:Q4_K_M",
   "dispatched": "2026-12-10",
+  "measured_setup": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
   "qid": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
   "quant": "Q4_K_M",
   "repo": "bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
   "setup": "thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 36.13,
-  "status": "failed",
-  "tested": "2026-12-10"
+  "status": "measured",
+  "tested": "2026-12-13"
  },
  {
   "added": "2026-12-12",
   "build": "12035",
   "command": "llama-server -hf bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
   "dispatched": "2026-12-12",
+  "measured_setup": "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
   "qid": "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
   "quant": "Q4_K_M",
   "repo": "bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
   "setup": "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 36.13,
-  "status": "failed",
-  "tested": "2026-12-12"
+  "status": "measured",
+  "tested": "2026-12-13"
  },
  {
   "added": "2026-12-13",
   "build": "12035",
   "command": "llama-server -hf bartowski/Sico-GUI-9B-GGUF:Q4_K_M",
   "dispatched": "2026-12-13",
+  "measured_setup": "sico-gui-9b-q4-k-m-llama-cpp-bartowski-spark",
   "qid": "sico-gui-9b-q4-k-m-llama-cpp-bartowski-spark",
   "quant": "Q4_K_M",
   "repo": "bartowski/Sico-GUI-9B-GGUF",
   "setup": "sico-gui-9b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 5.8,
-  "status": "failed",
+  "status": "measured",
   "tested": "2026-12-13"
  }
 ]

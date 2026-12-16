@@ -227,6 +227,12 @@
   "reason": "derived",
   "seen": "2026-12-08"
  },
+ "botdevhq/deepseek-v4.1-flash-1214-mlx-256gb": {
+  "decision": "skip",
+  "radar_date": "2026-12-15",
+  "reason": "quant of deepseek-ai/DeepSeek-V4.1-Flash-1214 (~763.21B): the base model is too big for any listed class",
+  "seen": "2026-12-16"
+ },
  "bottlecapai/thinkingcap-nvidia-nemotron-3.5-lightning-30b-a3b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -359,6 +365,12 @@
   "reason": "too big for any listed hardware class (~503.7 GB at 4-bit)",
   "seen": "2026-11-26"
  },
+ "deepseek-ai/deepseek-v4.1-flash-1214": {
+  "decision": "skip",
+  "radar_date": "2026-12-15",
+  "reason": "too big for any listed hardware class (~503.7 GB at 4-bit)",
+  "seen": "2026-12-16"
+ },
  "docling-project/deskforge-gemma4-e4b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -411,7 +423,7 @@
   "decision": "skip",
   "radar_date": "2026-11-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "facebook/sam3": {
   "decision": "skip",
@@ -430,6 +442,18 @@
   "radar_date": "2026-12-03",
   "reason": "too big for any listed hardware class (~361.23 GB at 4-bit)",
   "seen": "2026-12-03"
+ },
+ "fishaudio/realtime1-mini-atd": {
+  "decision": "skip",
+  "radar_date": "2026-12-16",
+  "reason": "out of scope for an LLM-hosting directory (pipeline feature-extraction)",
+  "seen": "2026-12-16"
+ },
+ "fishaudio/realtime1-mini-thinker": {
+  "decision": "skip",
+  "radar_date": "2026-12-15",
+  "reason": "out of scope for an LLM-hosting directory (pipeline audio-text-to-text)",
+  "seen": "2026-12-16"
  },
  "frontiersmind/lumma-fev-4b-v2": {
   "decision": "skip",
@@ -563,6 +587,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline audio-to-audio)",
   "seen": "2026-11-19"
  },
+ "huihui-ai/huihui-qwen4-35b-a3b-abliterated-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-16",
+  "reason": "recipe",
+  "seen": "2026-12-16"
+ },
  "iapp/openthai2.2-qwen4-35b-a3b": {
   "decision": "add",
   "radar_date": "2026-12-08",
@@ -661,9 +691,15 @@
  },
  "jesdga/qwen4-35b-a3b-basalt": {
   "decision": "skip",
-  "radar_date": "2026-12-14",
+  "radar_date": "2026-12-15",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
+ },
+ "joshuaswarren/selfforge-35b": {
+  "decision": "skip",
+  "radar_date": "2026-12-15",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-16"
  },
  "jstarks/inkling-2-mini-weight-space-programming": {
   "decision": "skip",
@@ -687,7 +723,7 @@
   "decision": "review",
   "radar_date": "2026-12-12",
   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -735,7 +771,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -784,6 +820,12 @@
   "radar_date": "2026-12-04",
   "reason": "derived",
   "seen": "2026-12-04"
+ },
+ "magnitudedev/deepseek-v4.1-flash-1214-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-16",
+  "reason": "too big for any listed hardware class (~328.54 GB at 4-bit)",
+  "seen": "2026-12-16"
  },
  "magnitudedev/ergo-gguf": {
   "decision": "skip",
@@ -861,7 +903,7 @@
   "decision": "review",
   "radar_date": "2026-11-28",
   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "migtissera/tess-4.5-594b-a17b": {
   "decision": "skip",
@@ -898,6 +940,12 @@
   "radar_date": "2026-11-23",
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-11-23"
+ },
+ "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
+  "decision": "review",
+  "radar_date": "2026-12-15",
+  "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+  "seen": "2026-12-16"
  },
  "mlx-community/qwen4-35b-a3b-oq4e-mtp": {
   "decision": "review",
@@ -1001,6 +1049,12 @@
   "reason": "derived",
   "seen": "2026-11-20"
  },
+ "nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-solospec": {
+  "decision": "skip",
+  "radar_date": "2026-12-16",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-16"
+ },
  "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b": {
   "decision": "skip",
   "radar_date": "2026-11-10",
@@ -1055,6 +1109,12 @@
   "reason": "model",
   "seen": "2026-12-04"
  },
+ "openuncensored/deepseek-v4.1-flash-1214-uncensored": {
+  "decision": "skip",
+  "radar_date": "2026-12-16",
+  "reason": "too big for any listed hardware class (~503.7 GB at 4-bit)",
+  "seen": "2026-12-16"
+ },
  "openuncensored/ergo-uncensored": {
   "decision": "skip",
   "radar_date": "2026-12-04",
@@ -1071,7 +1131,7 @@
   "decision": "review",
   "radar_date": "2026-12-02",
   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "oracomputing/qwen4-35b-a3b-ora-gguf": {
   "decision": "review",
@@ -1096,6 +1156,12 @@
   "radar_date": "2026-12-06",
   "reason": "sub-2B edge model (0.96B), outside the directory's stated scope",
   "seen": "2026-12-06"
+ },
+ "peasantsmith/deepseek-v4.1-flash-1214-maya-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-16",
+  "reason": "too big for any listed hardware class (~278.12 GB at 4-bit)",
+  "seen": "2026-12-16"
  },
  "peasantsmith/ernie-5.5-flash-preview-maya-gguf": {
   "decision": "add",
@@ -1126,6 +1192,12 @@
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "priyansupanda/noctorne-12b": {
+  "decision": "add",
+  "radar_date": "2026-12-16",
+  "reason": "derived",
+  "seen": "2026-12-16"
  },
  "qvac/botpsy-0.8b": {
   "decision": "skip",
@@ -1259,6 +1331,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline image-text-to-video)",
   "seen": "2026-11-27"
  },
+ "sandflow/dust-research-v1-9b": {
+  "decision": "add",
+  "radar_date": "2026-12-16",
+  "reason": "derived",
+  "seen": "2026-12-16"
+ },
  "satost112/qwen4-35b-a3b-ja-clean": {
   "decision": "add",
   "radar_date": "2026-12-10",
@@ -1301,6 +1379,12 @@
   "reason": "model+recipe",
   "seen": "2026-12-13"
  },
+ "shinmegamiboson/qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
+  "decision": "review",
+  "radar_date": "2026-12-16",
+  "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
+  "seen": "2026-12-16"
+ },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
   "radar_date": "2026-12-01",
@@ -1335,7 +1419,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "strata-engine/qwen4-35b-a3b-strata": {
   "decision": "add",
@@ -1439,6 +1523,12 @@
   "reason": "recipe",
   "seen": "2026-12-13"
  },
+ "unsloth/deepseek-v4.1-flash-1214-gguf": {
+  "decision": "skip",
+  "radar_date": "2026-12-15",
+  "reason": "too big for any listed hardware class (~506.85 GB at 4-bit)",
+  "seen": "2026-12-16"
+ },
  "unsloth/inkling-2-mini-gguf": {
   "decision": "add",
   "radar_date": "2026-11-21",
@@ -1491,7 +1581,7 @@
   "decision": "skip",
   "radar_date": "2026-11-15",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-14"
+  "seen": "2026-12-16"
  },
  "zai-org/glm-5.3": {
   "decision": "skip",

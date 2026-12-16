@@ -15,6 +15,13 @@
    ],
    "first_seen": "2026-12-09"
   },
+  "Atomic Engine": {
+   "count": 2,
+   "examples": [
+    "https://x.com/atomic_chat_hq/status/2132887681277542902"
+   ],
+   "first_seen": "2026-12-16"
+  },
   "Axel Engine": {
    "count": 3,
    "examples": [
@@ -44,12 +51,14 @@
    ],
    "first_seen": "2026-12-11"
   },
-  "Maya": {
-   "count": 3,
+  "Magnitude": {
+   "count": 18,
    "examples": [
-    "https://x.com/ItsmeAjayKV/status/2126726287779926183"
+    "https://x.com/tomgreenwald/status/2132585173674037528",
+    "https://x.com/tomgreenwald/status/2130096388117795168",
+    "https://x.com/BrantsAsphalt/status/2130112472870773081"
    ],
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-12-02"
   },
   "Perence (Rust)": {
    "count": 1,
@@ -57,13 +66,6 @@
     "https://x.com/selzer25/status/2129309824831684940"
    ],
    "first_seen": "2026-12-07"
-  },
-  "PolyStrata": {
-   "count": 1,
-   "examples": [
-    "https://x.com/redStapler_twit/status/2126534555473756304"
-   ],
-   "first_seen": "2026-11-29"
   },
   "SparkQwen": {
    "count": 2,
@@ -80,11 +82,11 @@
    "first_seen": "2026-12-06"
   },
   "Strata": {
-   "count": 16,
+   "count": 27,
    "examples": [
-    "https://x.com/DogukanUrker/status/2132117084511650173",
-    "https://x.com/DogukanUrker/status/2131687368931369432",
-    "https://x.com/DogukanUrker/status/2131706106158166134"
+    "https://x.com/DogukanUrker/status/2132846894158078145",
+    "https://x.com/sudoingX/status/2132729083247370714",
+    "https://x.com/DogukanUrker/status/2132483246889779421"
    ],
    "first_seen": "2026-12-01"
   },
@@ -94,6 +96,13 @@
     "https://x.com/superalesha/status/2129549226761671163"
    ],
    "first_seen": "2026-12-07"
+  },
+  "Sushi (beamivalice/sushi)": {
+   "count": 4,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2132813689053233231"
+   ],
+   "first_seen": "2026-12-16"
   },
   "Tarkh": {
    "count": 1,
@@ -151,39 +160,31 @@
    ],
    "first_seen": "2026-12-14"
   },
-  "magnitude": {
-   "count": 15,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2130096388117795168",
-    "https://x.com/BrantsAsphalt/status/2130112472870773081",
-    "https://x.com/tomgreenwald/status/2129388286355660860"
-   ],
-   "first_seen": "2026-12-02"
-  },
-  "maya-ik2": {
-   "count": 3,
-   "examples": [
-    "https://x.com/superalesha/status/2127011116492464228"
-   ],
-   "first_seen": "2026-11-30"
-  },
   "mlx-serve": {
-   "count": 13,
+   "count": 10,
    "examples": [
     "https://x.com/CerebralCoding_/status/2132035453603790907",
     "https://x.com/bebuu_ai/status/2131757752334823755",
     "https://x.com/CerebralCoding_/status/2130963525702983788"
    ],
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-12-07"
+  },
+  "mlx-serve (botdevhq fork)": {
+   "count": 4,
+   "examples": [
+    "https://x.com/plotarmordev/status/2132902760870006892",
+    "https://x.com/plotarmordev/status/2132902761658523649"
+   ],
+   "first_seen": "2026-12-16"
   },
   "not stated": {
-   "count": 18,
+   "count": 14,
    "examples": [
     "https://x.com/kyzoroX/status/2131321484131942515",
     "https://x.com/kyzoroX/status/2131413865921393142",
     "https://x.com/MaxKongerskov/status/2131396962931106080"
    ],
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-09"
   },
   "not stated (unofficial NVIDIA research build)": {
    "count": 2,
@@ -222,22 +223,50 @@
    ],
    "first_seen": "2026-12-09"
   },
+  "unstated (Strata thread)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/Arbl0ck/status/2132857125906866473"
+   ],
+   "first_seen": "2026-12-16"
+  },
+  "unstated (prior setup)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/DogukanUrker/status/2132846894158078145"
+   ],
+   "first_seen": "2026-12-16"
+  },
   "vulkan_tf": {
-   "count": 4,
+   "count": 2,
    "examples": [
     "https://x.com/ashxhart/status/2127142376078512459"
    ],
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   }
  },
  "file_size": {},
  "hardware": {
+  "16GB Quadro RTX 5000": {
+   "count": 1,
+   "examples": [
+    "https://x.com/Drowlord101/status/2132905555056615898"
+   ],
+   "first_seen": "2026-12-16"
+  },
   "1x H100 80GB": {
    "count": 2,
    "examples": [
     "https://x.com/QwenAIFans/status/2129234638447194183"
    ],
    "first_seen": "2026-12-06"
+  },
+  "24GB 4090D": {
+   "count": 1,
+   "examples": [
+    "https://x.com/antmoch/status/2132859875365736505"
+   ],
+   "first_seen": "2026-12-16"
   },
   "24GB Mac": {
    "count": 1,
@@ -252,20 +281,6 @@
     "https://x.com/sudoingX/status/2130354118468538589"
    ],
    "first_seen": "2026-12-09"
-  },
-  "3090": {
-   "count": 1,
-   "examples": [
-    "https://x.com/superalesha/status/2127011116492464228"
-   ],
-   "first_seen": "2026-11-30"
-  },
-  "64-core M5 Ultra Mac Studio": {
-   "count": 2,
-   "examples": [
-    "https://x.com/grantoverton/status/2126950352880816144"
-   ],
-   "first_seen": "2026-11-30"
   },
   "A100 40GB": {
    "count": 1,
@@ -359,13 +374,6 @@
    ],
    "first_seen": "2026-12-12"
   },
-  "Intel i7 gen 11 with 32 Gb of ram": {
-   "count": 1,
-   "examples": [
-    "https://x.com/TeksEdge/status/2126851638811910328"
-   ],
-   "first_seen": "2026-11-30"
-  },
   "L4 24GB": {
    "count": 1,
    "examples": [
@@ -410,8 +418,10 @@
    "first_seen": "2026-12-04"
   },
   "M5 Ultra": {
-   "count": 1,
+   "count": 3,
    "examples": [
+    "https://x.com/CerebralCoding_/status/2132513288650948903",
+    "https://x.com/CerebralCoding_/status/2132458253413937347",
     "https://x.com/ashxhart/status/2128052662851494316"
    ],
    "first_seen": "2026-12-03"
@@ -438,12 +448,12 @@
    "first_seen": "2026-12-09"
   },
   "Mac mini M5 Pro (48 GB)": {
-   "count": 3,
+   "count": 2,
    "examples": [
-    "https://x.com/tomgreenwald/status/2130096388117795168",
-    "https://x.com/JRB_AI/status/2126943493645869348"
+    "https://x.com/tomgreenwald/status/2132585173674037528",
+    "https://x.com/tomgreenwald/status/2130096388117795168"
    ],
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-09"
   },
   "Mac mini M5 Pro 48GB": {
    "count": 2,
@@ -474,6 +484,13 @@
    ],
    "first_seen": "2026-12-04"
   },
+  "PG199 (A100 DRIVE) 32GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/karminski3/status/2132316004365857169"
+   ],
+   "first_seen": "2026-12-15"
+  },
   "RTX 2060 6GB": {
    "count": 1,
    "examples": [
@@ -487,6 +504,20 @@
     "https://x.com/bnjmn_marie/status/2128537219384389723"
    ],
    "first_seen": "2026-12-04"
+  },
+  "RTX 4060 Ti (16 GB)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/atomic_chat_hq/status/2132887681277542902"
+   ],
+   "first_seen": "2026-12-16"
+  },
+  "RTX 4080 (16 GB)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/atomic_chat_hq/status/2132887681277542902"
+   ],
+   "first_seen": "2026-12-16"
   },
   "RTX 5060 Ti 16 GB": {
    "count": 3,
@@ -549,12 +580,11 @@
    "first_seen": "2026-12-02"
   },
   "Radeon AI PRO R9700": {
-   "count": 3,
+   "count": 1,
    "examples": [
-    "https://x.com/uctive/status/2128033992309985498",
-    "https://x.com/swarogan/status/2126694778662215927"
+    "https://x.com/uctive/status/2128033992309985498"
    ],
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-12-03"
   },
   "Ryzen 7 Zenbook (CPU)": {
    "count": 1,
@@ -576,6 +606,13 @@
     "https://x.com/OpenBMB/status/2128481966773452987"
    ],
    "first_seen": "2026-12-04"
+  },
+  "not stated": {
+   "count": 4,
+   "examples": [
+    "https://x.com/tomgreenwald/status/2132585173674037528"
+   ],
+   "first_seen": "2026-12-15"
   },
   "one GPU (model not named)": {
    "count": 1,
@@ -685,7 +722,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-14"
+   "seen": "2026-12-16"
   },
   "llmsforall/millie-2-q3": {
    "decision": "review",
@@ -721,7 +758,13 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-14"
+   "seen": "2026-12-16"
+  },
+  "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
+   "decision": "review",
+   "radar_date": "2026-12-15",
+   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
+   "seen": "2026-12-16"
   },
   "mlx-community/qwen4-35b-a3b-oq4e-mtp": {
    "decision": "review",
@@ -763,7 +806,7 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-14"
+   "seen": "2026-12-16"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -807,6 +850,12 @@
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-11-19"
   },
+  "shinmegamiboson/qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
+   "decision": "review",
+   "radar_date": "2026-12-16",
+   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
+   "seen": "2026-12-16"
+  },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
    "radar_date": "2026-12-07",
@@ -820,5 +869,5 @@
    "seen": "2026-11-19"
   }
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-16"
 }
