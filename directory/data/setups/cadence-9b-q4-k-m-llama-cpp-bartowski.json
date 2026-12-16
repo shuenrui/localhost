@@ -1,0 +1,69 @@
+{
+  "id": "cadence-9b-q4-k-m-llama-cpp-bartowski",
+  "title": "cadence-9b Q4_K_M on llama.cpp (bartowski)",
+  "slug_note": "5.8 GB GGUF from bartowski/abhisheke203_cadence-9b-GGUF; untested.",
+  "model": "cadence-9b",
+  "status": "untested",
+  "variation": {
+    "license": "unknown",
+    "downloads": 4,
+    "checkpoint": "bartowski/abhisheke203_cadence-9b-GGUF",
+    "publisher": "bartowski",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 5.8 GB (also published: BF16, IQ2_M, IQ3_M, IQ3_XS, IQ3_XXS, IQ4_NL)",
+    "format": "gguf",
+    "size_gb": 5.8,
+    "url": "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+    "revision": "22d452aa4e02a8218afda394e4ad8e0e96ddeb3c",
+    "revision_note": "HF main at intake (2026-12-09)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-12gb",
+    "mac-16gb"
+  ],
+  "requirements": {
+    "memory_gb": 8,
+    "disk_gb": 5.8,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+    "command": "llama-server -hf bartowski/abhisheke203_cadence-9b-GGUF:Q4_K_M",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf bartowski/abhisheke203_cadence-9b-GGUF:Q4_K_M"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-09, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet.",
+    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-09",
+  "schema_version": 2
+}

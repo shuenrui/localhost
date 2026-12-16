@@ -1,0 +1,156 @@
+{
+  "id": "sico-gui-9b-q4-k-m-llama-cpp-bartowski-spark",
+  "title": "Sico-GUI-9B Q4_K_M on llama.cpp (bartowski) — measured on DGX Spark",
+  "slug_note": "Our DGX Spark run of the same command (2026-12-13).",
+  "model": "sico-gui-9b",
+  "status": "measured",
+  "variation": {
+    "license": "MIT",
+    "downloads": 5655,
+    "checkpoint": "bartowski/Sico-GUI-9B-GGUF",
+    "publisher": "bartowski",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 5.8 GB (also published: BF16, IQ2_M, IQ3_M, IQ3_XS, IQ3_XXS, IQ4_NL)",
+    "format": "gguf",
+    "size_gb": 5.8,
+    "url": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
+    "revision": "5c0d30cd5d42a1b0dc71222ffe4e58bf53b117a7",
+    "revision_note": "HF main at intake (2026-12-13)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 1.1.1-dev (build 13171, commit 88405c1af)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 17.4,
+    "disk_gb": 5.8,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (2026-12-13) with the card's command exactly as written. Requires llama.cpp build 13171+ (fails on 12035)."
+  },
+  "run": {
+    "repo": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
+    "command": "llama-server -hf bartowski/Sico-GUI-9B-GGUF:Q4_K_M",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf bartowski/Sico-GUI-9B-GGUF:Q4_K_M"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 38.32,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r01",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, short prompt (635-token prompt)",
+      "range": [
+        38.28,
+        38.38
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 37.43,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r02",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, long prompt (4660-token prompt)",
+      "range": [
+        37.41,
+        37.59
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "metric": "decode_code",
+      "value": 38.46,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r03",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write an LRU cache module with tests (37-token prompt)",
+      "range": [
+        38.43,
+        38.49
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 38.74,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r04",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write a 400-word essay (31-token prompt)",
+      "range": [
+        38.49,
+        38.82
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 1426,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r05",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; time to first streamed token on the cold long prompt"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 17.4,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r06",
+      "n": 1,
+      "method": "drop in MemAvailable from before start to server ready, recipe as written"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-13 with the card's command exactly as written (deviations: default build ? hit engine gap: check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found; retried once with /home/severus/lab/llama.cpp-b1317x/build/bin (numbers come from the retry build, not the default — plan-20261213-01)). Raw run: spark:~/lab/queue/results/sico-gui-9b-q4-k-m-llama-cpp-bartowski-spark.json",
+    "Runs on llama.cpp build 13171 or newer. The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-b1317x/build/bin and passed 2026-12-13. Fails on 12035."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

@@ -1,0 +1,36 @@
+{
+  "id": "thinkingcap-qwen4-35b-a3b",
+  "name": "ThinkingCap-Qwen4-35B-A3B",
+  "family": "ThinkingCap-Qwen4-35B-A3B",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "bottlecapai",
+  "released": "2026-12-09",
+  "released_note": "HF repo created 2026-12-09 (API createdAt).",
+  "license": "Apache-2.0",
+  "architecture": {
+    "kind": "moe",
+    "params_total_b": 56.82
+  },
+  "context": {
+    "native": 1048576,
+    "max": 1048576
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B",
+  "summary": "bottlecapai's ThinkingCap-Qwen4-35B-A3B: about 56.82B parameters (mixture of experts), licence Apache-2.0. About 37.5 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-10; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-10"
+  },
+  "updated": "2026-12-10",
+  "based_on": {
+    "model": "qwen4-35b-a3b",
+    "note": "bottlecapai tuned Qwen/Qwen4-35B-A3B and publishes it under its own name (HF base_model tag)."
+  }
+}

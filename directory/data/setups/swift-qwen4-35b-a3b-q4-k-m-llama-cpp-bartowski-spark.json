@@ -1,0 +1,156 @@
+{
+  "id": "swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark",
+  "title": "Swift-Qwen4-35B-A3B Q4_K_M on llama.cpp (bartowski) — measured on DGX Spark",
+  "slug_note": "Our DGX Spark run of the same command (2026-12-13).",
+  "model": "swift-qwen4-35b-a3b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
+    "publisher": "bartowski",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 36.13 GB (also published: BF16, IQ1_M, IQ2_M, IQ2_S, IQ2_XS, IQ3_M)",
+    "format": "gguf",
+    "size_gb": 36.13,
+    "url": "https://huggingface.co/bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
+    "revision": "73a2a42211ab6672f238b03364d241b9ee3658d6",
+    "revision_note": "HF main at intake (2026-12-12)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 1.1.1-dev (build 13171, commit 88405c1af)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 70.8,
+    "disk_gb": 36.13,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (2026-12-13) with the card's command exactly as written. Requires llama.cpp build 13171+ (fails on 12035)."
+  },
+  "run": {
+    "repo": "https://huggingface.co/bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
+    "command": "llama-server -hf bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF:Q4_K_M"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 56.75,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r01",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, short prompt (645-token prompt)",
+      "range": [
+        56.7,
+        56.78
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 55.91,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r02",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, long prompt (4675-token prompt)",
+      "range": [
+        55.47,
+        55.95
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "metric": "decode_code",
+      "value": 58.66,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r03",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write an LRU cache module with tests (49-token prompt)",
+      "range": [
+        58.63,
+        58.69
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 58.56,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r04",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write a 400-word essay (43-token prompt)",
+      "range": [
+        58.54,
+        58.61
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 1921,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r05",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; time to first streamed token on the cold long prompt"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 70.8,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-12-13",
+      "id": "box-2026-12-13-r06",
+      "n": 1,
+      "method": "drop in MemAvailable from before start to server ready, recipe as written"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-13 with the card's command exactly as written (deviations: default build ? hit engine gap: unknown pre-tokenizer type; retried once with /home/severus/lab/llama.cpp-b1317x/build/bin (numbers come from the retry build, not the default — plan-20261213-01)). Raw run: spark:~/lab/queue/results/swift-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark.json",
+    "Runs on llama.cpp build 13171 or newer. The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-b1317x/build/bin and passed 2026-12-13. Fails on 12035."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}

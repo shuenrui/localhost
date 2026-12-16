@@ -1,0 +1,37 @@
+{
+  "id": "sico-gui-9b",
+  "name": "Sico-GUI-9B",
+  "family": "Sico-GUI-9B",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "microsoft",
+  "released": "2026-12-04",
+  "released_note": "HF repo created 2026-12-04 (API createdAt).",
+  "license": "MIT",
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 9.41,
+    "params_active_b": 9.41
+  },
+  "context": {
+    "native": 262144,
+    "max": 262144
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+  "summary": "microsoft's Sico-GUI-9B: about 9.41B parameters, licence MIT. About 6.2 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-13; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-13"
+  },
+  "updated": "2026-12-13",
+  "based_on": {
+    "model": "qwen3-5-9b",
+    "note": "microsoft tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
+  }
+}

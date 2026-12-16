@@ -155,7 +155,8 @@
     "GPU attribution: decode x weight size = 29.16 tok/s x 65.83 GB = ~1919.6 GB/s of the ~273 GB/s shared LPDDR5 pool, which only a GPU-resident read reaches on this box (backend line: torch 2.14.0+cu130 cuda True NVIDIA GB10).",
     "Weight precision BF16 is above the directory's 4-bit-or-better rule for a model's practical baseline, so this row is recorded on the setup only and practical_baseline stays 'not_verified'.",
     "Runner note: Nemotron-3.5-Lightning-30B-A3B fine-tune; card pairs reasoning-parser nemotron_v3 with qwen3_coder tool parser (odd mix - watch for boot error). No max-model-len on the card; 16384 + batch pin added, deviation recorded.",
-    "Runtime pin repaired 2026-12-01: the row carried the 80-character digest 'vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d...' left by the pre-wl202 runner (its `docker image inspect | cut -c1-80`). The full digest is proven by our own boot of the same public tag vllm/vllm-openai:latest (spark:~/lab/queue/results/wl192-thinklite27bn2.json), of which this value is a strict prefix, so the image identity is unchanged and the pin is now pullable exactly."
+    "Runtime pin repaired 2026-12-01: the row carried the 80-character digest 'vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18d...' left by the pre-wl202 runner (its `docker image inspect | cut -c1-80`). The full digest is proven by our own boot of the same public tag vllm/vllm-openai:latest (spark:~/lab/queue/results/wl192-thinklite27bn2.json), of which this value is a strict prefix, so the image identity is unchanged and the pin is now pullable exactly.",
+    "Our DGX Spark scout test, job \"agentic/coding prompt -> same-quality answer with fewer reasoning tokens\": TRY (already box-tested, not a fresh scout): vllm boot+bench OK 29 tok/s decode, functional pass; vendor 23pct reasoning-token-cut claim NOT measured (needs paired base run) Evidence: spark:~/lab/queue/results/wl192-thinkcap30b.json."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -165,7 +166,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-11-30",
+  "updated": "2026-12-16",
   "schema_version": 2,
   "capabilities": {
     "vision": false,

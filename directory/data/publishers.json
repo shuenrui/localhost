@@ -1098,6 +1098,24 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/akumaburn"
+    },
+    "sandflow": {
+      "name": "Sandflow",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Sandflow"
+    },
+    "huihui-ai": {
+      "name": "huihui-ai",
+      "kind": "quant-shop",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/huihui-ai"
+    },
+    "priyansupanda": {
+      "name": "priyansupanda",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/priyansupanda"
     }
   }
 }

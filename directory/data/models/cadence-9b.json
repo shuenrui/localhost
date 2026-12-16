@@ -1,0 +1,36 @@
+{
+  "id": "cadence-9b",
+  "name": "cadence-9b",
+  "family": "cadence-9b",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "abhisheke203",
+  "released": "2026-12-06",
+  "released_note": "HF repo created 2026-12-06 (API createdAt).",
+  "license": "unknown",
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 8.95,
+    "params_active_b": 8.95
+  },
+  "context": {
+    "native": 262144,
+    "max": 262144
+  },
+  "modalities": [
+    "text"
+  ],
+  "url": "https://huggingface.co/abhisheke203/cadence-9b",
+  "summary": "abhisheke203's cadence-9b: about 8.95B parameters, licence unknown. About 5.9 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-09; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-09"
+  },
+  "updated": "2026-12-09",
+  "based_on": {
+    "model": "qwen3-5-9b",
+    "note": "abhisheke203 tuned Qwen/Qwen3.5-9B and publishes it under its own name (HF base_model tag)."
+  }
+}

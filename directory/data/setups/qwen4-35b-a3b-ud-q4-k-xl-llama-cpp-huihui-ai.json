@@ -1,0 +1,68 @@
+{
+  "id": "qwen4-35b-a3b-ud-q4-k-xl-llama-cpp-huihui-ai",
+  "title": "Qwen4-35B-A3B UD-Q4_K_XL on llama.cpp (huihui-ai)",
+  "slug_note": "36.24 GB GGUF from huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF; untested.",
+  "model": "qwen4-35b-a3b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 1655161,
+    "checkpoint": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "publisher": "huihui-ai",
+    "quant": "gguf-q4",
+    "quant_detail": "UD-Q4_K_XL, 36.24 GB (also published: BF16, IQ2_S, IQ3_S, IQ3_XXS, Q2_K_XL, Q8_0)",
+    "format": "gguf",
+    "size_gb": 36.24,
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "revision": "cd4a6a66a2fa23be677e1fca1a415361aa894ecb",
+    "revision_note": "HF main at intake (2026-12-16)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-64gb",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 42,
+    "disk_gb": 36.24,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "command": "llama-cli -m huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF/unsloth/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf -c 262144",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-cli -m huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF/unsloth/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf -c 262144"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-16, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-16",
+  "schema_version": 2
+}
