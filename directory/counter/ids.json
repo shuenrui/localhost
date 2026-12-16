@@ -46,6 +46,7 @@
     "minicpm-v-47-q4gguf-llamacpp-spark",
     "minicpm5-15b-a2-5b-bf16-vllm-openbmb",
     "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-openbmb",
+    "nanbeige4-3-33b-q4-k-m-llama-cpp-bartowski",
     "nanbeige4-3-3b-q4-k-m-llama-cpp-nanbeige",
     "nemotron-3-5-bolt-74b-a9b-24gb-vllm",
     "nemotron-3-5-bolt-74b-a9b-ollama",
