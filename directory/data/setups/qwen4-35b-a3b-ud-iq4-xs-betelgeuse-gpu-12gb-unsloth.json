@@ -1,21 +1,21 @@
 {
   "id": "qwen4-35b-a3b-ud-iq4-xs-betelgeuse-gpu-12gb-unsloth",
-  "title": "Qwen4-35B-A3B (UD-IQ4_XS (Unsloth Dynamic)) on Betelgeuse (RTX 3060 class)",
+  "title": "Qwen4-35B-A3B (UD-IQ4_XS (Unsloth Dynamic 3.1)) on Betelgeuse (RTX 3060 class)",
   "model": "qwen4-35b-a3b",
   "status": "untested",
-  "slug_note": "21.0 GB UD-IQ4_XS (Unsloth Dynamic), ~21 GB; the fork picks the build from the repository from unsloth/Qwen4-35B-A3B-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
+  "slug_note": "20.52 GB UD-IQ4_XS (Unsloth Dynamic 3.1), shard 1 20.52 GB + shard 2 11.52 GB (the n-gram table) = 32.04 GB; the fork picks the build from the repository from unsloth/Qwen4-35B-A3B-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 31858394,
     "checkpoint": "unsloth/Qwen4-35B-A3B-GGUF",
     "publisher": "unsloth",
     "quant": "gguf-q4",
-    "quant_detail": "UD-IQ4_XS (Unsloth Dynamic), ~21 GB; the fork picks the build from the repository",
+    "quant_detail": "UD-IQ4_XS (Unsloth Dynamic 3.1), shard 1 20.52 GB + shard 2 11.52 GB (the n-gram table) = 32.04 GB; the fork picks the build from the repository",
     "format": "gguf",
     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
     "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "revision_note": "HF main at 2026-12-16",
-    "size_gb": 21.0
+    "size_gb": 20.52
   },
   "engine": {
     "id": "betelgeuse",
@@ -43,7 +43,7 @@
   ],
   "requirements": {
     "memory_gb": 18,
-    "disk_gb": 21.0,
+    "disk_gb": 20.52,
     "min_vram_gb": 12,
     "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured. The fork's whole point is streaming routed experts from NVMe into a bounded VRAM pool.",
     "offload": {
@@ -96,7 +96,7 @@
       {
         "id": "fit-12gb-unsloth-file-size",
         "type": "other",
-        "question": "The UD-IQ4_XS quant of this repository is a multi-shard file above the 12 GB VRAM class; the fork documents a 12 GiB VRAM + 16 GB RAM validated profile but not this file's split, so the size booked here is the shard-1 figure and stays untested.",
+        "question": "The UD-IQ4_XS quant of this repository is a multi-shard file above the 12 GB VRAM class; the fork documents a 12 GiB VRAM + 16 GB RAM validated profile but not this file's split, so the size booked here is shard 1 only (20.52 GB of 32.04 GB with the n-gram table).",
         "blocks": [
           "fit_claim"
         ],
