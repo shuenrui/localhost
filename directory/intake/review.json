@@ -29,14 +29,6 @@
    ],
    "first_seen": "2026-12-04"
   },
-  "Basalt": {
-   "count": 2,
-   "examples": [
-    "https://x.com/lasse_ai/status/2132199124346818826",
-    "https://x.com/lasse_ai/status/2131838311060901961"
-   ],
-   "first_seen": "2026-12-14"
-  },
   "Basalt-Ampere": {
    "count": 1,
    "examples": [
@@ -50,15 +42,6 @@
     "https://x.com/MiaAI_lab/status/2131051723963650399"
    ],
    "first_seen": "2026-12-11"
-  },
-  "Magnitude": {
-   "count": 18,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2132585173674037528",
-    "https://x.com/tomgreenwald/status/2130096388117795168",
-    "https://x.com/BrantsAsphalt/status/2130112472870773081"
-   ],
-   "first_seen": "2026-12-02"
   },
   "Perence (Rust)": {
    "count": 1,
@@ -81,28 +64,12 @@
    ],
    "first_seen": "2026-12-06"
   },
-  "Strata": {
-   "count": 27,
-   "examples": [
-    "https://x.com/DogukanUrker/status/2132846894158078145",
-    "https://x.com/sudoingX/status/2132729083247370714",
-    "https://x.com/DogukanUrker/status/2132483246889779421"
-   ],
-   "first_seen": "2026-12-01"
-  },
   "Strata (fork)": {
    "count": 1,
    "examples": [
     "https://x.com/superalesha/status/2129549226761671163"
    ],
    "first_seen": "2026-12-07"
-  },
-  "Sushi (beamivalice/sushi)": {
-   "count": 4,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2132813689053233231"
-   ],
-   "first_seen": "2026-12-16"
   },
   "Tarkh": {
    "count": 1,
@@ -111,13 +78,6 @@
    ],
    "first_seen": "2026-12-07"
   },
-  "TensorFold + DFlash2 drafter": {
-   "count": 2,
-   "examples": [
-    "https://x.com/niklaslenz_ai/status/2131022370387165501"
-   ],
-   "first_seen": "2026-12-11"
-  },
   "Tessera": {
    "count": 1,
    "examples": [
@@ -125,16 +85,10 @@
    ],
    "first_seen": "2026-12-14"
   },
-  "betelgeuse": {
+  "kaiLLM": {
    "count": 7,
    "examples": [
-    "https://x.com/TeksEdge/status/2131766026056372301"
-   ],
-   "first_seen": "2026-12-13"
-  },
-  "kaiLLM": {
-   "count": 2,
-   "examples": [
+    "https://x.com/bnjmn_marie/status/2128537219384389723",
     "https://x.com/bnjmn_marie/status/2128017150220906939"
    ],
    "first_seen": "2026-12-03"
@@ -160,15 +114,6 @@
    ],
    "first_seen": "2026-12-14"
   },
-  "mlx-serve": {
-   "count": 10,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2132035453603790907",
-    "https://x.com/bebuu_ai/status/2131757752334823755",
-    "https://x.com/CerebralCoding_/status/2130963525702983788"
-   ],
-   "first_seen": "2026-12-07"
-  },
   "mlx-serve (botdevhq fork)": {
    "count": 4,
    "examples": [
@@ -193,15 +138,6 @@
    ],
    "first_seen": "2026-12-09"
   },
-  "oMLX": {
-   "count": 4,
-   "examples": [
-    "https://x.com/YH31377807/status/2131906494698492024",
-    "https://x.com/RealVicHere/status/2129419811830821145",
-    "https://x.com/herbertyang/status/2127367286453641444"
-   ],
-   "first_seen": "2026-12-01"
-  },
   "quill": {
    "count": 1,
    "examples": [
@@ -209,19 +145,19 @@
    ],
    "first_seen": "2026-12-02"
   },
-  "tensorfold+dflash2": {
-   "count": 1,
-   "examples": [
-    "https://x.com/niklaslenz_ai/status/2131440878023487578"
-   ],
-   "first_seen": "2026-12-12"
-  },
   "tqLLM": {
    "count": 2,
    "examples": [
     "https://x.com/coffeecup2020/status/2130316924387029383"
    ],
    "first_seen": "2026-12-09"
+  },
+  "unspecified": {
+   "count": 1,
+   "examples": [
+    "https://x.com/ctrl_stack/status/2127797285392204084"
+   ],
+   "first_seen": "2026-12-02"
   },
   "unstated (Strata thread)": {
    "count": 1,
@@ -260,13 +196,6 @@
     "https://x.com/QwenAIFans/status/2129234638447194183"
    ],
    "first_seen": "2026-12-06"
-  },
-  "24GB 4090D": {
-   "count": 1,
-   "examples": [
-    "https://x.com/antmoch/status/2132859875365736505"
-   ],
-   "first_seen": "2026-12-16"
   },
   "24GB Mac": {
    "count": 1,
@@ -331,41 +260,6 @@
     "https://x.com/tobi/status/2127894467030253948"
    ],
    "first_seen": "2026-12-03"
-  },
-  "GTX 1080 Ti": {
-   "count": 1,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2130430893898743856"
-   ],
-   "first_seen": "2026-12-09"
-  },
-  "GTX 1080 Ti 11GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2130430893898743856"
-   ],
-   "first_seen": "2026-12-10"
-  },
-  "GTX 1650 4GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2129388286355660860"
-   ],
-   "first_seen": "2026-12-07"
-  },
-  "GTX 1650 4GB VRAM": {
-   "count": 1,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2129388286355660860"
-   ],
-   "first_seen": "2026-12-06"
-  },
-  "GTX 1660 SUPER 6GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/Cavemtech/status/2127824645915050297"
-   ],
-   "first_seen": "2026-12-02"
   },
   "Intel Arc B580, WSL2": {
    "count": 2,
@@ -491,20 +385,6 @@
    ],
    "first_seen": "2026-12-15"
   },
-  "RTX 2060 6GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/ctrl_stack/status/2127797285392204084"
-   ],
-   "first_seen": "2026-12-02"
-  },
-  "RTX 3050 6GB (PCIe x4, DDR4)": {
-   "count": 5,
-   "examples": [
-    "https://x.com/bnjmn_marie/status/2128537219384389723"
-   ],
-   "first_seen": "2026-12-04"
-  },
   "RTX 4060 Ti (16 GB)": {
    "count": 1,
    "examples": [
@@ -627,20 +507,6 @@
     "https://x.com/CerebralCoding_/status/2131332456402043159"
    ],
    "first_seen": "2026-12-12"
-  },
-  "one RTX 3060": {
-   "count": 6,
-   "examples": [
-    "https://x.com/DogukanUrker/status/2131333646204227781"
-   ],
-   "first_seen": "2026-12-12"
-  },
-  "single RTX 3060, 32GB RAM (24GB used)": {
-   "count": 2,
-   "examples": [
-    "https://x.com/DogukanUrker/status/2130951239705780253"
-   ],
-   "first_seen": "2026-12-11"
   }
  },
  "hold_days": 14,

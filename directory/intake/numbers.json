@@ -47,9 +47,9 @@
  },
  "064cabbd1e531573": {
   "date": "2026-12-09",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "074404d10474a5a7": {
   "date": "2026-11-28",
@@ -79,7 +79,7 @@
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "08810d3825138894": {
   "date": "2026-12-06",
@@ -147,9 +147,9 @@
  },
  "0d67acf9ff55a744": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/sudoingX/status/2132729083247370714",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "0f62815129e67f53": {
   "date": "2026-12-04",
@@ -159,9 +159,9 @@
  },
  "0f9c5e6fd01878ee": {
   "date": "2026-12-04",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "0fa519e87ee13d6b": {
   "date": "2026-11-28",
@@ -211,15 +211,15 @@
  },
  "11f87e0bc6a79724": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2131440878023487578",
-  "why": "engine 'tensorfold+dflash2' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "12231ea030d9c77d": {
   "date": "2026-12-06",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
-  "why": "hardware 'GTX 1650 4GB VRAM' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "1248bf4bc57dde4f": {
   "date": "2026-12-09",
@@ -297,7 +297,7 @@
   "date": "2026-12-11",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2130963525702983788",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "1a3ac17063d9dd9c": {
   "date": "2026-11-28",
@@ -357,9 +357,9 @@
  },
  "1cb382261a8089f3": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/antmoch/status/2132859875365736505",
-  "why": "hardware '24GB 4090D' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "1d88d679c95d884f": {
   "date": "2026-11-28",
@@ -416,16 +416,16 @@
   "why": "quote not found verbatim in the saved sources"
  },
  "232525e257c2cfac": {
-  "date": "2026-12-08",
-  "done": false,
+  "date": "2026-12-09",
+  "done": true,
   "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "2331c13951f2295b": {
   "date": "2026-12-09",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "240124b0c4ba5216": {
   "date": "2026-12-14",
@@ -461,13 +461,13 @@
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132813689053233231",
-  "why": "engine 'Sushi (beamivalice/sushi)' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "267bdf50f0d64a95": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/uctive/status/2128033992309985498",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "26abb36f3b6a6a8f": {
   "date": "2026-12-08",
@@ -524,9 +524,9 @@
  },
  "28f48e91e4b3a956": {
   "date": "2026-12-04",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "29a7b4a4a10dcd5b": {
   "date": "2026-11-30",
@@ -589,9 +589,9 @@
  },
  "2c830d332f2e0837": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132117084511650173",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "2cb6c4db7f9c590c": {
   "date": "2026-11-25",
@@ -612,9 +612,9 @@
  },
  "2d4e1b87d6296129": {
   "date": "2026-12-07",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2129573996630839495",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "2d5b6e871a3d3599": {
   "date": "2026-12-08",
@@ -718,9 +718,9 @@
  },
  "35a591a2983af0b7": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "36a419761205f725": {
   "date": "2026-12-08",
@@ -742,9 +742,9 @@
  },
  "39b587c787691fc4": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/lasse_ai/status/2132199124346818826",
-  "why": "engine 'Basalt' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "39c2be986f2ff700": {
   "date": "2026-12-12",
@@ -784,7 +784,7 @@
   "date": "2026-12-04",
   "done": false,
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
-  "why": "hardware 'RTX 3050 6GB (PCIe x4, DDR4)' matches no directory hardware class"
+  "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "3e243691d5ac7a25": {
   "date": "2026-11-24",
@@ -824,9 +824,9 @@
  },
  "41a0cce208ecba80": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "41f3a5564cedc1b6": {
   "date": "2026-12-11",
@@ -860,15 +860,15 @@
  },
  "43944de4dac1d568": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "43c4567fb8772713": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "44a911dc8860e9ae": {
   "date": "2026-12-06",
@@ -896,9 +896,9 @@
  },
  "4685f335628465fc": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4692347b40dbc77e": {
   "date": "2026-12-01",
@@ -920,9 +920,9 @@
  },
  "479c329eb777ed7c": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4845e8663648abcd": {
   "date": "2026-12-08",
@@ -956,9 +956,9 @@
  },
  "4ccd25b4601e466a": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132483246889779421",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4d82605c4510a1d9": {
   "date": "2026-12-09",
@@ -968,21 +968,21 @@
  },
  "4d8b88f56219530e": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/lasse_ai/status/2131838311060901961",
-  "why": "engine 'Basalt' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4db1243a561fc400": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4dbc77abe0e3667c": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4e08f20bf2437a19": {
   "date": "2026-11-25",
@@ -1003,9 +1003,9 @@
  },
  "4f21ac6cec3e6406": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "50d2faa505ecc66e": {
   "date": "2026-11-24",
@@ -1057,15 +1057,15 @@
  },
  "545b850f57bea50b": {
   "date": "2026-12-09",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2130430893898743856",
-  "why": "hardware 'GTX 1080 Ti' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "54956cd9cdf00d48": {
   "date": "2026-12-04",
   "done": false,
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
-  "why": "hardware 'RTX 3050 6GB (PCIe x4, DDR4)' matches no directory hardware class"
+  "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "550c9d09f7d7369d": {
   "date": "2026-11-26",
@@ -1117,9 +1117,9 @@
  },
  "59cd6037bd53be82": {
   "date": "2026-12-04",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "5a496cbecf7f3727": {
   "date": "2026-11-27",
@@ -1173,7 +1173,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/Cavemtech/status/2127824645915050297",
-  "why": "hardware 'GTX 1660 SUPER 6GB' matches no directory hardware class"
+  "why": "its model never got a directory page"
  },
  "5e1fb5a0c557c065": {
   "date": "2026-11-28",
@@ -1201,21 +1201,21 @@
  },
  "60f03ea8ef4cb49f": {
   "date": "2026-12-09",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "614119e7004211cf": {
   "date": "2026-12-06",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "625474bf4b13e823": {
   "date": "2026-12-07",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
-  "why": "hardware 'GTX 1650 4GB' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6263aa1d478a8c27": {
   "date": "2026-12-14",
@@ -1260,9 +1260,9 @@
  },
  "65ef4eed6d36ed82": {
   "date": "2026-12-11",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "hardware 'single RTX 3060, 32GB RAM (24GB used)' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6666e2e88b9eaf54": {
   "date": "2026-11-27",
@@ -1274,7 +1274,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "66ce9d81c60210bc": {
   "date": "2026-12-02",
@@ -1314,15 +1314,15 @@
  },
  "6abd294b91cd21ce": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "hardware 'one RTX 3060' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6b27c9a1b5eef5f3": {
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "6b38bb4d01e64bb0": {
   "date": "2026-11-24",
@@ -1332,15 +1332,15 @@
  },
  "6ba751fa23626492": {
   "date": "2026-12-11",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2130963525702983788",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6bfcb689a37d2160": {
   "date": "2026-12-06",
-  "done": false,
+  "done": true,
   "src": "https://x.com/RealVicHere/status/2129419811830821145",
-  "why": "engine 'oMLX' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6c13e95971c05b83": {
   "date": "2026-11-30",
@@ -1374,9 +1374,9 @@
  },
  "6f3bb61e350fc249": {
   "date": "2026-12-04",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "6f599eeabd0e3939": {
   "date": "2026-12-12",
@@ -1416,9 +1416,9 @@
  },
  "731e1fa6b20127a5": {
   "date": "2026-12-11",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "hardware 'single RTX 3060, 32GB RAM (24GB used)' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "7361940393639041": {
   "date": "2026-11-26",
@@ -1441,7 +1441,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/superalesha/status/2127869749828710842",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "74a590c1d20db018": {
   "date": "2026-11-24",
@@ -1495,9 +1495,9 @@
  },
  "7942dbbdf2450452": {
   "date": "2026-12-08",
-  "done": false,
+  "done": true,
   "src": "https://x.com/BrantsAsphalt/status/2130112472870773081",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "7a18c5c37b4facdd": {
   "date": "2026-12-12",
@@ -1519,15 +1519,15 @@
  },
  "7acef0b3f75b5a35": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "7baa752889832b41": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132483246889779421",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "7c4b6bcc80829945": {
   "date": "2026-12-02",
@@ -1590,9 +1590,9 @@
  },
  "826b932f662e8926": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "82de6c93577e026f": {
   "date": "2026-12-06",
@@ -1604,7 +1604,7 @@
   "date": "2026-12-04",
   "done": false,
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
-  "why": "hardware 'RTX 3050 6GB (PCIe x4, DDR4)' matches no directory hardware class"
+  "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "836b7c862e3bfe44": {
   "date": "2026-12-03",
@@ -1663,7 +1663,7 @@
   "date": "2026-12-04",
   "done": false,
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
-  "why": "hardware 'RTX 3050 6GB (PCIe x4, DDR4)' matches no directory hardware class"
+  "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "88060c9e6c83db5b": {
   "date": "2026-11-30",
@@ -1693,7 +1693,7 @@
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132813689053233231",
-  "why": "engine 'Sushi (beamivalice/sushi)' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "893879fa5ded902e": {
   "date": "2026-12-08",
@@ -1741,7 +1741,7 @@
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132813689053233231",
-  "why": "engine 'Sushi (beamivalice/sushi)' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "8d4562cb87f19612": {
   "date": "2026-12-09",
@@ -1769,9 +1769,9 @@
  },
  "8dd430f67970043b": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "hardware 'one RTX 3060' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8e568e1ad664a6ec": {
   "date": "2026-11-27",
@@ -1793,9 +1793,9 @@
  },
  "8ea84d52ef0ca00f": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8ed818f95c842a23": {
   "date": "2026-12-06",
@@ -1805,15 +1805,15 @@
  },
  "8eddb1c3c7aa657e": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131706106158166134",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8f2ad464b5dc8843": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8fb91822ccb32ac4": {
   "date": "2026-11-27",
@@ -1848,7 +1848,7 @@
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "92bb8db4ae72b04c": {
   "date": "2026-12-13",
@@ -1876,9 +1876,9 @@
  },
  "953d47ba8a36da2e": {
   "date": "2026-12-09",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "95701a52a6339183": {
   "date": "2026-12-16",
@@ -1890,13 +1890,13 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/ctrl_stack/status/2127797285392204084",
-  "why": "hardware 'RTX 2060 6GB' matches no directory hardware class"
+  "why": "engine 'unspecified' is not one the directory lists"
  },
  "97b1904d0e00fe9f": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "hardware 'one RTX 3060' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "97bcd563f6468b80": {
   "date": "2026-12-09",
@@ -1954,9 +1954,9 @@
  },
  "9c19ada2f0be124e": {
   "date": "2026-12-11",
-  "done": false,
+  "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2131022370387165501",
-  "why": "engine 'TensorFold + DFlash2 drafter' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "9c7fffed81138f96": {
   "date": "2026-12-06",
@@ -2007,9 +2007,9 @@
  },
  "9ebc5c0aae1f47f2": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "9ec8108afa0d0560": {
   "date": "2026-12-11",
@@ -2036,9 +2036,9 @@
  },
  "a009631468cc810b": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "hardware 'one RTX 3060' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "a0bda412d67eec59": {
   "date": "2026-12-02",
@@ -2060,9 +2060,9 @@
  },
  "a210090f982ae160": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132117084511650173",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "a37891c349e7985d": {
   "date": "2026-11-29",
@@ -2072,9 +2072,9 @@
  },
  "a405eaeef30a1c05": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "a4118949c31ef1be": {
   "date": "2026-11-28",
@@ -2089,10 +2089,10 @@
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "a455fbfb55f8132a": {
-  "date": "2026-12-08",
-  "done": false,
+  "date": "2026-12-09",
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "a4b81f3ebd0cdfae": {
   "date": "2026-11-24",
@@ -2110,7 +2110,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "a627bf89efbfad23": {
   "date": "2026-12-09",
@@ -2162,7 +2162,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2127835084615274738",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "ab5daae838a8a257": {
   "date": "2026-12-06",
@@ -2172,9 +2172,9 @@
  },
  "ab65fc2a1fa44b39": {
   "date": "2026-12-10",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2130430893898743856",
-  "why": "hardware 'GTX 1080 Ti 11GB' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "ab9baa58da650a0f": {
   "date": "2026-11-24",
@@ -2184,15 +2184,15 @@
  },
  "abe2e0ce75d6ff18": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/YH31377807/status/2131906494698492024",
-  "why": "engine 'oMLX' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "ac78cf0cef2a71e1": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/YH31377807/status/2131906494698492024",
-  "why": "engine 'oMLX' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "acff2dd98de8e040": {
   "date": "2026-11-30",
@@ -2285,9 +2285,9 @@
  },
  "b58368e9fd8925af": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "b5faf7ddbcbdda76": {
   "date": "2026-11-29",
@@ -2311,7 +2311,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "b7c889b654b5512e": {
   "date": "2026-11-25",
@@ -2340,19 +2340,19 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/superalesha/status/2127869749828710842",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "b92b749cadfc3759": {
   "date": "2026-12-01",
   "done": true,
   "src": "https://x.com/herbertyang/status/2127367286453641444",
-  "why": "engine 'oMLX' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "bb227d095350bff7": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "hardware 'one RTX 3060' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "bba70b6f9491b524": {
   "date": "2026-12-04",
@@ -2374,15 +2374,15 @@
  },
  "bbfd017d9d5c82fc": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "bdaf4879fe15d039": {
   "date": "2026-12-04",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
-  "why": "engine 'Magnitude' is not one the directory lists"
+  "why": "its model never got a directory page"
  },
  "bdf211f8c6ce2335": {
   "date": "2026-11-26",
@@ -2406,7 +2406,7 @@
   "date": "2026-12-01",
   "done": true,
   "src": "https://x.com/TeksEdge/status/2127281471933276614",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "c30436a5324b4931": {
   "date": "2026-12-15",
@@ -2434,9 +2434,9 @@
  },
  "c44ac5fd3b7e3dd5": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131706106158166134",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "c4578f2afb3a80c2": {
   "date": "2026-11-27",
@@ -2446,15 +2446,15 @@
  },
  "c4d492d2a1822e70": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "c4e49086b7463d95": {
   "date": "2026-12-04",
   "done": false,
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
-  "why": "hardware 'RTX 3050 6GB (PCIe x4, DDR4)' matches no directory hardware class"
+  "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "c5477e2806b61f0d": {
   "date": "2026-12-09",
@@ -2482,9 +2482,9 @@
  },
  "c757899c61faeaa4": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/0x0SojalSec/status/2132240587214745615",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "c75f48686725f1bc": {
   "date": "2026-11-28",
@@ -2562,7 +2562,7 @@
   "date": "2026-12-16",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132813689053233231",
-  "why": "engine 'Sushi (beamivalice/sushi)' is not one the directory lists"
+  "why": "model not in the directory yet; retried next run"
  },
  "d03286b7fc27513b": {
   "date": "2026-11-27",
@@ -2620,9 +2620,9 @@
  },
  "d768d9e8b8d51b61": {
   "date": "2026-12-09",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "d7983d5f4b6710bf": {
   "date": "2026-12-14",
@@ -2667,9 +2667,9 @@
  },
  "dc096ecf74af6ca3": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/sudoingX/status/2132729083247370714",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "dc57ac35ed68ff00": {
   "date": "2026-11-28",
@@ -2710,7 +2710,7 @@
   "date": "2026-12-02",
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
-  "why": "engine 'magnitude' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "e04ef13dcd2a30e1": {
   "date": "2026-11-26",
@@ -2725,9 +2725,9 @@
  },
  "e0ec664c4d2251be": {
   "date": "2026-12-12",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "hardware 'one RTX 3060' matches no directory hardware class"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "e15c329a374b1511": {
   "date": "2026-11-25",
@@ -2778,9 +2778,9 @@
  },
  "e65545011cbafa77": {
   "date": "2026-12-16",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "engine 'Strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "e690177e421ce8e8": {
   "date": "2026-11-29",
@@ -2874,9 +2874,9 @@
  },
  "efe8578172fc54ec": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "engine 'betelgeuse' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "f051b5a8041d22eb": {
   "date": "2026-12-09",
@@ -2898,9 +2898,9 @@
  },
  "f1c42e52331d811b": {
   "date": "2026-12-11",
-  "done": false,
+  "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2131022370387165501",
-  "why": "engine 'TensorFold + DFlash2 drafter' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "f23053eddb184df4": {
   "date": "2026-12-06",
@@ -2916,9 +2916,9 @@
  },
  "f43271776e3afd7c": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132483246889779421",
-  "why": "engine 'strata' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "f44c178bbc3e9b9e": {
   "date": "2026-11-24",
@@ -3041,9 +3041,9 @@
  },
  "fc62a76ef9f13bf2": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
-  "why": "engine 'mlx-serve' is not one the directory lists"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "fde98e67bf481397": {
   "date": "2026-12-09",
