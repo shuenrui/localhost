@@ -141,7 +141,8 @@
   ],
   "caveats": [
     "Measured on our DGX Spark on 2026-12-13 with the card's command exactly as written (deviations: default build ? hit engine gap: unknown pre-tokenizer type; retried once with /home/severus/lab/llama.cpp-b1308x/build/bin (numbers come from the retry build, not the default — plan-20261213-01)). Raw run: spark:~/lab/queue/results/thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark.json",
-    "Runs on the llama.cpp side build llama.cpp-b1308x (version: 1.1.1-dev (build 60, commit d264076)). The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-b1308x/build/bin and passed 2026-12-13. Fails on 12035; no upstream build-range claim."
+    "Runs on the llama.cpp side build llama.cpp-b1308x (version: 1.1.1-dev (build 60, commit d264076)). The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-b1308x/build/bin and passed 2026-12-13. Fails on 12035; no upstream build-range claim.",
+    "Our DGX Spark scout test, job \"same agentic task -> ~29% fewer thinking tokens at ~1.2pp accuracy cost\": MEASURED ON BOX OUTSIDE THE SCOUT HARNESS (no duplicate run needed): thinking-token claim directionally real, median reasoning chars 288.5 -> 189.0 = -34.5 pct (wl306) and task-dependent -3..-57 pct median -22 (wl303); accuracy half: base Qwen4-35B-A3B Q4_K_M 22.0/23 vs ThinkingCap 21.0/23 over 3 seeds = -1 item = -4.3 pp, the card's 1.2 pp cost is below our 1-item resolution; decode 56.4-57.9 tok/s vs base 59.95-61. Evidence: spark:~/lab/queue/results/wl302-thinkingcap-side.json + wl305-tc-acc.json (plan-20261210-06, plan-20261211-04)."
   ],
   "provenance_tier": "box",
   "sources": [

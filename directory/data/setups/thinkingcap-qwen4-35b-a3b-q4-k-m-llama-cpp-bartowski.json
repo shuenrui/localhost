@@ -54,7 +54,8 @@
   "measurements": [],
   "caveats": [
     "Untested: added from the Local Hosting Radar (2026-12-10, story \"Agent-LoRA wave on Qwen4: three token-efficiency adapters in one day, all maker-run\"). Nothing on this page is measured yet.",
-    "Same command ran as written on our DGX Spark on 2026-12-13; the measured numbers are on recipe thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark."
+    "Same command ran as written on our DGX Spark on 2026-12-13; the measured numbers are on recipe thinkingcap-qwen4-35b-a3b-q4-k-m-llama-cpp-bartowski-spark.",
+    "Our DGX Spark scout test, job \"same agentic task -> ~29% fewer thinking tokens at ~1.2pp accuracy cost\": MEASURED ON BOX OUTSIDE THE SCOUT HARNESS (no duplicate run needed): thinking-token claim directionally real, median reasoning chars 288.5 -> 189.0 = -34.5 pct (wl306) and task-dependent -3..-57 pct median -22 (wl303); accuracy half: base Qwen4-35B-A3B Q4_K_M 22.0/23 vs ThinkingCap 21.0/23 over 3 seeds = -1 item = -4.3 pp, the card's 1.2 pp cost is below our 1-item resolution; decode 56.4-57.9 tok/s vs base 59.95-61. Evidence: spark:~/lab/queue/results/wl302-thinkingcap-side.json + wl305-tc-acc.json (plan-20261210-06, plan-20261211-04)."
   ],
   "provenance_tier": null,
   "sources": [
