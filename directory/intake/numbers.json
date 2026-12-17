@@ -13,13 +13,13 @@
  },
  "02885dd51688cd5d": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/MiaAI_lab/status/2129537632572965133",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "029fd942c4a502d8": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -48,8 +48,7 @@
  "064cabbd1e531573": {
   "date": "2026-12-09",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "074404d10474a5a7": {
   "date": "2026-11-28",
@@ -112,8 +111,7 @@
  "0a3cd3935438d955": {
   "date": "2026-12-07",
   "done": true,
-  "src": "https://x.com/analogalok/status/2129591261149729161",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-8gb-ista-daslab"
  },
  "0a6e34a99e1565ca": {
   "date": "2026-11-29",
@@ -123,7 +121,7 @@
  },
  "0b55cb6cfe3dd944": {
   "date": "2026-12-13",
-  "done": true,
+  "done": false,
   "src": "https://x.com/TeksEdge/status/2131826427204980856",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -142,12 +140,11 @@
  "0d3cafda90945b80": {
   "date": "2026-12-11",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
  },
  "0d67acf9ff55a744": {
   "date": "2026-12-16",
-  "done": true,
+  "done": false,
   "src": "https://x.com/sudoingX/status/2132729083247370714",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -211,15 +208,14 @@
  },
  "11f87e0bc6a79724": {
   "date": "2026-12-12",
-  "done": true,
+  "done": false,
   "src": "https://x.com/niklaslenz_ai/status/2131440878023487578",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "12231ea030d9c77d": {
   "date": "2026-12-06",
   "done": true,
-  "src": "https://x.com/tomgreenwald/status/2129388286355660860",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-nvfp4-magnitude-gpu-8gb-magnitudedev"
  },
  "1248bf4bc57dde4f": {
   "date": "2026-12-09",
@@ -242,8 +238,7 @@
  "1376faf780cd6274": {
   "date": "2026-12-07",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129542368403845427",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "15059b2006f98949": {
   "date": "2026-12-12",
@@ -266,8 +261,13 @@
  "18af643b86d3e4c7": {
   "date": "2026-12-07",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129618301852524870",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
+ },
+ "18e5c72cac7077ca": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2133324002626326770",
+  "why": "engine 'Project Maya' is not one the directory lists"
  },
  "190b8dc254112c9e": {
   "date": "2026-12-15",
@@ -285,19 +285,18 @@
   "date": "2026-12-04",
   "done": true,
   "src": "https://x.com/pratikg/status/2128272672597705123",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "its model never got a directory page"
  },
  "19f82dda156efd52": {
   "date": "2026-12-06",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129542368403845427",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "1a173ad980422444": {
   "date": "2026-12-11",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2130963525702983788",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "1a3ac17063d9dd9c": {
   "date": "2026-11-28",
@@ -357,7 +356,7 @@
  },
  "1cb382261a8089f3": {
   "date": "2026-12-16",
-  "done": true,
+  "done": false,
   "src": "https://x.com/antmoch/status/2132859875365736505",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -416,14 +415,14 @@
   "why": "quote not found verbatim in the saved sources"
  },
  "232525e257c2cfac": {
-  "date": "2026-12-09",
-  "done": true,
+  "date": "2026-12-08",
+  "done": false,
   "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "2331c13951f2295b": {
   "date": "2026-12-09",
-  "done": true,
+  "done": false,
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -516,11 +515,22 @@
   "src": "https://x.com/jmacftw/status/2131038298546331997",
   "why": "engine 'ALDRISE custom C++ engine' is not one the directory lists"
  },
+ "289059df3b0fa07a": {
+  "date": "2026-12-17",
+  "done": true,
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
+ },
  "28ac1ecca643331d": {
   "date": "2026-11-30",
   "done": true,
   "src": "https://x.com/JRB_AI/status/2126943493645869348",
   "why": "hardware 'Mac mini M5 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "28baa521b58e9ded": {
+  "date": "2026-12-17",
+  "done": true,
+  "src": "https://x.com/niklaslenz_ai/status/2133318528476594625",
+  "why": "quote not found verbatim in the saved sources"
  },
  "28f48e91e4b3a956": {
   "date": "2026-12-04",
@@ -570,6 +580,12 @@
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
   "why": "hardware 'Mac mini M5 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "2b169b8a4468e648": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2133200477420388590",
+  "why": "model not in the directory yet; retried next run"
+ },
  "2beb8b3cb0728181": {
   "date": "2026-11-24",
   "done": true,
@@ -590,14 +606,19 @@
  "2c830d332f2e0837": {
   "date": "2026-12-14",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "2cb6c4db7f9c590c": {
   "date": "2026-11-25",
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "engine 'Magnitude' is not one the directory lists"
+ },
+ "2d0e2da7b7a3c539": {
+  "date": "2026-12-17",
+  "done": true,
+  "src": "https://x.com/redStapler_twit/status/2133066216747250027",
+  "why": "the number is not in the quote"
  },
  "2d2eb5872a159e29": {
   "date": "2026-11-24",
@@ -612,13 +633,13 @@
  },
  "2d4e1b87d6296129": {
   "date": "2026-12-07",
-  "done": true,
+  "done": false,
   "src": "https://x.com/CerebralCoding_/status/2129573996630839495",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "2d5b6e871a3d3599": {
   "date": "2026-12-08",
-  "done": true,
+  "done": false,
   "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -627,6 +648,12 @@
   "done": true,
   "src": "https://x.com/fullctx/status/2128234287182798952",
   "why": "the number is not in the quote"
+ },
+ "2e036d8595bb06cb": {
+  "date": "2026-12-17",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2133189808738488497",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "2e5211f62d551d52": {
   "date": "2026-12-09",
@@ -643,14 +670,19 @@
  "2f031c2be2c3cee7": {
   "date": "2026-12-10",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130662140130287770",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige"
  },
  "2f6e0185ded898f7": {
   "date": "2026-12-15",
   "done": true,
   "src": "https://x.com/MiaAI_lab/status/2132536419046547953",
   "why": "4-GPU run; the directory's hardware classes are single boxes"
+ },
+ "2f8aa2a1b1e39065": {
+  "date": "2026-12-17",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2133189808738488497",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "304c95df8dffa517": {
   "date": "2026-12-12",
@@ -672,8 +704,7 @@
  "320834f9e87f7422": {
   "date": "2026-12-07",
   "done": true,
-  "src": "https://x.com/analogalok/status/2129591261149729161",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-8gb-ista-daslab"
  },
  "32d8f1785ea12b0e": {
   "date": "2026-12-06",
@@ -718,7 +749,7 @@
  },
  "35a591a2983af0b7": {
   "date": "2026-12-14",
-  "done": true,
+  "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -731,20 +762,18 @@
  "36ede28401e73ce6": {
   "date": "2026-12-10",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130662140130287770",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige"
  },
  "3995e2cdcb63739f": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bnjmn_marie/status/2128017150220906939",
   "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "39b587c787691fc4": {
   "date": "2026-12-14",
   "done": true,
-  "src": "https://x.com/lasse_ai/status/2132199124346818826",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-nvfp4-basalt-rtx-5090-jesdga"
  },
  "39c2be986f2ff700": {
   "date": "2026-12-12",
@@ -800,7 +829,7 @@
  },
  "3ef9d459306100a9": {
   "date": "2026-12-10",
-  "done": true,
+  "done": false,
   "src": "https://x.com/sudoingX/status/2130716976398184942",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -810,6 +839,12 @@
   "src": "https://x.com/CerebralCoding_/status/2131702457168458196",
   "why": "hardware 'Mac mini' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "408e7459d93efce7": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/joyzhang_14/status/2132971454824362237",
+  "why": "engine 'STBLarge' is not one the directory lists"
+ },
  "4092f9a1d39e66f2": {
   "date": "2026-12-12",
   "done": false,
@@ -818,13 +853,13 @@
  },
  "412dae283e9527d0": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/bnjmn_marie/status/2128017150220906939",
   "why": "engine 'kaiLLM' is not one the directory lists"
  },
  "41a0cce208ecba80": {
   "date": "2026-12-14",
-  "done": true,
+  "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -843,8 +878,7 @@
  "42706b175797fe57": {
   "date": "2026-12-06",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129542368403845427",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "42fbd7be57d9a523": {
   "date": "2026-11-25",
@@ -861,26 +895,23 @@
  "43944de4dac1d568": {
   "date": "2026-12-16",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "43c4567fb8772713": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab"
  },
  "44a911dc8860e9ae": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "451911b5dcd19778": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131706106158166134",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "461fc0eed6537d76": {
   "date": "2026-12-16",
@@ -897,8 +928,7 @@
  "4685f335628465fc": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-ud-iq4-xs-betelgeuse-gpu-12gb-unsloth"
  },
  "4692347b40dbc77e": {
   "date": "2026-12-01",
@@ -921,8 +951,7 @@
  "479c329eb777ed7c": {
   "date": "2026-12-16",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "4845e8663648abcd": {
   "date": "2026-12-08",
@@ -945,8 +974,7 @@
  "4bd1ef75ff8b3df4": {
   "date": "2026-12-09",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "4c7b6a53728c7b92": {
   "date": "2026-12-12",
@@ -957,8 +985,7 @@
  "4ccd25b4601e466a": {
   "date": "2026-12-15",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132483246889779421",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "4d82605c4510a1d9": {
   "date": "2026-12-09",
@@ -969,20 +996,17 @@
  "4d8b88f56219530e": {
   "date": "2026-12-14",
   "done": true,
-  "src": "https://x.com/lasse_ai/status/2131838311060901961",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-nvfp4-basalt-rtx-5090-jesdga"
  },
  "4db1243a561fc400": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab"
  },
  "4dbc77abe0e3667c": {
   "date": "2026-12-16",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "4e08f20bf2437a19": {
   "date": "2026-11-25",
@@ -992,8 +1016,7 @@
  "4e19b0ea156753cf": {
   "date": "2026-12-14",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "4e816589a3673f5b": {
   "date": "2026-12-06",
@@ -1004,8 +1027,7 @@
  "4f21ac6cec3e6406": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-ud-iq4-xs-betelgeuse-gpu-12gb-unsloth"
  },
  "50d2faa505ecc66e": {
   "date": "2026-11-24",
@@ -1057,7 +1079,7 @@
  },
  "545b850f57bea50b": {
   "date": "2026-12-09",
-  "done": true,
+  "done": false,
   "src": "https://x.com/tomgreenwald/status/2130430893898743856",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1075,7 +1097,7 @@
  },
  "5590609a3c6f5ed8": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1111,13 +1133,13 @@
  },
  "594aa89096829079": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "59cd6037bd53be82": {
   "date": "2026-12-04",
-  "done": true,
+  "done": false,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1129,7 +1151,7 @@
  },
  "5a765aa03ec5abd3": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/MiaAI_lab/status/2129537632572965133",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1165,7 +1187,7 @@
  },
  "5dbcccde96dbf62e": {
   "date": "2026-12-10",
-  "done": true,
+  "done": false,
   "src": "https://x.com/JoeGuglielmucci/status/2130524118864757206",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1202,18 +1224,16 @@
  "60f03ea8ef4cb49f": {
   "date": "2026-12-09",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "614119e7004211cf": {
   "date": "2026-12-06",
   "done": true,
-  "src": "https://x.com/tomgreenwald/status/2129388286355660860",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-nvfp4-magnitude-gpu-8gb-magnitudedev"
  },
  "625474bf4b13e823": {
   "date": "2026-12-07",
-  "done": true,
+  "done": false,
   "src": "https://x.com/tomgreenwald/status/2129388286355660860",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1225,7 +1245,7 @@
  },
  "638cb0f7db29a254": {
   "date": "2026-12-09",
-  "done": true,
+  "done": false,
   "src": "https://x.com/atomic_chat_hq/status/2130041532032102627",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1234,6 +1254,12 @@
   "done": true,
   "src": "https://x.com/mmastrac/status/2126366441087922318",
   "why": "engine 'gr8' is not one the directory lists"
+ },
+ "649ef9a731797ae7": {
+  "date": "2026-12-17",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2133189808738488497",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "64b782f6b0e0f868": {
   "date": "2026-12-09",
@@ -1254,15 +1280,14 @@
  },
  "65d5a8388be2a66a": {
   "date": "2026-12-08",
-  "done": true,
+  "done": false,
   "src": "https://x.com/ItsmeAjayKV/status/2130055458203537613",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "65ef4eed6d36ed82": {
   "date": "2026-12-11",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
  },
  "6666e2e88b9eaf54": {
   "date": "2026-11-27",
@@ -1291,8 +1316,7 @@
  "68d1662ab45c6fc0": {
   "date": "2026-12-11",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "69a52edfd7c22291": {
   "date": "2026-12-02",
@@ -1315,8 +1339,7 @@
  "6abd294b91cd21ce": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
  },
  "6b27c9a1b5eef5f3": {
   "date": "2026-12-16",
@@ -1332,13 +1355,13 @@
  },
  "6ba751fa23626492": {
   "date": "2026-12-11",
-  "done": true,
+  "done": false,
   "src": "https://x.com/CerebralCoding_/status/2130963525702983788",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6bfcb689a37d2160": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/RealVicHere/status/2129419811830821145",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1362,9 +1385,15 @@
  },
  "6df0df282519f455": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/MiaAI_lab/status/2129537632572965133",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "6e90c0aef05622da": {
+  "date": "2026-12-17",
+  "done": true,
+  "src": "https://x.com/Pluralis/status/2133333050071408781",
+  "why": "11-GPU run; the directory's hardware classes are single boxes"
  },
  "6e9a80a056ee77f9": {
   "date": "2026-12-12",
@@ -1404,7 +1433,7 @@
  },
  "721642dc0218f50f": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tobi/status/2127894467030253948",
   "why": "hardware 'DGX Station GB300' matches no directory hardware class"
  },
@@ -1417,8 +1446,7 @@
  "731e1fa6b20127a5": {
   "date": "2026-12-11",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
  },
  "7361940393639041": {
   "date": "2026-11-26",
@@ -1434,8 +1462,7 @@
  "741d555216f398ff": {
   "date": "2026-12-10",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130662140130287770",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige"
  },
  "743905342bde8125": {
   "date": "2026-12-02",
@@ -1450,7 +1477,7 @@
  },
  "7529dd72dea37578": {
   "date": "2026-12-14",
-  "done": true,
+  "done": false,
   "src": "https://x.com/DogukanUrker/status/2132117084511650173",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1495,7 +1522,7 @@
  },
  "7942dbbdf2450452": {
   "date": "2026-12-08",
-  "done": true,
+  "done": false,
   "src": "https://x.com/BrantsAsphalt/status/2130112472870773081",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1508,8 +1535,7 @@
  "7a33ce167f393c6b": {
   "date": "2026-12-04",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2128497705143963858",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-gpu-12gb-openbmb"
  },
  "7a6fc7f7e09c2fb6": {
   "date": "2026-12-16",
@@ -1520,14 +1546,12 @@
  "7acef0b3f75b5a35": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab"
  },
  "7baa752889832b41": {
   "date": "2026-12-15",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132483246889779421",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "7c4b6bcc80829945": {
   "date": "2026-12-02",
@@ -1564,6 +1588,11 @@
   "src": "https://x.com/jundotkim/status/2125956304976114170",
   "why": "engine 'oMLX' is not one the directory lists"
  },
+ "7f677f1f6c0c72d9": {
+  "date": "2026-12-17",
+  "done": true,
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
+ },
  "7f69bacd29adfc0f": {
   "date": "2026-12-14",
   "done": false,
@@ -1573,8 +1602,7 @@
  "806a4ed33ee75eca": {
   "date": "2026-12-07",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129542368403845427",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "813de79a47fb8df8": {
   "date": "2026-12-03",
@@ -1591,14 +1619,12 @@
  "826b932f662e8926": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-ud-iq4-xs-betelgeuse-gpu-12gb-unsloth"
  },
  "82de6c93577e026f": {
   "date": "2026-12-06",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129542368403845427",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "83575e7febc55a30": {
   "date": "2026-12-04",
@@ -1608,7 +1634,7 @@
  },
  "836b7c862e3bfe44": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jun1228909/status/2128037648065532138",
   "why": "hardware 'RTX PRO 5000 48GB + ~128GB RAM' matches no directory hardware class"
  },
@@ -1638,8 +1664,7 @@
  "8504935ee4d76342": {
   "date": "2026-12-08",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130005210692989072",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "8559793aadafa367": {
   "date": "2026-12-16",
@@ -1665,6 +1690,12 @@
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
   "why": "engine 'kaiLLM' is not one the directory lists"
  },
+ "86cffb182f2bec90": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/atasrb/status/2133118107463877006",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "88060c9e6c83db5b": {
   "date": "2026-11-30",
   "done": true,
@@ -1674,8 +1705,7 @@
  "889c93d0298e2d36": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/kyzoroX/status/2131405111817646314",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-q4-ollama-gpu-24gb-qwen"
  },
  "88db30a777d62b05": {
   "date": "2026-12-08",
@@ -1709,7 +1739,7 @@
  },
  "8b5de9e6914f0bda": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1763,13 +1793,18 @@
  },
  "8d9bd9aa834e8cea": {
   "date": "2026-12-13",
-  "done": true,
+  "done": false,
   "src": "https://x.com/TeksEdge/status/2131826427204980856",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "8dd0764ba15036b7": {
+  "date": "2026-12-17",
+  "done": true,
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
+ },
  "8dd430f67970043b": {
   "date": "2026-12-12",
-  "done": true,
+  "done": false,
   "src": "https://x.com/DogukanUrker/status/2131333646204227781",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1794,26 +1829,22 @@
  "8ea84d52ef0ca00f": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-oq4e-mlx-serve-mac-128gb-mlx-community"
  },
  "8ed818f95c842a23": {
   "date": "2026-12-06",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2129542368403845427",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "8eddb1c3c7aa657e": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131706106158166134",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "8f2ad464b5dc8843": {
   "date": "2026-12-16",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "8fb91822ccb32ac4": {
   "date": "2026-11-27",
@@ -1840,7 +1871,7 @@
  },
  "9196016a42014846": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1853,8 +1884,7 @@
  "92bb8db4ae72b04c": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "9388a34cfedce067": {
   "date": "2026-11-30",
@@ -1877,12 +1907,11 @@
  "953d47ba8a36da2e": {
   "date": "2026-12-09",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "95701a52a6339183": {
   "date": "2026-12-16",
-  "done": true,
+  "done": false,
   "src": "https://x.com/sudoingX/status/2132729083247370714",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1895,8 +1924,7 @@
  "97b1904d0e00fe9f": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "97bcd563f6468b80": {
   "date": "2026-12-09",
@@ -1954,7 +1982,7 @@
  },
  "9c19ada2f0be124e": {
   "date": "2026-12-11",
-  "done": true,
+  "done": false,
   "src": "https://x.com/niklaslenz_ai/status/2131022370387165501",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1984,7 +2012,7 @@
  },
  "9db3800658df88c4": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/lmsysorg/status/2128232226332745953",
   "why": "hardware 'RTX 5070 Ti 16GB + 62GB RAM + PCIe5 NVMe' matches no directory hardware class"
  },
@@ -2008,8 +2036,7 @@
  "9ebc5c0aae1f47f2": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-oq4e-mlx-serve-mac-128gb-mlx-community"
  },
  "9ec8108afa0d0560": {
   "date": "2026-12-11",
@@ -2037,8 +2064,7 @@
  "a009631468cc810b": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "a0bda412d67eec59": {
   "date": "2026-12-02",
@@ -2061,8 +2087,7 @@
  "a210090f982ae160": {
   "date": "2026-12-14",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132117084511650173",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "a37891c349e7985d": {
   "date": "2026-11-29",
@@ -2073,8 +2098,7 @@
  "a405eaeef30a1c05": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "a4118949c31ef1be": {
   "date": "2026-11-28",
@@ -2085,12 +2109,11 @@
  "a453ab003dc8010c": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "a455fbfb55f8132a": {
-  "date": "2026-12-09",
-  "done": true,
+  "date": "2026-12-08",
+  "done": false,
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2120,7 +2143,7 @@
  },
  "a65a99b888011dcd": {
   "date": "2026-12-16",
-  "done": true,
+  "done": false,
   "src": "https://x.com/sudoingX/status/2132729083247370714",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2166,13 +2189,13 @@
  },
  "ab5daae838a8a257": {
   "date": "2026-12-06",
-  "done": true,
+  "done": false,
   "src": "https://x.com/analogalok/status/2129179838657573094",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "ab65fc2a1fa44b39": {
   "date": "2026-12-10",
-  "done": true,
+  "done": false,
   "src": "https://x.com/tomgreenwald/status/2130430893898743856",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2185,14 +2208,12 @@
  "abe2e0ce75d6ff18": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/YH31377807/status/2131906494698492024",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-oq4e-omlx-mac-64gb-mlx-community"
  },
  "ac78cf0cef2a71e1": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/YH31377807/status/2131906494698492024",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-oq4e-omlx-mac-64gb-mlx-community"
  },
  "acff2dd98de8e040": {
   "date": "2026-11-30",
@@ -2249,7 +2270,7 @@
  },
  "b07902b2e65ea734": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ashxhart/status/2128052662851494316",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2286,8 +2307,7 @@
  "b58368e9fd8925af": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-oq4e-mlx-serve-mac-128gb-mlx-community"
  },
  "b5faf7ddbcbdda76": {
   "date": "2026-11-29",
@@ -2332,7 +2352,7 @@
  },
  "b8e3f7c7e14ea231": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2128183560922444243",
   "why": "engine 'llm.asm' is not one the directory lists"
  },
@@ -2351,8 +2371,7 @@
  "bb227d095350bff7": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "bba70b6f9491b524": {
   "date": "2026-12-04",
@@ -2375,8 +2394,7 @@
  "bbfd017d9d5c82fc": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/bebuu_ai/status/2131757752334823755",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-oq4e-mlx-serve-mac-128gb-mlx-community"
  },
  "bdaf4879fe15d039": {
   "date": "2026-12-04",
@@ -2408,6 +2426,12 @@
   "src": "https://x.com/TeksEdge/status/2127281471933276614",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "c2e1e5ce1c91eea9": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2133324002626326770",
+  "why": "engine 'Project Maya' is not one the directory lists"
+ },
  "c30436a5324b4931": {
   "date": "2026-12-15",
   "done": false,
@@ -2435,8 +2459,7 @@
  "c44ac5fd3b7e3dd5": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131706106158166134",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "c4578f2afb3a80c2": {
   "date": "2026-11-27",
@@ -2447,8 +2470,7 @@
  "c4d492d2a1822e70": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "c4e49086b7463d95": {
   "date": "2026-12-04",
@@ -2482,7 +2504,7 @@
  },
  "c757899c61faeaa4": {
   "date": "2026-12-15",
-  "done": true,
+  "done": false,
   "src": "https://x.com/0x0SojalSec/status/2132240587214745615",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2525,8 +2547,7 @@
  "c98a15610d151fb4": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131706106158166134",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "c9b064813b2a8ae8": {
   "date": "2026-12-04",
@@ -2573,8 +2594,13 @@
  "d05f2dcd0d4d9341": {
   "date": "2026-12-04",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2128497705143963858",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-gpu-12gb-openbmb"
+ },
+ "d11ffc6cb0a8730b": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/redStapler_twit/status/2133066216747250027",
+  "why": "hardware 'RTX 5060 Ti 16GB' matches no directory hardware class"
  },
  "d174479722adc36d": {
   "date": "2026-11-25",
@@ -2594,6 +2620,12 @@
   "src": "https://x.com/DogukanUrker/status/2129542368403845427",
   "why": "hardware 'M5 Air 32GB' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "d3e39febde74a88f": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2133200477420388590",
+  "why": "model not in the directory yet; retried next run"
+ },
  "d5204a72dc93c837": {
   "date": "2026-11-27",
   "done": true,
@@ -2608,7 +2640,7 @@
  },
  "d6cce7ceca9f8a1b": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/uctive/status/2128033992309985498",
   "why": "hardware 'Radeon AI PRO R9700' matches no directory hardware class"
  },
@@ -2621,8 +2653,7 @@
  "d768d9e8b8d51b61": {
   "date": "2026-12-09",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130286285990625316",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "d7983d5f4b6710bf": {
   "date": "2026-12-14",
@@ -2667,7 +2698,7 @@
  },
  "dc096ecf74af6ca3": {
   "date": "2026-12-16",
-  "done": true,
+  "done": false,
   "src": "https://x.com/sudoingX/status/2132729083247370714",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2726,8 +2757,7 @@
  "e0ec664c4d2251be": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131333646204227781",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
  },
  "e15c329a374b1511": {
   "date": "2026-11-25",
@@ -2739,7 +2769,7 @@
   "date": "2026-12-04",
   "done": true,
   "src": "https://x.com/pratikg/status/2128272672597705123",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "its model never got a directory page"
  },
  "e36fa47ed9cdb40d": {
   "date": "2026-11-24",
@@ -2750,8 +2780,7 @@
  "e4b30a04f25c50c6": {
   "date": "2026-12-07",
   "done": true,
-  "src": "https://x.com/analogalok/status/2129627174600864001",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-8gb-ista-daslab"
  },
  "e4dec246159c3934": {
   "date": "2026-11-25",
@@ -2779,8 +2808,7 @@
  "e65545011cbafa77": {
   "date": "2026-12-16",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132846894158078145",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "e690177e421ce8e8": {
   "date": "2026-11-29",
@@ -2803,8 +2831,7 @@
  "e94e83004cd04f4d": {
   "date": "2026-12-04",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2128497705143963858",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-gpu-12gb-openbmb"
  },
  "e9cdd0201cb81878": {
   "date": "2026-12-12",
@@ -2850,7 +2877,7 @@
  },
  "ee839e8269ff8688": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/lmsysorg/status/2128232226332745953",
   "why": "hardware 'RTX 5070 Ti 16GB + 62GB RAM' matches no directory hardware class"
  },
@@ -2875,8 +2902,7 @@
  "efe8578172fc54ec": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/TeksEdge/status/2131766026056372301",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab"
  },
  "f051b5a8041d22eb": {
   "date": "2026-12-09",
@@ -2898,7 +2924,7 @@
  },
  "f1c42e52331d811b": {
   "date": "2026-12-11",
-  "done": true,
+  "done": false,
   "src": "https://x.com/niklaslenz_ai/status/2131022370387165501",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2911,19 +2937,22 @@
  "f2fdb92b315e81ca": {
   "date": "2026-12-12",
   "done": true,
-  "src": "https://x.com/kyzoroX/status/2131405111817646314",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-q4-ollama-gpu-24gb-qwen"
  },
  "f43271776e3afd7c": {
   "date": "2026-12-15",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2132483246889779421",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "f44c178bbc3e9b9e": {
   "date": "2026-11-24",
   "done": true,
   "setup": "inkling-2-mini-ud-q4-k-xl-llama-cpp-rtx-5090-niklaslenz-ai"
+ },
+ "f4c5bafb3440579d": {
+  "date": "2026-12-17",
+  "done": true,
+  "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
  "f5ed590b2e173e15": {
   "date": "2026-12-01",
@@ -2934,8 +2963,7 @@
  "f60e2dae2f42d343": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "f685d982a570adfc": {
   "date": "2026-12-12",
@@ -2964,8 +2992,7 @@
  "f81687332f312557": {
   "date": "2026-12-11",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2130951239705780253",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
  },
  "f89139ae15bde485": {
   "date": "2026-11-27",
@@ -2982,18 +3009,16 @@
  "f8e7c2ec5e2ffa94": {
   "date": "2026-12-13",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2131687368931369432",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
  "f8ed202ce3176786": {
   "date": "2026-12-04",
   "done": true,
-  "src": "https://x.com/DogukanUrker/status/2128497705143963858",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "setup": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-gpu-12gb-openbmb"
  },
  "f94b2b2c70985743": {
   "date": "2026-12-03",
-  "done": false,
+  "done": true,
   "src": "https://x.com/swarogan/status/2128128281228583139",
   "why": "hardware 'L4 24GB' matches no directory hardware class"
  },
@@ -3041,7 +3066,7 @@
  },
  "fc62a76ef9f13bf2": {
   "date": "2026-12-14",
-  "done": true,
+  "done": false,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -3050,5 +3075,11 @@
   "done": false,
   "src": "https://x.com/coffeecup2020/status/2130316924387029383",
   "why": "engine 'tqLLM' is not one the directory lists"
+ },
+ "feb0884b93f9105c": {
+  "date": "2026-12-17",
+  "done": false,
+  "src": "https://x.com/DogukanUrker/status/2133200477420388590",
+  "why": "model not in the directory yet; retried next run"
  }
 }

@@ -183,5 +183,16 @@
   "size_gb": 5.8,
   "status": "measured",
   "tested": "2026-12-13"
+ },
+ {
+  "added": "2026-12-17",
+  "command": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072",
+  "dispatched": "2026-12-17",
+  "qid": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark",
+  "quant": "Q8_0",
+  "repo": "ortexvortex/LFM3-1.7B-Agentic-Coding",
+  "setup": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
+  "size_gb": 2.12,
+  "status": "dispatched"
  }
 ]
