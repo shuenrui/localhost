@@ -2,7 +2,7 @@
   "id": "qwen4-35b-a3b-oq4e-mlx-serve-mac-128gb-mlx-community",
   "title": "Qwen4-35B-A3B oQ4e-mtp on mlx-serve (128 GB Mac)",
   "model": "qwen4-35b-a3b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "35.22 GB oQ4e mixed-precision MLX (4.958 bits/weight average), 35.22 GB total including the 12.8 GB n-gram table and the 0.51 GB MTP head from mlx-community/Qwen4-35B-A3B-oQ4e-mtp; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -54,13 +54,98 @@
     ],
     "repo_commit": "83e69b6f65749c5e677364985e0c1334648226ad"
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "decode_agg",
+      "value": 685.8,
+      "unit": "tok/s",
+      "concurrency": 32,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/bebuu_ai/status/2131757752334823755",
+      "context": "128 GB M5 Max, mlx-serve main 86a1e0f6, oQ4e (4-bit MLX + MTP), 256K context x 32 users",
+      "conditions": {
+        "context_label": "256K context x 32 users",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "bebuu-ai-752334823755",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "decode_agg",
+      "value": 260,
+      "unit": "tok/s",
+      "concurrency": 8,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/bebuu_ai/status/2131757752334823755",
+      "context": "128 GB M5 Max, mlx-serve main 86a1e0f6, oQ4e (4-bit MLX + MTP), 1M context x 8 users",
+      "conditions": {
+        "context_label": "1M context x 8 users",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "bebuu-ai-752334823755",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_agg",
+      "value": 169.5,
+      "unit": "tok/s",
+      "concurrency": 4,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/bebuu_ai/status/2131757752334823755",
+      "context": "128 GB M5 Max, mlx-serve main 86a1e0f6, oQ4e (4-bit MLX + MTP), 512K context x 4 users, after PR #1692",
+      "conditions": {
+        "context_label": "512K context x 4 users, after PR #1692",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "bebuu-ai-752334823755",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    },
+    {
+      "metric": "decode_agg",
+      "value": 380.5,
+      "unit": "tok/s",
+      "concurrency": 16,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/bebuu_ai/status/2131757752334823755",
+      "context": "128 GB M5 Max, mlx-serve main 86a1e0f6, oQ4e (4-bit MLX + MTP), 128K context x 16 users, after PR #1692",
+      "conditions": {
+        "context_label": "128K context x 16 users, after PR #1692",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "bebuu-ai-752334823755",
+        "quality_status": "unchecked"
+      },
+      "id": "r004"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3 (an M5 Max 128 GB). Nothing on this row is measured.",
     "docs/cli.md writes the model argument as a PATH; this row fills it with the mlx-community snapshot directory under the engine's own model dir. No tuning flag is added.",
     "The card marks this checkpoint as needing Trust Remote Code: loading runs Python shipped in the repository."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "vendor",
   "sources": [
     {
       "url": "https://github.com/ddalcu/mlx-serve/blob/83e69b6f65749c5e677364985e0c1334648226ad/docs/cli.md",
@@ -71,8 +156,30 @@
       "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
       "kind": "model",
       "note": "model card: sizes (35.215 GB / 32.797 GiB), the Trust Remote Code warning and the SSD n-gram offload (2026-12-16)"
+    },
+    {
+      "url": "https://x.com/bebuu_ai/status/2131757752334823755",
+      "kind": "post",
+      "note": "@bebuu_ai's post with the numbers",
+      "lineage_id": "bebuu-ai-752334823755",
+      "quote": "- 256K context × 32 users at 685.8 tok/s (71.4 GB RAM)"
     }
   ],
-  "updated": "2026-12-16",
-  "schema_version": 2
+  "updated": "2026-12-17",
+  "schema_version": 2,
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "bebuu-ai-752334823755",
+        "actor": "@bebuu_ai",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/bebuu_ai/status/2131757752334823755"
+        ],
+        "locator": "post 2131757752334823755, Radar 2026-12-13",
+        "note": "Verbatim: \"- 256K context × 32 users at 685.8 tok/s (71.4 GB RAM)\" (checked against the Radar's saved sources)."
+      }
+    ]
+  }
 }

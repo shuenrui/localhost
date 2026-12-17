@@ -2,7 +2,7 @@
   "id": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab",
   "title": "Qwen4-35B-A3B (IQ3_XXS (GSQ-RCO)) on Betelgeuse (RTX 3060 class)",
   "model": "qwen4-35b-a3b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "15.54 GB IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 (+ symlinked n-gram table) from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -75,20 +75,127 @@
     ],
     "repo_commit": "c4a4d2fb0e77171046e83e90717ae90d179ae30a"
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 69.12,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/TeksEdge/status/2131766026056372301",
+      "context": "RTX 3060 12GB / i5-12400 / 16GB DDR4 single-channel, betelgeuse v0.10.0, IQ3_XXS (GSQ-RCO), default non-speculative decode",
+      "conditions": {
+        "context_label": "default non-speculative decode",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "teksedge-026056372301",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 149.08,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/TeksEdge/status/2131766026056372301",
+      "context": "RTX 3060 12GB / i5-12400 / 16GB DDR4 single-channel, betelgeuse v0.10.0, IQ3_XXS (GSQ-RCO), adaptive DFlash2 speculative decode",
+      "conditions": {
+        "context_label": "adaptive DFlash2 speculative decode",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "teksedge-026056372301",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 195.33,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/TeksEdge/status/2131766026056372301",
+      "context": "RTX 3060 12GB / i5-12400 / 16GB DDR4 single-channel, betelgeuse v0.10.0, IQ3_XXS (GSQ-RCO), peak coding workload, speculative",
+      "conditions": {
+        "context_label": "peak coding workload, speculative",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "teksedge-026056372301",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 2325,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/TeksEdge/status/2131766026056372301",
+      "context": "RTX 3060 12GB / i5-12400 / 16GB DDR4 single-channel, betelgeuse v0.10.0, IQ3_XXS (GSQ-RCO), 16K prompt",
+      "conditions": {
+        "context_label": "16K prompt",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "teksedge-026056372301",
+        "quality_status": "unchecked"
+      },
+      "id": "r004"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
     "The README writes the argument as a placeholder (<org/hf-repository>); this row fills it with the repository the community numbers were posted for. No variant flag from the fork is added here.",
     "The community runs behind these numbers used the fork's adaptive DFlash2 speculative decode, which is why spec_decode is not 'none'."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "vendor",
   "sources": [
     {
       "url": "https://github.com/Betelgeuse-AI/Betelgeuse/blob/c4a4d2fb0e77171046e83e90717ae90d179ae30a/README.md",
       "kind": "docs",
       "note": "README at tag v0.10.0: the generic form 'betelgeuse serve <org/hf-repository>' is used with this repository substituted; the same README lists qwen4-35b-a3b as a supported model"
+    },
+    {
+      "url": "https://x.com/TeksEdge/status/2131766026056372301",
+      "kind": "post",
+      "note": "@TeksEdge's post with the numbers",
+      "lineage_id": "teksedge-026056372301",
+      "quote": "🔹 Ordinary decode → 69.12 tps"
     }
   ],
-  "updated": "2026-12-16",
-  "schema_version": 2
+  "updated": "2026-12-17",
+  "schema_version": 2,
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "teksedge-026056372301",
+        "actor": "@TeksEdge",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/TeksEdge/status/2131766026056372301"
+        ],
+        "locator": "post 2131766026056372301, Radar 2026-12-13",
+        "note": "Verbatim: \"🔹 Ordinary decode → 69.12 tps\" (checked against the Radar's saved sources)."
+      }
+    ]
+  }
 }

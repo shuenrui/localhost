@@ -2,7 +2,7 @@
   "id": "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-gpu-12gb-openbmb",
   "title": "MiniCPM5-15B-A2.5B Q4_K_M on llama.cpp (RTX 3060 class)",
   "model": "minicpm5-15b-a2-5b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "9.12 GB Q4_K_M GGUF, 9.12 GB (the card's llama.cpp section runs this file; the model repo itself ships safetensors) from openbmb/MiniCPM5-15B-A2.5B; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -53,19 +53,126 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 84,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-03",
+      "source": "https://x.com/DogukanUrker/status/2128497705143963858",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp, Q4_K_M, 524K ctx",
+      "conditions": {
+        "context_label": "524K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-705143963858",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 850,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-03",
+      "source": "https://x.com/DogukanUrker/status/2128497705143963858",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp, Q4_K_M, 524K ctx",
+      "conditions": {
+        "context_label": "524K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-705143963858",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 128,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-03",
+      "source": "https://x.com/DogukanUrker/status/2128497705143963858",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp, Q4_K_M, 262K ctx fully on GPU",
+      "conditions": {
+        "context_label": "262K ctx fully on GPU",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-705143963858",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 1900,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-03",
+      "source": "https://x.com/DogukanUrker/status/2128497705143963858",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp, Q4_K_M, 262K ctx fully on GPU",
+      "conditions": {
+        "context_label": "262K ctx fully on GPU",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-705143963858",
+        "quality_status": "unchecked"
+      },
+      "id": "r004"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
     "The command uses -m on a local file, so the GGUF has to be on disk first; the card's own download step names the sibling GGUF release, and the repository in this row is the model the card documents."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "forum",
   "sources": [
     {
       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
       "kind": "model",
       "note": "model card, Llama.cpp section: the ./llama-server command is copied verbatim (2026-12-16)"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2128497705143963858",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-705143963858",
+      "quote": "524K context. ~84 tok/s decode, ~850 tok/s prefill."
     }
   ],
-  "updated": "2026-12-16",
-  "schema_version": 2
+  "updated": "2026-12-17",
+  "schema_version": 2,
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "dogukanurker-705143963858",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2128497705143963858"
+        ],
+        "locator": "post 2128497705143963858, Radar 2026-12-04",
+        "note": "Verbatim: \"524K context. ~84 tok/s decode, ~850 tok/s prefill.\" (checked against the Radar's saved sources)."
+      }
+    ]
+  }
 }

@@ -2,7 +2,7 @@
   "id": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab",
   "title": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS on llama.cpp (RTX 3060 12 GB class)",
   "model": "qwen4-35b-a3b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "15.54 GB IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 + the n-gram table as shard 2 (BF16 40.96 GB or Q8_0 21.76 GB, the card's quick start symlinks it) from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -65,21 +65,484 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 33,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-13",
+      "source": "https://x.com/DogukanUrker/status/2132117084511650173",
+      "context": "RTX 3060 12GB, llama.cpp, GSQ-RCO IQ3_XXS",
+      "conditions": {
+        "context_label": "as posted",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-084511650173",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 61,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "source": "https://x.com/DogukanUrker/status/2131687368931369432",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp, GSQ-RCO (quant not stated), 262K window, empty context, pre-PR #33007",
+      "conditions": {
+        "context_label": "262K window, empty context, pre-PR #33007",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368931369432",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 27,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "source": "https://x.com/DogukanUrker/status/2131687368931369432",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp, GSQ-RCO (quant not stated), 250K tokens in context, pre-PR #33007",
+      "conditions": {
+        "context_label": "250K tokens in context, pre-PR #33007",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368931369432",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 59,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "source": "https://x.com/DogukanUrker/status/2131687368931369432",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp b13156, GSQ-RCO (quant not stated), 262K window, empty context, post-PR #33007",
+      "conditions": {
+        "context_label": "262K window, empty context, post-PR #33007",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368931369432",
+        "quality_status": "unchecked"
+      },
+      "id": "r004"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 46,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "source": "https://x.com/DogukanUrker/status/2131687368931369432",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp b13156, GSQ-RCO (quant not stated), 250K tokens in context, post-PR #33007",
+      "conditions": {
+        "context_label": "250K tokens in context, post-PR #33007",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368931369432",
+        "quality_status": "unchecked"
+      },
+      "id": "r005"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 780,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "source": "https://x.com/DogukanUrker/status/2131706106158166134",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp b13156, GSQ-RCO (quant not stated), 128K prompt",
+      "conditions": {
+        "context_label": "128K prompt",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-106158166134",
+        "quality_status": "unchecked"
+      },
+      "id": "r006"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 710,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-12",
+      "source": "https://x.com/DogukanUrker/status/2131706106158166134",
+      "context": "RTX 3060 12GB VRAM, 16GB RAM, llama.cpp b13156, GSQ-RCO (quant not stated), 250K prompt",
+      "conditions": {
+        "context_label": "250K prompt",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-106158166134",
+        "quality_status": "unchecked"
+      },
+      "id": "r007"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 33,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-11",
+      "source": "https://x.com/DogukanUrker/status/2131333646204227781",
+      "context": "one RTX 3060, llama.cpp, IQ3_XXS, same 20 tasks, older config",
+      "conditions": {
+        "context_label": "same 20 tasks, older config",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-646204227781",
+        "quality_status": "unchecked"
+      },
+      "id": "r008"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 34.7,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-11",
+      "source": "https://x.com/DogukanUrker/status/2131333646204227781",
+      "context": "one RTX 3060, llama.cpp, IQ2_S, same 20 tasks, older config",
+      "conditions": {
+        "context_label": "same 20 tasks, older config",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-646204227781",
+        "quality_status": "unchecked"
+      },
+      "id": "r009"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 66,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-10",
+      "source": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "context": "single RTX 3060, 12GB VRAM, 16GB RAM, llama.cpp b13111, GSQ-RCO (bpw not stated in post), 262K context, short chats, same flags as the Ora 2.6bpw config",
+      "conditions": {
+        "context_label": "262K context, short chats, same flags as the Ora 2.6bpw conf",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-239705780253",
+        "quality_status": "unchecked"
+      },
+      "id": "r010"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 66,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-08",
+      "source": "https://x.com/DogukanUrker/status/2130286285990625316",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp, IQ3_XXS 3.25bpw (GSQ-RCO), short chats, best config",
+      "conditions": {
+        "context_label": "short chats, best config",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-285990625316",
+        "quality_status": "unchecked"
+      },
+      "id": "r011"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 775,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-07",
+      "source": "https://x.com/DogukanUrker/status/2130005210692989072",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp b12974+, IQ3_XXS, 262K ctx configured",
+      "conditions": {
+        "context_label": "262K ctx configured",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-210692989072",
+        "quality_status": "unchecked"
+      },
+      "id": "r012"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 33,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp, IQ3_XXS (GSQ-RCO, 3.25 bpw), 1M context window, short prompt",
+      "conditions": {
+        "context_label": "1M context window, short prompt",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368403845427",
+        "quality_status": "unchecked"
+      },
+      "id": "r013"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 130,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp, IQ3_XXS (GSQ-RCO, 3.25 bpw), 1M context",
+      "conditions": {
+        "context_label": "1M context",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368403845427",
+        "quality_status": "unchecked"
+      },
+      "id": "r014"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 4.7,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129618301852524870",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp, IQ3_XXS (GSQ-RCO, 3.25 bpw), fully filled 1,040,043 tokens",
+      "conditions": {
+        "context_label": "fully filled 1,040,043 tokens",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-301852524870",
+        "quality_status": "unchecked"
+      },
+      "id": "r015"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 39,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp b12974, IQ3_XXS (3.25 bpw) + BF16 ngram, 524K ctx",
+      "conditions": {
+        "context_label": "524K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368403845427",
+        "quality_status": "unchecked"
+      },
+      "id": "r016"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 850,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp b12974, IQ3_XXS (3.25 bpw) + BF16 ngram, 524K ctx",
+      "conditions": {
+        "context_label": "524K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368403845427",
+        "quality_status": "unchecked"
+      },
+      "id": "r017"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 47,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp b12974, IQ3_XXS (3.25 bpw) + BF16 ngram, 262K ctx",
+      "conditions": {
+        "context_label": "262K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368403845427",
+        "quality_status": "unchecked"
+      },
+      "id": "r018"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 1075,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "context": "RTX 3060 12GB + 16GB RAM, llama.cpp b12974, IQ3_XXS (3.25 bpw) + BF16 ngram, 262K ctx",
+      "conditions": {
+        "context_label": "262K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-368403845427",
+        "quality_status": "unchecked"
+      },
+      "id": "r019"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 from the Local Hosting Radar numbers held under SCHEMA social-ladder rung 3 (a post number needs a recipe with a run command). Nothing on this row is measured.",
     "The card's quick start runs the IQ3_XXS build as a two-shard file: shard 1 is the model, shard 2 is a symlink to the n-gram (PLE) table. Size shown is shard 1 only; the symlinked table adds 40.96 GB (BF16) or 21.76 GB (Q8_0) on disk.",
     "Hardware class gpu-12gb is the card's own target range (the community runs posted for this file used an RTX 3060 12 GB and 8 GB laptop/desktop cards); no memory figure here is measured."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "forum",
   "sources": [
     {
       "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "kind": "model",
       "note": "model card (Text quick start): the download commands, the symlink and the llama-cli command are copied verbatim (2026-12-16)"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2132117084511650173",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-084511650173",
+      "quote": "GSQ-RCO IQ3_XXS on llama.cpp: 5.3 h · 33 tok/s · 16/20"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2131687368931369432",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-368931369432",
+      "quote": "Strata: 121 tok/s empty, 68 with 237K in the context llama.cpp before: 61 empty, 27 at 250K llama.cpp now: 59 empty, 46 at 250K"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2131706106158166134",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-106158166134",
+      "quote": "@shipwithjay it drops a bit. strata: ~1,700 tok/s at 119K, ~1,440 at 237K. llama.cpp: ~780 at 128K, ~710 at 250K"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2131333646204227781",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-646204227781",
+      "quote": "GSQ-RCO IQ3_XXS, 15.5 GB: 16/20 · 33 tok/s · 5.3 h"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-239705780253",
+      "quote": "same flags as my GSQ-RCO config, which does ~66 on this card."
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2130286285990625316",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-285990625316",
+      "quote": "my best llama.cpp config for the same file does ~66."
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2130005210692989072",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-210692989072",
+      "quote": "~66 tok/s decode, ~775 tok/s prefill."
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2129542368403845427",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-368403845427",
+      "quote": "1M context: ~33 tok/s decode, ~130 tok/s prefill"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2129618301852524870",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-301852524870",
+      "quote": "speed across the window: 32 tok/s on a short prompt, 13 at 256K, 8 at 512K, 4.7 at a full 1M"
     }
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "schema_version": 2,
   "evidence": {
     "open_questions": [
@@ -94,6 +557,98 @@
         "status": "open",
         "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
         "locator": "see the cited artifact + this row's caveats"
+      }
+    ],
+    "lineages": [
+      {
+        "id": "dogukanurker-084511650173",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2132117084511650173"
+        ],
+        "locator": "post 2132117084511650173, Radar 2026-12-14",
+        "note": "Verbatim: \"GSQ-RCO IQ3_XXS on llama.cpp: 5.3 h · 33 tok/s · 16/20\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-368931369432",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2131687368931369432"
+        ],
+        "locator": "post 2131687368931369432, Radar 2026-12-13",
+        "note": "Verbatim: \"Strata: 121 tok/s empty, 68 with 237K in the context llama.cpp before: 61 empty, 27 at 250K llama.cpp now: 59 empty, 46 at 250K\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-106158166134",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2131706106158166134"
+        ],
+        "locator": "post 2131706106158166134, Radar 2026-12-13",
+        "note": "Verbatim: \"@shipwithjay it drops a bit. strata: ~1,700 tok/s at 119K, ~1,440 at 237K. llama.cpp: ~780 at 128K, ~710 at 250K\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-646204227781",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2131333646204227781"
+        ],
+        "locator": "post 2131333646204227781, Radar 2026-12-12",
+        "note": "Verbatim: \"GSQ-RCO IQ3_XXS, 15.5 GB: 16/20 · 33 tok/s · 5.3 h\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-239705780253",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2130951239705780253"
+        ],
+        "locator": "post 2130951239705780253, Radar 2026-12-11",
+        "note": "Verbatim: \"same flags as my GSQ-RCO config, which does ~66 on this card.\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-285990625316",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2130286285990625316"
+        ],
+        "locator": "post 2130286285990625316, Radar 2026-12-09",
+        "note": "Verbatim: \"my best llama.cpp config for the same file does ~66.\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-210692989072",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2130005210692989072"
+        ],
+        "locator": "post 2130005210692989072, Radar 2026-12-08",
+        "note": "Verbatim: \"~66 tok/s decode, ~775 tok/s prefill.\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-368403845427",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2129542368403845427"
+        ],
+        "locator": "post 2129542368403845427, Radar 2026-12-07",
+        "note": "Verbatim: \"1M context: ~33 tok/s decode, ~130 tok/s prefill\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-301852524870",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2129618301852524870"
+        ],
+        "locator": "post 2129618301852524870, Radar 2026-12-07",
+        "note": "Verbatim: \"speed across the window: 32 tok/s on a short prompt, 13 at 256K, 8 at 512K, 4.7 at a full 1M\" (checked against the Radar's saved sources)."
       }
     ]
   }

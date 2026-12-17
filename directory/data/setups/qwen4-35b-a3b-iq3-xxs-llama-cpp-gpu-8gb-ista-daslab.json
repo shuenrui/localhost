@@ -2,7 +2,7 @@
   "id": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-8gb-ista-daslab",
   "title": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS on llama.cpp (8 GB card class)",
   "model": "qwen4-35b-a3b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "15.54 GB IQ3_XXS (GSQ-RCO), 15.54 GB shard 1 + the n-gram table as shard 2 (BF16 40.96 GB or Q8_0 21.76 GB, the card's quick start symlinks it) from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -65,21 +65,99 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "prefill_tok_s",
+      "value": 377.66,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/analogalok/status/2129591261149729161",
+      "context": "RTX 4060 Laptop 8GB + 16GB RAM, llama.cpp, IQ3_XXS (GSQ-RCO), 12K prompt in 256K ctx",
+      "conditions": {
+        "context_label": "12K prompt in 256K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "analogalok-261149729161",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 28,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-06",
+      "source": "https://x.com/analogalok/status/2129591261149729161",
+      "context": "RTX 4060 Laptop 8GB + 16GB RAM, llama.cpp, IQ3_XXS (GSQ-RCO), 12K prompt in 256K ctx",
+      "conditions": {
+        "context_label": "12K prompt in 256K ctx",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "analogalok-261149729161",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 35.6,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-07",
+      "source": "https://x.com/analogalok/status/2129627174600864001",
+      "context": "RTX 4060 Laptop 8GB + 16GB RAM, llama.cpp, IQ3_XXS + mmproj-BF16, 64K & 256K vision",
+      "conditions": {
+        "context_label": "64K & 256K vision",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "analogalok-174600864001",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 from the Local Hosting Radar numbers held under SCHEMA social-ladder rung 3 (a post number needs a recipe with a run command). Nothing on this row is measured.",
     "The card's quick start runs the IQ3_XXS build as a two-shard file: shard 1 is the model, shard 2 is a symlink to the n-gram (PLE) table. Size shown is shard 1 only; the symlinked table adds 40.96 GB (BF16) or 21.76 GB (Q8_0) on disk.",
     "Hardware class gpu-8gb is the card's own target range (the community runs posted for this file used an RTX 3060 12 GB and 8 GB laptop/desktop cards); no memory figure here is measured."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "forum",
   "sources": [
     {
       "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "kind": "model",
       "note": "model card (Text quick start): the download commands, the symlink and the llama-cli command are copied verbatim (2026-12-16)"
+    },
+    {
+      "url": "https://x.com/analogalok/status/2129591261149729161",
+      "kind": "post",
+      "note": "@analogalok's post with the numbers",
+      "lineage_id": "analogalok-261149729161",
+      "quote": "377.66 tok/s prefill - 28 tok/s decode - 12K prompt in 256K ctx"
+    },
+    {
+      "url": "https://x.com/analogalok/status/2129627174600864001",
+      "kind": "post",
+      "note": "@analogalok's post with the numbers",
+      "lineage_id": "analogalok-174600864001",
+      "quote": "780 tok/s prefill - 35.6 tok/s decode - 64K & 256K Vision"
     }
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "schema_version": 2,
   "evidence": {
     "open_questions": [
@@ -94,6 +172,28 @@
         "status": "open",
         "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
         "locator": "see the cited artifact + this row's caveats"
+      }
+    ],
+    "lineages": [
+      {
+        "id": "analogalok-261149729161",
+        "actor": "@analogalok",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/analogalok/status/2129591261149729161"
+        ],
+        "locator": "post 2129591261149729161, Radar 2026-12-07",
+        "note": "Verbatim: \"377.66 tok/s prefill - 28 tok/s decode - 12K prompt in 256K ctx\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "analogalok-174600864001",
+        "actor": "@analogalok",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/analogalok/status/2129627174600864001"
+        ],
+        "locator": "post 2129627174600864001, Radar 2026-12-07",
+        "note": "Verbatim: \"780 tok/s prefill - 35.6 tok/s decode - 64K & 256K Vision\" (checked against the Radar's saved sources)."
       }
     ]
   }

@@ -2,7 +2,7 @@
   "id": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing",
   "title": "Qwen4-35B-A3B Ora 2.6bpw on llama.cpp (RTX 3060 class)",
   "model": "qwen4-35b-a3b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "23.39 GB 2.6bpw Ora quant, 23.39 GB (two shards 11.87 + 11.52 GB) from oracomputing/Qwen4-35B-A3B-Ora-GGUF; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -62,19 +62,195 @@
       }
     ]
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 38.4,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-11",
+      "source": "https://x.com/DogukanUrker/status/2131333646204227781",
+      "context": "one RTX 3060, llama.cpp, 3.5bpw, agentic coding run, 20 GitHub issues",
+      "conditions": {
+        "context_label": "agentic coding run, 20 GitHub issues",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-646204227781",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 54.5,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-11",
+      "source": "https://x.com/DogukanUrker/status/2131333646204227781",
+      "context": "one RTX 3060, llama.cpp, 2.6bpw, agentic coding run, 20 GitHub issues",
+      "conditions": {
+        "context_label": "agentic coding run, 20 GitHub issues",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-646204227781",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 85,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-10",
+      "source": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "context": "single RTX 3060, 12GB VRAM, 16GB RAM, llama.cpp b13111, 2.6 bpw, 262K context, short chats",
+      "conditions": {
+        "context_label": "262K context, short chats",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-239705780253",
+        "quality_status": "unchecked"
+      },
+      "id": "r003"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 975,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-10",
+      "source": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "context": "single RTX 3060, 12GB VRAM, 16GB RAM, llama.cpp b13111, 2.6 bpw, 262K context",
+      "conditions": {
+        "context_label": "262K context",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dogukanurker-239705780253",
+        "quality_status": "unchecked"
+      },
+      "id": "r004"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 85,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-10",
+      "source": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "context": "single RTX 3060, 32GB RAM (24GB used), llama.cpp, 2.6 bpw, short chats; nvme required or falls under 20 t/s",
+      "conditions": {
+        "context_label": "short chats; nvme required or falls under 20 t/s",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dailybarid-239705780253",
+        "quality_status": "unchecked"
+      },
+      "id": "r005"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 1500,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-10",
+      "source": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "context": "single RTX 3060, 32GB RAM (24GB used), llama.cpp, 2.6 bpw, short chats",
+      "conditions": {
+        "context_label": "short chats",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "dailybarid-239705780253",
+        "quality_status": "unchecked"
+      },
+      "id": "r006"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3. Nothing on this row is measured.",
     "The card command carries --spec-type draft-mtp (MTP self-draft) and a 65536-token context with quantised KV (-ctk/-ctv q8_0), which is how it fits an 12 GB card."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "forum",
   "sources": [
     {
       "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
       "kind": "model",
       "note": "model card: the llama-server command is copied verbatim (2026-12-16)"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2131333646204227781",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-646204227781",
+      "quote": "Ora 3.5bpw, 15.5 GB: 17/20 · 38.4 tok/s · 4.0 h"
+    },
+    {
+      "url": "https://x.com/DogukanUrker/status/2130951239705780253",
+      "kind": "post",
+      "note": "@DogukanUrker's post with the numbers",
+      "lineage_id": "dogukanurker-239705780253",
+      "quote": "262K context. ~85 tok/s decode on short chats, ~975 tok/s prefill."
     }
   ],
-  "updated": "2026-12-16",
-  "schema_version": 2
+  "updated": "2026-12-17",
+  "schema_version": 2,
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "dogukanurker-646204227781",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2131333646204227781"
+        ],
+        "locator": "post 2131333646204227781, Radar 2026-12-12",
+        "note": "Verbatim: \"Ora 3.5bpw, 15.5 GB: 17/20 · 38.4 tok/s · 4.0 h\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dogukanurker-239705780253",
+        "actor": "@DogukanUrker",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2130951239705780253"
+        ],
+        "locator": "post 2130951239705780253, Radar 2026-12-11",
+        "note": "Verbatim: \"262K context. ~85 tok/s decode on short chats, ~975 tok/s prefill.\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "dailybarid-239705780253",
+        "actor": "@dailybarid",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/DogukanUrker/status/2130951239705780253"
+        ],
+        "locator": "post 2130951239705780253, Radar 2026-12-11",
+        "note": "Verbatim: \"i confirm its working i got 85 t/s with 1500 t/s pre-fill in a single RTX 3060 with 24gb ram used from 32 , you need an nvme otherwise you fall under 20 t/s\" (checked against the Radar's saved sources)."
+      }
+    ]
+  }
 }

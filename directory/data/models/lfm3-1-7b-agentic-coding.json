@@ -1,0 +1,36 @@
+{
+  "id": "lfm3-1-7b-agentic-coding",
+  "name": "LFM3-1.7B-Agentic-Coding",
+  "family": "LFM3-1.7B-Agentic-Coding",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "ortexvortex",
+  "released": "2026-12-15",
+  "released_note": "HF repo created 2026-12-15 (API createdAt).",
+  "license": "Other (custom licence)",
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 1.99,
+    "params_active_b": 1.99
+  },
+  "context": {
+    "native": 262144,
+    "max": 262144
+  },
+  "modalities": [
+    "text"
+  ],
+  "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+  "summary": "ortexvortex's LFM3-1.7B-Agentic-Coding: about 1.99B parameters, licence Other (custom licence). About 2.12 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-17; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-17"
+  },
+  "updated": "2026-12-17",
+  "based_on": {
+    "model": "LFM3-1.7B",
+    "note": "ortexvortex tuned LiquidAI/LFM3-1.7B and publishes it under its own name (HF base_model tag)."
+  }
+}

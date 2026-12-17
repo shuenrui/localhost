@@ -2,7 +2,7 @@
   "id": "qwen4-35b-a3b-nvfp4-basalt-rtx-5090-jesdga",
   "title": "Qwen4-35B-A3B NVFP4 pack on Basalt (RTX 5090)",
   "model": "qwen4-35b-a3b",
-  "status": "untested",
+  "status": "reported",
   "slug_note": "34.38 GB Qwen4-35B-A3B-NVFP4.basalt, 34.38 GB (the repo also ships MXFP8.basalt 61.87 GB) from jesdga/Qwen4-35B-A3B-Basalt; untested recipe added 2026-12-16 so held Radar numbers have a command (ladder rung 3).",
   "variation": {
     "license": "Apache-2.0",
@@ -70,21 +70,103 @@
     ],
     "repo_commit": "v0.8.0"
   },
-  "measurements": [],
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 526.7,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-13",
+      "source": "https://x.com/lasse_ai/status/2132199124346818826",
+      "context": "RTX 5090 32GB, Basalt, Basalt NVFP4 pack",
+      "conditions": {
+        "context_label": "as posted",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "lasse-ai-124346818826",
+        "quality_status": "unchecked"
+      },
+      "id": "r001"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 17851,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-12",
+      "source": "https://x.com/lasse_ai/status/2131838311060901961",
+      "context": "RTX 5090 32GB, Basalt, Basalt NVFP4 pack, 128K prompt",
+      "conditions": {
+        "context_label": "128K prompt",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "lasse-ai-311060901961",
+        "quality_status": "unchecked"
+      },
+      "id": "r002"
+    }
+  ],
   "caveats": [
     "Untested: added 2026-12-16 for the Radar numbers held under ladder rung 3 (single Blackwell card). Nothing on this row is measured.",
     "The README's Qwen4 example is written for one Blackwell card with kv int8 and max-context 8192; larger contexts are not what the docs book.",
     "Basalt packs are their own file format (.basalt), so the format field is 'unknown' rather than gguf or safetensors.",
     "Our own DGX Spark measurement of this engine exists (setup qwen4-35b-a3b-nvfp4-basalt-spark) — it is a different hardware class and is not carried onto this row."
   ],
-  "provenance_tier": null,
+  "provenance_tier": "vendor",
   "sources": [
     {
       "url": "https://github.com/jesdga95/basalt/blob/v0.8.0/README.md",
       "kind": "docs",
       "note": "README at tag v0.8.0: the download command, the config example and 'bin/basalt serve --config basalt_config.json' are copied verbatim"
+    },
+    {
+      "url": "https://x.com/lasse_ai/status/2132199124346818826",
+      "kind": "post",
+      "note": "@lasse_ai's post with the numbers",
+      "lineage_id": "lasse-ai-124346818826",
+      "quote": "Qwen 4 35B at 526.7 vs. 207.9 tok/s, each engine with its own pack and its own built-in drafts, same test on both"
+    },
+    {
+      "url": "https://x.com/lasse_ai/status/2131838311060901961",
+      "kind": "post",
+      "note": "@lasse_ai's post with the numbers",
+      "lineage_id": "lasse-ai-311060901961",
+      "quote": "17,851 vs. 8,875 tok/s, first token after 6.7 vs. 13.5 s."
     }
   ],
-  "updated": "2026-12-16",
-  "schema_version": 2
+  "updated": "2026-12-17",
+  "schema_version": 2,
+  "evidence": {
+    "rubric_version": "1.0",
+    "lineages": [
+      {
+        "id": "lasse-ai-124346818826",
+        "actor": "@lasse_ai",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/lasse_ai/status/2132199124346818826"
+        ],
+        "locator": "post 2132199124346818826, Radar 2026-12-14",
+        "note": "Verbatim: \"Qwen 4 35B at 526.7 vs. 207.9 tok/s, each engine with its own pack and its own built-in drafts, same test on both\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "lasse-ai-311060901961",
+        "actor": "@lasse_ai",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/lasse_ai/status/2131838311060901961"
+        ],
+        "locator": "post 2131838311060901961, Radar 2026-12-14",
+        "note": "Verbatim: \"17,851 vs. 8,875 tok/s, first token after 6.7 vs. 13.5 s.\" (checked against the Radar's saved sources)."
+      }
+    ]
+  }
 }
