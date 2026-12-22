@@ -5355,7 +5355,8 @@
         "long_context": 262144,
         "max_context": 262144
       }
-    }
+    },
+    "restored": "2026-12-22"
   },
   {
     "kind": "model",
@@ -5400,6 +5401,7 @@
         "model": "LFM3-1.7B",
         "note": "ortexvortex tuned LiquidAI/LFM3-1.7B and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-22"
   }
 ]

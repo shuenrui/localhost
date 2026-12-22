@@ -240,5 +240,16 @@
   "setup": "muse-glimmer-1-5-30b-q4-k-m-llama-cpp-atomicchat",
   "size_gb": 16.94,
   "status": "dispatched"
+ },
+ {
+  "added": "2026-12-22",
+  "command": "llama-server -hf bartowski/TheDrummer_Amuse-Glummer-30B-v1-GGUF:Q4_K_M",
+  "dispatched": "2026-12-22",
+  "qid": "amuse-glummer-30b-v1-q4-k-m-llama-cpp-bartowski-spark",
+  "quant": "Q4_K_M",
+  "repo": "bartowski/TheDrummer_Amuse-Glummer-30B-v1-GGUF",
+  "setup": "amuse-glummer-30b-v1-q4-k-m-llama-cpp-bartowski",
+  "size_gb": 17.31,
+  "status": "dispatched"
  }
 ]

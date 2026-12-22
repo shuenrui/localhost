@@ -5,6 +5,12 @@
   "src": "https://x.com/machinestein/status/2131552554140221767",
   "why": "hardware '24GB Mac' matches no directory hardware class"
  },
+ "00e54dc6fa10de95": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/crazyMLguy/status/2135171917535760538",
+  "why": "engine 'not stated' is not one the directory lists"
+ },
  "01e49292fee238ac": {
   "date": "2026-11-29",
   "done": true,
@@ -27,7 +33,13 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/Haki0x/status/2134373637478048154",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
+ },
+ "05296a9045430d03": {
+  "date": "2026-12-22",
+  "done": true,
+  "src": "https://x.com/atasrb/status/2134941765593338145",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "055ba21720003552": {
   "date": "2026-12-02",
@@ -228,7 +240,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/Haki0x/status/2134373637478048154",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "11f87e0bc6a79724": {
   "date": "2026-12-12",
@@ -350,7 +362,7 @@
   "date": "2026-12-19",
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2134025605905797368",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "1bd8051555f87a6b": {
   "date": "2026-11-25",
@@ -744,6 +756,12 @@
   "done": true,
   "setup": "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige"
  },
+ "2f46df39ca32fad8": {
+  "date": "2026-12-22",
+  "done": true,
+  "src": "https://x.com/crazyMLguy/status/2134761635982307338",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "2f6e0185ded898f7": {
   "date": "2026-12-15",
   "done": true,
@@ -1117,7 +1135,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2134562287859966366",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "4d82605c4510a1d9": {
   "date": "2026-12-09",
@@ -1317,11 +1335,17 @@
   "src": "https://x.com/plotarmordev/status/2132902761658523649",
   "why": "engine 'mlx-serve (botdevhq fork)' is not one the directory lists"
  },
+ "5b321b780b508483": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/TeksEdge/status/2134802277772779554",
+  "why": "model not in the directory yet; retried next run"
+ },
  "5b38ca2005f753d6": {
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/atasrb/status/2134653444476592159",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "5b90ff2d8f98917d": {
   "date": "2026-12-12",
@@ -1481,6 +1505,12 @@
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "66c45f254036f6eb": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/lasse_ai/status/2134750815206199778",
+  "why": "hardware 'RTX 5070 Ti' matches no directory hardware class"
+ },
  "66ce9d81c60210bc": {
   "date": "2026-12-02",
   "done": true,
@@ -1514,7 +1544,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2134562287859966366",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "6a295994f63cda33": {
   "date": "2026-12-01",
@@ -1837,6 +1867,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-ud-iq4-xs-betelgeuse-gpu-12gb-unsloth"
  },
+ "828694014074d8e4": {
+  "date": "2026-12-22",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2135112622341333342",
+  "why": "8-GPU run; the directory's hardware classes are single boxes"
+ },
  "82de6c93577e026f": {
   "date": "2026-12-06",
   "done": true,
@@ -1970,6 +2006,12 @@
   "done": true,
   "src": "https://x.com/coffeecup2020/status/2130065043668537689",
   "why": "hardware 'RTX 5060 Ti 16 GB' matches no directory hardware class"
+ },
+ "899ffd3c6e8d20ce": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/atasrb/status/2134941765593338145",
+  "why": "engine 'not stated' is not one the directory lists"
  },
  "8a691ea80643561b": {
   "date": "2026-12-12",
@@ -2150,6 +2192,12 @@
   "src": "https://x.com/grantoverton/status/2126950352880816144",
   "why": "quote not found verbatim in the saved sources"
  },
+ "94f75e8c4c4fd944": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/redp314/status/2135019967909171216",
+  "why": "hardware 'Samsung Galaxy Z Fold 8' matches no directory hardware class"
+ },
  "9512a453453c8df4": {
   "date": "2026-11-27",
   "done": true,
@@ -2200,7 +2248,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/atasrb/status/2134731741902295428",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "999adfc949385696": {
   "date": "2026-12-18",
@@ -2354,6 +2402,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
+ "a08aa0d27bd30bd5": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/gucaslelfond/status/2134791606968733794",
+  "why": "hardware 'my iPhone' matches no directory hardware class"
+ },
  "a0bda412d67eec59": {
   "date": "2026-12-02",
   "done": true,
@@ -2365,6 +2419,12 @@
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
   "why": "hardware 'Mac mini M4 Pro (48 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "a1dc1b2c18fc33b4": {
+  "date": "2026-12-22",
+  "done": true,
+  "src": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
+  "why": "quote not found verbatim in the saved sources"
  },
  "a20c5872092d2643": {
   "date": "2026-12-04",
@@ -2382,6 +2442,12 @@
   "done": true,
   "src": "https://x.com/coffeecup2020/status/2133557339483414573",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "a33989ac6832834f": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/atasrb/status/2134941765593338145",
+  "why": "engine 'not stated' is not one the directory lists"
  },
  "a37891c349e7985d": {
   "date": "2026-11-29",
@@ -2440,6 +2506,12 @@
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
   "why": "its model never got a directory page"
+ },
+ "a57e85ebf3e27c36": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/crazyMLguy/status/2134761635982307338",
+  "why": "hardware 'Mac (chip not stated)' matches no directory hardware class"
  },
  "a5bdf8d9ea948cac": {
   "date": "2026-12-21",
@@ -2638,7 +2710,7 @@
   "date": "2026-12-19",
   "done": false,
   "src": "https://x.com/tomgreenwald/status/2134025605905797368",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "b1dadf4860438d16": {
   "date": "2026-12-11",
@@ -2669,6 +2741,12 @@
   "done": false,
   "src": "https://x.com/Beamsters1/status/2130689968104448202",
   "why": "hardware 'M1 Max 32GB' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "b50eeb113fd65f00": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "why": "engine 'Unsloth Desktop' is not one the directory lists"
  },
  "b58368e9fd8925af": {
   "date": "2026-12-13",
@@ -3133,7 +3211,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/Haki0x/status/2134373637478048154",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "da1aaabd3f6989c6": {
   "date": "2026-12-21",
@@ -3279,6 +3357,12 @@
   "done": true,
   "setup": "inkling-2-mini-nvfp4-sglang-dgx-spark-niklaslenz-ai"
  },
+ "e56d8bb3e4cf000e": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/redp314/status/2135019967909171216",
+  "why": "hardware 'Samsung Galaxy Z Fold 8' matches no directory hardware class"
+ },
  "e5d056a53e8032cf": {
   "date": "2026-11-30",
   "done": true,
@@ -3306,13 +3390,19 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2134562287859966366",
-  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+  "why": "model not in the directory yet; retried next run"
  },
  "e8df187238ddf348": {
   "date": "2026-11-25",
   "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "e939680f642531af": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/Cavemtech/status/2135156101209354331",
+  "why": "hardware 'GTX 1660 Super' matches no directory hardware class"
  },
  "e94e83004cd04f4d": {
   "date": "2026-12-04",
@@ -3468,6 +3558,12 @@
   "date": "2026-12-13",
   "done": true,
   "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
+ },
+ "f6568a953646f43d": {
+  "date": "2026-12-22",
+  "done": false,
+  "src": "https://x.com/lemonDefi1/status/2134812649850327130",
+  "why": "hardware 'RTX A4000 16GB' matches no directory hardware class"
  },
  "f685d982a570adfc": {
   "date": "2026-12-12",

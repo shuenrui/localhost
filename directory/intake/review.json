@@ -7,13 +7,6 @@
    ],
    "first_seen": "2026-12-11"
   },
-  "Atomic Chat engine": {
-   "count": 1,
-   "examples": [
-    "https://x.com/ItsmeAjayKV/status/2130055458203537613"
-   ],
-   "first_seen": "2026-12-09"
-  },
   "Atomic Chat engine (polystrata fork)": {
    "count": 2,
    "examples": [
@@ -28,13 +21,6 @@
     "https://x.com/atomic_chat_hq/status/2132887681277542902"
    ],
    "first_seen": "2026-12-16"
-  },
-  "Axel Engine": {
-   "count": 3,
-   "examples": [
-    "https://x.com/axellabsinc/status/2128582141072351693"
-   ],
-   "first_seen": "2026-12-04"
   },
   "Basalt-Ampere": {
    "count": 1,
@@ -78,13 +64,6 @@
    ],
    "first_seen": "2026-12-11"
   },
-  "Splash-M1 (MLX)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/iamcheyan/status/2129382327008858292"
-   ],
-   "first_seen": "2026-12-06"
-  },
   "Strata (fork)": {
    "count": 1,
    "examples": [
@@ -105,6 +84,13 @@
     "https://x.com/CerebralCoding_/status/2132063339786150394"
    ],
    "first_seen": "2026-12-14"
+  },
+  "Unsloth Desktop": {
+   "count": 1,
+   "examples": [
+    "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+   ],
+   "first_seen": "2026-12-22"
   },
   "chonk.cpp": {
    "count": 1,
@@ -141,13 +127,6 @@
    ],
    "first_seen": "2026-12-21"
   },
-  "kaiLLM": {
-   "count": 5,
-   "examples": [
-    "https://x.com/bnjmn_marie/status/2128537219384389723"
-   ],
-   "first_seen": "2026-12-04"
-  },
   "lemonade (gufo/loom)": {
    "count": 1,
    "examples": [
@@ -178,13 +157,13 @@
    "first_seen": "2026-12-19"
   },
   "not stated": {
-   "count": 15,
+   "count": 17,
    "examples": [
-    "https://x.com/kyzoroX/status/2131321484131942515",
-    "https://x.com/kyzoroX/status/2131413865921393142",
-    "https://x.com/MaxKongerskov/status/2131396962931106080"
+    "https://x.com/atasrb/status/2134941765593338145",
+    "https://x.com/crazyMLguy/status/2135171917535760538",
+    "https://x.com/kyzoroX/status/2131321484131942515"
    ],
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-09"
   },
   "not stated (unofficial NVIDIA research build)": {
    "count": 2,
@@ -266,13 +245,6 @@
    ],
    "first_seen": "2026-12-21"
   },
-  "1x H100 80GB": {
-   "count": 2,
-   "examples": [
-    "https://x.com/QwenAIFans/status/2129234638447194183"
-   ],
-   "first_seen": "2026-12-06"
-  },
   "24GB Mac": {
    "count": 1,
    "examples": [
@@ -315,6 +287,13 @@
    ],
    "first_seen": "2026-12-12"
   },
+  "GTX 1660 Super": {
+   "count": 1,
+   "examples": [
+    "https://x.com/Cavemtech/status/2135156101209354331"
+   ],
+   "first_seen": "2026-12-22"
+  },
   "Intel Arc B580, WSL2": {
    "count": 2,
    "examples": [
@@ -343,13 +322,6 @@
    ],
    "first_seen": "2026-12-14"
   },
-  "M5 Air 32GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/DogukanUrker/status/2129542368403845427"
-   ],
-   "first_seen": "2026-12-06"
-  },
   "M5 Max": {
    "count": 2,
    "examples": [
@@ -357,13 +329,6 @@
     "https://x.com/CerebralCoding_/status/2130608161543303515"
    ],
    "first_seen": "2026-12-10"
-  },
-  "M5 Pro 48GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2128508223049064613"
-   ],
-   "first_seen": "2026-12-04"
   },
   "M5 Pro MacBook Pro 48GB": {
    "count": 1,
@@ -388,12 +353,12 @@
    ],
    "first_seen": "2026-12-20"
   },
-  "Mac M3 Ultra": {
+  "Mac (chip not stated)": {
    "count": 1,
    "examples": [
-    "https://x.com/CerebralCoding_/status/2129180143692525777"
+    "https://x.com/crazyMLguy/status/2134761635982307338"
    ],
-   "first_seen": "2026-12-06"
+   "first_seen": "2026-12-22"
   },
   "Mac Studio M5 Ultra": {
    "count": 2,
@@ -446,13 +411,6 @@
    ],
    "first_seen": "2026-12-12"
   },
-  "NVIDIA L4": {
-   "count": 1,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2128508223049064613"
-   ],
-   "first_seen": "2026-12-04"
-  },
   "NVIDIA Surface RTX Spark N1X": {
    "count": 1,
    "examples": [
@@ -498,12 +456,12 @@
    ],
    "first_seen": "2026-12-09"
   },
-  "RTX 5070 Ti 16GB + 62GB RAM": {
-   "count": 3,
+  "RTX 5070 Ti": {
+   "count": 1,
    "examples": [
-    "https://x.com/lmsysorg/status/2128232226332745953"
+    "https://x.com/lasse_ai/status/2134750815206199778"
    ],
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-22"
   },
   "RTX 5070 Ti mobile + 32 GB RAM": {
    "count": 1,
@@ -520,8 +478,9 @@
    "first_seen": "2026-12-08"
   },
   "RTX A4000 16GB": {
-   "count": 1,
+   "count": 2,
    "examples": [
+    "https://x.com/lemonDefi1/status/2134812649850327130",
     "https://x.com/bebuu_ai/status/2134246551430352929"
    ],
    "first_seen": "2026-12-20"
@@ -554,12 +513,12 @@
    ],
    "first_seen": "2026-12-21"
   },
-  "Ryzen 7 Zenbook (CPU)": {
-   "count": 1,
+  "Samsung Galaxy Z Fold 8": {
+   "count": 2,
    "examples": [
-    "https://x.com/tomgreenwald/status/2129388286355660860"
+    "https://x.com/redp314/status/2135019967909171216"
    ],
-   "first_seen": "2026-12-06"
+   "first_seen": "2026-12-22"
   },
   "Samsung Galaxy Z Fold 8 NPU": {
    "count": 1,
@@ -568,19 +527,12 @@
    ],
    "first_seen": "2026-12-21"
   },
-  "iPhone 18 Pro Max": {
+  "my iPhone": {
    "count": 1,
    "examples": [
-    "https://x.com/OpenBMB/status/2128481966773452987"
+    "https://x.com/gucaslelfond/status/2134791606968733794"
    ],
-   "first_seen": "2026-12-04"
-  },
-  "iPhone 18 Pro Max (~3GB memory)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/OpenBMB/status/2128481966773452987"
-   ],
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-22"
   },
   "not stated": {
    "count": 4,
@@ -607,8 +559,8 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-18",
-   "section": "ENGINE RELEASES (in window)",
+   "first_seen": "2026-12-22",
+   "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
  },
@@ -701,6 +653,12 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
+   "seen": "2026-12-22"
+  },
+  "liquidai/lfm3-1.7b-dflash2": {
+   "decision": "review",
+   "radar_date": "2026-12-22",
+   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-12-22"
   },
   "llmsforall/millie-2-q3": {
