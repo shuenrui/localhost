@@ -5268,5 +5268,138 @@
       }
     },
     "restored": "2026-12-16"
+  },
+  {
+    "kind": "setup",
+    "id": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
+    "model": "lfm3-1-7b-agentic-coding",
+    "removed": "2026-12-22",
+    "rule": "R3-does-not-run",
+    "why": "ran as written on our DGX Spark on 2026-12-17: did not work (no usable bench output). Raw: spark:~/lab/queue/results/lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark.json",
+    "checkpoint": "ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
+      "title": "LFM3-1.7B-Agentic-Coding Q8_0 on llama.cpp (ortexvortex)",
+      "slug_note": "2.12 GB GGUF from ortexvortex/LFM3-1.7B-Agentic-Coding; untested.",
+      "model": "lfm3-1-7b-agentic-coding",
+      "status": "untested",
+      "variation": {
+        "license": "Other (custom licence)",
+        "downloads": 743,
+        "checkpoint": "ortexvortex/LFM3-1.7B-Agentic-Coding",
+        "publisher": "ortexvortex",
+        "quant": "gguf-q8",
+        "quant_detail": "Q8_0, 2.12 GB",
+        "format": "gguf",
+        "size_gb": 2.12,
+        "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+        "revision": "60f8034a12db3d9e588494a884016b6f11bb384a",
+        "revision_note": "HF main at intake (2026-12-17)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-8gb",
+        "mac-8gb"
+      ],
+      "requirements": {
+        "memory_gb": 4,
+        "disk_gb": 2.12,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+        "command": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-12-17, Model scout section). Nothing on this page is measured yet.",
+        "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet.",
+        "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-12-17",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": false,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "lfm3-1-7b-agentic-coding",
+    "removed": "2026-12-22",
+    "rule": "R4-no-recipe-left",
+    "why": "its only recipe lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex was removed (R3-does-not-run)",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "lfm3-1-7b-agentic-coding",
+      "name": "LFM3-1.7B-Agentic-Coding",
+      "family": "LFM3-1.7B-Agentic-Coding",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "ortexvortex",
+      "released": "2026-12-15",
+      "released_note": "HF repo created 2026-12-15 (API createdAt).",
+      "license": "Other (custom licence)",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 1.99,
+        "params_active_b": 1.99
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+      "summary": "ortexvortex's LFM3-1.7B-Agentic-Coding: about 1.99B parameters, licence Other (custom licence). About 2.12 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-17; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-12-17"
+      },
+      "updated": "2026-12-17",
+      "based_on": {
+        "model": "LFM3-1.7B",
+        "note": "ortexvortex tuned LiquidAI/LFM3-1.7B and publishes it under its own name (HF base_model tag)."
+      }
+    }
   }
 ]

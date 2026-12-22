@@ -186,6 +186,7 @@
  },
  {
   "added": "2026-12-17",
+  "build": "12035",
   "command": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072",
   "dispatched": "2026-12-17",
   "qid": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark",
@@ -193,6 +194,51 @@
   "repo": "ortexvortex/LFM3-1.7B-Agentic-Coding",
   "setup": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
   "size_gb": 2.12,
+  "status": "failed",
+  "tested": "2026-12-17"
+ },
+ {
+  "added": "2026-12-22",
+  "command": "llama-server -hf ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS --jinja -fa on -ngl 99 -c 32768 --reasoning-effort xhigh --port 8000",
+  "dispatched": "2026-12-22",
+  "qid": "swift-qwen4-35b-a3b-iq3-xxs-llama-cpp-ukisai-spark",
+  "quant": "IQ3_XXS",
+  "repo": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "setup": "swift-qwen4-35b-a3b-iq3-xxs-llama-cpp-ukisai",
+  "size_gb": 56.5,
+  "status": "dispatched"
+ },
+ {
+  "added": "2026-12-22",
+  "command": "llama-server --hf-repo ego-ai/Gemma-4-31B-Persona-Voice-GGUF --hf-file Gemma-4-31B-Persona-Voice-Q4_K_M.gguf --jinja --reasoning off -ngl 999 -fa on -c 16384 --alias call --host 127.0.0.1 --port 8090",
+  "dispatched": "2026-12-22",
+  "qid": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai-spark",
+  "quant": "Q4_K_M",
+  "repo": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+  "setup": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai",
+  "size_gb": 18.69,
+  "status": "dispatched"
+ },
+ {
+  "added": "2026-12-22",
+  "command": "llama-server -hf bartowski/GeneralReasoning_Relic-Y2K-20B-Chat-GGUF:Q4_K_M",
+  "dispatched": "2026-12-22",
+  "qid": "relic-y2k-20b-chat-q4-k-m-llama-cpp-bartowski-spark",
+  "quant": "Q4_K_M",
+  "repo": "bartowski/GeneralReasoning_Relic-Y2K-20B-Chat-GGUF",
+  "setup": "relic-y2k-20b-chat-q4-k-m-llama-cpp-bartowski",
+  "size_gb": 15.56,
+  "status": "dispatched"
+ },
+ {
+  "added": "2026-12-22",
+  "command": "llama-server -hf AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q4_K_M --no-mmproj --spec-type draft-dflash2 --spec-draft-n-max 15 -fa on -np 1 -c 8192",
+  "dispatched": "2026-12-22",
+  "qid": "muse-glimmer-1-5-30b-q4-k-m-llama-cpp-atomicchat-spark",
+  "quant": "Q4_K_M",
+  "repo": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+  "setup": "muse-glimmer-1-5-30b-q4-k-m-llama-cpp-atomicchat",
+  "size_gb": 16.94,
   "status": "dispatched"
  }
 ]
