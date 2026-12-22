@@ -246,6 +246,182 @@
       "n": 3,
       "concurrency": 1,
       "method": "wl309 second boot on our DGX Spark, same boot as the decode rows; openai_bench.py time-to-first-token, median of 3 runs; summ_1k prompt (645-token prefill, cold)."
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 56.25,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 1 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8445. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, short prompt (646-token prompt)",
+      "range": [
+        56.22,
+        56.53
+      ],
+      "id": "box-2026-12-17-wl350q4km-01"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 55.37,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 1 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8445. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, long prompt (4675-token prompt)",
+      "range": [
+        55.11,
+        55.64
+      ],
+      "id": "box-2026-12-17-wl350q4km-02"
+    },
+    {
+      "metric": "decode_code",
+      "value": 56.36,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 1 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8445. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; code task (49-token prompt)",
+      "range": [
+        55.37,
+        56.38
+      ],
+      "id": "box-2026-12-17-wl350q4km-03"
+    },
+    {
+      "metric": "decode_essay",
+      "value": 56.17,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 1 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8445. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; essay task (43-token prompt)",
+      "range": [
+        55.95,
+        56.29
+      ],
+      "id": "box-2026-12-17-wl350q4km-04"
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 2010,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 1 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8445. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, long prompt (4675-token prompt); time-to-first-token, long prompt (4.7K tokens)",
+      "id": "box-2026-12-17-wl350q4km-05"
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 370,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 1 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8445. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, short prompt (646-token prompt); time-to-first-token, short prompt (0.6K tokens)",
+      "id": "box-2026-12-17-wl350q4km-06"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 56.45,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 2 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8446. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, short prompt (645-token prompt)",
+      "range": [
+        56.15,
+        56.59
+      ],
+      "id": "box-2026-12-17-wl350q4km-07"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 55.5,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 2 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8446. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, long prompt (4672-token prompt)",
+      "range": [
+        55.45,
+        55.59
+      ],
+      "id": "box-2026-12-17-wl350q4km-08"
+    },
+    {
+      "metric": "decode_code",
+      "value": 56.48,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 2 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8446. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; code task (49-token prompt)",
+      "range": [
+        56.41,
+        56.5
+      ],
+      "id": "box-2026-12-17-wl350q4km-09"
+    },
+    {
+      "metric": "decode_essay",
+      "value": 56.3,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 2 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8446. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; essay task (43-token prompt)",
+      "range": [
+        56.28,
+        56.33
+      ],
+      "id": "box-2026-12-17-wl350q4km-10"
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 1920,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 2 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8446. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, long prompt (4672-token prompt); time-to-first-token, long prompt (4.7K tokens)",
+      "id": "box-2026-12-17-wl350q4km-11"
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 370,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl350_ista_q3k.sh Q4_K_M control leg on our DGX Spark (MSI EdgeXpert MS-C931, GB10, 128 GB unified), boot 2 of 2, llama.cpp side build 59b7165. Served: /home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/lab/wl350/q4km/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --port 8446. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of the 3 runs of that boot, range = min..max of those 3.; summarise filler, short prompt (645-token prompt); time-to-first-token, short prompt (0.6K tokens)",
+      "id": "box-2026-12-17-wl350q4km-12"
     }
   ],
   "caveats": [
@@ -256,7 +432,8 @@
     "ARTIFACT CHECK (wl218c): no summ median crossed the 90 t/s empty-content line, and every summ row carried visible content. The code task returned EMPTY content on 3/3 runs and the essay on 3/3 (the 512-token budget was consumed inside a ~1.9-2.1 k-char reasoning block) - the same behaviour on both MTP legs, so the token-rate comparison holds, but for quality-informed quoting use summ_1k/summ_8k.",
     "ENGINE GAP (harness, recorded so a reader does not repeat it): a split GGUF must be passed by its SNAPSHOT path (-00001-of-00003.gguf), never by readlink -f to the content-hash blob - llama.cpp derives parts 2..N from the file name and aborts with 'invalid split file name'.",
     "REPLICATION (n=2 BOOTS): job wl309 booted the identical command on the identical snapshot a13293c9 a second time on 2026-12-12 (port 9979, startup 5 s, MemAvailable 117.3 -> 84.2 GiB, rc=0, 12 runs; raw spark:~/lab/queue/results/wl309-nodraft-a13293c9-boot2.json (+ .bench.json) and OPi:~/.hermes/state/sr491/wl309/). Per-task boot-to-boot spread: summ_1k 4.11 pct / summ_8k 0.31 pct / code 0.34 pct / essay 0.14 pct - worst 4.11 pct, UNDER the 5.55 pct no-draft spread wl218c measured across boots, so the two boots agree and this row is booked as an n=2 measurement. Boot medians (boot 1 vs boot 2): summ_1k 57.20 vs 54.85 / summ_8k 55.09 vs 54.92 / code 55.91 vs 55.72 / essay 56.54 vs 56.46. QUOTABLE FIGURES = the n=2 means: 56.03 summ_1k / 55.01 summ_8k / 55.81 code / 56.50 essay tok/s (each mean of 2 boots x 3 runs, n=6); boot 1's summ_1k was the outlier, so no single-boot value may be quoted alone. Recomputed on the n=2 mean, the re-published base file is -8.5 pct summ_1k / -8.2 pct summ_8k / -9.1 pct code / -8.6 pct essay versus the 4 Dec row qwen4-35b-a3b-q4-k-m-llama-cpp-ggml-org-spark (single-boot was -6.6 pct summ_1k / -8.1 pct summ_8k / -9.0 pct code / -8.6 pct essay), and the same-revision MTP gain becomes official Q8_0 head +21.2 pct summ_1k / +31.1 pct summ_8k / +31.2 pct code / +29.4 pct essay and retrained Pi-Hermes head +19.1 pct summ_1k / +27.8 pct summ_8k / +34.7 pct code / +34.1 pct essay - these SUPERSEDE the single-boot pcts in the PAIRING, BASE FILE MOVED and GAIN STORY caveats above (the summ_1k shift is the control's own boot spread, not a change to the MTP legs). Artifact check (wl218c): code EMPTY content on 3/3 (boot 1) and 3/3 (boot 2), essay 3/3 and 3/3 (the 512-token budget is spent inside a 1.9-2.1 k-char reasoning block on both boots); every summ row carried visible content on both boots.",
-    "Qwen4's hidden RAM cost (note added 2026-12-12 from Radar story 3): Qwen4-35B-A3B is the 35B backbone PLUS a 20B n-gram (PLE) lookup table PLUS a 2B MTP head (official card https://huggingface.co/Qwen/Qwen4-35B-A3B; Ollama counts 56.8B). The table is a CPU-side lookup: it never uses VRAM but must live in system RAM or on disk. Card sizes by precision: 40.96 GB BF16 / 21.76 GB Q8_0 / 20.48 GB FP8 / 11.52 GB IQ4_NL (Unsloth's table file). Our header read of the snapshot this row runs (a13293c9, done 2026-12-12): the config keys qwen4exp.ple.* sit in shard 00001 (0.01 GB), the table tensors blk.N.ple_* (ple_conv1d/ple_key/ple_value/ple_norm_*) sit in shard 00003 = 4.90 GB, backbone in 00002 = 27.99 GB (HF tree-API sizes). So in this repo the table ships as the THIRD file, not 'file 2' as the Unsloth-style split does. The table was therefore resident in system RAM for this run (llama.cpp maps every tensor at load). On a discrete-GPU box that 4.90 GB shard is a SYSTEM-RAM requirement, never a VRAM one. (No-draft row: the 2B MTP head is NOT loaded here; measured serving footprint ~33.0 GiB = MemAvailable 117.1 -> 84.1 GiB.)"
+    "Qwen4's hidden RAM cost (note added 2026-12-12 from Radar story 3): Qwen4-35B-A3B is the 35B backbone PLUS a 20B n-gram (PLE) lookup table PLUS a 2B MTP head (official card https://huggingface.co/Qwen/Qwen4-35B-A3B; Ollama counts 56.8B). The table is a CPU-side lookup: it never uses VRAM but must live in system RAM or on disk. Card sizes by precision: 40.96 GB BF16 / 21.76 GB Q8_0 / 20.48 GB FP8 / 11.52 GB IQ4_NL (Unsloth's table file). Our header read of the snapshot this row runs (a13293c9, done 2026-12-12): the config keys qwen4exp.ple.* sit in shard 00001 (0.01 GB), the table tensors blk.N.ple_* (ple_conv1d/ple_key/ple_value/ple_norm_*) sit in shard 00003 = 4.90 GB, backbone in 00002 = 27.99 GB (HF tree-API sizes). So in this repo the table ships as the THIRD file, not 'file 2' as the Unsloth-style split does. The table was therefore resident in system RAM for this run (llama.cpp maps every tensor at load). On a discrete-GPU box that 4.90 GB shard is a SYSTEM-RAM requirement, never a VRAM one. (No-draft row: the 2B MTP head is NOT loaded here; measured serving footprint ~33.0 GiB = MemAvailable 117.1 -> 84.1 GiB.)",
+    "REPLICATION (n=4 BOOTS, 2026-12-17): the same command was booted a third and fourth time on 2026-12-17 by job wl350 (ports 8445/8446, boot-to-healthy 40 s / 10 s, MemAvailable 84 -> 79/82 GiB) as the control leg of the ISTA GSQ-RCO file comparison. Four-boot means now 56.19 summ_1k / 55.22 summ_8k / 56.12 code / 56.37 essay tok/s. Today's 2-boot mean sits within 1.08 pct of the 2026-12-12 2-boot mean on every task (worst case), inside the 5.55 pct wl218c no-draft bar, so the control stands and nothing previously booked on this row moves. Raw: spark:~/lab/queue/results/wl-ista-q3k-plan20261217-03-q4km.json."
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-17"
 }

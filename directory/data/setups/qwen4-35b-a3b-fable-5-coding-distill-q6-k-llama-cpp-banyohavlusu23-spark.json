@@ -1,0 +1,113 @@
+{
+  "id": "qwen4-35b-a3b-fable-5-coding-distill-q6-k-llama-cpp-banyohavlusu23-spark",
+  "title": "Qwen4-35B-A3B Fable-5 Coding Distill Q6_K on llama.cpp (DGX Spark)",
+  "slug_note": "30.504 GB single-file Q6_K from banyohavlusu23, booted WITH Unsloth's 21.76 GB UD-Q6_K n-gram table (--ple). Measured 2026-12-21 as the distill arm of the matched Fable-5 A/B (exam 20/20, tie with the byte-matched Unsloth control). Total disk for the pair: ~52.3 GB.",
+  "model": "qwen4-35b-a3b-fable-5-coding-distilled",
+  "status": "measured",
+  "sources": [
+    {
+      "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "kind": "model",
+      "note": "distill GGUF repo (7 quants + adapter; card build notes)"
+    },
+    {
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "supplies the --ple n-gram table this repo omits (UD-Q6_K shard 2)"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "model",
+      "note": "base model card"
+    }
+  ],
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 285698,
+    "checkpoint": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "publisher": "banyohavlusu23",
+    "quant": "gguf-q6",
+    "quant_detail": "Q6_K, 30.504 GB single file; 220 LoRA tensors F16, all other tensors byte-identical to unsloth UD-Q6_K (card build note, matched route)",
+    "format": "gguf",
+    "size_gb": 30.504,
+    "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "revision": "bc7cb792152134294667bfa476e4144360b59ab1",
+    "revision_note": "snapshot loaded by the 2026-12-21 run (BOOT line, spark:~/lab/logs/recipes.log)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "side build 59b7165 (master 4 Dec): qwen4 arch + --ple (frozen 12035 lacks --ple). Context pinned deliberately: a zero-flag boot of this class collapses GB10 unified memory (wl277). The n-gram table is a DIFFERENT repo's file - see run.",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja",
+      "--n-cpu-moe 20",
+      "--ple <the 21.76 GB UD-Q6_K table file>"
+    ],
+    "version": "version: side build 59b7165 (llama.cpp master 2026-12-04, qwen4 pre-tokenizer + --ple)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 64,
+    "disk_gb": 52.27,
+    "min_vram_gb": null,
+    "notes": "Weights 30.5 GB + 21.76 GB n-gram table resident; MemAvailable 66.4 GiB mid-boot observed 2026-12-21 on the 128 GB box at -c 32768."
+  },
+  "run": {
+    "repo": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "command": "/home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--banyohavlusu23--Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF/snapshots/bc7cb792152134294667bfa476e4144360b59ab1/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q6_K.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --n-cpu-moe 20 --ple /home/severus/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Build llama.cpp master >= 4 Dec (qwen4 arch + --ple). Download the Q6_K gguf from the distill repo AND the UD-Q6_K folder from unsloth/Qwen4-35B-A3B-GGUF (shard 2 = the n-gram table, 21.76 GB)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q6_K.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --n-cpu-moe 20 --ple Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf"
+      }
+    ]
+  },
+  "provenance_tier": "box",
+  "schema_version": 2,
+  "measurements": [
+    {
+      "id": "box-2026-12-21-fableab-distill-01",
+      "metric": "bench_code",
+      "value": 100,
+      "unit": "score",
+      "provenance": "box",
+      "date": "2026-12-21",
+      "n": 20,
+      "method": "fableab A/B on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-21, run fableab-q6k (runner sha16 0cf6d19693190355). Exam fableab-20-coding-v1 frozen 2026-12-18: 20 run-the-code Python tasks, prompts.json sha256 2702f216b0b6b4182f91691919a356c3cf9c05e682c4cf8bad91643e33e9172d, expected.tsv sha256 09103dd3e93eeb7b... The model writes code (unique nonce per task, temperature 0.8, top_p 1.0, seed 42, max_tokens 2048, thinking OFF); the checker EXECUTES each answer in docker --network none and compares RESULT_* markers to the frozen expectation. Checker selftest on the deployed scout check.py: reference sheet 20/20, shifted sheet 0/20, no-code sheet 0/20. Raw rows + result: spark:~/lab/queue/results/fableab-q6k.json",
+      "note": "20/20 run-the-code tasks pass (checker executed the code). TIE with the matched Unsloth UD-Q6_K control - no measurable distill gain at this difficulty."
+    },
+    {
+      "id": "box-2026-12-21-fableab-distill-02",
+      "metric": "bench_other",
+      "value": 12.66,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-21",
+      "stat": "median",
+      "n": 1,
+      "concurrency": 1,
+      "method": "median of the 20 per-answer decode rates logged in fableab-q6k.json rows; Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot).",
+      "note": "Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot)."
+    }
+  ],
+  "caveats": [
+    "A/B verdict is CEILING (both arms 20/20, delta 0 vs a 2-task bar, no flips) - the exam did not separate the distill from its own backbone. Do not quote this row as a coding gain; the merge script's no-more-seeds rule applies.",
+    "Matched pair: distill Q6_K vs qwen4-35b-a3b-ud-q6-k-llama-cpp-unsloth-spark share the same n-gram table file and every non-LoRA tensor byte-for-byte (card build note). Q4_K_M from the same repo is NOT matched (re-quantized).",
+    "Runtime LoRA was deliberately not used (wl301: llama.cpp runtime LoRA never applies) - this is a merged quant, booted from the repo's own file as published.",
+    "The distill repo cannot boot alone: the --ple table lives in the unsloth repo (cross-repo dependency of ~21.76 GB)."
+  ],
+  "updated": "2026-12-21"
+}

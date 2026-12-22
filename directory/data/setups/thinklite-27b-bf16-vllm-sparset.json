@@ -146,7 +146,7 @@
     }
   ],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-11-11, Model scout section). Nothing on this page is measured yet.",
+    "Previously untested: added from the Local Hosting Radar (2026-11-11, Model scout section). Measured on our DGX Spark on 2026-11-30 (6 box-tier measurement rows below).",
     "Our DGX Spark scout test, job \"Qwen3.8-27B fine-tune that reaches the same answer with about half the reasoning tokens -> short answer to a coding/debu\": TRY: 6/6 rule-pass, zero failures; reasoning stayed short (14-607 chars/answer) and every answer landed correct under the cap - no runaway thinking loop; 12.5 tok/s, median 12 s/answer (Q4_K_M, llama-server -np 1 -c 32768) Evidence: spark:~/lab/scout/thinklite27b.",
     "Measured on our DGX Spark on 2026-11-30 in the public container vllm/vllm-openai:latest at digest 20fdb089454afbb3. The card's own context/request settings were overridden by the box's memory pins (--max-num-seqs 48, --gpu-memory-utilization 0.80), so this is a box measurement of the engine + weights, NOT a run of the unmodified card command.",
     "works_as_written is unknown: the card command as published was never booted on this box (SR-75 rule - an unpinned boot drove MemAvailable to 0 during CUDA-graph capture on GB10), so this row records the pinned configuration only. The runner's own flag was reset to null for exactly this reason (wl190 rule: a bench that succeeds after a deviation cannot certify the un-deviated command).",

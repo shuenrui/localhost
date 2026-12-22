@@ -1,0 +1,106 @@
+{
+  "id": "qwen4-35b-a3b-ud-q6-k-llama-cpp-unsloth-spark",
+  "title": "Qwen4-35B-A3B UD-Q6_K on llama.cpp (Unsloth Dynamic GGUF, DGX Spark)",
+  "slug_note": "Unsloth UD-Q6_K: shard 1 = 29.19 GB weights, shard 2 = the 21.76 GB Q8_0 per-layer n-gram (PLE) table. llama-server needs both: -m shard1 --ple shard2. Measured 2026-12-21 as the byte-matched control of the Fable-5 coding-distill A/B: 20/20 on the frozen run-the-code exam.",
+  "model": "qwen4-35b-a3b",
+  "status": "measured",
+  "sources": [
+    {
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "Unsloth Dynamic GGUF repo (UD quants; table shipped as shard 2)"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "model",
+      "note": "base model card"
+    }
+  ],
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "unsloth/Qwen4-35B-A3B-GGUF",
+    "publisher": "unsloth",
+    "quant": "gguf-q6",
+    "quant_detail": "UD-Q6_K 29.19 GB (shard 1) + 21.76 GB Q8_0 n-gram table (shard 2); table supplied to llama-server via --ple",
+    "format": "gguf",
+    "size_gb": 29.19,
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "revision_note": "snapshot loaded by the 2026-12-21 run (BOOT line, spark:~/lab/logs/recipes.log)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "side build 59b7165 (master 4 Dec) - same engine as the distill arm so the A/B changes exactly one thing (the LoRA tensors). Context pinned (wl277 rule).",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1",
+      "--jinja",
+      "--n-cpu-moe 20",
+      "--ple <the 21.76 GB UD-Q6_K table file>"
+    ],
+    "version": "version: side build 59b7165 (llama.cpp master 2026-12-04, qwen4 pre-tokenizer + --ple)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 64,
+    "disk_gb": 50.95,
+    "min_vram_gb": null,
+    "notes": "Weights 29.19 GB + 21.76 GB n-gram table resident; MemAvailable 66.4 GiB mid-boot observed 2026-12-21 on the 128 GB box at -c 32768."
+  },
+  "run": {
+    "repo": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "command": "/home/severus/lab/llama.cpp-qwen4/build/bin/llama-server -m /home/severus/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --n-cpu-moe 20 --ple /home/severus/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Build llama.cpp master >= 4 Dec (qwen4 arch + --ple). Download the UD-Q6_K folder from unsloth/Qwen4-35B-A3B-GGUF (both shards - shard 2 is the n-gram table)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf -ngl 99 -fa on -c 32768 -np 1 --jinja --n-cpu-moe 20 --ple Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf"
+      }
+    ]
+  },
+  "provenance_tier": "box",
+  "schema_version": 2,
+  "measurements": [
+    {
+      "id": "box-2026-12-21-fableab-plain-01",
+      "metric": "bench_code",
+      "value": 100,
+      "unit": "score",
+      "provenance": "box",
+      "date": "2026-12-21",
+      "n": 20,
+      "method": "fableab A/B on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-21, run fableab-q6k (runner sha16 0cf6d19693190355). Exam fableab-20-coding-v1 frozen 2026-12-18: 20 run-the-code Python tasks, prompts.json sha256 2702f216b0b6b4182f91691919a356c3cf9c05e682c4cf8bad91643e33e9172d, expected.tsv sha256 09103dd3e93eeb7b... The model writes code (unique nonce per task, temperature 0.8, top_p 1.0, seed 42, max_tokens 2048, thinking OFF); the checker EXECUTES each answer in docker --network none and compares RESULT_* markers to the frozen expectation. Checker selftest on the deployed scout check.py: reference sheet 20/20, shifted sheet 0/20, no-code sheet 0/20. Raw rows + result: spark:~/lab/queue/results/fableab-q6k.json",
+      "note": "20/20 run-the-code tasks pass (checker executed the code). Control arm of the Fable-5 distill A/B - the plain backbone is already at the exam's ceiling."
+    },
+    {
+      "id": "box-2026-12-21-fableab-plain-02",
+      "metric": "bench_other",
+      "value": 15.0,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-21",
+      "stat": "median",
+      "n": 1,
+      "concurrency": 1,
+      "method": "median of the 20 per-answer decode rates logged in fableab-q6k.json rows; Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot).",
+      "note": "Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot)."
+    }
+  ],
+  "caveats": [
+    "Control arm of the 2026-12-21 Fable-5 coding A/B (spark:~/lab/queue/results/fableab-q6k.json); its quality row is the headline, the tok/s row is a single-boot artifact, not a speed claim.",
+    "The --ple n-gram table is REQUIRED to boot (the weight shard omits the 20.5B-value table); the card states llama.cpp will not start without it - our runs always passed --ple, so the without-case is card-reported, not measured by us."
+  ],
+  "updated": "2026-12-21"
+}

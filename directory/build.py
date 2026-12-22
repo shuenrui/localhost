@@ -55,7 +55,8 @@ DEFAULT_OUT = os.path.join(HERE, "site", "index.html")
 # sizes nobody asked for, so the builder says so out loud -- but it must not
 # abort: this legacy artifact cannot be allowed to block the folder build
 # below it, which IS the live site (the intake crash of 2026-12-15).
-SINGLE_FILE_WARN_LIMIT = int(2.8 * 1024 * 1024)
+# Raised 2.8 -> 4.0 MB on 2026-12-22 (Shuenrui: "cap"); file was 3.26 MB that day.
+SINGLE_FILE_WARN_LIMIT = int(4.0 * 1024 * 1024)
 
 
 def load_dir(rel: str) -> list[dict]:

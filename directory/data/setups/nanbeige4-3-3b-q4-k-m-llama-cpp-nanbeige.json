@@ -1,9 +1,9 @@
 {
   "id": "nanbeige4-3-3b-q4-k-m-llama-cpp-nanbeige",
   "title": "Nanbeige4.3-3B Q6_K on Ollama (Nanbeige)",
-  "slug_note": "3.72 GB GGUF from Nanbeige/Nanbeige4.3-3B-GGUF; untested.",
+  "slug_note": "3.72 GB GGUF from Nanbeige/Nanbeige4.3-3B-GGUF; measured on our DGX Spark 2026-12-19.",
   "model": "nanbeige4-3-3b",
-  "status": "untested",
+  "status": "measured",
   "variation": {
     "license": "Apache-2.0",
     "downloads": 8,
@@ -19,12 +19,16 @@
   },
   "engine": {
     "id": "ollama",
-    "config": "as written on the model card",
+    "config": "Ollama 0.40.10 default tag; no num_ctx set, so Ollama's own default context (262144) applied",
     "image": null,
     "requires_fork": false,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [
+      "OLLAMA_MODELS=~/lab/ollama-models (user-space build ~/lab/bin/ollama/bin/ollama)",
+      "served on 127.0.0.1:11434, default context 262144"
+    ],
+    "version": "0.40.10"
   },
   "hardware": [
     "dgx-spark",
@@ -35,7 +39,7 @@
     "memory_gb": 6,
     "disk_gb": 3.72,
     "min_vram_gb": null,
-    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+    "notes": "Estimate 6 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-19: 52 GiB taken per `ollama ps` at Ollama's default context 262144 (MemAvailable 117 GiB at start)."
   },
   "run": {
     "repo": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
@@ -51,11 +55,136 @@
       }
     ]
   },
-  "measurements": [],
-  "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-10, story \"Nanbeige4.3-3B — the smartest open model under 20B is a 3B looped transformer\"). Nothing on this page is measured yet."
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 34.52,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; summarise filler, short prompt (658-token prompt)",
+      "id": "box-2026-12-19-wl192nanbeige4-01",
+      "range": [
+        34.5,
+        34.53
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 30.88,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; summarise filler, long prompt (4683-token prompt)",
+      "id": "box-2026-12-19-wl192nanbeige4-02",
+      "range": [
+        30.74,
+        31.0
+      ]
+    },
+    {
+      "metric": "decode_code",
+      "value": 34.99,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; write-an-LRU-cache code prompt (61-token prompt)",
+      "id": "box-2026-12-19-wl192nanbeige4-03",
+      "range": [
+        34.89,
+        35.06
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 35.51,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; write-a-400-word-essay prompt (56-token prompt)",
+      "id": "box-2026-12-19-wl192nanbeige4-04",
+      "range": [
+        34.83,
+        35.53
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 1924,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; time to first streamed token on the 4683-token prompt",
+      "id": "box-2026-12-19-wl192nanbeige4-05"
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 274,
+      "unit": "ms",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; time to first streamed token on the 658-token prompt",
+      "id": "box-2026-12-19-wl192nanbeige4-06"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 52.0,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 1,
+      "method": "ollama ps while serving this tag (not nvidia-smi): hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K    dd66f7a22162    51 GB    100% GPU     262144     llamacpp    4 minutes from now — Ollama reports 52 GiB taken at its own default context (262144), weights hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K",
+      "id": "box-2026-12-19-wl192nanbeige4-07"
+    },
+    {
+      "metric": "task_time_min",
+      "value": 2.94,
+      "unit": "min",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 1,
+      "method": "cold start-to-first-answer 176.2 s: OS page cache dropped first, then the whole card command incl. the model pull and load — a cold pull figure, network-dependent, not a load-only latency",
+      "id": "box-2026-12-19-wl192nanbeige4-08"
+    },
+    {
+      "metric": "prefill_tok_s",
+      "value": 2434.0,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "stat": "median",
+      "provenance": "box",
+      "date": "2026-12-19",
+      "n": 3,
+      "method": "wl192 ollama card-recipe run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified, Ollama 0.40.10 user-space build, OLLAMA_MODELS under ~/lab). Card command run as written: `ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K` (rc=0, load proof). Bench = openai_bench.py streaming /v1/chat/completions on the same served tag, single stream, one warm-up discarded, fresh nonce per summarise prompt (cold prefill), temperature 0.6, decode = median of 3 runs.; long-prompt prefill rate for the 4683-token prompt, taken from the SERVER's own timings (prompt_per_second), spread [2425.5, 2434.0, 2618.2]. Not booked for the short prompts: a 56-61 token prefill is timing noise.",
+      "id": "box-2026-12-19-wl192nanbeige4-09"
+    }
   ],
-  "provenance_tier": null,
+  "caveats": [
+    "Previously untested: added from the Local Hosting Radar (2026-12-10, story \"Nanbeige4.3-3B — the smartest open model under 20B is a 3B looped transformer\"). Measured on our DGX Spark on 2026-12-19 (see the measurements below).",
+    "Speed only, no delivered answer: on all 12 bench runs the visible text was EMPTY — the model spent the whole generation budget inside its thinking block (up to 2,643 thinking chars; the bench caps were [256, 512] tokens) and was cut off before answering. The tok/s rows are still the engine's own decode rate (server timings agree with the measured rate), but they measure THINKING tokens, and a chat UI on these caps shows a blank reply. Raise the max-token cap or disable thinking before quoting an end-to-end answer time.",
+    "Measured on our DGX Spark on 2026-12-19. The card's command passes no prompt, so `ollama run` was run as written against /dev/null: it is a LOAD proof (pull + manifest + boot), not an answer. Speed numbers come from openai_bench.py against the same served tag on 127.0.0.1:11434. Raw run: spark:~/lab/queue/results/wl192-nb3bq6kollama.json",
+    "The 52 GiB shown here is Ollama's own default context (262144 tokens) on a 128 GB box, not what this 3.72 GB model needs. Do not read it as \"a 3B needs 52 GB\" — set num_ctx lower and the footprint drops with it.",
+    "Setup id says llama-cpp but this row IS the Ollama recipe (`ollama run hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K`) — the id is kept because other rows link it; engine.id is ollama. The 2026-12-10 run under the same id used `llama-server -hf Nanbeige/Nanbeige4.3-3B-GGUF:Q4_K_M`, a different command and quant, and its numbers are NOT merged here."
+  ],
+  "provenance_tier": "box",
   "sources": [
     {
       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
@@ -63,6 +192,6 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-10",
+  "updated": "2026-12-19",
   "schema_version": 2
 }

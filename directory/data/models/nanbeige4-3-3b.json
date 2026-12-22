@@ -21,12 +21,12 @@
     "text"
   ],
   "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-  "summary": "Nanbeige's Nanbeige4.3-3B: about 4.17B parameters, licence Apache-2.0. About 2.8 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-10; nothing measured on our hardware yet.",
+  "summary": "Nanbeige's Nanbeige4.3-3B: about 4.17B parameters, licence Apache-2.0. About 2.8 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-10; the Ollama lane is measured on our DGX Spark (2026-12-19).",
   "practical_baseline": {
     "status": "not_verified",
     "setup": null,
-    "reason": "Added from the Radar; no reported or measured run recorded yet.",
-    "reviewed": "2026-12-10"
+    "reason": "Radar row, not selected as the practical baseline on purpose. The Ollama lane IS measured on our DGX Spark (2026-12-19): 34.52 tok/s summ_1k (n=3), 2,400 tok/s prefill at 4,684 tokens — but it holds 52 GiB at Ollama's own 262,144-token default context and produced no visible answer inside the bench's 256/512-token cap (thinking-only). The llama-server Q4_K_M run on the same weights measured 43.98 tok/s on 2026-12-10, a cheaper and more responsive lane, so Ollama is not the route we would recommend.",
+    "reviewed": "2026-12-19"
   },
-  "updated": "2026-12-10"
+  "updated": "2026-12-19"
 }
