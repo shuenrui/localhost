@@ -1,0 +1,74 @@
+{
+  "id": "qwen4-35b-a3b-fable-5-coder-bf16-vllm-rumiii",
+  "title": "Qwen4-35B-A3B-Fable-5-Coder BF16 on llama.cpp (Rumiii)",
+  "slug_note": "114.17 GB safetensors from Rumiii/Qwen4-35B-A3B-Fable-5-Coder; untested.",
+  "model": "qwen4-35b-a3b-fable-5-coder",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 226,
+    "checkpoint": "Rumiii/Qwen4-35B-A3B-Fable-5-Coder",
+    "publisher": "rumiii",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 114.17 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 114.17,
+    "url": "https://huggingface.co/Rumiii/Qwen4-35B-A3B-Fable-5-Coder",
+    "revision": "82b43fd2958797efbbfe613d428de396493a36dc",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "mac-256gb"
+  ],
+  "requirements": {
+    "memory_gb": 128,
+    "disk_gb": 114.17,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Rumiii/Qwen4-35B-A3B-Fable-5-Coder",
+    "command": "llama-server -hf Rumiii/Qwen4-35B-A3B-Fable-5-Coder-GGUF:Q4_K_M --jinja",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf Rumiii/Qwen4-35B-A3B-Fable-5-Coder-GGUF:Q4_K_M --jinja"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-19, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Rumiii/Qwen4-35B-A3B-Fable-5-Coder",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 1048576,
+    "max_context": 1048576
+  }
+}

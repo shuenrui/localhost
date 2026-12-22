@@ -1,0 +1,75 @@
+{
+  "id": "kvark-sparkle-2-1-35b-a3b-bf16-vllm-egzakta",
+  "title": "Kvark-Sparkle-2.1-35B-A3B BF16 on llama.cpp (Egzakta)",
+  "slug_note": "113.65 GB safetensors from Egzakta/Kvark-Sparkle-2.1-35B-A3B; untested.",
+  "model": "kvark-sparkle-2-1-35b-a3b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 304,
+    "checkpoint": "Egzakta/Kvark-Sparkle-2.1-35B-A3B",
+    "publisher": "egzakta",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 113.65 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 113.65,
+    "url": "https://huggingface.co/Egzakta/Kvark-Sparkle-2.1-35B-A3B",
+    "revision": "978a773ec34a9d1ca3da877dc6f4afb199622762",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "mac-128gb"
+  ],
+  "requirements": {
+    "memory_gb": 127,
+    "disk_gb": 113.65,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Egzakta/Kvark-Sparkle-2.1-35B-A3B",
+    "command": "llama-server -hf Egzakta/Kvark-Sparkle-2.1-35B-A3B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 --temp 1.0 --top-p 0.95 --top-k 20",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf Egzakta/Kvark-Sparkle-2.1-35B-A3B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 --temp 1.0 --top-p 0.95 --top-k 20"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from our model scout list (2026-12-22). Nothing on this page is measured yet.",
+    "Our DGX Spark scout test, job \"general chat+reasoning uplift of Qwen4-35B-A3B (rule-checked math/stem/code/json/bullets)\": TRY: 6/6 pass, 55.4 tok/s median, 2 s/answer (llama.cpp-qwen4 59b7165, Q4_K_M, rev 306a2733). Output-length claim CONSISTENT: 995 vs 1199 completion tokens total = -17% vs unsloth Qwen4-35B-A3B on identical prompts; no separate reasoning channel on either run (reasoning_chars=0), so it is total-answer length not thinking tokens. Cross-quant (candidate Q4_K_M vs control IQ3_S) so tok/s is directional. Evidence: spark:~/lab/scout/kvark21 (summary.json + out/*.json, prompts_sha 3933d22401cb03f1)."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Egzakta/Kvark-Sparkle-2.1-35B-A3B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 1048576,
+    "max_context": 1048576
+  }
+}

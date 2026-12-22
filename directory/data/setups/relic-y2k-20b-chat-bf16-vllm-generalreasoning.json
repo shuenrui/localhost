@@ -1,0 +1,76 @@
+{
+  "id": "relic-y2k-20b-chat-bf16-vllm-generalreasoning",
+  "title": "Relic-Y2K-20B-Chat BF16 on vLLM (GeneralReasoning)",
+  "slug_note": "40.71 GB safetensors from GeneralReasoning/Relic-Y2K-20B-Chat; untested.",
+  "model": "relic-y2k-20b-chat",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 2119,
+    "checkpoint": "GeneralReasoning/Relic-Y2K-20B-Chat",
+    "publisher": "generalreasoning",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 40.71 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 40.71,
+    "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+    "revision": "1a4170aab71bb16ebc1455c1d95ab3f3d8293e44",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 47,
+    "disk_gb": 40.71,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+    "command": "vllm serve . --served-model-name relic-y2k-20b-chat --max-model-len 131072 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve . --served-model-name relic-y2k-20b-chat --max-model-len 131072 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-20, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet.",
+    "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 131072,
+    "max_context": 131072
+  }
+}

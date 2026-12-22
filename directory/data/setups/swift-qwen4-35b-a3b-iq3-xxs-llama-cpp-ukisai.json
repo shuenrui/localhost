@@ -1,0 +1,68 @@
+{
+  "id": "swift-qwen4-35b-a3b-iq3-xxs-llama-cpp-ukisai",
+  "title": "Swift-Qwen4-35B-A3B IQ3_XXS on llama.cpp (ukisai)",
+  "slug_note": "56.5 GB GGUF from ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF; untested.",
+  "model": "swift-qwen4-35b-a3b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 590029,
+    "checkpoint": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "publisher": "ukisai",
+    "quant": "gguf-q3",
+    "quant_detail": "IQ3_XXS, 56.5 GB (also published: IQ2_S, IQ3_S, Q2_K_XL)",
+    "format": "gguf",
+    "size_gb": 56.5,
+    "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "revision": "7c3e26bf91a5d7614306330505bbfb381cc55022",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-128gb",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 64,
+    "disk_gb": 56.5,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "command": "llama-server -hf ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS --jinja -fa on -ngl 99 -c 32768 --reasoning-effort xhigh --port 8000",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS --jinja -fa on -ngl 99 -c 32768 --reasoning-effort xhigh --port 8000"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-18, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2
+}

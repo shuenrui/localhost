@@ -1,0 +1,75 @@
+{
+  "id": "muse-glimmer-1-5-30b-derisked-bf16-vllm-blackfrost-research",
+  "title": "Muse-Glimmer-1.5-30B-DERISKED BF16 on SGLang (Blackfrost-Research)",
+  "slug_note": "59.55 GB safetensors from Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED; untested.",
+  "model": "muse-glimmer-1-5-30b-derisked",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 201,
+    "checkpoint": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+    "publisher": "blackfrost-research",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 59.55 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 59.55,
+    "url": "https://huggingface.co/Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+    "revision": "6161a64cebc788f653c3f2f06a8d487b6c1af7b7",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "sglang",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 68,
+    "disk_gb": 59.55,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+    "command": "python3 -m sglang.launch_server --model-path Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED --served-model-name Muse-Glimmer-1.5-30B-DERISKED --tp 1 --language-model-only --kv-cache-dtype bf16 --mem-fraction-static 0.85 --context-length 131072 --reasoning-parser muse --tool-call-parser muse",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install SGLang (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "python3 -m sglang.launch_server --model-path Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED --served-model-name Muse-Glimmer-1.5-30B-DERISKED --tp 1 --language-model-only --kv-cache-dtype bf16 --mem-fraction-static 0.85 --context-length 131072 --reasoning-parser muse --tool-call-parser muse"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-20, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 1048576,
+    "max_context": 1048576
+  }
+}

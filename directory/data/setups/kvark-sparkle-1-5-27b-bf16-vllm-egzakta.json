@@ -1,0 +1,76 @@
+{
+  "id": "kvark-sparkle-1-5-27b-bf16-vllm-egzakta",
+  "title": "Kvark-Sparkle-1.5-27B BF16 on llama.cpp (Egzakta)",
+  "slug_note": "55.56 GB safetensors from Egzakta/Kvark-Sparkle-1.5-27B; untested.",
+  "model": "kvark-sparkle-1-5-27b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 60,
+    "checkpoint": "Egzakta/Kvark-Sparkle-1.5-27B",
+    "publisher": "egzakta",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 55.56 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 55.56,
+    "url": "https://huggingface.co/Egzakta/Kvark-Sparkle-1.5-27B",
+    "revision": "8f2959b4a45f0e00302a122f995473e317918df9",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-64gb",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 63,
+    "disk_gb": 55.56,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Egzakta/Kvark-Sparkle-1.5-27B",
+    "command": "llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 --temp 1.0 --top-p 0.95 --top-k 20",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 --temp 1.0 --top-p 0.95 --top-k 20"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-18, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Egzakta/Kvark-Sparkle-1.5-27B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

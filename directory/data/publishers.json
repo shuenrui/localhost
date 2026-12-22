@@ -1152,6 +1152,66 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/banyohavlusu23"
+    },
+    "huggingfaceswarms": {
+      "name": "HuggingFaceSwarms",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/HuggingFaceSwarms"
+    },
+    "meta-models": {
+      "name": "meta-models",
+      "kind": "lab",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/meta-models"
+    },
+    "ego-ai": {
+      "name": "ego-ai",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/ego-ai"
+    },
+    "sabicap": {
+      "name": "sabicap",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/sabicap"
+    },
+    "blackfrost-research": {
+      "name": "Blackfrost-Research",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Blackfrost-Research"
+    },
+    "rumiii": {
+      "name": "Rumiii",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Rumiii"
+    },
+    "warcollarindustries": {
+      "name": "WarCollarIndustries",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/WarCollarIndustries"
+    },
+    "generalreasoning": {
+      "name": "GeneralReasoning",
+      "kind": "lab",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/GeneralReasoning"
+    },
+    "luminia-productions": {
+      "name": "Luminia-productions",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Luminia-productions"
+    },
+    "joshuaswarren": {
+      "name": "joshuaswarren",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/joshuaswarren"
     }
   }
 }

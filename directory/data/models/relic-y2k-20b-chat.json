@@ -1,0 +1,32 @@
+{
+  "id": "relic-y2k-20b-chat",
+  "name": "Relic-Y2K-20B-Chat",
+  "family": "Relic Y2K",
+  "generation": "relic-y2k",
+  "line": "Relic Y2K",
+  "publisher": "generalreasoning",
+  "released": "2026-12-17",
+  "released_note": "HF repo created 2026-12-17 (API createdAt).",
+  "license": "Apache-2.0",
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 20.36,
+    "params_active_b": 20.36
+  },
+  "context": {
+    "native": 131072,
+    "max": 131072
+  },
+  "modalities": [
+    "text"
+  ],
+  "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+  "summary": "GeneralReasoning's Relic-Y2K-20B-Chat: about 20.36B parameters, licence Apache-2.0. About 13.4 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-20; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2026-12-22"
+  },
+  "updated": "2026-12-22"
+}

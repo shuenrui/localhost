@@ -1,0 +1,76 @@
+{
+  "id": "smolswarm-9b-bf16-vllm-huggingfaceswarms",
+  "title": "SmolSwarm-9B BF16 on vLLM (HuggingFaceSwarms)",
+  "slug_note": "18.82 GB safetensors from HuggingFaceSwarms/SmolSwarm-9B; untested.",
+  "model": "smolswarm-9b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 1468,
+    "checkpoint": "HuggingFaceSwarms/SmolSwarm-9B",
+    "publisher": "huggingfaceswarms",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 18.82 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 18.82,
+    "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "revision": "55ca9d12254c77e106da4db89efb69212258b451",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-24gb"
+  ],
+  "requirements": {
+    "memory_gb": 23,
+    "disk_gb": 18.82,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "command": "vllm serve HuggingFaceSwarms/SmolSwarm-9B --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve HuggingFaceSwarms/SmolSwarm-9B --max-model-len 262144 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-18, Model scout section). Nothing on this page is measured yet.",
+    "Our DGX Spark scout test, job \"swarm role + teammate messages -> next action/message as JSON for multi-agent coordination\": SKIP: pass 4/6, held 832 vs wrong 823 under peer pressure (headline claim ok) but card's own example math never converges (finish=length even at 8192 tok, 214 s) and post-heredoc format slip (<< 'EOF' + missing message_board.post), median 39.1 tok/s, 2 s/answer Evidence: spark:~/lab/scout/smolswarm9b."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

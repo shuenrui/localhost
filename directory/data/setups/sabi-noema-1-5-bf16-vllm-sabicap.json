@@ -1,0 +1,76 @@
+{
+  "id": "sabi-noema-1-5-bf16-vllm-sabicap",
+  "title": "sabi-noema-1.5 BF16 on llama.cpp (sabicap)",
+  "slug_note": "54.74 GB safetensors from sabicap/sabi-noema-1.5; untested.",
+  "model": "sabi-noema-1-5",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 1593,
+    "checkpoint": "sabicap/sabi-noema-1.5",
+    "publisher": "sabicap",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 54.74 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 54.74,
+    "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+    "revision": "5124b31c9d04218c82623a0bd963a4db5e16ef99",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-64gb",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 62,
+    "disk_gb": 54.74,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/sabicap/sabi-noema-1.5",
+    "command": "./build/bin/llama-server -m ../sabi-noema-1.5-GGUF/sabi-noema-1.5-Q4_K_M.gguf --jinja -ngl 99 -c 32768 --port 8000",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "./build/bin/llama-server -m ../sabi-noema-1.5-GGUF/sabi-noema-1.5-Q4_K_M.gguf --jinja -ngl 99 -c 32768 --port 8000"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-18, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-22",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}
