@@ -1,5 +1,6 @@
 {
   "recipes": [
+    "amuse-glummer-30b-v1-q4-k-m-llama-cpp-bartowski",
     "arete-27b-q4-k-m-llama-cpp-bartowski",
     "arete-27b-q4-k-m-llama-cpp-bartowski-spark",
     "autotrust-jev-27b-vl-vllm",
@@ -45,6 +46,7 @@
     "lfm25-24b-a2b-q4km-llamacpp-m5max",
     "lfm25-24b-a2b-q4km-llamacpp-strix-halo",
     "lfm25-24b-a2b-qad-q4-0-llamacpp-rtx3060",
+    "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
     "ling-3-2-air-q4-k-m-llama-cpp-bartowski",
     "ling-3-2-air-q4-k-m-llama-cpp-bartowski-spark",
     "liquid-d1-3b-llamacpp",
@@ -54,6 +56,7 @@
     "minicpm5-15b-a2-5b-q4-k-m-llama-cpp-openbmb",
     "muse-glimmer-1-5-30b-derisked-bf16-vllm-blackfrost-research",
     "muse-glimmer-1-5-30b-q4-k-m-llama-cpp-atomicchat",
+    "muse-glimmer-1-5-30b-unbound-bf16-vllm-nokeepai",
     "nanbeige4-3-33b-q4-k-m-llama-cpp-bartowski",
     "nanbeige4-3-3b-q4-k-m-llama-cpp-nanbeige",
     "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige",

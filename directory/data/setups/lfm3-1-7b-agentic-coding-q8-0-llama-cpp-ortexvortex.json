@@ -1,0 +1,78 @@
+{
+  "id": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
+  "title": "LFM3-1.7B-Agentic-Coding Q8_0 on llama.cpp (ortexvortex)",
+  "slug_note": "2.12 GB GGUF from ortexvortex/LFM3-1.7B-Agentic-Coding; untested.",
+  "model": "lfm3-1-7b-agentic-coding",
+  "status": "untested",
+  "variation": {
+    "license": "Other (custom licence)",
+    "downloads": 743,
+    "checkpoint": "ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "publisher": "ortexvortex",
+    "quant": "gguf-q8",
+    "quant_detail": "Q8_0, 2.12 GB",
+    "format": "gguf",
+    "size_gb": 2.12,
+    "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "revision": "60f8034a12db3d9e588494a884016b6f11bb384a",
+    "revision_note": "HF main at intake (2026-12-17)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-8gb",
+    "mac-8gb"
+  ],
+  "requirements": {
+    "memory_gb": 4,
+    "disk_gb": 2.12,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "command": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-17, Model scout section). Nothing on this page is measured yet.",
+    "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet.",
+    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-17",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}
