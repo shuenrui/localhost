@@ -1224,6 +1224,12 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/TheDrummer"
+    },
+    "apus-ailab": {
+      "name": "apus-ailab",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/apus-ailab"
     }
   }
 }

@@ -1,0 +1,156 @@
+{
+  "id": "swift-qwen4-35b-a3b-iq3-xxs-llama-cpp-ukisai-spark",
+  "title": "Swift-Qwen4-35B-A3B IQ3_XXS on llama.cpp (ukisai) — measured on DGX Spark",
+  "slug_note": "Our DGX Spark run of the same command (2026-12-22).",
+  "model": "swift-qwen4-35b-a3b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 590029,
+    "checkpoint": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "publisher": "ukisai",
+    "quant": "gguf-q3",
+    "quant_detail": "IQ3_XXS, 56.5 GB (also published: IQ2_S, IQ3_S, Q2_K_XL)",
+    "format": "gguf",
+    "size_gb": 56.5,
+    "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "revision": "7c3e26bf91a5d7614306330505bbfb381cc55022",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 1.2.0-dev (build 1, commit 79513e8)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 60.1,
+    "disk_gb": 56.5,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (2026-12-22) with the card's command exactly as written. Ran on side build llama.cpp-master-20261219 (fails on 12035)."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "command": "llama-server -hf ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS --jinja -fa on -ngl 99 -c 32768 --reasoning-effort xhigh --port 8000",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS --jinja -fa on -ngl 99 -c 32768 --reasoning-effort xhigh --port 8000"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 67.5,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r01",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, short prompt (643-token prompt)",
+      "range": [
+        67.44,
+        67.82
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 66.59,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r02",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; summarise filler, long prompt (4676-token prompt)",
+      "range": [
+        65.63,
+        67.5
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "metric": "decode_code",
+      "value": 66.99,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r03",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write an LRU cache module with tests (50-token prompt)",
+      "range": [
+        66.3,
+        67.42
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 67.36,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r04",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; write a 400-word essay (44-token prompt)",
+      "range": [
+        67.19,
+        67.57
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 2039,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r05",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; time to first streamed token on the cold long prompt"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 60.1,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r06",
+      "n": 1,
+      "method": "drop in MemAvailable from before start to server ready, recipe as written"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-22 with the card's command exactly as written (deviations: port 8000 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932; default build ? hit engine gap: unknown pre-tokenizer type; retried once with /home/severus/lab/llama.cpp-master-20261219/build/bin (numbers come from the retry build, not the default — plan-20261213-01)). Raw run: spark:~/lab/queue/results/swift-qwen4-35b-a3b-iq3-xxs-llama-cpp-ukisai-spark.json",
+    "Runs on the llama.cpp side build llama.cpp-master-20261219 (version: 1.2.0-dev (build 1, commit 79513e8)). The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-master-20261219/build/bin and passed 2026-12-22. Fails on 12035; no upstream build-range claim."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-23",
+  "schema_version": 2
+}

@@ -549,6 +549,27 @@
         "quality_status": "unchecked"
       },
       "id": "r023"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 133.0,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "vendor",
+      "date": "2026-12-21",
+      "source": "https://x.com/lemonDefi1/status/2135203186470277375",
+      "context": "RTX 3060 12GB, Strata 0.2.32, Q4_K_S, web-app generation task",
+      "conditions": {
+        "context_label": "web-app generation task",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "lemondefi1-186470277375",
+        "quality_status": "unchecked"
+      },
+      "id": "r024"
     }
   ],
   "caveats": [
@@ -651,9 +672,16 @@
       "note": "@DogukanUrker's post with the numbers",
       "lineage_id": "dogukanurker-285990625316",
       "quote": "262K context. ~125 tok/s on short chats, ~70 with 240K in the context, ~1500 tok/s prefill."
+    },
+    {
+      "url": "https://x.com/lemonDefi1/status/2135203186470277375",
+      "kind": "post",
+      "note": "@lemonDefi1's post with the numbers",
+      "lineage_id": "lemondefi1-186470277375",
+      "quote": "the approximately $350 RTX 3060 system generated tokens at an average of 133.0 tokens per second, compared with 118.2 tokens per second on the approximately $6,950 NVIDIA DGX Spark."
     }
   ],
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "schema_version": 2,
   "evidence": {
     "open_questions": [
@@ -780,6 +808,16 @@
         ],
         "locator": "post 2130286285990625316, Radar 2026-12-09",
         "note": "Verbatim: \"the most I got was around 90 average on Strata 0.1.75.1 without the kv-grow setting\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "lemondefi1-186470277375",
+        "actor": "@lemonDefi1",
+        "kind": "vendor_card",
+        "sources": [
+          "https://x.com/lemonDefi1/status/2135203186470277375"
+        ],
+        "locator": "post 2135203186470277375, Radar 2026-12-23",
+        "note": "Verbatim: \"the approximately $350 RTX 3060 system generated tokens at an average of 133.0 tokens per second, compared with 118.2 tokens per second on the approximately $6,950 NVIDIA DGX Spark.\" (checked against the Radar's saved sources)."
       }
     ]
   }
