@@ -5403,5 +5403,128 @@
       }
     },
     "restored": "2026-12-22"
+  },
+  {
+    "kind": "setup",
+    "id": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai",
+    "model": "gemma-4-31b-persona-voice",
+    "removed": "2026-12-23",
+    "rule": "R3-does-not-run",
+    "why": "ran as written on our DGX Spark on 2026-12-22: did not work (no usable bench output). Raw: spark:~/lab/queue/results/gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai-spark.json",
+    "checkpoint": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "retest": "re-test when the Spark's llama.cpp build changes (radar push_tests)",
+    "record": {
+      "id": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai",
+      "title": "Gemma-4-31B-Persona-Voice Q4_K_M on llama.cpp (ego-ai)",
+      "slug_note": "18.69 GB GGUF from ego-ai/Gemma-4-31B-Persona-Voice-GGUF; untested.",
+      "model": "gemma-4-31b-persona-voice",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 322899,
+        "checkpoint": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+        "publisher": "ego-ai",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 18.69 GB (also published: IQ4_XS, Q5_K_M, Q6_K, Q8_0)",
+        "format": "gguf",
+        "size_gb": 18.69,
+        "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+        "revision": "9791d4282fa7ccd5ef5b24818fbcf7b20f8c50e2",
+        "revision_note": "HF main at intake (2026-12-22)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-24gb",
+        "mac-24gb"
+      ],
+      "requirements": {
+        "memory_gb": 23,
+        "disk_gb": 18.69,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+        "command": "llama-server --hf-repo ego-ai/Gemma-4-31B-Persona-Voice-GGUF --hf-file Gemma-4-31B-Persona-Voice-Q4_K_M.gguf --jinja --reasoning off -ngl 999 -fa on -c 16384 --alias call --host 127.0.0.1 --port 8090",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server --hf-repo ego-ai/Gemma-4-31B-Persona-Voice-GGUF --hf-file Gemma-4-31B-Persona-Voice-Q4_K_M.gguf --jinja --reasoning off -ngl 999 -fa on -c 16384 --alias call --host 127.0.0.1 --port 8090"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-12-18, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-12-22",
+      "schema_version": 2
+    }
+  },
+  {
+    "kind": "model",
+    "id": "gemma-4-31b-persona-voice",
+    "removed": "2026-12-23",
+    "rule": "R4-no-recipe-left",
+    "why": "its only recipe gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai was removed (R3-does-not-run)",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "gemma-4-31b-persona-voice",
+      "name": "Gemma-4-31B-Persona-Voice",
+      "family": "Gemma-4-31B-Persona-Voice",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "ego-ai",
+      "released": "2026-12-10",
+      "released_note": "HF repo created 2026-12-10 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 31.27,
+        "params_active_b": 31.27
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text"
+      ],
+      "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice",
+      "summary": "ego-ai's Gemma-4-31B-Persona-Voice: about 31.27B parameters, licence Apache-2.0. About 20.6 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-18; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-12-22"
+      },
+      "updated": "2026-12-22",
+      "based_on": {
+        "model": "gemma-4-31B-it",
+        "note": "ego-ai tuned google/gemma-4-31B-it and publishes it under its own name (HF base_model tag)."
+      }
+    }
   }
 ]

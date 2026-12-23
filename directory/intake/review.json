@@ -36,16 +36,10 @@
    ],
    "first_seen": "2026-12-11"
   },
-  "Perence (Rust)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/selzer25/status/2129309824831684940"
-   ],
-   "first_seen": "2026-12-07"
-  },
   "Project Maya": {
-   "count": 4,
+   "count": 5,
    "examples": [
+    "https://x.com/mayaengine/status/2135346614181003333",
     "https://x.com/ItsmeAjayKV/status/2133324002626326770"
    ],
    "first_seen": "2026-12-17"
@@ -67,16 +61,16 @@
   "Strata (fork)": {
    "count": 1,
    "examples": [
-    "https://x.com/superalesha/status/2129549226761671163"
+    "https://x.com/superalesha/status/2135420120340283396"
    ],
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-23"
   },
-  "Tarkh": {
+  "Strata (fork) + DFlash-2": {
    "count": 1,
    "examples": [
-    "https://x.com/RubenTorney/status/2129529418984964412"
+    "https://x.com/superalesha/status/2135420120340283396"
    ],
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-23"
   },
   "Tessera": {
    "count": 1,
@@ -134,6 +128,13 @@
    ],
    "first_seen": "2026-12-19"
   },
+  "llama.cpp + DFlash-2": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2135420120340283396"
+   ],
+   "first_seen": "2026-12-23"
+  },
   "llm.asm (bare-metal UEFI)": {
    "count": 1,
    "examples": [
@@ -149,6 +150,13 @@
    ],
    "first_seen": "2026-12-16"
   },
+  "nemochonk-engine": {
+   "count": 4,
+   "examples": [
+    "https://x.com/MiaAI_lab/status/2135426479760564686"
+   ],
+   "first_seen": "2026-12-23"
+  },
   "ninfer-3090": {
    "count": 1,
    "examples": [
@@ -157,11 +165,11 @@
    "first_seen": "2026-12-19"
   },
   "not stated": {
-   "count": 17,
+   "count": 23,
    "examples": [
-    "https://x.com/atasrb/status/2134941765593338145",
-    "https://x.com/crazyMLguy/status/2135171917535760538",
-    "https://x.com/kyzoroX/status/2131321484131942515"
+    "https://x.com/atomic_chat_hq/status/2135226378765430830",
+    "https://x.com/thenakedself/status/2135289918771581065",
+    "https://x.com/casper_hansen_/status/2135317205449330733"
    ],
    "first_seen": "2026-12-09"
   },
@@ -653,7 +661,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-22"
+   "seen": "2026-12-23"
   },
   "liquidai/lfm3-1.7b-dflash2": {
    "decision": "review",
@@ -707,7 +715,7 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-22"
+   "seen": "2026-12-23"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -761,7 +769,7 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-22"
+   "seen": "2026-12-23"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -780,6 +788,12 @@
    "radar_date": "2026-12-06",
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-06"
+  },
+  "os-software/qwen4-35b-a3b-style-loras": {
+   "decision": "review",
+   "radar_date": "2026-12-23",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-23"
   },
   "qwen/qwen3.8-flash-next": {
    "decision": "review",
@@ -809,7 +823,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-22"
+   "seen": "2026-12-23"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -825,10 +839,10 @@
   },
   "unsloth/muse-glimmer-1.5-30b-gguf": {
    "decision": "review",
-   "radar_date": "2026-12-19",
+   "radar_date": "2026-12-22",
    "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-   "seen": "2026-12-22"
+   "seen": "2026-12-23"
   }
  },
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }

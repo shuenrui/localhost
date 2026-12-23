@@ -131,6 +131,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline image-to-3d)",
   "seen": "2026-12-22"
  },
+ "apus-ailab/apus-reflex4-10m": {
+  "decision": "add",
+  "radar_date": "2026-12-23",
+  "reason": "derived",
+  "seen": "2026-12-23"
+ },
  "arkheon/arkheon-verdict-0.8b": {
   "decision": "skip",
   "radar_date": "2026-12-10",
@@ -371,6 +377,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline automatic-speech-recognition)",
   "seen": "2026-12-08"
  },
+ "comfy-org/comfy-tatami": {
+  "decision": "skip",
+  "radar_date": "2026-12-23",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-image)",
+  "seen": "2026-12-23"
+ },
  "comfy-org/direct3d-v3": {
   "decision": "skip",
   "radar_date": "2026-12-19",
@@ -394,6 +406,12 @@
   "radar_date": "2026-12-17",
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-12-17"
+ },
+ "dataifyresearch/minimax-h3_singularity_v3": {
+  "decision": "skip",
+  "radar_date": "2026-12-23",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-video)",
+  "seen": "2026-12-23"
  },
  "davidau/qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
   "decision": "review",
@@ -501,7 +519,7 @@
   "decision": "skip",
   "radar_date": "2026-11-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "facebook/sam3": {
   "decision": "skip",
@@ -671,6 +689,12 @@
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-11-26"
  },
+ "harness-hub/qwen4-35b-a3b-opencode-adapted": {
+  "decision": "skip",
+  "radar_date": "2026-12-23",
+  "reason": "LoRA adapter, not runnable weights on its own",
+  "seen": "2026-12-23"
+ },
  "harness-hub/qwen4-35b-a3b-pi-adapted": {
   "decision": "skip",
   "radar_date": "2026-12-10",
@@ -773,6 +797,12 @@
   "reason": "recipe",
   "seen": "2026-11-27"
  },
+ "ista-daslab/muse-glimmer-1.5-30b-gsq-rco-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-23",
+  "reason": "recipe",
+  "seen": "2026-12-23"
+ },
  "ista-daslab/qwen4-35b-a3b-gsq-rco-gguf": {
   "decision": "add",
   "radar_date": "2026-12-06",
@@ -805,9 +835,9 @@
  },
  "jesdga/mistral-5-nano-basalt": {
   "decision": "skip",
-  "radar_date": "2026-12-21",
+  "radar_date": "2026-12-22",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "jesdga/qwen4-35b-a3b-basalt": {
   "decision": "skip",
@@ -867,7 +897,7 @@
   "decision": "review",
   "radar_date": "2026-12-12",
   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -880,6 +910,12 @@
   "radar_date": "2026-11-28",
   "reason": "too big for any listed hardware class (~252.0 GB at 4-bit)",
   "seen": "2026-11-28"
+ },
+ "kingnish/chotu-tts-v0.3": {
+  "decision": "skip",
+  "radar_date": "2026-12-23",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-speech)",
+  "seen": "2026-12-23"
  },
  "krafton/raon-1-mini": {
   "decision": "add",
@@ -927,7 +963,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -1107,7 +1143,7 @@
   "decision": "review",
   "radar_date": "2026-11-28",
   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "migtissera/tess-4.5-594b-a17b": {
   "decision": "skip",
@@ -1240,6 +1276,18 @@
   "radar_date": "2026-11-29",
   "reason": "derived",
   "seen": "2026-11-29"
+ },
+ "nokeepai/mistral-5-flash-422b-a24b-unbound": {
+  "decision": "add",
+  "radar_date": "2026-12-23",
+  "reason": "derived",
+  "seen": "2026-12-23"
+ },
+ "nokeepai/mistral-5-nano-95b-a7b-unbound": {
+  "decision": "add",
+  "radar_date": "2026-12-23",
+  "reason": "derived",
+  "seen": "2026-12-23"
  },
  "nokeepai/muse-glimmer-1.5-30b-unbound": {
   "decision": "add",
@@ -1383,7 +1431,7 @@
   "decision": "review",
   "radar_date": "2026-12-02",
   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "oracomputing/qwen4-35b-a3b-ora-gguf": {
   "decision": "review",
@@ -1408,6 +1456,12 @@
   "radar_date": "2026-12-17",
   "reason": "derived",
   "seen": "2026-12-17"
+ },
+ "os-software/qwen4-35b-a3b-style-loras": {
+  "decision": "review",
+  "radar_date": "2026-12-23",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-23"
  },
  "paddlepaddle/paddleocr-vl-1.8": {
   "decision": "skip",
@@ -1665,7 +1719,7 @@
   "decision": "review",
   "radar_date": "2026-12-16",
   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
@@ -1701,7 +1755,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "strata-engine/qwen4-35b-a3b-strata": {
   "decision": "add",
@@ -1831,9 +1885,9 @@
  },
  "unsloth/muse-glimmer-1.5-30b-gguf": {
   "decision": "review",
-  "radar_date": "2026-12-19",
+  "radar_date": "2026-12-22",
   "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "unsloth/nemochonk-nano-95b-a7b-preview-gguf": {
   "decision": "add",
@@ -1893,7 +1947,7 @@
   "decision": "skip",
   "radar_date": "2026-11-15",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-22"
+  "seen": "2026-12-23"
  },
  "zai-org/glm-5.3": {
   "decision": "skip",
