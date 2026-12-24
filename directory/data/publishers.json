@@ -262,7 +262,7 @@
     "cloudflare": {
       "name": "Cloudflare",
       "kind": "lab",
-      "role": "Clef and Clef-Flash: open decision models fine-tuned from Qwen3.8-27B and Qwen3.5-9B.",
+      "role": "Clef, Clef-Flash, and Clef 2: open decision models. Clef and Clef-Flash are fine-tuned from Qwen3.8-27B and Qwen3.5-9B; Clef 2 uses the Qwen/Qwen4-35B-A3B backbone.",
       "url": "https://huggingface.co/Cloudflare"
     },
     "liquidai": {
