@@ -173,6 +173,20 @@
    ],
    "first_seen": "2026-12-09"
   },
+  "not stated (Apple Neural Engine)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2135661904735473944"
+   ],
+   "first_seen": "2026-12-24"
+  },
+  "not stated (GPU, Metal)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2135661904735473944"
+   ],
+   "first_seen": "2026-12-24"
+  },
   "not stated (unofficial NVIDIA research build)": {
    "count": 2,
    "examples": [
@@ -225,6 +239,13 @@
  },
  "file_size": {},
  "hardware": {
+  "12x ~7 year old Xeon servers, dual 10 GbE Ethernet": {
+   "count": 2,
+   "examples": [
+    "https://x.com/njess/status/2135734333662961672"
+   ],
+   "first_seen": "2026-12-24"
+  },
   "16GB Android flagship": {
    "count": 1,
    "examples": [
@@ -273,6 +294,13 @@
     "https://x.com/CerebralCoding_/status/2134647024641319013"
    ],
    "first_seen": "2026-12-21"
+  },
+  "8-node cluster of ~7 year old Xeon servers, dual 10 GbE Ethernet": {
+   "count": 2,
+   "examples": [
+    "https://x.com/njess/status/2135734333662961672"
+   ],
+   "first_seen": "2026-12-24"
   },
   "A100 40GB": {
    "count": 1,
@@ -323,6 +351,13 @@
    ],
    "first_seen": "2026-12-10"
   },
+  "M2 Max": {
+   "count": 1,
+   "examples": [
+    "https://x.com/jundotkim/status/2135688256977096774"
+   ],
+   "first_seen": "2026-12-24"
+  },
   "M2 Max 96GB (96 GB stated in same reply)": {
    "count": 1,
    "examples": [
@@ -331,8 +366,9 @@
    "first_seen": "2026-12-14"
   },
   "M5 Max": {
-   "count": 2,
+   "count": 3,
    "examples": [
+    "https://x.com/jundotkim/status/2135688256977096774",
     "https://x.com/Machinedelusion/status/2131896882926612553",
     "https://x.com/CerebralCoding_/status/2130608161543303515"
    ],
@@ -398,12 +434,11 @@
    "first_seen": "2026-12-09"
   },
   "Mac mini M5 Pro 48GB": {
-   "count": 2,
+   "count": 1,
    "examples": [
-    "https://x.com/tomgreenwald/status/2134421993214955534",
-    "https://x.com/CerebralCoding_/status/2129873079400583239"
+    "https://x.com/tomgreenwald/status/2134421993214955534"
    ],
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-21"
   },
   "Mac mini M6 (32 GB)": {
    "count": 1,
@@ -425,6 +460,13 @@
     "https://x.com/CerebralCoding_/status/2134256846462472318"
    ],
    "first_seen": "2026-12-20"
+  },
+  "One 10 GB NVIDIA GPU (paired with a Mac)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/jundotkim/status/2135688256977096774"
+   ],
+   "first_seen": "2026-12-24"
   },
   "PG199 (A100 DRIVE) 32GB": {
    "count": 1,
@@ -448,12 +490,11 @@
    "first_seen": "2026-12-16"
   },
   "RTX 5060 Ti 16 GB": {
-   "count": 3,
+   "count": 2,
    "examples": [
-    "https://x.com/niklaslenz_ai/status/2131022370387165501",
-    "https://x.com/coffeecup2020/status/2130065043668537689"
+    "https://x.com/niklaslenz_ai/status/2131022370387165501"
    ],
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-11"
   },
   "RTX 5060 Ti 16GB": {
    "count": 3,
@@ -477,13 +518,6 @@
     "https://x.com/fawnunwrap/status/2131388148773204276"
    ],
    "first_seen": "2026-12-12"
-  },
-  "RTX 5080 16GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/vitaly_italy/status/2129975674870116514"
-   ],
-   "first_seen": "2026-12-08"
   },
   "RTX A4000 16GB": {
    "count": 2,
@@ -535,6 +569,13 @@
    ],
    "first_seen": "2026-12-21"
   },
+  "base 16 GB MacBook Air": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2135770936939020522"
+   ],
+   "first_seen": "2026-12-24"
+  },
   "my iPhone": {
    "count": 1,
    "examples": [
@@ -543,8 +584,10 @@
    "first_seen": "2026-12-22"
   },
   "not stated": {
-   "count": 4,
+   "count": 7,
    "examples": [
+    "https://x.com/superalesha/status/2135770936939020522",
+    "https://x.com/TeksEdge/status/2135571101430210933",
     "https://x.com/tomgreenwald/status/2132585173674037528"
    ],
    "first_seen": "2026-12-15"
@@ -567,7 +610,7 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-22",
+   "first_seen": "2026-12-23",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -584,6 +627,18 @@
    "radar_date": "2026-11-10",
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-19"
+  },
+  "ash-eriga/qwen4-35b-a3b-thinkingless": {
+   "decision": "review",
+   "radar_date": "2026-12-24",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-24"
+  },
+  "atomicchat/glm-5.4-ablit": {
+   "decision": "review",
+   "radar_date": "2026-12-24",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-24"
   },
   "bartowski/qwen3.5-4b-qwen3.8-27b-draft-gguf": {
    "decision": "review",
@@ -661,7 +716,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-23"
+   "seen": "2026-12-24"
   },
   "liquidai/lfm3-1.7b-dflash2": {
    "decision": "review",
@@ -715,7 +770,7 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-23"
+   "seen": "2026-12-24"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -769,7 +824,7 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-23"
+   "seen": "2026-12-24"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -823,7 +878,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-23"
+   "seen": "2026-12-24"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -837,12 +892,18 @@
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-19"
   },
+  "ternarynet/t-nemochonk-flash-422b-a24b-preview-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-24",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-24"
+  },
   "unsloth/muse-glimmer-1.5-30b-gguf": {
    "decision": "review",
-   "radar_date": "2026-12-22",
+   "radar_date": "2026-12-24",
    "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-   "seen": "2026-12-23"
+   "seen": "2026-12-24"
   }
  },
- "updated": "2026-12-23"
+ "updated": "2026-12-24"
 }

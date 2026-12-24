@@ -5480,7 +5480,8 @@
       ],
       "updated": "2026-12-22",
       "schema_version": 2
-    }
+    },
+    "restored": "2026-12-24"
   },
   {
     "kind": "model",
@@ -5525,6 +5526,7 @@
         "model": "gemma-4-31B-it",
         "note": "ego-ai tuned google/gemma-4-31B-it and publishes it under its own name (HF base_model tag)."
       }
-    }
+    },
+    "restored": "2026-12-24"
   }
 ]
