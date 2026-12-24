@@ -1,0 +1,76 @@
+{
+  "id": "repressedmouse-q4-k-m-llama-cpp-eas00000n",
+  "title": "RepressedMouse Q4_K_M on llama.cpp (Eas00000n)",
+  "slug_note": "7.38 GB GGUF from Eas00000n/RepressedMouse; untested.",
+  "model": "repressedmouse",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "Eas00000n/RepressedMouse",
+    "publisher": "eas00000n",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 7.38 GB (also published: Q6_K)",
+    "format": "gguf",
+    "size_gb": 7.38,
+    "url": "https://huggingface.co/Eas00000n/RepressedMouse",
+    "revision": "45b6d4e2db40277c678bbf05f507aec38a81dd21",
+    "revision_note": "HF main at intake (2026-12-24)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-12gb",
+    "mac-16gb"
+  ],
+  "requirements": {
+    "memory_gb": 10,
+    "disk_gb": 7.38,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Eas00000n/RepressedMouse",
+    "command": "llama-server -hf Eas00000n/RepressedMouse:Q4_K_M --jinja --reasoning-budget 0 --image-max-tokens 560 -c 8192 -ub 1024 -ngl 99 --temp 0.75 --top-p 0.9 --repeat-penalty 1.08 --port 8080",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf Eas00000n/RepressedMouse:Q4_K_M --jinja --reasoning-budget 0 --image-max-tokens 560 -c 8192 -ub 1024 -ngl 99 --temp 0.75 --top-p 0.9 --repeat-penalty 1.08 --port 8080"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-24, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Eas00000n/RepressedMouse",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-24",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": true,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "nvidia-nemotron-labs-dory2-0-4b-bf16-vllm-nvidia",
+  "title": "NVIDIA-Nemotron-Labs-Dory2.0-4B BF16 on llama.cpp (nvidia)",
+  "slug_note": "8.23 GB safetensors from nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16; untested.",
+  "model": "nvidia-nemotron-labs-dory2-0-4b",
+  "status": "untested",
+  "variation": {
+    "license": "Other (custom licence)",
+    "downloads": 645,
+    "checkpoint": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "publisher": "nvidia",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 8.23 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 8.23,
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+    "revision_note": "HF main at intake (2026-12-24)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-12gb",
+    "mac-16gb"
+  ],
+  "requirements": {
+    "memory_gb": 11,
+    "disk_gb": 8.23,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "command": "./build/bin/llama-server --list-devices",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "./build/bin/llama-server --list-devices"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-23, story \"NVIDIA's Dory2.0-4B ships a llama.cpp GGUF on day one\"). Nothing on this page is measured yet.",
+    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-24",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

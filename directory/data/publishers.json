@@ -1230,6 +1230,24 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/apus-ailab"
+    },
+    "detectivevoke": {
+      "name": "detectivevoke",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/detectivevoke"
+    },
+    "eas00000n": {
+      "name": "Eas00000n",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Eas00000n"
+    },
+    "botbehavior": {
+      "name": "botBehavior",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/botBehavior"
     }
   }
 }
