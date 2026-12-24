@@ -5528,5 +5528,137 @@
       }
     },
     "restored": "2026-12-24"
+  },
+  {
+    "kind": "setup",
+    "id": "repressedmouse-q4-k-m-llama-cpp-eas00000n",
+    "model": "repressedmouse",
+    "removed": "2026-12-24",
+    "rule": "R6-scout-rejected",
+    "why": "The model scout marked Eas00000n/RepressedMouse skip on 2026-12-24 10:07 (joke adult-humour persona, nothing to check by rule); the 11:30 intake booked it anyway and published the page. Removed by hand; radar_intake.py.merged-20261224 holds scout-skipped repos out of booking.",
+    "checkpoint": "Eas00000n/RepressedMouse",
+    "retest": null,
+    "record": {
+      "id": "repressedmouse-q4-k-m-llama-cpp-eas00000n",
+      "title": "RepressedMouse Q4_K_M on llama.cpp (Eas00000n)",
+      "slug_note": "7.38 GB GGUF from Eas00000n/RepressedMouse; untested.",
+      "model": "repressedmouse",
+      "status": "untested",
+      "variation": {
+        "license": "Apache-2.0",
+        "downloads": 0,
+        "checkpoint": "Eas00000n/RepressedMouse",
+        "publisher": "eas00000n",
+        "quant": "gguf-q4",
+        "quant_detail": "Q4_K_M, 7.38 GB (also published: Q6_K)",
+        "format": "gguf",
+        "size_gb": 7.38,
+        "url": "https://huggingface.co/Eas00000n/RepressedMouse",
+        "revision": "45b6d4e2db40277c678bbf05f507aec38a81dd21",
+        "revision_note": "HF main at intake (2026-12-24)"
+      },
+      "engine": {
+        "id": "llama-cpp",
+        "config": "as written on the model card",
+        "image": null,
+        "requires_fork": false,
+        "draft_model": null,
+        "spec_decode": "none",
+        "flags": []
+      },
+      "hardware": [
+        "dgx-spark",
+        "gpu-12gb",
+        "mac-16gb"
+      ],
+      "requirements": {
+        "memory_gb": 10,
+        "disk_gb": 7.38,
+        "min_vram_gb": null,
+        "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+      },
+      "run": {
+        "repo": "https://huggingface.co/Eas00000n/RepressedMouse",
+        "command": "llama-server -hf Eas00000n/RepressedMouse:Q4_K_M --jinja --reasoning-budget 0 --image-max-tokens 560 -c 8192 -ub 1024 -ngl 99 --temp 0.75 --top-p 0.9 --repeat-penalty 1.08 --port 8080",
+        "steps": [
+          {
+            "kind": "do",
+            "text": "Install llama.cpp (see Step 0 in Quick start)."
+          },
+          {
+            "kind": "cmd",
+            "text": "llama-server -hf Eas00000n/RepressedMouse:Q4_K_M --jinja --reasoning-budget 0 --image-max-tokens 560 -c 8192 -ub 1024 -ngl 99 --temp 0.75 --top-p 0.9 --repeat-penalty 1.08 --port 8080"
+          }
+        ]
+      },
+      "measurements": [],
+      "caveats": [
+        "Untested: added from the Local Hosting Radar (2026-12-24, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet."
+      ],
+      "provenance_tier": null,
+      "sources": [
+        {
+          "url": "https://huggingface.co/Eas00000n/RepressedMouse",
+          "kind": "model",
+          "note": "model card (all facts on this page)"
+        }
+      ],
+      "updated": "2026-12-24",
+      "schema_version": 2,
+      "capabilities": {
+        "vision": true,
+        "video": false,
+        "tools": false,
+        "thinking": false,
+        "long_context": 262144,
+        "max_context": 262144
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "id": "repressedmouse",
+    "removed": "2026-12-24",
+    "rule": "R6-scout-rejected",
+    "why": "its only recipe repressedmouse-q4-k-m-llama-cpp-eas00000n was removed (R6-scout-rejected)",
+    "checkpoint": null,
+    "retest": null,
+    "record": {
+      "id": "repressedmouse",
+      "name": "RepressedMouse",
+      "family": "RepressedMouse",
+      "generation": "derived",
+      "line": "Built on other models",
+      "publisher": "eas00000n",
+      "released": "2026-12-23",
+      "released_note": "HF repo created 2026-12-23 (API createdAt).",
+      "license": "Apache-2.0",
+      "architecture": {
+        "kind": "dense",
+        "params_total_b": 11.96,
+        "params_active_b": 11.96
+      },
+      "context": {
+        "native": 262144,
+        "max": 262144
+      },
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "url": "https://huggingface.co/Eas00000n/RepressedMouse",
+      "summary": "Eas00000n's RepressedMouse: about 11.96B parameters, licence Apache-2.0. About 7.38 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-24; nothing measured on our hardware yet.",
+      "practical_baseline": {
+        "status": "not_verified",
+        "setup": null,
+        "reason": "Added from the Radar; no reported or measured run recorded yet.",
+        "reviewed": "2026-12-24"
+      },
+      "updated": "2026-12-24",
+      "based_on": {
+        "model": "gemma-4-12b",
+        "note": "Eas00000n tuned google/gemma-4-12B-it and publishes it under its own name (HF base_model tag)."
+      }
+    }
   }
 ]

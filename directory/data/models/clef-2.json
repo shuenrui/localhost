@@ -1,0 +1,35 @@
+{
+  "id": "clef-2",
+  "name": "Clef-2",
+  "family": "Clef",
+  "generation": "decision",
+  "publisher": "cloudflare",
+  "license": "Apache-2.0",
+  "based_on": {
+    "model": "qwen4-35b-a3b",
+    "note": "Qwen4 MoE backbone (HF tag qwen4_moe); the ggml-org GGUF card states the tokenizer files were copied from Qwen/Qwen4-35B-A3B during conversion."
+  },
+  "architecture": {
+    "kind": "moe",
+    "params_total_b": 55.63,
+    "params_active_b": null
+  },
+  "context": {
+    "native": 1048576,
+    "max": 1048576
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/Cloudflare/clef-2",
+  "summary": "The larger Clef decision model (Cloudflare, released 2026-12-08): a Qwen4-MoE backbone with a joint decision head and a vision projector (55.63 B total parameters and context_length 1,048,576 per the GGUF header, architecture clef2), served through /v1/systemone. It answers typed questions (yes/no, choice, score) with probabilities; it does not chat. ggml-org ships Q4_K_M, Q8_0 and BF16 GGUFs; on our DGX Spark the Q4_K_M file (33.01 GB) scored Local Decision Index 0.3 (public) 75.71 over 140,620 questions.",
+  "practical_baseline": {
+    "status": "selected",
+    "setup": "clef-2-q4-k-m-llama-cpp-ggml-org-spark",
+    "rationale": "4-bit-or-better GGUF with a copyable command that we measured on our own DGX Spark (llama.cpp 79513e8fb, Decision Index 0.3 75.71, 140,117 questions answered, 0 errors). BF16 and Q8_0 exist in the same repo but were not run; the Q4_K_M lane is the one with numbers.",
+    "reviewed": "2026-12-24"
+  },
+  "updated": "2026-12-24",
+  "released": "2026-12-08"
+}

@@ -1135,12 +1135,6 @@
       "role": "Maker of the Basalt engine; publishes Basalt model packs.",
       "url": "https://huggingface.co/jesdga"
     },
-    "ambreai": {
-      "name": "AmbreAi",
-      "kind": "quant-shop",
-      "role": "Added by the Radar intake from its Hugging Face org page.",
-      "url": "https://huggingface.co/AmbreAi"
-    },
     "ortexvortex": {
       "name": "ortexvortex",
       "kind": "builder",
@@ -1236,12 +1230,6 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/detectivevoke"
-    },
-    "eas00000n": {
-      "name": "Eas00000n",
-      "kind": "builder",
-      "role": "Added by the Radar intake from its Hugging Face org page.",
-      "url": "https://huggingface.co/Eas00000n"
     },
     "botbehavior": {
       "name": "botBehavior",

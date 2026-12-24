@@ -141,7 +141,8 @@
   ],
   "caveats": [
     "Measured on our DGX Spark on 2026-12-22 with the card's command exactly as written (deviations: default build ? hit engine gap: unknown speculative type; retried once with /home/severus/lab/llama.cpp-master-20261219/build/bin (numbers come from the retry build, not the default — plan-20261213-01)). Raw run: spark:~/lab/queue/results/muse-glimmer-1-5-30b-q4-k-m-llama-cpp-atomicchat-spark.json",
-    "Runs on the llama.cpp side build llama.cpp-master-20261219 (version: 1.2.0-dev (build 1, commit 79513e8)). The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-master-20261219/build/bin and passed 2026-12-22. Fails on 12035; no upstream build-range claim."
+    "Runs on the llama.cpp side build llama.cpp-master-20261219 (version: 1.2.0-dev (build 1, commit 79513e8)). The card's command failed on build 12035 (engine gap on our default build); retried VERBATIM on /home/severus/lab/llama.cpp-master-20261219/build/bin and passed 2026-12-22. Fails on 12035; no upstream build-range claim.",
+    "Two builds of this model can share a VRAM footprint and be 50+ points apart in quality: a reader reported two Muse Glimmer 1.5 builds on the HF Local LLM Leaderboard at about 13 GB with scores 5.1 (0/113 DeepSWE) and 61.2 (https://x.com/plotarmordev/status/2135789280945398157, 24 Dec 2026). Check a build's eval score, not only its bit size."
   ],
   "provenance_tier": "box",
   "sources": [
@@ -151,6 +152,6 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "schema_version": 2
 }

@@ -19,12 +19,24 @@
   },
   "engine": {
     "id": "llama-cpp",
-    "config": "as written on the model card",
+    "config": "Card builds from shan18/llama.cpp branch nemotron-academia, detached at pinned revision c7a2009584dce855eb7dece379010e89f1ceb521 (upstream PR #32766 open 2026-12-24). A stock llama.cpp build does not load the dory2 architecture.",
     "image": null,
-    "requires_fork": false,
+    "requires_fork": true,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [],
+    "fork_revision": {
+      "repo": "https://github.com/shan18/llama.cpp",
+      "branch": "nemotron-academia",
+      "commits": [
+        "c7a2009584dce855eb7dece379010e89f1ceb521"
+      ],
+      "resolution": "exact",
+      "anchor_date": "2026-12-24",
+      "retrieved": "2026-12-24",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "note": "taken from the card's own build commands (git clone --branch nemotron-academia ... && git checkout --detach c7a2009584dce855eb7dece379010e89f1ceb521), not from a run we made"
+    }
   },
   "hardware": [
     "dgx-spark",
@@ -39,20 +51,21 @@
   },
   "run": {
     "repo": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
-    "command": "./build/bin/llama-server --list-devices",
+    "command": "./build/bin/llama-server -m ./NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf --alias dory --host 127.0.0.1 --port 8080 -ngl 999 --ctx-size 32768 --parallel 1 --batch-size 512 --ubatch-size 512 --cache-type-k f16 --cache-type-v f16 --flash-attn on --no-context-shift --jinja --reasoning on --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --repeat-penalty 1 --override-kv \"dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop\"",
     "steps": [
       {
         "kind": "do",
-        "text": "Install llama.cpp (see Step 0 in Quick start)."
+        "text": "Build llama.cpp from the Dory2.0 branch named on the card - stock llama.cpp cannot load dory2 (upstream PR #32766 open). The card's own `--list-devices` line only prints GPUs; it runs no model, so it was replaced by the card's Launch the Server command."
       },
       {
         "kind": "cmd",
-        "text": "./build/bin/llama-server --list-devices"
+        "text": "./build/bin/llama-server -m ./NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf --alias dory --host 127.0.0.1 --port 8080 -ngl 999 --ctx-size 32768 --parallel 1 --batch-size 512 --ubatch-size 512 --cache-type-k f16 --cache-type-v f16 --flash-attn on --no-context-shift --jinja --reasoning on --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --repeat-penalty 1 --override-kv \"dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop\""
       }
     ]
   },
   "measurements": [],
   "caveats": [
+    "Command corrected 2026-12-24: this row shipped with `./build/bin/llama-server --list-devices`, which is the card's build-verification line and starts no server. It now carries the card's Launch the Server command. Measured speed for the same weights on our DGX Spark lives in nvidia-nemotron-labs-dory2-0-4b-bf16-llama-cpp-nvidia-spark.",
     "Untested: added from the Local Hosting Radar (2026-12-23, story \"NVIDIA's Dory2.0-4B ships a llama.cpp GGUF on day one\"). Nothing on this page is measured yet.",
     "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
   ],

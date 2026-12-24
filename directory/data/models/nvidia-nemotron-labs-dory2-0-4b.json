@@ -21,11 +21,11 @@
     "text"
   ],
   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-  "summary": "nvidia's NVIDIA-Nemotron-Labs-Dory2.0-4B: about 4.0B parameters, licence Other (custom licence). About 8.24 GB at 4-bit. Added from the Local Hosting Radar of 2026-12-23; nothing measured on our hardware yet.",
+  "summary": "nvidia's NVIDIA-Nemotron-Labs-Dory2.0-4B: a 4B dense model that can re-run its middle block up to 4 times per token (dory2.num_loops). The published GGUF is BF16 only, 8.24 GB (7.68 GiB) - the earlier \"8.24 GB at 4-bit\" line on this page was wrong. Added from the Local Hosting Radar of 2026-12-23; the DGX Spark loop ladder is measured, the accuracy effect of extra loops is not.",
   "practical_baseline": {
     "status": "not_verified",
     "setup": null,
-    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reason": "We measured the BF16 GGUF on a DGX Spark (31.58 / 22.17 / 13.98 tok/s at 1 / 2 / 4 loops), but the directory's practical baseline must be 4-bit-or-better and nvidia's GGUF repo ships only BF16. No quantised file exists to select yet.",
     "reviewed": "2026-12-24"
   },
   "updated": "2026-12-24"
