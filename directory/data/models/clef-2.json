@@ -1,0 +1,38 @@
+{
+  "id": "clef-2",
+  "name": "Clef 2",
+  "family": "Clef",
+  "generation": "decision",
+  "publisher": "cloudflare",
+  "license": "Apache-2.0",
+  "based_on": {
+    "model": "qwen4-35b-a3b",
+    "note": "Backbone Qwen/Qwen4-35B-A3B (card). GGUF conversion copies tokenizer files from that repo."
+  },
+  "architecture": {
+    "kind": "moe",
+    "params_total_b": 56.82,
+    "params_active_b": 3,
+    "hybrid": true
+  },
+  "context": {
+    "native": 1048576,
+    "max": 1048576
+  },
+  "modalities": [
+    "text",
+    "image",
+    "video"
+  ],
+  "url": "https://huggingface.co/Cloudflare/clef-2",
+  "summary": "Cloudflare Clef 2, a multimodal decision model on the Qwen/Qwen4-35B-A3B backbone. On our DGX Spark (GB10, ARM64 Linux), local Decision Index 0.3 (public) for ggml-org/Clef-2-GGUF file Clef-2-Q4_K_M.gguf on llama.cpp commit 79513e8fb, 16K context, /v1/systemone, scored 75.71 / 100. That is +20.29 vs clef-flash with the U+200B empty-context fix (55.42) and +22.06 vs clef-flash on plain unmodified Ollama (53.65). Those figures are the public 0.3 index from apolinario/decision-index commit 25c6ec7b (140,620 questions, sha256 203f1e6550520570), not live Decision Index 0.4 (private). The Clef 2 and clef-flash runs also differ in engine (llama.cpp vs Ollama) and quant (Q4_K_M vs Q8_0). Decision model: it answers typed questions (yes/no, choice, score) with probabilities through a Jev-compatible /v1/systemone endpoint. It does not chat or write text.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Decision models are not ranked by the chat-model baseline policy; pick by hardware and API.",
+    "reviewed": "2026-12-24"
+  },
+  "updated": "2026-12-24",
+  "released": "2026-12-08",
+  "released_note": "HF repo Cloudflare/clef-2 created 2026-12-08 (API createdAt). GGUF repo ggml-org/Clef-2-GGUF created 2026-12-14 (API createdAt)."
+}

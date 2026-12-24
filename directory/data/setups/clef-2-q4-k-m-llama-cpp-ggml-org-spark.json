@@ -1,0 +1,109 @@
+{
+  "id": "clef-2-q4-k-m-llama-cpp-ggml-org-spark",
+  "title": "Cloudflare Clef 2 Q4_K_M on llama.cpp (ggml-org GGUF, DGX Spark)",
+  "slug_note": "Local Decision Index 0.3 (public) on DGX Spark: 75.71 / 100. Compare with clef-flash 53.65 plain Ollama and 55.42 with the U+200B empty-context fix. Not live Decision Index 0.4 (private).",
+  "model": "clef-2",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 31089,
+    "checkpoint": "ggml-org/Clef-2-GGUF",
+    "publisher": "ggml-org",
+    "quant": "gguf-q4",
+    "quant_detail": "Clef-2-Q4_K_M.gguf, 33.01 GB (HF tree). Card: Q4_K_M keeps hyper-connections, SSM betas and the PLE conv at BF16, and the decision head at Q8_0.",
+    "format": "gguf",
+    "size_gb": 33.01,
+    "url": "https://huggingface.co/ggml-org/Clef-2-GGUF",
+    "revision": "0f829642292033e265c970c513f618e83ae95078",
+    "revision_note": "HF main sha of ggml-org/Clef-2-GGUF at intake (API, 2026-12-24)."
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "llama.cpp commit 79513e8fb, 16K context, /v1/systemone. Local Decision Index 0.3 (public) run used ggml-org/Clef-2-GGUF file Clef-2-Q4_K_M.gguf.",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "79513e8fb"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 40,
+    "disk_gb": 33.01,
+    "min_vram_gb": null,
+    "notes": "Local Decision Index 0.3 (public) run on DGX Spark observed 27.1 GB peak VRAM (nvidia-smi) and 40 GiB total box memory."
+  },
+  "capabilities": {
+    "vision": true,
+    "video": true,
+    "tools": false,
+    "thinking": false,
+    "long_context": 1048576,
+    "max_context": 1048576
+  },
+  "run": {
+    "repo": "https://huggingface.co/ggml-org/Clef-2-GGUF",
+    "command": "llama serve -hf ggml-org/Clef-2-GGUF",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start). The GGUF card says Clef-2 needs llama.cpp PR #34533."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama serve -hf ggml-org/Clef-2-GGUF"
+      },
+      {
+        "kind": "do",
+        "text": "Send decision requests to /v1/systemone. The verified DGX Spark run used llama.cpp commit 79513e8fb, 16K context, and file Clef-2-Q4_K_M.gguf."
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Scores are on local Decision Index 0.3 (public), not live Decision Index 0.4 (private). The run used apolinario/decision-index commit 25c6ec7b, 140,620 questions, sha256 203f1e6550520570.",
+    "Headline local Decision Index 0.3 (public) score on our DGX Spark (NVIDIA GB10, ARM64 Linux): 75.71 / 100. That is +20.29 vs clef-flash with the U+200B empty-context fix (55.42) and +22.06 vs clef-flash on plain unmodified Ollama (53.65). When comparing to clef-flash, quote both 53.65 (plain unmodified Ollama) and 55.42 (with the U+200B empty-context fix).",
+    "Both engine (llama.cpp vs Ollama) and quant (Q4_K_M vs Q8_0) differ between the Clef 2 and clef-flash runs.",
+    "Domain scores on local Decision Index 0.3 (public), Clef 2 vs clef-flash with the U+200B empty-context fix (55.42): Knowledge & Reasoning (K&R) 77.1 (vs 61.0); Language Understanding (LU) 78.7 (vs 61.7); Reasoning & Code (R&C) 80.4 (vs 62.2); Tools & Automation 89.1 (vs 84.4); Arts & Taste 84.9 (vs 62.5). These domain figures are also local Decision Index 0.3 (public), not live Decision Index 0.4 (private). The same engine and quant differences apply.",
+    "Latency on that same local Decision Index 0.3 (public) run: 196 ms p50 / 1,296 ms p95 / 3,681 ms p99 / 7.5 s max (17.2 h total run).",
+    "Memory on that same run: 27.1 GB peak VRAM (nvidia-smi), 40 GiB total box memory.",
+    "Option-order flips: 6/71 (8%) vs 11/67 (16%) on clef-flash. The option-order flip sample (6/71) is small.",
+    "Empty-context refusals: llama.cpp /v1/systemone refused 0 of 3,226 empty-context questions. The 503 unanswered questions were all >16K tokens. 0 errors.",
+    "The verified set for this entry did not include a run date or a latency sample n, so those are not recorded. Decision Index figures are kept in caveats rather than as box measurements, matching the Clef-Flash local Decision Index 0.3 recording (validate.py requires date, n, and method on every box measurement).",
+    "Decision model: it answers typed questions with probabilities on /v1/systemone; it does not chat, so OpenCode and chat UIs cannot use it.",
+    "The launch command is copied verbatim from the ggml-org/Clef-2-GGUF card: llama serve -hf ggml-org/Clef-2-GGUF. The card says Clef-2 needs llama.cpp PR #34533 and to run it with the mmproj file from that repo. The verified Spark run used llama.cpp commit 79513e8fb, 16K context, file Clef-2-Q4_K_M.gguf, and /v1/systemone."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/ggml-org/Clef-2-GGUF",
+      "kind": "model",
+      "note": "ggml-org GGUF repo for Clef 2; file Clef-2-Q4_K_M.gguf. Card command: llama serve -hf ggml-org/Clef-2-GGUF"
+    },
+    {
+      "url": "https://huggingface.co/Cloudflare/clef-2",
+      "kind": "model",
+      "note": "Cloudflare Clef-2 card; backbone Qwen/Qwen4-35B-A3B; Apache-2.0"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "model",
+      "note": "base model named by the Clef-2 card"
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/commit/79513e8fb",
+      "kind": "repo",
+      "note": "llama.cpp commit used for the DGX Spark local Decision Index 0.3 (public) run"
+    },
+    {
+      "url": "https://github.com/apolinario/decision-index/commit/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d",
+      "kind": "benchmark",
+      "note": "Decision Index kit at commit 25c6ec7b. Public suite is Decision Index 0.3 (140,620 questions, sha256 203f1e6550520570). Live board at this commit is 0.4; the private Full score is not what this local run reports."
+    }
+  ],
+  "updated": "2026-12-24",
+  "schema_version": 2
+}
