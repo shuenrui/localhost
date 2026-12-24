@@ -5,7 +5,7 @@
   "model": "together-tev1",
   "status": "measured",
   "variation": {
-    "license": "Apache-2.0",
+    "license": "unknown",
     "downloads": null,
     "checkpoint": "ollama:tev1:4b",
     "publisher": "ollama",
@@ -105,6 +105,7 @@
   "caveats": [
     "Decision model: it answers typed questions with probabilities on /v1/systemone; it does not chat, so OpenCode and chat UIs cannot use it.",
     "Together calls Tev1 experimental (Ollama page).",
+    "Hugging Face togethercomputer/Tev1-4B-experimental declares no license (checked 2026-12-23). The card says the base Qwen3.5-4B model is Apache-2.0 and the release license for the fine-tuned weights is being finalized. Do not treat the weights as Apache-2.0.",
     "Works as written on a DGX Spark (2026-11-03): `ollama pull tev1:4b`, then POST /v1/systemone with model \"tev1:4b\" answered all 12 test tickets. Accuracy on 12 hand-labelled tickets: team 100%, refund 100%, urgency 75%. Median 0.154 s per request (3 questions) on the DGX Spark.",
     "Small test: 12 tickets, one run. Read the accuracy as \"it works and roughly how well\", not as a ranking between decision models."
   ],
@@ -114,8 +115,13 @@
       "url": "https://ollama.com/library/tev1",
       "kind": "docs",
       "note": "Ollama library page"
+    },
+    {
+      "url": "https://huggingface.co/togethercomputer/Tev1-4B-experimental",
+      "kind": "model",
+      "note": "HF card checked 2026-12-23: no license declared; release license for the fine-tuned weights is being finalized"
     }
   ],
-  "updated": "2026-11-06",
+  "updated": "2026-12-23",
   "schema_version": 2
 }

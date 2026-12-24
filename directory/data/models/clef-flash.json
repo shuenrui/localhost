@@ -23,13 +23,13 @@
     "image"
   ],
   "url": "https://huggingface.co/Cloudflare/clef-flash",
-  "summary": "The smaller, faster Clef (9B) for latency-critical decisions; also reads images. Decision model: it answers typed questions (yes/no, choice, score) with probabilities through a Jev-compatible /v1/systemone endpoint. It does not chat or write text.",
+  "summary": "The smaller, faster Clef (9B) for latency-critical decisions; also reads images. On our DGX Spark (GB10, ARM64 Linux), local Decision Index 0.3 (public) for clef-flash:latest on Ollama 0.40.10 scored 53.65 on plain unmodified Ollama and 55.42 with the U+200B empty-context workaround. Those figures are the public 0.3 index from apolinario/decision-index commit 25c6ec7b (140,620 questions), not live Decision Index 0.4 (private). Decision model: it answers typed questions (yes/no, choice, score) with probabilities through a Jev-compatible /v1/systemone endpoint. It does not chat or write text.",
   "practical_baseline": {
     "status": "selected",
     "setup": "clef-flash-ollama",
     "rationale": "Most accessible recorded 4-bit-or-better recipe with a copyable command for this model (12 GB GPU / 64 GB Mac / DGX Spark, measured on our own DGX Spark); picked by the selection policy in the 30 Nov 2026 hygiene pass.",
     "reviewed": "2026-11-30"
   },
-  "updated": "2026-11-30",
+  "updated": "2026-12-23",
   "released": "2026-09-30"
 }
