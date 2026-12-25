@@ -189,12 +189,13 @@
   "build": "12035",
   "command": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072",
   "dispatched": "2026-12-17",
+  "measured_setup": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark",
   "qid": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark",
   "quant": "Q8_0",
   "repo": "ortexvortex/LFM3-1.7B-Agentic-Coding",
   "setup": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex",
   "size_gb": 2.12,
-  "status": "failed",
+  "status": "measured",
   "tested": "2026-12-17"
  },
  {
@@ -215,12 +216,13 @@
   "build": "12035",
   "command": "llama-server --hf-repo ego-ai/Gemma-4-31B-Persona-Voice-GGUF --hf-file Gemma-4-31B-Persona-Voice-Q4_K_M.gguf --jinja --reasoning off -ngl 999 -fa on -c 16384 --alias call --host 127.0.0.1 --port 8090",
   "dispatched": "2026-12-22",
+  "measured_setup": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai-spark",
   "qid": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai-spark",
   "quant": "Q4_K_M",
   "repo": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
   "setup": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai",
   "size_gb": 18.69,
-  "status": "failed",
+  "status": "measured",
   "tested": "2026-12-22"
  },
  {
@@ -271,6 +273,19 @@
   "repo": "Eas00000n/RepressedMouse",
   "setup": "repressedmouse-q4-k-m-llama-cpp-eas00000n",
   "size_gb": 7.38,
+  "status": "withdrawn",
+  "why": "page removed on Shuenrui's `cleanup` word; a late Spark result must not restore it",
+  "withdrawn": "2026-12-25"
+ },
+ {
+  "added": "2026-12-25",
+  "command": "build/bin/llama-server -hf LoyalAI/Loyal-Puli-1.5-30B-GGUF:TQ1_G --jinja -c 32768",
+  "dispatched": "2026-12-25",
+  "qid": "loyal-puli-1-5-30b-q4-k-m-llama-cpp-loyalai-spark",
+  "quant": "Q4_K_M",
+  "repo": "LoyalAI/Loyal-Puli-1.5-30B-GGUF",
+  "setup": "loyal-puli-1-5-30b-q4-k-m-llama-cpp-loyalai",
+  "size_gb": 16.94,
   "status": "dispatched"
  }
 ]

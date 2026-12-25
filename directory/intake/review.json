@@ -7,14 +7,6 @@
    ],
    "first_seen": "2026-12-11"
   },
-  "Atomic Chat engine (polystrata fork)": {
-   "count": 2,
-   "examples": [
-    "https://x.com/atomic_chat_hq/status/2130041532032102627",
-    "https://x.com/DogukanUrker/status/2130286285990625316"
-   ],
-   "first_seen": "2026-12-09"
-  },
   "Atomic Engine": {
    "count": 2,
    "examples": [
@@ -72,6 +64,13 @@
    ],
    "first_seen": "2026-12-23"
   },
+  "Strata fork (Makdok build)": {
+   "count": 2,
+   "examples": [
+    "https://x.com/Makdok_/status/2136145802364178438"
+   ],
+   "first_seen": "2026-12-25"
+  },
   "Tessera": {
    "count": 1,
    "examples": [
@@ -80,8 +79,9 @@
    "first_seen": "2026-12-14"
   },
   "Unsloth Desktop": {
-   "count": 1,
+   "count": 2,
    "examples": [
+    "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
     "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
    ],
    "first_seen": "2026-12-22"
@@ -165,13 +165,13 @@
    "first_seen": "2026-12-19"
   },
   "not stated": {
-   "count": 23,
+   "count": 16,
    "examples": [
     "https://x.com/atomic_chat_hq/status/2135226378765430830",
     "https://x.com/thenakedself/status/2135289918771581065",
     "https://x.com/casper_hansen_/status/2135317205449330733"
    ],
-   "first_seen": "2026-12-09"
+   "first_seen": "2026-12-12"
   },
   "not stated (Apple Neural Engine)": {
    "count": 1,
@@ -187,26 +187,12 @@
    ],
    "first_seen": "2026-12-24"
   },
-  "not stated (unofficial NVIDIA research build)": {
-   "count": 2,
-   "examples": [
-    "https://x.com/Picomoorhead/status/2130026724750671913"
-   ],
-   "first_seen": "2026-12-09"
-  },
   "ocak": {
    "count": 2,
    "examples": [
     "https://x.com/lxd87257936/status/2133912359328731288"
    ],
    "first_seen": "2026-12-19"
-  },
-  "tqLLM": {
-   "count": 2,
-   "examples": [
-    "https://x.com/coffeecup2020/status/2130316924387029383"
-   ],
-   "first_seen": "2026-12-09"
   },
   "unspecified": {
    "count": 1,
@@ -280,13 +266,6 @@
     "https://x.com/machinestein/status/2131552554140221767"
    ],
    "first_seen": "2026-12-13"
-  },
-  "24GB VRAM laptop": {
-   "count": 4,
-   "examples": [
-    "https://x.com/sudoingX/status/2130354118468538589"
-   ],
-   "first_seen": "2026-12-09"
   },
   "32-core M5 Max": {
    "count": 1,
@@ -365,12 +344,19 @@
    ],
    "first_seen": "2026-12-14"
   },
-  "M5 Max": {
-   "count": 3,
+  "M3 Ultra": {
+   "count": 4,
    "examples": [
+    "https://x.com/rachpradhan/status/2135967208740442470"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  "M5 Max": {
+   "count": 5,
+   "examples": [
+    "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
     "https://x.com/jundotkim/status/2135688256977096774",
-    "https://x.com/Machinedelusion/status/2131896882926612553",
-    "https://x.com/CerebralCoding_/status/2130608161543303515"
+    "https://x.com/Machinedelusion/status/2131896882926612553"
    ],
    "first_seen": "2026-12-10"
   },
@@ -418,20 +404,12 @@
    ],
    "first_seen": "2026-12-13"
   },
-  "Mac mini M4 Pro (48 GB)": {
+  "Mac mini M5 Pro (48 GB)": {
    "count": 1,
    "examples": [
-    "https://x.com/tomgreenwald/status/2130096388117795168"
+    "https://x.com/tomgreenwald/status/2132585173674037528"
    ],
-   "first_seen": "2026-12-09"
-  },
-  "Mac mini M5 Pro (48 GB)": {
-   "count": 2,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2132585173674037528",
-    "https://x.com/tomgreenwald/status/2130096388117795168"
-   ],
-   "first_seen": "2026-12-09"
+   "first_seen": "2026-12-16"
   },
   "Mac mini M5 Pro 48GB": {
    "count": 1,
@@ -497,13 +475,11 @@
    "first_seen": "2026-12-11"
   },
   "RTX 5060 Ti 16GB": {
-   "count": 3,
+   "count": 1,
    "examples": [
-    "https://x.com/redStapler_twit/status/2133066216747250027",
-    "https://x.com/coffeecup2020/status/2130065043668537689",
-    "https://x.com/tomgreenwald/status/2130096388117795168"
+    "https://x.com/redStapler_twit/status/2133066216747250027"
    ],
-   "first_seen": "2026-12-09"
+   "first_seen": "2026-12-17"
   },
   "RTX 5070 Ti": {
    "count": 1,
@@ -610,7 +586,7 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-23",
+   "first_seen": "2026-12-24",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -639,6 +615,12 @@
    "radar_date": "2026-12-24",
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-24"
+  },
+  "atomicchat/muse-glimmer-1.5-30b-hermes-agent-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-25",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-25"
   },
   "bartowski/qwen3.5-4b-qwen3.8-27b-draft-gguf": {
    "decision": "review",
@@ -716,7 +698,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-24"
+   "seen": "2026-12-25"
   },
   "liquidai/lfm3-1.7b-dflash2": {
    "decision": "review",
@@ -770,7 +752,7 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-24"
+   "seen": "2026-12-25"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -824,7 +806,7 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-24"
+   "seen": "2026-12-25"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -878,7 +860,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-24"
+   "seen": "2026-12-25"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -902,8 +884,8 @@
    "decision": "review",
    "radar_date": "2026-12-24",
    "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-   "seen": "2026-12-24"
+   "seen": "2026-12-25"
   }
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }

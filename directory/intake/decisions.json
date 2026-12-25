@@ -113,6 +113,12 @@
   "reason": "already in the directory",
   "seen": "2026-11-20"
  },
+ "angelslim/hy4.1-flash-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "model+recipe",
+  "seen": "2026-12-25"
+ },
  "apple/depthpro2": {
   "decision": "skip",
   "radar_date": "2026-11-21",
@@ -184,6 +190,12 @@
   "radar_date": "2026-12-04",
   "reason": "model",
   "seen": "2026-12-04"
+ },
+ "atomicchat/muse-glimmer-1.5-30b-hermes-agent-lora": {
+  "decision": "review",
+  "radar_date": "2026-12-25",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+  "seen": "2026-12-25"
  },
  "atomicchat/muse-glimmer-1.5-30b-uncensored-gguf": {
   "decision": "add",
@@ -467,6 +479,12 @@
   "reason": "derived",
   "seen": "2026-12-24"
  },
+ "detectivevoke/muse-glimmer-1.5-30b-concise": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "derived",
+  "seen": "2026-12-25"
+ },
  "docling-project/deskforge-gemma4-e4b": {
   "decision": "skip",
   "radar_date": "2026-11-23",
@@ -539,6 +557,12 @@
   "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
   "seen": "2026-11-29"
  },
+ "facebook/actionmeshv2": {
+  "decision": "skip",
+  "radar_date": "2026-12-25",
+  "reason": "out of scope for an LLM-hosting directory (pipeline image-to-3d)",
+  "seen": "2026-12-25"
+ },
  "facebook/grog3d": {
   "decision": "skip",
   "radar_date": "2026-12-14",
@@ -549,7 +573,7 @@
   "decision": "skip",
   "radar_date": "2026-12-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "facebook/sam3": {
   "decision": "skip",
@@ -567,7 +591,7 @@
   "decision": "skip",
   "radar_date": "2026-12-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "firworks/ergo-iq2_s-gguf": {
   "decision": "skip",
@@ -889,9 +913,9 @@
  },
  "jesdga/mistral-5-nano-basalt": {
   "decision": "skip",
-  "radar_date": "2026-12-23",
+  "radar_date": "2026-12-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "jesdga/qwen4-35b-a3b-basalt": {
   "decision": "skip",
@@ -957,7 +981,7 @@
   "decision": "review",
   "radar_date": "2026-12-12",
   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
   "decision": "skip",
@@ -1023,7 +1047,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -1055,11 +1079,23 @@
   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-12-17"
  },
+ "loyalai/loyal-puli-1.5-30b": {
+  "decision": "skip",
+  "radar_date": "2026-12-25",
+  "reason": "no weights in the repo yet",
+  "seen": "2026-12-25"
+ },
+ "loyalai/loyal-puli-1.5-30b-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "model+recipe",
+  "seen": "2026-12-25"
+ },
  "loyalai/loyal-puli-30b": {
   "decision": "skip",
   "radar_date": "2026-12-24",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "loyalai/pack-of-pups": {
   "decision": "add",
@@ -1221,7 +1257,7 @@
   "decision": "review",
   "radar_date": "2026-11-28",
   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "migtissera/tess-4.5-594b-a17b": {
   "decision": "skip",
@@ -1354,6 +1390,12 @@
   "radar_date": "2026-12-23",
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-speech)",
   "seen": "2026-12-24"
+ },
+ "nokeepai/hy4.1-flash-unbound-v1.0": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "derived",
+  "seen": "2026-12-25"
  },
  "nokeepai/inkling-2-mini-prime": {
   "decision": "add",
@@ -1533,7 +1575,7 @@
   "decision": "review",
   "radar_date": "2026-12-02",
   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "oracomputing/qwen4-35b-a3b-ora-gguf": {
   "decision": "review",
@@ -1691,6 +1733,12 @@
   "reason": "derived",
   "seen": "2026-11-20"
  },
+ "radixark/hy4.1-flash-nvfp4": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "model+recipe",
+  "seen": "2026-12-25"
+ },
  "radixark/qwen4-35b-a3b-dflash2": {
   "decision": "review",
   "radar_date": "2026-12-06",
@@ -1793,6 +1841,12 @@
   "reason": "quant of zai-org/GLM-5.3 (~753.33B): the base model is too big for any listed class",
   "seen": "2026-11-19"
  },
+ "sensenova/sensenova-decision-4b": {
+  "decision": "skip",
+  "radar_date": "2026-12-25",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-classification)",
+  "seen": "2026-12-25"
+ },
  "sensenova/sensenova-loop-9b": {
   "decision": "review",
   "radar_date": "2026-11-18",
@@ -1821,7 +1875,7 @@
   "decision": "review",
   "radar_date": "2026-12-16",
   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
@@ -1857,7 +1911,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "strata-engine/qwen4-35b-a3b-strata": {
   "decision": "add",
@@ -1900,6 +1954,18 @@
   "radar_date": "2026-11-17",
   "reason": "too big for any listed hardware class (~514.8 GB at 4-bit)",
   "seen": "2026-11-19"
+ },
+ "tencent/hy4.1-flash": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "model",
+  "seen": "2026-12-25"
+ },
+ "tencent/hy4.1-flash-int4": {
+  "decision": "add",
+  "radar_date": "2026-12-25",
+  "reason": "model",
+  "seen": "2026-12-25"
  },
  "tencent/qwen3.8-27b-dspine-b16": {
   "decision": "review",
@@ -1995,7 +2061,7 @@
   "decision": "review",
   "radar_date": "2026-12-24",
   "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "unsloth/nemochonk-nano-95b-a7b-preview-gguf": {
   "decision": "add",
@@ -2055,7 +2121,7 @@
   "decision": "skip",
   "radar_date": "2026-11-15",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-24"
+  "seen": "2026-12-25"
  },
  "zai-org/glm-5.3": {
   "decision": "skip",
