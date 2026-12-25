@@ -1,0 +1,155 @@
+{
+  "id": "gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai-spark",
+  "title": "Gemma-4-31B-Persona-Voice Q4_K_M on llama.cpp (ego-ai) — measured on DGX Spark",
+  "slug_note": "Our DGX Spark run of the same command (2026-12-22).",
+  "model": "gemma-4-31b-persona-voice",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 322899,
+    "checkpoint": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "publisher": "ego-ai",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 18.69 GB (also published: IQ4_XS, Q5_K_M, Q6_K, Q8_0)",
+    "format": "gguf",
+    "size_gb": 18.69,
+    "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "revision": "9791d4282fa7ccd5ef5b24818fbcf7b20f8c50e2",
+    "revision_note": "HF main at intake (2026-12-22)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 26.2,
+    "disk_gb": 18.69,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (2026-12-22) with the card's command exactly as written."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "command": "llama-server --hf-repo ego-ai/Gemma-4-31B-Persona-Voice-GGUF --hf-file Gemma-4-31B-Persona-Voice-Q4_K_M.gguf --jinja --reasoning off -ngl 999 -fa on -c 16384 --alias call --host 127.0.0.1 --port 8090",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server --hf-repo ego-ai/Gemma-4-31B-Persona-Voice-GGUF --hf-file Gemma-4-31B-Persona-Voice-Q4_K_M.gguf --jinja --reasoning off -ngl 999 -fa on -c 16384 --alias call --host 127.0.0.1 --port 8090"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 11.06,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r01",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8090 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932; summarise filler, short prompt (633-token prompt)",
+      "range": [
+        11.03,
+        11.1
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 9.51,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r02",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8090 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932; summarise filler, long prompt (4662-token prompt)",
+      "range": [
+        9.49,
+        9.53
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "metric": "decode_code",
+      "value": 11.01,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r03",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8090 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932; write an LRU cache module with tests (40-token prompt)",
+      "range": [
+        11.0,
+        11.02
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 11.01,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r04",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8090 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932; write a 400-word essay (35-token prompt)",
+      "range": [
+        11.0,
+        11.06
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 7164,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r05",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8090 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932; time to first streamed token on the cold long prompt"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 26.2,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "id": "box-2026-12-22-r06",
+      "n": 1,
+      "method": "drop in MemAvailable from before start to server ready, recipe as written"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-22 with the card's command exactly as written (deviations: port 8090 belongs to a service on this box (RESERVED_PORTS: Open WebUI / codex-proxy / SGLang / Arena / ollama / vllm); used 9932). Raw run: spark:~/lab/queue/results/gemma-4-31b-persona-voice-q4-k-m-llama-cpp-ego-ai-spark.json"
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-25",
+  "schema_version": 2
+}

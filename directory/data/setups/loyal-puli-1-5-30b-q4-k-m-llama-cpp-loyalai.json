@@ -1,0 +1,69 @@
+{
+  "id": "loyal-puli-1-5-30b-q4-k-m-llama-cpp-loyalai",
+  "title": "Loyal-Puli-1.5-30B Q4_K_M on llama.cpp (LoyalAI)",
+  "slug_note": "16.94 GB GGUF from LoyalAI/Loyal-Puli-1.5-30B-GGUF; untested.",
+  "model": "loyal-puli-1-5-30b",
+  "status": "untested",
+  "variation": {
+    "license": "Other (custom licence)",
+    "downloads": 0,
+    "checkpoint": "LoyalAI/Loyal-Puli-1.5-30B-GGUF",
+    "publisher": "underdog",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 16.94 GB (also published: Q1_G, Q5_K_M, Q6_K, Q8_0)",
+    "format": "gguf",
+    "size_gb": 16.94,
+    "url": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF",
+    "revision": "1942c4667ec1ac4ba2c64513739f3b99390ab983",
+    "revision_note": "HF main at intake (2026-12-25)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-24gb",
+    "mac-24gb"
+  ],
+  "requirements": {
+    "memory_gb": 21,
+    "disk_gb": 16.94,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF",
+    "command": "build/bin/llama-server -hf LoyalAI/Loyal-Puli-1.5-30B-GGUF:TQ1_G --jinja -c 32768",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "build/bin/llama-server -hf LoyalAI/Loyal-Puli-1.5-30B-GGUF:TQ1_G --jinja -c 32768"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-25, story \"Loyal Puli 1.5: 6.9GB ternary Glimmer — after its sibling scored zero\"). Nothing on this page is measured yet.",
+    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-25",
+  "schema_version": 2
+}

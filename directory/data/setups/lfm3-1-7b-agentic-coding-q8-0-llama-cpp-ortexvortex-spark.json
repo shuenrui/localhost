@@ -1,0 +1,163 @@
+{
+  "id": "lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark",
+  "title": "LFM3-1.7B-Agentic-Coding Q8_0 on llama.cpp (ortexvortex) — measured on DGX Spark",
+  "slug_note": "Our DGX Spark run of the same command (2026-12-17).",
+  "model": "lfm3-1-7b-agentic-coding",
+  "status": "measured",
+  "variation": {
+    "license": "Other (custom licence)",
+    "downloads": 743,
+    "checkpoint": "ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "publisher": "ortexvortex",
+    "quant": "gguf-q8",
+    "quant_detail": "Q8_0, 2.12 GB",
+    "format": "gguf",
+    "size_gb": 2.12,
+    "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "revision": "60f8034a12db3d9e588494a884016b6f11bb384a",
+    "revision_note": "HF main at intake (2026-12-17)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [],
+    "version": "version: 0.8.0-dev (build 12035, commit 4e910a86e)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 4.5,
+    "disk_gb": 2.12,
+    "min_vram_gb": null,
+    "notes": "Measured on a DGX Spark (2026-12-17) with the card's command exactly as written."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+    "command": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf ortexvortex/LFM3-1.7B-Agentic-Coding:Q8_0 --port 8080 -ngl 99 -fa on -c 131072"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "decode_per_stream",
+      "value": 110.15,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "id": "box-2026-12-17-r01",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8080 is taken on this box (Open WebUI / other service); used 9932; summarise filler, short prompt (625-token prompt)",
+      "range": [
+        109.87,
+        110.41
+      ]
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 107.21,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "id": "box-2026-12-17-r02",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8080 is taken on this box (Open WebUI / other service); used 9932; summarise filler, long prompt (4648-token prompt)",
+      "range": [
+        106.64,
+        107.41
+      ],
+      "note": "long-prompt run"
+    },
+    {
+      "metric": "decode_code",
+      "value": 110.97,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "id": "box-2026-12-17-r03",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8080 is taken on this box (Open WebUI / other service); used 9932; write an LRU cache module with tests (38-token prompt)",
+      "range": [
+        110.8,
+        111.14
+      ]
+    },
+    {
+      "metric": "decode_essay",
+      "value": 110.64,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "id": "box-2026-12-17-r04",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8080 is taken on this box (Open WebUI / other service); used 9932; write a 400-word essay (30-token prompt)",
+      "range": [
+        110.6,
+        110.67
+      ]
+    },
+    {
+      "metric": "ttft_ms",
+      "value": 372,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "id": "box-2026-12-17-r05",
+      "concurrency": 1,
+      "stat": "median",
+      "n": 3,
+      "method": "openai_bench.py via queue_runner.py: recipe command exactly as written, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, decode = (completion_tokens-1)/(last-first token time), temperature 0.6, median of 3; box-side deviation only (our reserved port / our build path): port 8080 is taken on this box (Open WebUI / other service); used 9932; time to first streamed token on the cold long prompt"
+    },
+    {
+      "metric": "memory_gb",
+      "value": 4.5,
+      "unit": "GB",
+      "provenance": "box",
+      "date": "2026-12-17",
+      "id": "box-2026-12-17-r06",
+      "n": 1,
+      "method": "drop in MemAvailable from before start to server ready, recipe as written"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-17 with the card's command exactly as written (deviations: port 8080 is taken on this box (Open WebUI / other service); used 9932). Raw run: spark:~/lab/queue/results/lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark.json"
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/ortexvortex/LFM3-1.7B-Agentic-Coding",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-25",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

@@ -56,7 +56,8 @@
     "Untested: added from the Local Hosting Radar (2026-12-17, Model scout section). Nothing on this page is measured yet.",
     "The repo ships custom code (trust_remote_code); mainstream engines may not load it yet.",
     "Custom or missing licence tag on the HF repo: read the card's terms before commercial use.",
-    "Our DGX Spark scout test, job \"Python repo + failing pytest suite -> multi-turn edits that turn the tests green\": TRY: 6/7, 109.6 tok/s, 6s/answer; only fail c3 = reasoning runaway (16,960 think chars, cap 4096, empty content) on a trivial case-insensitive fix; the 4 exec-verified code fixes all ran FIX-OK Evidence: spark:~/lab/scout/lfm3code."
+    "Our DGX Spark scout test, job \"Python repo + failing pytest suite -> multi-turn edits that turn the tests green\": TRY: 6/7, 109.6 tok/s, 6s/answer; only fail c3 = reasoning runaway (16,960 think chars, cap 4096, empty content) on a trivial case-insensitive fix; the 4 exec-verified code fixes all ran FIX-OK Evidence: spark:~/lab/scout/lfm3code.",
+    "Same command ran as written on our DGX Spark on 2026-12-17; the measured numbers are on recipe lfm3-1-7b-agentic-coding-q8-0-llama-cpp-ortexvortex-spark."
   ],
   "provenance_tier": null,
   "sources": [
@@ -66,7 +67,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "schema_version": 2,
   "capabilities": {
     "vision": false,
