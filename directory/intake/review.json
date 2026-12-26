@@ -135,6 +135,13 @@
    ],
    "first_seen": "2026-12-23"
   },
+  "llm.asm": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2136513494153629927"
+   ],
+   "first_seen": "2026-12-26"
+  },
   "llm.asm (bare-metal UEFI)": {
    "count": 1,
    "examples": [
@@ -193,6 +200,14 @@
     "https://x.com/lxd87257936/status/2133912359328731288"
    ],
    "first_seen": "2026-12-19"
+  },
+  "tqLLM": {
+   "count": 5,
+   "examples": [
+    "https://x.com/coffeecup2020/status/2136480167417561238",
+    "https://x.com/Frecher_Fritz/status/2136531497586708619"
+   ],
+   "first_seen": "2026-12-26"
   },
   "unspecified": {
    "count": 1,
@@ -295,6 +310,13 @@
    ],
    "first_seen": "2026-12-12"
   },
+  "AMD R9700 32GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/jayleaton/status/2136463067781173373"
+   ],
+   "first_seen": "2026-12-26"
+  },
   "Apple M6 32 GB": {
    "count": 1,
    "examples": [
@@ -323,13 +345,6 @@
    ],
    "first_seen": "2026-12-18"
   },
-  "M1 Max 32GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/Beamsters1/status/2130689968104448202"
-   ],
-   "first_seen": "2026-12-10"
-  },
   "M2 Max": {
    "count": 1,
    "examples": [
@@ -352,13 +367,13 @@
    "first_seen": "2026-12-25"
   },
   "M5 Max": {
-   "count": 5,
+   "count": 4,
    "examples": [
     "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
     "https://x.com/jundotkim/status/2135688256977096774",
     "https://x.com/Machinedelusion/status/2131896882926612553"
    ],
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-14"
   },
   "M5 Pro MacBook Pro 48GB": {
    "count": 1,
@@ -453,6 +468,13 @@
    ],
    "first_seen": "2026-12-15"
   },
+  "QwenCloud API": {
+   "count": 1,
+   "examples": [
+    "https://x.com/atasrb/status/2136401105282081224"
+   ],
+   "first_seen": "2026-12-26"
+  },
   "RTX 4060 Ti (16 GB)": {
    "count": 1,
    "examples": [
@@ -475,8 +497,9 @@
    "first_seen": "2026-12-11"
   },
   "RTX 5060 Ti 16GB": {
-   "count": 1,
+   "count": 2,
    "examples": [
+    "https://x.com/TeksEdge/status/2136251829847810465",
     "https://x.com/redStapler_twit/status/2133066216747250027"
    ],
    "first_seen": "2026-12-17"
@@ -552,6 +575,13 @@
    ],
    "first_seen": "2026-12-24"
   },
+  "laptop rtx 3070ti": {
+   "count": 2,
+   "examples": [
+    "https://x.com/GalAnonim385457/status/2136463951395180854"
+   ],
+   "first_seen": "2026-12-26"
+  },
   "my iPhone": {
    "count": 1,
    "examples": [
@@ -586,7 +616,7 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-24",
+   "first_seen": "2026-12-25",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -698,7 +728,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-25"
+   "seen": "2026-12-26"
   },
   "liquidai/lfm3-1.7b-dflash2": {
    "decision": "review",
@@ -752,7 +782,7 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-25"
+   "seen": "2026-12-26"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -806,7 +836,7 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-25"
+   "seen": "2026-12-26"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -850,6 +880,12 @@
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-23"
   },
+  "rheinindustries/qwen4-35b-a3b-langlock-lora": {
+   "decision": "review",
+   "radar_date": "2026-12-26",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
+   "seen": "2026-12-26"
+  },
   "sensenova/sensenova-loop-9b": {
    "decision": "review",
    "radar_date": "2026-11-18",
@@ -860,7 +896,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-25"
+   "seen": "2026-12-26"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -882,10 +918,10 @@
   },
   "unsloth/muse-glimmer-1.5-30b-gguf": {
    "decision": "review",
-   "radar_date": "2026-12-24",
+   "radar_date": "2026-12-25",
    "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-   "seen": "2026-12-25"
+   "seen": "2026-12-26"
   }
  },
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }
