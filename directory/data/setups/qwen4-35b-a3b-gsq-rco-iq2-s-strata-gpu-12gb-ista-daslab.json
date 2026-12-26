@@ -570,6 +570,27 @@
         "quality_status": "unchecked"
       },
       "id": "r024"
+    },
+    {
+      "metric": "decode_per_stream",
+      "value": 119,
+      "unit": "tok/s",
+      "concurrency": 1,
+      "provenance": "forum",
+      "date": "2026-12-25",
+      "source": "https://x.com/atasrb/status/2136401105282081224",
+      "context": "12 GB RTX 3060, Strata 0.2.32, GSQ-RCO Q4_K_S, 256K window",
+      "conditions": {
+        "context_label": "256K window",
+        "hardware_count": 1
+      },
+      "evidence": {
+        "level": "c2_observation",
+        "method_grade": "author_report",
+        "lineage_id": "atasrb-105282081224",
+        "quality_status": "unchecked"
+      },
+      "id": "r025"
     }
   ],
   "caveats": [
@@ -679,9 +700,16 @@
       "note": "@lemonDefi1's post with the numbers",
       "lineage_id": "lemondefi1-186470277375",
       "quote": "the approximately $350 RTX 3060 system generated tokens at an average of 133.0 tokens per second, compared with 118.2 tokens per second on the approximately $6,950 NVIDIA DGX Spark."
+    },
+    {
+      "url": "https://x.com/atasrb/status/2136401105282081224",
+      "kind": "post",
+      "note": "@atasrb's post with the numbers",
+      "lineage_id": "atasrb-105282081224",
+      "quote": "QwenCloud streamed 115 tok/s, close to the 3060's 119 and ahead of the Spark's 103, with the 4090 at 366"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "schema_version": 2,
   "evidence": {
     "open_questions": [
@@ -818,6 +846,16 @@
         ],
         "locator": "post 2135203186470277375, Radar 2026-12-23",
         "note": "Verbatim: \"the approximately $350 RTX 3060 system generated tokens at an average of 133.0 tokens per second, compared with 118.2 tokens per second on the approximately $6,950 NVIDIA DGX Spark.\" (checked against the Radar's saved sources)."
+      },
+      {
+        "id": "atasrb-105282081224",
+        "actor": "@atasrb",
+        "kind": "builder_reply",
+        "sources": [
+          "https://x.com/atasrb/status/2136401105282081224"
+        ],
+        "locator": "post 2136401105282081224, Radar 2026-12-26",
+        "note": "Verbatim: \"QwenCloud streamed 115 tok/s, close to the 3060's 119 and ahead of the Spark's 103, with the 4090 at 366\" (checked against the Radar's saved sources)."
       }
     ]
   }
