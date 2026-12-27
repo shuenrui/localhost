@@ -1,7 +1,7 @@
 {
-  "id": "loyal-puli-1-5-30b-q4-k-m-llama-cpp-loyalai",
-  "title": "Loyal-Puli-1.5-30B Q4_K_M on llama.cpp (LoyalAI)",
-  "slug_note": "16.94 GB GGUF from LoyalAI/Loyal-Puli-1.5-30B-GGUF; untested.",
+  "id": "loyal-puli-1-5-30b-tq1-g-llama-cpp-loyalai",
+  "title": "Loyal-Puli-1.5-30B TQ1_G on llama.cpp (LoyalAI)",
+  "slug_note": "7.6 GB GGUF from LoyalAI/Loyal-Puli-1.5-30B-GGUF; untested.",
   "model": "loyal-puli-1-5-30b",
   "status": "untested",
   "variation": {
@@ -9,10 +9,10 @@
     "downloads": 0,
     "checkpoint": "LoyalAI/Loyal-Puli-1.5-30B-GGUF",
     "publisher": "underdog",
-    "quant": "gguf-q4",
-    "quant_detail": "Q4_K_M, 16.94 GB (also published: Q1_G, Q5_K_M, Q6_K, Q8_0)",
+    "quant": "other",
+    "quant_detail": "TQ1_G, 7.6 GB (also published: Q4_K_M, Q5_K_M, Q6_K, Q8_0)",
     "format": "gguf",
-    "size_gb": 16.94,
+    "size_gb": 7.6,
     "url": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF",
     "revision": "1942c4667ec1ac4ba2c64513739f3b99390ab983",
     "revision_note": "HF main at intake (2026-12-25)"
@@ -21,19 +21,27 @@
     "id": "llama-cpp",
     "config": "as written on the model card",
     "image": null,
-    "requires_fork": false,
+    "requires_fork": true,
     "draft_model": null,
     "spec_decode": "none",
-    "flags": []
+    "flags": [],
+    "fork_revision": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "resolution": "unresolved",
+      "source": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B-GGUF",
+      "locator": "scout note + card: the maker's own llama.cpp patch/loader is required",
+      "retrieved": "2026-12-25",
+      "note": "The maker pins the base build on the card (clone + patch + build); stock llama.cpp cannot load this file, so no stock-llama.cpp Spark test is queued."
+    }
   },
   "hardware": [
     "dgx-spark",
-    "gpu-24gb",
-    "mac-24gb"
+    "gpu-12gb",
+    "mac-16gb"
   ],
   "requirements": {
-    "memory_gb": 21,
-    "disk_gb": 16.94,
+    "memory_gb": 10,
+    "disk_gb": 7.6,
     "min_vram_gb": null,
     "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
   },
@@ -53,7 +61,8 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-25, story \"Loyal Puli 1.5: 6.9GB ternary Glimmer — after its sibling scored zero\"). Nothing on this page is measured yet.",
+    "Untested: added from the Local Hosting Radar (2026-12-25, story \"Loyal Puli 1.5: 6.9GB ternary Glimmer - after its sibling scored zero\"). Nothing on this page is measured yet.",
+    "Needs the maker's own llama.cpp patch/loader: stock llama.cpp cannot load this file (stated on the model card and in our scout note), so no Spark test of it is queued.",
     "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
   ],
   "provenance_tier": null,

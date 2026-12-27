@@ -96,11 +96,24 @@
       "concurrency": 1,
       "method": "median of the 20 per-answer decode rates logged in fableab-q6k.json rows; Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot).",
       "note": "Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot)."
+    },
+    {
+      "id": "box-2026-12-22-fablelcb-plain-01",
+      "metric": "bench_code",
+      "value": 30.0,
+      "unit": "score",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "n": 90,
+      "concurrency": 1,
+      "method": "fablelcb A run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-22: same engine (qwen4 side build 59b7165 + --ple) and weights as the 2026-12-21 fableab A/B; LiveCodeBench v6 subset 30 tasks x 3 seeds, thinking OFF, temperature 0.8, seed 42, max_tokens 2048; the checker EXECUTES each answer in docker --network none and compares RESULT_* markers (scored pass/fail per run). Phase B (thinking ON, 1 seed) is NOT booked: plain 5 of 30 rows were cut EMPTY at the 28672-token cap (artifact), so that leg is a caveat, not a score. Raw: spark:~/lab/fablelcb/merge-A.log, graded-{plain,distill}-A.json.",
+      "note": "27/90 pass = 30.0 (n=90 generations over 30 LiveCodeBench v6 tasks x 3 seeds). Fable-5 distill arm: 24/90. Delta -3.3 pp, bootstrap 95% CI [-12.2, +5.6], p=0.7266 -> NO CLEAR DIFFERENCE on the harder exam either, next to the 20/20 tie of the frozen easy exam."
     }
   ],
   "caveats": [
     "Control arm of the 2026-12-21 Fable-5 coding A/B (spark:~/lab/queue/results/fableab-q6k.json); its quality row is the headline, the tok/s row is a single-boot artifact, not a speed claim.",
-    "The --ple n-gram table is REQUIRED to boot (the weight shard omits the 20.5B-value table); the card states llama.cpp will not start without it - our runs always passed --ple, so the without-case is card-reported, not measured by us."
+    "The --ple n-gram table is REQUIRED to boot (the weight shard omits the 20.5B-value table); the card states llama.cpp will not start without it - our runs always passed --ple, so the without-case is card-reported, not measured by us.",
+    "Second, harder exam booked 2026-12-22 (LiveCodeBench v6, thinking OFF, n=3 seeds): this arm 27/90; matched pair 24/90 (this row is the other arm); p=0.7266 = no separation. The easy 20/20 tie was CEILING, not a distill win, and the harder ladder confirms it."
   ],
   "updated": "2026-12-21"
 }

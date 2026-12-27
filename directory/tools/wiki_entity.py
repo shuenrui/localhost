@@ -66,6 +66,20 @@ def rep_decode(s):
     return None
 
 
+def rep_score(s):
+    """The one non-speed measurement a decision recipe shows when no decode
+    speed exists: a Decision Index score (quality_index) outranks per-check
+    rates (bench_other). Decision models answer /v1/systemone, so a decode
+    metric never applies to them — their absence is not "nothing measured"."""
+    box = [m for m in (s.get("measurements") or [])
+           if m.get("provenance") == "box" and m.get("value") is not None
+           and m.get("metric") in ("quality_index", "bench_other")]
+    qi = [x for x in box if x["metric"] == "quality_index"]
+    if qi:
+        return sorted(qi, key=lambda x: -float(x["value"]))[0]
+    return box[0] if box else None
+
+
 def hw_refs(s):
     out = []
     for h in s.get("hardware") or []:
@@ -122,12 +136,14 @@ def gb(x):
 
 
 def ctx(n):
-    """app.js ctx(): 262144 -> 256K, 1000000 -> 1.0M."""
+    """app.js ctx(): 262144 -> 256K, 1048576 -> 1M. The M branch must divide
+    by 1e6 (app.js: Math.round(n/100000)/10); dividing by 1e5 and appending
+    "M" rendered 1,048,576 as 10.5M on 18 pages (found 25 Dec)."""
     if n is None:
         return None
     n = int(n)
     if n >= 1000000:
-        return num(n / 100000.0, 1) + "M"
+        return num(round(n / 100000.0) / 10.0, 1) + "M"
     if n >= 1000:
         return str(int(round(n / 1024.0))) + "K"
     return str(n)
@@ -641,6 +657,22 @@ def model_page(data, mid):
     reps = [(s, rep_decode(s)) for s in mine]
     reps = [(s, r) for s, r in reps if r]
     box_measured = [(s, r) for s, r in reps if r.get("provenance") == "box"]
+    # A recipe can be measured on our box with checks, not speed: decision
+    # models (Clef, Tev1, Laya) answer /v1/systemone and carry quality_index /
+    # bench_other; task models (3D-coder, nuextract, the uncensored guards,
+    # the Fable A/B run) booked bench_other pass-rates too. None of them has
+    # a decode row, which is not "nothing measured" (found 25 Dec: the page
+    # said nothing was measured next to a booked Clef-2 75.71 / Clef-Flash
+    # checks).
+    speed_ids = {s["id"] for s, _ in box_measured}
+    scored = []
+    for s in mine:
+        if s["id"] in speed_ids:
+            continue
+        r = rep_score(s)
+        if r:
+            scored.append((s, r))
+    measured_any = len(box_measured) + len(scored)
     # Every speed drawn on the page gets its own numbered source; the tags on
     # the bars and rows are the same entries the Sources list carries.
     cite = {s["id"]: src.measurement(s, r, "/recipes/%s/" % s["id"]) for s, r in reps}
@@ -664,6 +696,14 @@ def model_page(data, mid):
         nums.append(key_number("%s tok/s" % num(r["value"]),
                                "fastest recorded, single stream", PROV_TAG.get(r.get("provenance"), "docs"),
                                cite[s["id"]]))
+    elif scored:
+        s, r = max(scored, key=lambda sr: float(sr[1]["value"]))
+        n_q = src.measurement(s, r, "/recipes/%s/" % s["id"])
+        unit = {"quality_index": "score", "bench_other": "%"}.get(r["metric"], r.get("unit") or "")
+        label = ("best measured decision score" if r["metric"] == "quality_index"
+                 else "measured on our own machine")
+        nums.append(key_number(("%s %s" % (num(r["value"]), unit)).strip(),
+                               label, "we", n_q))
     elif c.get("native") is not None:
         nums.append(key_number("%s tokens" % ctx(c["native"]), "native context window", "docs", card))
 
@@ -674,9 +714,9 @@ def model_page(data, mid):
     if moe and active is not None:
         s1 += ", %sB of them read per word" % params(active)
     machines = {r[0] for s in mine for r in hw_refs(s)}
-    if box_measured:
+    if box_measured or scored:
         s2 = ("This wiki records %s for it on %s; %d of them measured on our own machine"
-              % (plural(len(mine), "recipe"), plural(len(machines), "machine"), len(box_measured)))
+              % (plural(len(mine), "recipe"), plural(len(machines), "machine"), measured_any))
     elif reps:
         s2 = ("This wiki records %s for it on %s; none has been measured on our own machine yet"
               % (plural(len(mine), "recipe"), plural(len(machines), "machine")))
@@ -700,8 +740,8 @@ def model_page(data, mid):
         good.append("Reads %sB per word out of %sB in total." % (params(active), params(total)))
     elif total is not None:
         good.append("Dense: all %sB parameters are read for every word." % params(total))
-    if box_measured:
-        good.append("%d of its recipes were measured on our own machine." % len(box_measured))
+    if measured_any:
+        good.append("%d of its recipes were measured on our own machine." % measured_any)
     if m.get("known_regressions"):
         watch.append(esc(sentences(m["known_regressions"][0], 2)))
     elif m.get("notes"):
@@ -729,6 +769,25 @@ def model_page(data, mid):
                    tag_html("we"), num(r["value"])))
         try_html = ('<section class="wp-sec" id="try"><h2>Try it</h2>'
                     '<p class="wp-note">The recipes we measured for this model, fastest first.</p>%s</section>'
+                    % "".join(rows))
+    elif scored:
+        rows = []
+        for s, r in sorted(scored, key=lambda sr: -float(sr[1]["value"])):
+            refs = hw_refs(s)
+            eng = data["engines"].get((s.get("engine") or {}).get("id")) or {}
+            n_q = src.measurement(s, r, "/recipes/%s/" % s["id"])
+            unit = {"quality_index": "score", "bench_other": "%"}.get(r["metric"], r.get("unit") or "")
+            rows.append(
+                '<a class="wp-trow" href="/recipes/%s/"><span class="wp-trow-n">%s%s</span>'
+                '<span class="wp-trow-m">%s · %s</span>%s<b class="wp-trow-v">%s %s</b></a>'
+                % (esc(s["id"], quote=True), esc(s.get("title") or s["id"]), ref(n_q),
+                   esc(hw_label(data, refs[0][0], refs[0][1]) if refs else "machine not recorded"),
+                   esc(eng.get("name") or (s.get("engine") or {}).get("id") or "engine not recorded"),
+                   tag_html("we"), num(r["value"]), unit))
+        try_html = ('<section class="wp-sec" id="try"><h2>Try it</h2>'
+                    '<p class="wp-note">The recipes we measured for this model. These rows carry '
+                    'measured accuracy checks; no single-stream decode row exists for them.</p>%s'
+                    '</section>'
                     % "".join(rows))
     else:
         try_html = ('<section class="wp-sec" id="try"><h2>Try it</h2>'
@@ -842,6 +901,12 @@ def recipe_page(data, sid):
             num(rep["value"]), who, date_word(rep.get("date")) or "an unrecorded date")
     elif s.get("status") == "broken":
         s2 = "It is recorded as broken: it did not run as written"
+    elif (r := rep_score(s)):
+        unit = {"quality_index": "score", "bench_other": "%"}.get(r["metric"], r.get("unit") or "")
+        s2 = ("It was measured on our own machine (%s%s, %s); no single-stream decode row "
+              "is recorded for it"
+              % (num(r["value"]), (" " + unit) if unit else "",
+                 date_word(r.get("date")) or "date not recorded"))
     else:
         s2 = "No speed has been measured for it yet"
     lead = "%s. %s." % (s1, s2)

@@ -101,13 +101,26 @@
       "concurrency": 1,
       "method": "median of the 20 per-answer decode rates logged in fableab-q6k.json rows; Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot).",
       "note": "Median decode across the 20 exam answers on ONE boot with thinking OFF - a single-point artifact of the quality run, NOT a speed claim and NOT comparable with the openai_bench decode rows on this site (different prompt mix, n=1 boot)."
+    },
+    {
+      "id": "box-2026-12-22-fablelcb-distill-01",
+      "metric": "bench_code",
+      "value": 26.7,
+      "unit": "score",
+      "provenance": "box",
+      "date": "2026-12-22",
+      "n": 90,
+      "concurrency": 1,
+      "method": "fablelcb A run on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-22: same engine (qwen4 side build 59b7165 + --ple) and weights as the 2026-12-21 fableab A/B; LiveCodeBench v6 subset 30 tasks x 3 seeds, thinking OFF, temperature 0.8, seed 42, max_tokens 2048; the checker EXECUTES each answer in docker --network none and compares RESULT_* markers (scored pass/fail per run). Phase B (thinking ON, 1 seed) is NOT booked: plain 5 of 30 rows were cut EMPTY at the 28672-token cap (artifact), so that leg is a caveat, not a score. Raw: spark:~/lab/fablelcb/merge-A.log, graded-{plain,distill}-A.json.",
+      "note": "24/90 pass = 26.7 (n=90 generations over 30 LiveCodeBench v6 tasks x 3 seeds). Matched plain Unsloth UD-Q6_K control: 27/90. Delta -3.3 pp, bootstrap 95% CI [-12.2, +5.6], p=0.7266 -> NO CLEAR DIFFERENCE; the hard exam does not separate the distill from its backbone either (the 20/20 easy-exam tie stays the honest verdict)."
     }
   ],
   "caveats": [
     "A/B verdict is CEILING (both arms 20/20, delta 0 vs a 2-task bar, no flips) - the exam did not separate the distill from its own backbone. Do not quote this row as a coding gain; the merge script's no-more-seeds rule applies.",
     "Matched pair: distill Q6_K vs qwen4-35b-a3b-ud-q6-k-llama-cpp-unsloth-spark share the same n-gram table file and every non-LoRA tensor byte-for-byte (card build note). Q4_K_M from the same repo is NOT matched (re-quantized).",
     "Runtime LoRA was deliberately not used (wl301: llama.cpp runtime LoRA never applies) - this is a merged quant, booted from the repo's own file as published.",
-    "The distill repo cannot boot alone: the --ple table lives in the unsloth repo (cross-repo dependency of ~21.76 GB)."
+    "The distill repo cannot boot alone: the --ple table lives in the unsloth repo (cross-repo dependency of ~21.76 GB).",
+    "Second, harder exam booked 2026-12-22 (LiveCodeBench v6, thinking OFF, n=3 seeds): this arm 24/90; matched pair 27/90 (this row is the other arm); p=0.7266 = no separation. The easy 20/20 tie was CEILING, not a distill win, and the harder ladder confirms it."
   ],
   "updated": "2026-12-21"
 }

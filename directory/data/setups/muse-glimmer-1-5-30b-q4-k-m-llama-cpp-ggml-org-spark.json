@@ -1,0 +1,161 @@
+{
+  "id": "muse-glimmer-1-5-30b-q4-k-m-llama-cpp-ggml-org-spark",
+  "title": "Muse Glimmer 1.5 30B Q4_K_M on llama.cpp (DGX Spark)",
+  "slug_note": "Our DGX Spark measurement of the official ggml-org Q4_K_M llama.cpp recipe (measured 2026-12-20). Distinct from muse-glimmer-1-5-30b-q4-k-m-llama-cpp-atomicchat (different repo + dflash2 flags).",
+  "model": "muse-glimmer-1-5-30b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": null,
+    "checkpoint": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+    "publisher": "ggml-org",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 17.92 GB; arch muse-glimmer, pre-tokenizer llama4 (header probe 19 Dec)",
+    "format": "gguf",
+    "size_gb": 17.92,
+    "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+    "revision": "4d7120d7c9272fb8b6a99856c30d1a551dcbc2aa",
+    "revision_note": "snapshot loaded by the 2026-12-20 run (serve.log snapshot path)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "Pinned boot: --jinja -ngl 99 -fa on -c 32768 -np 1 + --port. Needs a NEW build: llama.cpp v1.2.0 (7b923e6) failed the load with an mtmd error 19 Dec 21:42 (attempt glim30bq4km); the 19 Dec master build below served it.",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": [
+      "--jinja",
+      "-ngl 99",
+      "-fa on",
+      "-c 32768",
+      "-np 1"
+    ],
+    "version": "version: 1.2.0-dev side build 79513e8f (llama.cpp master 2026-12-19, CUDA 13.0 on GB10)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 32,
+    "disk_gb": 17.92,
+    "min_vram_gb": null,
+    "notes": "Estimate 32 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-20: MemAvailable 95 GiB while serving at -c 32768."
+  },
+  "run": {
+    "repo": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+    "command": "llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M",
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-20-wl189glim30m19-01",
+      "metric": "decode_per_stream",
+      "value": 11.86,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-master-20261219/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -ngl 99 -fa on -c 32768 -np 1 --port 9936. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (762-token prompt)",
+      "range": [
+        11.86,
+        11.88
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189glim30m19-02",
+      "metric": "decode_per_stream",
+      "value": 11.7,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-master-20261219/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -ngl 99 -fa on -c 32768 -np 1 --port 9936. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4792-token prompt)",
+      "range": [
+        11.69,
+        11.7
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189glim30m19-03",
+      "metric": "decode_code",
+      "value": 11.8,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-master-20261219/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -ngl 99 -fa on -c 32768 -np 1 --port 9936. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        11.79,
+        11.8
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189glim30m19-04",
+      "metric": "decode_essay",
+      "value": 11.8,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-master-20261219/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -ngl 99 -fa on -c 32768 -np 1 --port 9936. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        11.79,
+        11.84
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189glim30m19-05",
+      "metric": "ttft_ms",
+      "value": 4401,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-master-20261219/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -ngl 99 -fa on -c 32768 -np 1 --port 9936. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4792-token prompt"
+    },
+    {
+      "id": "box-2026-12-20-wl189glim30m19-06",
+      "metric": "ttft_ms",
+      "value": 1087,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-master-20261219/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -ngl 99 -fa on -c 32768 -np 1 --port 9936. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 762-token prompt"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-20. Card CLI command as written returned rc=0 (['card command is llama-cli/offline; benched through llama-server on 127.0.0.1:9936']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-glim30m19.json",
+    "Startup (cold -hf fetch + load + health) took 10 s; MemAvailable at ready 95 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~213 GB/s read, above what the 20 Arm cores reach from memory alone.",
+    "works_as_written left null per the wl190 rule: the benched boot PINNED the shape (--jinja -ngl 99 -fa on -c 32768 -np 1) on a side build; a pinned boot cannot certify the unpinned card command. Raw: spark:~/lab/queue/results/wl189-glim30m19.json",
+    "Thinking default: as published, the template has no enable_thinking switch and defaults reasoning effort to its HIGHEST level - on our 8-item short-answer quiz that gave 8 of 8 EMPTY final answers (all content inside the reasoning block, wl-g2b 21 Dec). Speeds here were benched with openai_bench.py (answers streamed, reasoning counted). For normal use pass chat_template_kwargs {\"reasoning_effort\":\"low\"} - the top-level OpenAI reasoning_effort field is silently ignored unless the level is in caps.reasoning_effort_levels."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+      "kind": "model",
+      "note": "GGUF repo this recipe downloads"
+    }
+  ],
+  "updated": "2026-12-20",
+  "schema_version": 2
+}

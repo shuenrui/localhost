@@ -175,6 +175,12 @@ body.wiki-entity .skip{background:var(--w-card);color:var(--w-ink);border:2px so
 .wp-dl dd{font-weight:600}
 .wp-sec code{font-family:var(--font-mono);font-size:13px;background:var(--w-hatchbg);padding:1px 5px;
   border-radius:5px;overflow-wrap:anywhere}
+/* The command box inverts itself (paper text on the ink box above). The chip
+   background from .wp-sec code must NOT leak into it: measured on the live
+   site 25 Dec, the code rendered #F7F5F0 on #EFECE6 (light) and #121417 on
+   #20242A (dark) — near-invisible. Same specificity as the rule above, so
+   this one sits after it on purpose and wins the background. */
+.wp-cmd code{background:transparent}
 
 /* build facts (SR-629 part 2b): a recorded label pill, its value, the source
    tag and the number of the source in the list. Wraps at phone width. */

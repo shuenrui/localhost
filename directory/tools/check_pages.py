@@ -186,6 +186,24 @@ WIKI_JS = r"""
     infobox: !!q('.wp-infobox'),
     figs, nums, srcs,
     copy: !!q('.wp-cmd .copy'),
+    // Command text must stay readable on the surface the reader actually sees:
+    // walk up from <code> to the first element with a real background, so a
+    // leaked chip background (the 25 Dec bug) is caught, not excused by the
+    // parent box's colour.
+    cmds: [...document.querySelectorAll('.wp-cmd')].map(b => {
+      const c = b.querySelector('code');
+      if (!c) return null;
+      const opaque = n => {
+        while (n) {
+          const bg = getComputedStyle(n).backgroundColor;
+          if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return bg;
+          n = n.parentElement;
+        }
+        return getComputedStyle(document.body).backgroundColor;
+      };
+      return {fg: getComputedStyle(c).color, bg: opaque(c),
+              s: (c.textContent || '').trim().slice(0, 28)};
+    }).filter(Boolean),
     bg: cs.backgroundColor,
     bodyFont: cs.fontFamily,
     h1Font: getComputedStyle(q('h1')).fontFamily,
@@ -310,6 +328,16 @@ def wiki_problems(info: dict, doc: dict, requests: list[str]) -> list[str]:
     for n in info["nums"]:
         if n["hasNumber"] and not n["tag"]:
             p.append("key number without a source tag")
+    # command text readability, light theme (found 25 Dec: .wp-sec code leaked
+    # a chip background under the inherited paper-coloured text of the command
+    # box — near 1:1 contrast on the live site)
+    for cmd in info.get("cmds") or []:
+        ratio = contrast(cmd["fg"], cmd["bg"])
+        if ratio is None:
+            p.append("command text %r: unreadable colour pair" % cmd["s"])
+        elif ratio < 4.5:
+            p.append("command text %r on %s is %.2f:1, want 4.5:1"
+                     % (cmd["s"], cmd["bg"], ratio))
     want_stub = {
         "model": lambda: not any(s.get("measurements") for s in doc.get("setups") or []),
         "recipe": lambda: not any(s.get("measurements") for s in doc.get("setups") or []),
@@ -416,6 +444,15 @@ def dark_problems(info: dict) -> list[str]:
         elif ratio < 4.5:
             p.append("dark: label %r on its pill is %.2f:1, want 4.5:1"
                      % (t["s"], ratio))
+    # command text readability, dark theme (same leak: #121417 text landed on
+    # #20242A — the check must bite in BOTH themes, not just the default)
+    for cmd in info.get("cmds") or []:
+        ratio = contrast(cmd["fg"], cmd["bg"])
+        if ratio is None:
+            p.append("dark: command text %r: unreadable colour pair" % cmd["s"])
+        elif ratio < 4.5:
+            p.append("dark: command text %r on %s is %.2f:1, want 4.5:1"
+                     % (cmd["s"], cmd["bg"], ratio))
     return p
 
 
@@ -746,6 +783,17 @@ def main() -> int:
     # the full dataset lives in the one shared cached file.
     with open(os.path.join(SITE, "assets", "data.json"), encoding="utf-8") as fh:
         full = json.load(fh)
+    # 1,048,576 tokens is 1M, not 10.5M: wiki_entity.ctx() divided by 1e5 and
+    # appended "M" (found 25 Dec, 18 built pages). Negative: no page may show
+    # 10.5M. Positive: every model recorded with native context 1048576 must
+    # render its infobox context row as "1M native".
+    ctx_targets = set()
+    _models = full.get("models") or {}
+    _mit = _models.items() if isinstance(_models, dict) else [(mm.get("id"), mm) for mm in _models]
+    for _mid, mm in _mit:
+        if _mid and mm and ((mm.get("context") or {}).get("native")) == 1048576:
+            ctx_targets.add("/models/%s/" % _mid)
+    ctx_seen_1m = set()
     recipe_id = full["setups"][0]["id"]
     model_id = full["model_order"][0]
     old_links = [
@@ -857,6 +905,13 @@ def main() -> int:
                         ".map(a => a.getAttribute('href')).filter(h => h.indexOf('#/') >= 0)")
                     want = json_title(url_path)
                     problems = []
+                    with open(html_path, encoding="utf-8", errors="replace") as _fh:
+                        _html = _fh.read()
+                    if "10.5M" in _html:
+                        problems.append("context 1,048,576 shown as 10.5M (the M formatter must "
+                                        "divide by 1e6: it renders 1M)")
+                    if url_path in ctx_targets and "1M native" in _html:
+                        ctx_seen_1m.add(url_path)
                     if status != 200:
                         problems.append("HTTP %s" % status)
                     if is_wiki_page(url_path, doc) and size > 150 * 1024:
@@ -1144,6 +1199,10 @@ def main() -> int:
             except Exception as exc:  # a broken landing page must not hide the rest
                 report("landing pages (SR-631)", False, str(exc).splitlines()[0])
 
+            for tp in sorted(ctx_targets):
+                report("context 1048576 renders as 1M on %s" % tp,
+                       tp in ctx_seen_1m,
+                       "no \"1M native\" row found in the built page")
             browser.close()
     finally:
         httpd.shutdown()

@@ -1,0 +1,163 @@
+{
+  "id": "kvark-sparkle-1-5-27b-q4-k-m-llama-cpp-egzakta-spark",
+  "title": "Kvark-Sparkle-1.5-27B Q4_K_M (MTP draft) on llama.cpp (DGX Spark)",
+  "slug_note": "Our DGX Spark measurement of the Q4_K_M llama-server recipe the card publishes (measured 2026-12-20). The card's BF16 safetensors checkpoint stays on kvark-sparkle-1-5-27b-bf16-vllm-egzakta (untested).",
+  "model": "kvark-sparkle-1-5-27b",
+  "status": "measured",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": null,
+    "checkpoint": "Egzakta/Kvark-Sparkle-1.5-27B-GGUF",
+    "publisher": "egzakta",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 15.84 GB; arch qwen35, nextn_predict_layers present, hybrid (full_attention_interval 4)",
+    "format": "gguf",
+    "size_gb": 15.84,
+    "url": "https://huggingface.co/Egzakta/Kvark-Sparkle-1.5-27B-GGUF",
+    "revision": "97ae85f82bf1d9513af9ed19de9a1d21cd8b3bcd",
+    "revision_note": "snapshot loaded by the 2026-12-20 run (serve.log snapshot path)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "Card flags kept (… -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3), pinned additions -ngl 99 -fa on -np 1 + --port. Card sampling flags (--temp 1.0 --top-p 0.95 --top-k 20) were NOT applied at boot; the bench set sampling per request (temperature 0.6).",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": [
+      "-c 65536",
+      "--jinja",
+      "--spec-type draft-mtp",
+      "--spec-draft-n-max 3",
+      "-ngl 99",
+      "-fa on",
+      "-np 1"
+    ],
+    "version": "version: 1.2.0 side build (llama.cpp v1.2.0, commit 7b923e6, CUDA 13.0 on GB10)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 32,
+    "disk_gb": 15.84,
+    "min_vram_gb": null,
+    "notes": "Estimate 32 GB (file x1.1 + KV headroom); measured on DGX Spark 2026-12-20: MemAvailable 94 GiB while serving at -c 65536."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Egzakta/Kvark-Sparkle-1.5-27B-GGUF",
+    "command": "llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 --temp 1.0 --top-p 0.95 --top-k 20",
+    "steps": [
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 --temp 1.0 --top-p 0.95 --top-k 20"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "box-2026-12-20-wl189kvark1527b-01",
+      "metric": "decode_per_stream",
+      "value": 29.47,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-v1.2.0/build/bin/llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -np 1 --port 9937. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, short prompt (674-token prompt)",
+      "range": [
+        29.35,
+        30.74
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189kvark1527b-02",
+      "metric": "decode_per_stream",
+      "value": 26.89,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-v1.2.0/build/bin/llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -np 1 --port 9937. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; summarise filler, long prompt (4704-token prompt)",
+      "range": [
+        24.27,
+        30.53
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189kvark1527b-03",
+      "metric": "decode_code",
+      "value": 32.21,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-v1.2.0/build/bin/llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -np 1 --port 9937. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; code prompt",
+      "range": [
+        32.14,
+        32.24
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189kvark1527b-04",
+      "metric": "decode_essay",
+      "value": 23.45,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-v1.2.0/build/bin/llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -np 1 --port 9937. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; essay prompt",
+      "range": [
+        23.36,
+        23.55
+      ]
+    },
+    {
+      "id": "box-2026-12-20-wl189kvark1527b-05",
+      "metric": "ttft_ms",
+      "value": 4930,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-v1.2.0/build/bin/llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -np 1 --port 9937. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 4704-token prompt"
+    },
+    {
+      "id": "box-2026-12-20-wl189kvark1527b-06",
+      "metric": "ttft_ms",
+      "value": 860,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-20",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl189_card.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified). Card command run as written: rc=0. Served: /home/severus/lab/llama.cpp-v1.2.0/build/bin/llama-server -hf Egzakta/Kvark-Sparkle-1.5-27B-GGUF:Q4_K_M -c 65536 --jinja --spec-type draft-mtp --spec-draft-n-max 3 -ngl 99 -fa on -np 1 --port 9937. Bench = openai_bench.py streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce per summarise prompt, temperature 0.6 seed 1, decode = median of 3 runs.; time to first streamed token on the 674-token prompt"
+    }
+  ],
+  "caveats": [
+    "Measured on our DGX Spark on 2026-12-20. Card CLI command as written returned rc=0 (['card command is llama-cli/offline; benched through llama-server on 127.0.0.1:9937']); numbers come from llama-server with --jinja on 127.0.0.1 (deviation logged by the runner). Raw run: spark:~/lab/queue/results/wl189-kvark1527b.json",
+    "Startup (cold -hf fetch + load + health) took 1020 s; MemAvailable at ready 94 GiB. GPU attribution: this build reports CUDA0 NVIDIA GB10 (llama-server --list-devices); decode x file size implies ~467 GB/s read, above what the 20 Arm cores reach from memory alone.",
+    "works_as_written left null per the wl190 rule: numbers come from the pinned MTP boot (-ngl 99 -fa on -np 1 + request-level sampling), not an unpinned card boot. Raw: spark:~/lab/queue/results/wl189-kvark1527b.json",
+    "Decode figures INCLUDE --spec-type draft-mtp acceptance (built-in nextn layers); they are NOT comparable with plain-decode rows on this site. Text-only bench: the repo also ships an mmproj (vision) which was not loaded. readiness took 1020 s (cold -hf download of 15.84 GB)."
+  ],
+  "provenance_tier": "box",
+  "sources": [
+    {
+      "url": "https://huggingface.co/Egzakta/Kvark-Sparkle-1.5-27B-GGUF",
+      "kind": "model",
+      "note": "GGUF repo this recipe downloads"
+    }
+  ],
+  "updated": "2026-12-20",
+  "schema_version": 2
+}
