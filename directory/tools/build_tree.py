@@ -28,7 +28,7 @@ import os
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # directory/
 SITE_ORIGIN = "https://local.innstance.app"
-HOME_LIMIT = 350 * 1024  # bytes, excluding the shared font/asset files
+HOME_LIMIT = 400 * 1024  # bytes, excluding the shared font/asset files (raised 350->400 KB 27 Dec: plan-20261227-01)
 
 esc = html.escape
 
