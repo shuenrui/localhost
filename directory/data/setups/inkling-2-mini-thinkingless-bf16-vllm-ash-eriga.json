@@ -1,0 +1,67 @@
+{
+  "id": "inkling-2-mini-thinkingless-bf16-vllm-ash-eriga",
+  "title": "Inkling-2-Mini-Thinkingless BF16 on vLLM (Ash-Eriga)",
+  "slug_note": "20.18 GB safetensors from Ash-Eriga/Inkling-2-Mini-Thinkingless; untested.",
+  "model": "inkling-2-mini-thinkingless",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 91,
+    "checkpoint": "Ash-Eriga/Inkling-2-Mini-Thinkingless",
+    "publisher": "ash-eriga",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 20.18 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 20.18,
+    "url": "https://huggingface.co/Ash-Eriga/Inkling-2-Mini-Thinkingless",
+    "revision": "96a512d68c85ebf5adeff07197b2cfc09f5cfb5d",
+    "revision_note": "HF main at intake (2026-12-28)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "rtx-5090"
+  ],
+  "requirements": {
+    "memory_gb": 24,
+    "disk_gb": 20.18,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Ash-Eriga/Inkling-2-Mini-Thinkingless",
+    "command": "vllm serve Ash-Eriga/Inkling-2-Mini-Thinkingless",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve Ash-Eriga/Inkling-2-Mini-Thinkingless"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-27, Model scout section). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Ash-Eriga/Inkling-2-Mini-Thinkingless",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-28",
+  "schema_version": 2
+}

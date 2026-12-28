@@ -35,6 +35,7 @@
     "inkling-2-mini-prime-bf16-vllm-nokeepai",
     "inkling-2-mini-prime-q4-k-m-llama-cpp-nokeepai",
     "inkling-2-mini-tensorfold-v3-miaai",
+    "inkling-2-mini-thinkingless-bf16-vllm-ash-eriga",
     "inkling-2-mini-ud-iq2-xxs-llama-cpp-dogukanurker-spark",
     "inkling-2-mini-ud-iq2-xxs-llama-cpp-gpu-12gb-dogukanurker",
     "kolibri-1-1-bf16-vllm-aleph-alpha",

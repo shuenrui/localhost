@@ -52,7 +52,8 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-25, Model scout section). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-12-25, Model scout section). Nothing on this page is measured yet.",
+    "Our DGX Spark scout test, job \"code/math/tool-call questions -> same correct answer with ~half the thinking tokens -> exact-match answer + completion t\": TRY: 11/12 auto-pass, sole miss identical to the ggml-org control (RM vs MYR ISO token); output tokens HALVED vs control (median 399 vs 788, -49.4 pct) at equal quality and equal speed (12.3 vs 11.7 tok/s) = the card's 49-57 pct token-reduction claim VERIFIED on our Spark Evidence: spark:~/lab/scout/glimconc vs ~/lab/scout/glimctl (same 12 prompts sha16 3e93c6a13e03b706)."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,7 +63,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "schema_version": 2,
   "capabilities": {
     "vision": true,
