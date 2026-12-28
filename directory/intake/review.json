@@ -1,12 +1,5 @@
 {
  "engines": {
-  "ALDRISE custom C++ engine": {
-   "count": 2,
-   "examples": [
-    "https://x.com/jmacftw/status/2131038298546331997"
-   ],
-   "first_seen": "2026-12-11"
-  },
   "Atomic Engine": {
    "count": 2,
    "examples": [
@@ -21,12 +14,26 @@
    ],
    "first_seen": "2026-12-14"
   },
-  "EXL3 (RV1210 recipe)": {
-   "count": 2,
+  "Blood": {
+   "count": 1,
    "examples": [
-    "https://x.com/MiaAI_lab/status/2131051723963650399"
+    "https://x.com/jayleaton/status/2137010469915476361"
    ],
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-28"
+  },
+  "Blood (llama.blood runtime)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/jayleaton/status/2137010469915476361"
+   ],
+   "first_seen": "2026-12-28"
+  },
+  "MLX + HorizonKV NVMe L4": {
+   "count": 1,
+   "examples": [
+    "https://x.com/ashxhart/status/2136782187806560262"
+   ],
+   "first_seen": "2026-12-27"
   },
   "Project Maya": {
    "count": 5,
@@ -43,12 +50,12 @@
    ],
    "first_seen": "2026-12-17"
   },
-  "SparkQwen": {
-   "count": 2,
+  "Sleek": {
+   "count": 1,
    "examples": [
-    "https://x.com/jmacftw/status/2131038298546331997"
+    "https://ologan.com/blog/dory2-4b-blackwell-sleek/"
    ],
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-28"
   },
   "Strata (fork)": {
    "count": 1,
@@ -77,6 +84,13 @@
     "https://x.com/CerebralCoding_/status/2132063339786150394"
    ],
    "first_seen": "2026-12-14"
+  },
+  "Tundra": {
+   "count": 3,
+   "examples": [
+    "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0"
+   ],
+   "first_seen": "2026-12-28"
   },
   "Unsloth Desktop": {
    "count": 2,
@@ -113,6 +127,13 @@
     "https://x.com/andginja/status/2134410067822657833"
    ],
    "first_seen": "2026-12-21"
+  },
+  "fermion (Fermion Collider runtime, not llama.cpp)": {
+   "count": 1,
+   "examples": [
+    "https://huggingface.co/FermionResearch/Neutrino-2"
+   ],
+   "first_seen": "2026-12-28"
   },
   "inferd": {
    "count": 2,
@@ -172,13 +193,13 @@
    "first_seen": "2026-12-19"
   },
   "not stated": {
-   "count": 16,
+   "count": 10,
    "examples": [
+    "https://x.com/TernaryNet/status/2136817064023310611",
     "https://x.com/atomic_chat_hq/status/2135226378765430830",
-    "https://x.com/thenakedself/status/2135289918771581065",
-    "https://x.com/casper_hansen_/status/2135317205449330733"
+    "https://x.com/thenakedself/status/2135289918771581065"
    ],
-   "first_seen": "2026-12-12"
+   "first_seen": "2026-12-22"
   },
   "not stated (Apple Neural Engine)": {
    "count": 1,
@@ -202,8 +223,9 @@
    "first_seen": "2026-12-19"
   },
   "tqLLM": {
-   "count": 5,
+   "count": 6,
    "examples": [
+    "https://x.com/Frecher_Fritz/status/2136644473870340462",
     "https://x.com/coffeecup2020/status/2136480167417561238",
     "https://x.com/Frecher_Fritz/status/2136531497586708619"
    ],
@@ -275,6 +297,20 @@
    ],
    "first_seen": "2026-12-21"
   },
+  "1x Intel GPU D270 (pre-production, 160GiB LPDDR5X, 350W)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2137152571144073228"
+   ],
+   "first_seen": "2026-12-28"
+  },
+  "24 GB RTX PRO 4000 SFF at 70 W": {
+   "count": 1,
+   "examples": [
+    "https://x.com/cdiamond/status/2137195401212248185"
+   ],
+   "first_seen": "2026-12-28"
+  },
   "24GB Mac": {
    "count": 1,
    "examples": [
@@ -296,20 +332,6 @@
    ],
    "first_seen": "2026-12-24"
   },
-  "A100 40GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/analogalok/status/2131014337427042798"
-   ],
-   "first_seen": "2026-12-11"
-  },
-  "AMD Gorgon Halo": {
-   "count": 1,
-   "examples": [
-    "https://x.com/PeasantSmith/status/2131414524641124544"
-   ],
-   "first_seen": "2026-12-12"
-  },
   "AMD R9700 32GB": {
    "count": 1,
    "examples": [
@@ -317,12 +339,19 @@
    ],
    "first_seen": "2026-12-26"
   },
-  "Apple M6 32 GB": {
+  "Apple M5 CPU only (no GPU)": {
    "count": 1,
    "examples": [
-    "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF"
+    "https://huggingface.co/FermionResearch/Neutrino-2"
    ],
-   "first_seen": "2026-12-12"
+   "first_seen": "2026-12-28"
+  },
+  "Apple Mac (model not stated)": {
+   "count": 2,
+   "examples": [
+    "https://x.com/RailseBuilds/status/2136817004392694238"
+   ],
+   "first_seen": "2026-12-27"
   },
   "GTX 1660 Super": {
    "count": 1,
@@ -330,13 +359,6 @@
     "https://x.com/Cavemtech/status/2135156101209354331"
    ],
    "first_seen": "2026-12-22"
-  },
-  "Intel Arc B580, WSL2": {
-   "count": 2,
-   "examples": [
-    "https://x.com/PeasantSmith/status/2131414524641124544"
-   ],
-   "first_seen": "2026-12-12"
   },
   "Linux EPYC CPU + SSD, 8 GB RAM cap": {
    "count": 1,
@@ -440,13 +462,6 @@
    ],
    "first_seen": "2026-12-13"
   },
-  "NVIDIA A10G 24 GB": {
-   "count": 1,
-   "examples": [
-    "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF"
-   ],
-   "first_seen": "2026-12-12"
-  },
   "NVIDIA Surface RTX Spark N1X": {
    "count": 1,
    "examples": [
@@ -482,19 +497,19 @@
    ],
    "first_seen": "2026-12-16"
   },
+  "RTX 4070 (early user report, via Tom's Hardware / Hardware Busters)": {
+   "count": 1,
+   "examples": [
+    "https://hwbusters.com/news/neutrino-2-fits-a-26b-reasoning-model-into-4-8gb-but-early-users-say-it-gets-stuck-in-loops/"
+   ],
+   "first_seen": "2026-12-28"
+  },
   "RTX 4080 (16 GB)": {
    "count": 1,
    "examples": [
     "https://x.com/atomic_chat_hq/status/2132887681277542902"
    ],
    "first_seen": "2026-12-16"
-  },
-  "RTX 5060 Ti 16 GB": {
-   "count": 2,
-   "examples": [
-    "https://x.com/niklaslenz_ai/status/2131022370387165501"
-   ],
-   "first_seen": "2026-12-11"
   },
   "RTX 5060 Ti 16GB": {
    "count": 2,
@@ -511,12 +526,12 @@
    ],
    "first_seen": "2026-12-22"
   },
-  "RTX 5070 Ti mobile + 32 GB RAM": {
+  "RTX 5070 Ti 16GB": {
    "count": 1,
    "examples": [
-    "https://x.com/fawnunwrap/status/2131388148773204276"
+    "https://ologan.com/blog/dory2-4b-blackwell-sleek/"
    ],
-   "first_seen": "2026-12-12"
+   "first_seen": "2026-12-28"
   },
   "RTX A4000 16GB": {
    "count": 2,
@@ -532,13 +547,6 @@
     "https://x.com/analogalok/status/2134238504536478133"
    ],
    "first_seen": "2026-12-20"
-  },
-  "RX 7900 XTX": {
-   "count": 2,
-   "examples": [
-    "https://x.com/PeasantSmith/status/2131414524641124544"
-   ],
-   "first_seen": "2026-12-12"
   },
   "RX 7900 XTX (24 GB)": {
    "count": 1,
@@ -598,25 +606,25 @@
    ],
    "first_seen": "2026-12-15"
   },
-  "one GPU (model not named)": {
-   "count": 1,
-   "examples": [
-    "https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree"
-   ],
-   "first_seen": "2026-12-12"
-  },
-  "one M5 Ultra": {
+  "not stated in post (Apple MLX run)": {
    "count": 2,
    "examples": [
-    "https://x.com/CerebralCoding_/status/2131332456402043159"
+    "https://x.com/CerebralCoding_/status/2136824087624274362"
    ],
-   "first_seen": "2026-12-12"
+   "first_seen": "2026-12-27"
+  },
+  "not stated in root (reply: 'Half spark')": {
+   "count": 1,
+   "examples": [
+    "https://x.com/MiaAI_lab/status/2136755333791977883"
+   ],
+   "first_seen": "2026-12-27"
   }
  },
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-25",
+   "first_seen": "2026-12-27",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -728,7 +736,7 @@
    "decision": "review",
    "radar_date": "2026-12-12",
    "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-26"
+   "seen": "2026-12-28"
   },
   "liquidai/lfm3-1.7b-dflash2": {
    "decision": "review",
@@ -782,7 +790,7 @@
    "decision": "review",
    "radar_date": "2026-11-28",
    "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-26"
+   "seen": "2026-12-28"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -836,7 +844,13 @@
    "decision": "review",
    "radar_date": "2026-12-02",
    "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
-   "seen": "2026-12-26"
+   "seen": "2026-12-28"
+  },
+  "oracomputing/muse-glimmer-1.5-30b-ora-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-28",
+   "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
+   "seen": "2026-12-28"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
    "decision": "review",
@@ -896,7 +910,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-26"
+   "seen": "2026-12-28"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -918,10 +932,10 @@
   },
   "unsloth/muse-glimmer-1.5-30b-gguf": {
    "decision": "review",
-   "radar_date": "2026-12-25",
+   "radar_date": "2026-12-27",
    "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-   "seen": "2026-12-26"
+   "seen": "2026-12-28"
   }
  },
- "updated": "2026-12-26"
+ "updated": "2026-12-28"
 }

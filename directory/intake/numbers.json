@@ -1,7 +1,7 @@
 {
  "009e627253d76740": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/machinestein/status/2131552554140221767",
   "why": "hardware '24GB Mac' matches no directory hardware class"
  },
@@ -39,7 +39,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/Haki0x/status/2134373637478048154",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "05296a9045430d03": {
   "date": "2026-12-22",
@@ -157,7 +157,7 @@
  },
  "0b55cb6cfe3dd944": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131826427204980856",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -167,11 +167,23 @@
   "src": "https://x.com/sudoingX/status/2133449999715553716",
   "why": "the number is not in the quote"
  },
+ "0b9ae7add3d260b4": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/superalesha/status/2137152571144073228",
+  "why": "hardware '1x Intel GPU D270 (pre-production, 160GiB LPDDR5X, 350W)' matches no directory hardware class"
+ },
  "0bd38fcfe63e7303": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2131702457168458196",
   "why": "hardware 'Mac mini' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "0c04be6a856f75e7": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "0c2ebd4cdf63e8d0": {
   "date": "2026-12-12",
@@ -183,6 +195,12 @@
   "date": "2026-12-11",
   "done": true,
   "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
+ },
+ "0d468dadbe81a0f6": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+  "why": "quote not found verbatim in the saved sources"
  },
  "0d67acf9ff55a744": {
   "date": "2026-12-16",
@@ -221,7 +239,7 @@
  },
  "0fc11d7a35495e59": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jtdavies/status/2131771226326474864",
   "why": "hardware 'Mac mini M6 (32 GB)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -258,7 +276,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/Haki0x/status/2134373637478048154",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "11f87e0bc6a79724": {
   "date": "2026-12-12",
@@ -270,7 +288,7 @@
   "date": "2026-12-25",
   "done": false,
   "src": "https://x.com/Makdok_/status/2136145802364178438",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "12231ea030d9c77d": {
   "date": "2026-12-06",
@@ -359,6 +377,12 @@
   "src": "https://x.com/CerebralCoding_/status/2124832169939853781",
   "why": "hardware 'M4 Pro' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "19a7f915f78037ba": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "19a800d42291caaa": {
   "date": "2026-12-04",
   "done": true,
@@ -387,6 +411,12 @@
   "done": true,
   "src": "https://x.com/Lucaslobosarq/status/2125555480550617486",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "1a8301bbb7973f3f": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2136824087624274362",
+  "why": "hardware 'not stated in post (Apple MLX run)' matches no directory hardware class"
  },
  "1ac9f697ab9d041b": {
   "date": "2026-11-24",
@@ -522,6 +552,12 @@
   "src": "https://x.com/MiaAI_lab/status/2135426479760564686",
   "why": "engine 'nemochonk-engine' is not one the directory lists"
  },
+ "22e467d75a6b675d": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "2306d48d991d0ff2": {
   "date": "2026-12-15",
   "done": true,
@@ -540,15 +576,21 @@
   "src": "https://x.com/tomgreenwald/status/2130096388117795168",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "23debae78182a9e8": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "240124b0c4ba5216": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132063339786150394",
   "why": "engine 'Tessera' is not one the directory lists"
  },
  "240aab89112b4b42": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/jundotkim/status/2132097105623928970",
   "why": "hardware 'M2 Max 96GB (96 GB stated in same reply)' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -575,6 +617,12 @@
   "done": false,
   "src": "https://x.com/ItsmeAjayKV/status/2133324002626326770",
   "why": "engine 'Project Maya' is not one the directory lists"
+ },
+ "25a33a214618c3b0": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://ologan.com/blog/dory2-4b-blackwell-sleek/",
+  "why": "engine 'Sleek' is not one the directory lists"
  },
  "25f3b77d6d26cec6": {
   "date": "2026-12-25",
@@ -669,6 +717,12 @@
   "done": true,
   "src": "https://x.com/tomgreenwald/status/2128582765608312855",
   "why": "its model never got a directory page"
+ },
+ "2991e7f8b3ec1729": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "29a7b4a4a10dcd5b": {
   "date": "2026-11-30",
@@ -874,6 +928,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-8gb-ista-daslab"
  },
+ "326b93268b9e6269": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/jayleaton/status/2137010469915476361",
+  "why": "engine 'Blood (llama.blood runtime)' is not one the directory lists"
+ },
  "32d8f1785ea12b0e": {
   "date": "2026-12-06",
   "done": true,
@@ -929,7 +989,7 @@
  },
  "35a591a2983af0b7": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1019,6 +1079,18 @@
   "src": "https://x.com/bnjmn_marie/status/2128537219384389723",
   "why": "engine 'kaiLLM' is not one the directory lists"
  },
+ "3d8bba3fe9409aee": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
+ },
+ "3ddb4b049b1cc349": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/Frecher_Fritz/status/2136644473870340462",
+  "why": "engine 'tqLLM' is not one the directory lists"
+ },
  "3e243691d5ac7a25": {
   "date": "2026-11-24",
   "done": true,
@@ -1051,7 +1123,7 @@
  },
  "4046626a80f7221b": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2131702457168458196",
   "why": "hardware 'Mac mini' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1081,7 +1153,7 @@
  },
  "41a0cce208ecba80": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1247,6 +1319,12 @@
   "src": "https://x.com/superalesha/status/2128183560922444243",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "4bccc0a29b2d3b37": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://huggingface.co/FermionResearch/Neutrino-2",
+  "why": "hardware 'Apple M5 CPU only (no GPU)' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
  "4bd1ef75ff8b3df4": {
   "date": "2026-12-09",
   "done": true,
@@ -1257,6 +1335,12 @@
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2133853141112115254",
   "why": "engine 'unspecified (DFlash-2 drafters)' is not one the directory lists"
+ },
+ "4c73e556415a56ac": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/pratikg/status/2137281094081016075",
+  "why": "the number is not in the quote"
  },
  "4c7b6a53728c7b92": {
   "date": "2026-12-12",
@@ -1273,7 +1357,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2134562287859966366",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4d82605c4510a1d9": {
   "date": "2026-12-09",
@@ -1295,6 +1379,12 @@
   "date": "2026-12-16",
   "done": true,
   "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
+ },
+ "4de17ff790266c57": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/sudoingX/status/2137216945904599508",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4e08f20bf2437a19": {
   "date": "2026-11-25",
@@ -1341,6 +1431,12 @@
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "51f0f50763c62aa0": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/MiaAI_lab/status/2136755333791977883",
+  "why": "hardware 'not stated in root (reply: 'Half spark')' matches no directory hardware class"
+ },
  "51f153d2b71e937b": {
   "date": "2026-12-16",
   "done": false,
@@ -1373,9 +1469,9 @@
  },
  "53da57b38220c361": {
   "date": "2026-12-21",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ModelTestLab/status/2133733484556693510",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "540774e49584a9f9": {
   "date": "2026-12-26",
@@ -1512,13 +1608,13 @@
   "date": "2026-12-22",
   "done": false,
   "src": "https://x.com/TeksEdge/status/2134802277772779554",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "5b38ca2005f753d6": {
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/atasrb/status/2134653444476592159",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "5b90ff2d8f98917d": {
   "date": "2026-12-12",
@@ -1530,7 +1626,7 @@
   "date": "2026-12-26",
   "done": false,
   "src": "https://github.com/Niko1221/Strata/releases",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "5c0b05af27f1351d": {
   "date": "2026-12-21",
@@ -1580,11 +1676,23 @@
   "src": "https://x.com/pratikg/status/2126746038480535572",
   "why": "engine 'mlx-serve' is not one the directory lists"
  },
+ "5e4a07d6002cc483": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0",
+  "why": "engine 'Tundra' is not one the directory lists"
+ },
  "5e58a81d13e59030": {
   "date": "2026-11-30",
   "done": true,
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
+ },
+ "5f6a1533667a9ee6": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "5f6ef774a2747094": {
   "date": "2026-11-27",
@@ -1622,21 +1730,21 @@
  },
  "6263aa1d478a8c27": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2132171529647526190",
   "why": "engine 'llm.asm (bare-metal UEFI)' is not one the directory lists"
  },
  "629454267a9cd97c": {
   "date": "2026-12-21",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ModelTestLab/status/2133733484556693510",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "6381aa8d81bece1c": {
   "date": "2026-12-25",
   "done": false,
   "src": "https://x.com/Makdok_/status/2136145802364178438",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "638cb0f7db29a254": {
   "date": "2026-12-09",
@@ -1741,7 +1849,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2134562287859966366",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "6a295994f63cda33": {
   "date": "2026-12-01",
@@ -1920,7 +2028,7 @@
  },
  "7529dd72dea37578": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/DogukanUrker/status/2132117084511650173",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -1945,6 +2053,12 @@
   "done": true,
   "src": "https://x.com/jifarthing/status/2125007766544617833",
   "why": "the number is not in the quote"
+ },
+ "77c756505e680c52": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/niklaslenz_ai/status/2136639382849298923",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "77d24fa01ea70486": {
   "date": "2026-12-24",
@@ -2009,6 +2123,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-iq3-xxs-betelgeuse-gpu-12gb-ista-daslab"
  },
+ "7adbcd4dd71ca163": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/sudoingX/status/2137216945904599508",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "7baa752889832b41": {
   "date": "2026-12-15",
   "done": true,
@@ -2037,6 +2157,12 @@
   "src": "https://x.com/Lucaslobosarq/status/2125555480550617486",
   "why": "hardware 'RTX 4060 Ti 16GB' matches no directory hardware class"
  },
+ "7dce740c3e4061d1": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0",
+  "why": "engine 'Tundra' is not one the directory lists"
+ },
  "7de6b42f6142a465": {
   "date": "2026-12-16",
   "done": true,
@@ -2055,6 +2181,12 @@
   "src": "https://x.com/jundotkim/status/2125956304976114170",
   "why": "engine 'oMLX' is not one the directory lists"
  },
+ "7eafe34f7784ed86": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/jayleaton/status/2137010469915476361",
+  "why": "engine 'Blood' is not one the directory lists"
+ },
  "7f677f1f6c0c72d9": {
   "date": "2026-12-17",
   "done": true,
@@ -2062,7 +2194,7 @@
  },
  "7f69bacd29adfc0f": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/Machinedelusion/status/2131896882926612553",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2170,6 +2302,12 @@
   "src": "https://x.com/LottoLabs/status/2135392723222048844",
   "why": "quote not found verbatim in the saved sources"
  },
+ "84f98d600370190a": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/cdiamond/status/2137195401212248185",
+  "why": "hardware '24 GB RTX PRO 4000 SFF at 70 W' matches no directory hardware class"
+ },
  "8504935ee4d76342": {
   "date": "2026-12-08",
   "done": true,
@@ -2210,6 +2348,12 @@
   "done": false,
   "src": "https://x.com/atasrb/status/2133118107463877006",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "87b6acc1cbd6e4ec": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://ologan.com/blog/dory2-4b-blackwell-sleek/",
+  "why": "hardware 'RTX 5070 Ti 16GB' matches no directory hardware class"
  },
  "88060c9e6c83db5b": {
   "date": "2026-11-30",
@@ -2304,7 +2448,7 @@
   "date": "2026-12-25",
   "done": false,
   "src": "https://x.com/TeksEdge/status/2136251829847810465",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8c932a42baeb37dc": {
   "date": "2026-12-16",
@@ -2338,7 +2482,7 @@
  },
  "8d9bd9aa834e8cea": {
   "date": "2026-12-13",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131826427204980856",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2392,7 +2536,7 @@
   "date": "2026-12-26",
   "done": false,
   "src": "https://x.com/plotarmordev/status/2136367087933100404",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8ed818f95c842a23": {
   "date": "2026-12-06",
@@ -2413,7 +2557,7 @@
   "date": "2026-12-25",
   "done": false,
   "src": "https://x.com/TeksEdge/status/2136251829847810465",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "8fb91822ccb32ac4": {
   "date": "2026-11-27",
@@ -2432,6 +2576,12 @@
   "done": false,
   "src": "https://x.com/njess/status/2135734333662961672",
   "why": "hardware '12x ~7 year old Xeon servers, dual 10 GbE Ethernet' matches no directory hardware class"
+ },
+ "906e01716c5d7e3e": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "9088ae21954de7be": {
   "date": "2026-11-24",
@@ -2535,7 +2685,13 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/atasrb/status/2134731741902295428",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "991db04cb6728415": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "999adfc949385696": {
   "date": "2026-12-18",
@@ -2567,6 +2723,12 @@
   "src": "https://x.com/MiaAI_lab/status/2125175069693407565",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "9afe0edee291ac21": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://ologan.com/blog/dory2-4b-blackwell-sleek/",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "9b5cee573c7e5081": {
   "date": "2026-11-26",
   "done": true,
@@ -2581,7 +2743,7 @@
  },
  "9bd13fa989921e93": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2131849071715381598",
   "why": "engine 'Basalt-Ampere' is not one the directory lists"
  },
@@ -2700,6 +2862,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
+ "a069bc2d508bcfe5": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/MossAIStudio/status/2136977698362986691",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "a08aa0d27bd30bd5": {
   "date": "2026-12-22",
   "done": false,
@@ -2805,6 +2973,12 @@
   "src": "https://x.com/tomgreenwald/status/2127791383868063874",
   "why": "its model never got a directory page"
  },
+ "a549fb00975011f2": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/ashxhart/status/2136782187806560262",
+  "why": "engine 'MLX + HorizonKV NVMe L4' is not one the directory lists"
+ },
  "a5527906feaf4a44": {
   "date": "2026-12-25",
   "done": false,
@@ -2886,7 +3060,7 @@
   "date": "2026-12-25",
   "done": false,
   "src": "https://x.com/TeksEdge/status/2136251829847810465",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "a8e67224172a2765": {
   "date": "2026-11-26",
@@ -2950,6 +3124,12 @@
   "date": "2026-12-13",
   "done": true,
   "setup": "qwen4-35b-a3b-oq4e-omlx-mac-64gb-mlx-community"
+ },
+ "ace5b8e139d6a2cc": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://hwbusters.com/news/neutrino-2-fits-a-26b-reasoning-model-into-4-8gb-but-early-users-say-it-gets-stuck-in-loops/",
+  "why": "hardware 'RTX 4070 (early user report, via Tom's Hardware / Hardware Busters)' matches no directory hardware class"
  },
  "acff2dd98de8e040": {
   "date": "2026-11-30",
@@ -3152,6 +3332,12 @@
   "src": "https://x.com/DogukanUrker/status/2134136071789109670",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "ba12ff8e616ed5e6": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/TernaryNet/status/2136817064023310611",
+  "why": "engine 'not stated' is not one the directory lists"
+ },
  "bb227d095350bff7": {
   "date": "2026-12-12",
   "done": true,
@@ -3197,6 +3383,12 @@
   "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2125622415820476862",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "bef4d95076e8a91f": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/analogalok/status/2137298941511352688",
+  "why": "the number is not in the quote"
  },
  "bf588cf75ec28f8f": {
   "date": "2026-12-04",
@@ -3320,7 +3512,7 @@
   "date": "2026-12-26",
   "done": false,
   "src": "https://github.com/Niko1221/Strata/releases",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "c57c3e5dfb665253": {
   "date": "2026-11-28",
@@ -3388,6 +3580,12 @@
   "src": "https://x.com/superalesha/status/2136201163309719768",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "c89d341a74751f13": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0",
+  "why": "engine 'Tundra' is not one the directory lists"
+ },
  "c8bdb91b2c739f08": {
   "date": "2026-12-08",
   "done": true,
@@ -3399,6 +3597,18 @@
   "done": true,
   "src": "https://x.com/MiaAI_lab/status/2127071029084233985",
   "why": "engine 'not stated' is not one the directory lists"
+ },
+ "c90d8d05a17ab881": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
+ "c9235a2cec523505": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
  "c977bfa7c409743a": {
   "date": "2026-11-27",
@@ -3505,6 +3715,12 @@
   "done": false,
   "src": "https://x.com/GalAnonim385457/status/2136463951395180854",
   "why": "hardware 'laptop rtx 3070ti' matches no directory hardware class"
+ },
+ "d1cc5235706d353f": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2136824087624274362",
+  "why": "hardware 'not stated in post (Apple MLX run)' matches no directory hardware class"
  },
  "d21861a67f78492f": {
   "date": "2026-12-23",
@@ -3623,13 +3839,19 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/Haki0x/status/2134373637478048154",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "da1aaabd3f6989c6": {
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/CerebralCoding_/status/2134647024641319013",
   "why": "hardware '32-core M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "db7288108f8f797a": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/RailseBuilds/status/2136817004392694238",
+  "why": "hardware 'Apple Mac (model not stated)' matches no directory hardware class"
  },
  "dbf59452d430ad83": {
   "date": "2026-11-25",
@@ -3676,6 +3898,12 @@
   "done": true,
   "src": "https://x.com/adi__ityadi/status/2132865776529162660",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "dfbb9842bfe94d28": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "dfed7bb7a5f1c8b6": {
   "date": "2026-12-26",
@@ -3747,6 +3975,12 @@
   "src": "https://x.com/MiaAI_lab/status/2135426479760564686",
   "why": "engine 'nemochonk-engine' is not one the directory lists"
  },
+ "e284a753f91bb8fd": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MossAIStudio/status/2136977698362986691",
+  "why": "the number is not in the quote"
+ },
  "e2ad3441cc7d914a": {
   "date": "2026-12-21",
   "done": false,
@@ -3755,15 +3989,21 @@
  },
  "e301c74e1de0a2b2": {
   "date": "2026-12-21",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ModelTestLab/status/2133733484556693510",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "e308c4e93bc056c6": {
   "date": "2026-12-04",
   "done": true,
   "src": "https://x.com/pratikg/status/2128272672597705123",
   "why": "its model never got a directory page"
+ },
+ "e32c6da6236b9eed": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/niklaslenz_ai/status/2136639382849298923",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "e36fa47ed9cdb40d": {
   "date": "2026-11-24",
@@ -3810,6 +4050,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
  },
+ "e6685381c3600a7b": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://huggingface.co/FermionResearch/Neutrino-2",
+  "why": "engine 'fermion (Fermion Collider runtime, not llama.cpp)' is not one the directory lists"
+ },
  "e690177e421ce8e8": {
   "date": "2026-11-29",
   "done": true,
@@ -3826,7 +4072,7 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/DogukanUrker/status/2134562287859966366",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "e8a95cef26b84e13": {
   "date": "2026-12-26",
@@ -3863,6 +4109,12 @@
   "src": "https://x.com/superalesha/status/2136201163309719768",
   "why": "quote not found verbatim in the saved sources"
  },
+ "ea9afe5a951f1bbe": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/superalesha/status/2137152571144073228",
+  "why": "the number is not in the quote"
+ },
  "eabaa4857755d65b": {
   "date": "2026-12-16",
   "done": true,
@@ -3885,6 +4137,12 @@
   "date": "2026-12-21",
   "done": false,
   "src": "https://x.com/atasrb/status/2134560677423411603",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "ebde03ccd1401bdb": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/atasrb/status/2137120474899333385",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "ec0d1ec191df8d94": {
@@ -3962,7 +4220,7 @@
   "date": "2026-12-26",
   "done": false,
   "src": "https://github.com/Niko1221/Strata/releases",
-  "why": "model not in the directory yet; retried next run"
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "f051b5a8041d22eb": {
   "date": "2026-12-09",
@@ -4011,6 +4269,12 @@
   "src": "https://x.com/DogukanUrker/status/2135259465049850313",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
+ "f3ca056f87e0b404": {
+  "date": "2026-12-28",
+  "done": false,
+  "src": "https://x.com/pratikg/status/2137281094081016075",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "f43271776e3afd7c": {
   "date": "2026-12-15",
   "done": true,
@@ -4026,6 +4290,12 @@
   "done": false,
   "src": "https://x.com/superalesha/status/2135770936939020522",
   "why": "hardware 'not stated' matches no directory hardware class"
+ },
+ "f4891f58236f31c0": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+  "why": "the number is not in the quote"
  },
  "f4c5bafb3440579d": {
   "date": "2026-12-17",
@@ -4061,6 +4331,12 @@
   "src": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
   "why": "hardware 'Apple M5 Pro' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "f7bf034d918c602a": {
+  "date": "2026-12-28",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2137254904381026374",
+  "why": "4-GPU run; the directory's hardware classes are single boxes"
+ },
  "f7c65437745a6729": {
   "date": "2026-12-16",
   "done": false,
@@ -4077,6 +4353,12 @@
   "date": "2026-12-11",
   "done": true,
   "setup": "qwen4-35b-a3b-2-6bpw-llama-cpp-gpu-12gb-oracomputing"
+ },
+ "f87b05b378aa5a34": {
+  "date": "2026-12-27",
+  "done": false,
+  "src": "https://x.com/RailseBuilds/status/2136817004392694238",
+  "why": "hardware 'Apple Mac (model not stated)' matches no directory hardware class"
  },
  "f88e8150bcd6920b": {
   "date": "2026-12-20",
@@ -4168,7 +4450,7 @@
  },
  "fc62a76ef9f13bf2": {
   "date": "2026-12-14",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132035453603790907",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
