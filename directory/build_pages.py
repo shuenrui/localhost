@@ -643,6 +643,10 @@ def write_assets(data: dict, out: str) -> None:
 # page was retired when the Wiki tab started opening the tree (2026-12-11).
 # Article pages /wiki/<id>/ are unaffected.
 REDIRECTS = {"models/qwen-qwen3-6-35b-a3b": "models/qwen3-6-35b-a3b",
+             # 25 Dec 2026: the recipe was relabelled to the file its command really
+             # loads (TQ1_G, 7.6 GB), which changed its id.
+             "recipes/loyal-puli-1-5-30b-q4-k-m-llama-cpp-loyalai":
+                 "recipes/loyal-puli-1-5-30b-tq1-g-llama-cpp-loyalai",
              "wiki": ""}
 
 
@@ -729,9 +733,12 @@ def generate(data: dict, out: str) -> dict:
     for src, dst in REDIRECTS.items():
         if dst:
             dst_id = dst.rsplit("/", 1)[-1]
-            if dst_id not in data["models"]:
+            kind = dst.split("/", 1)[0]
+            rec = (next((x for x in data["setups"] if x["id"] == dst_id), None)
+                   if kind == "recipes" else data["models"].get(dst_id))
+            if not rec:
                 continue
-            name = data["models"][dst_id]["name"]
+            name = rec.get("title") or rec.get("name") or dst_id
         else:
             # Empty destination: the tree front page. The retired /wiki/
             # ladder page redirects there; the Wiki tab opens it directly.

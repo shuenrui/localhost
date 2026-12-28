@@ -1,0 +1,206 @@
+{
+  "id": "qwen4-35b-a3b-ud-q4-k-xl-strata-unsloth-spark",
+  "title": "Qwen4-35B-A3B UD-Q4_K_XL on Strata (Unsloth GGUF, DGX Spark)",
+  "slug_note": "Unsloth UD-Q4_K_XL (shard 1 = 24.72 GB weights, shard 2 = the 11.52 GB n-gram table) served by Strata with MTP drafting on. Measured 2026-12-28 back to back with llama.cpp on the same file.",
+  "model": "qwen4-35b-a3b",
+  "status": "measured",
+  "sources": [
+    {
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "note": "Unsloth Dynamic GGUF repo (UD quants; table shipped as shard 2)"
+    },
+    {
+      "url": "https://github.com/Niko1221/Strata/blob/464a7bde8c67caf98a65a971fa8bc9856720941c/docs/QWEN4_35B.md",
+      "kind": "docs",
+      "note": "Strata's Qwen4-35B-A3B guide at commit 464a7bde (UD-Q4_K_XL is the community-supported Unsloth build; shard 2 holds the n-gram table)"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "model",
+      "note": "base model card"
+    }
+  ],
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 0,
+    "checkpoint": "unsloth/Qwen4-35B-A3B-GGUF",
+    "publisher": "unsloth",
+    "quant": "gguf-q4",
+    "quant_detail": "UD-Q4_K_XL, 24.72 GB (shard 1) + 11.52 GB n-gram table (shard 2)",
+    "format": "gguf",
+    "size_gb": 24.72,
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "revision_note": "snapshot both engines loaded in the 2026-12-28 run"
+  },
+  "engine": {
+    "id": "strata",
+    "config": "64K context, int8 KV cache, one request at a time, MTP drafting on, thinking off",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "mtp",
+    "flags": [
+      "--context 65536",
+      "--kv int8",
+      "--parallel 1",
+      "--mtp on",
+      "--effort off"
+    ],
+    "version": "Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64)"
+  },
+  "hardware": [
+    "dgx-spark"
+  ],
+  "requirements": {
+    "memory_gb": 64,
+    "disk_gb": 62.1,
+    "min_vram_gb": null,
+    "notes": "Disk = 36.24 GB download + about 25.9 GB of prepared files Strata writes on first start. Memory: available memory fell from 117 to 55 GiB with drafting on at a 64K context (about 62 GiB used); llama.cpp with drafting on the same file used about 46 GiB."
+  },
+  "run": {
+    "repo": "https://github.com/Niko1221/Strata",
+    "command": "strata launch --model-path ~/strata/models/udq4kxl --family qwen4-35b-a3b --model UD-Q4_K_XL --context 65536 --vision off --ple default --mtp on --effort off --tune skip --access local --port 9978 --kv int8 --parallel 1 --no-tui --yes --output json",
+    "repo_commit": "464a7bde8c67caf98a65a971fa8bc9856720941c",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Strata from its GitHub releases (0.2.44 is the version measured here)."
+      },
+      {
+        "kind": "do",
+        "text": "Download both UD-Q4_K_XL files from unsloth/Qwen4-35B-A3B-GGUF and put the real files (not Hugging Face cache symlinks) together in ~/strata/models/udq4kxl. Shard 2 is the n-gram table, so both are needed."
+      },
+      {
+        "kind": "cmd",
+        "text": "strata launch --model-path ~/strata/models/udq4kxl --family qwen4-35b-a3b --model UD-Q4_K_XL --context 65536 --vision off --ple default --mtp on --effort off --tune skip --access local --port 9978 --kv int8 --parallel 1 --no-tui --yes --output json"
+      }
+    ]
+  },
+  "provenance_tier": "box",
+  "schema_version": 2,
+  "measurements": [
+    {
+      "id": "box-2026-12-28-strataudq4kxl-01",
+      "metric": "decode_code",
+      "value": 104.38,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; code prompt, 512-token answer",
+      "range": [
+        101.22,
+        106.72
+      ]
+    },
+    {
+      "id": "box-2026-12-28-strataudq4kxl-02",
+      "metric": "decode_essay",
+      "value": 80.58,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; essay prompt, 512-token answer",
+      "range": [
+        75.29,
+        83.47
+      ]
+    },
+    {
+      "id": "box-2026-12-28-strataudq4kxl-03",
+      "metric": "decode_per_stream",
+      "value": 84.09,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; summarise filler, short prompt (644-token prompt)",
+      "range": [
+        80.49,
+        84.18
+      ]
+    },
+    {
+      "id": "box-2026-12-28-strataudq4kxl-04",
+      "metric": "decode_per_stream",
+      "value": 81.99,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; summarise filler, long prompt (4673-token prompt)",
+      "range": [
+        74.72,
+        86.84
+      ]
+    },
+    {
+      "id": "box-2026-12-28-strataudq4kxl-05",
+      "metric": "decode_per_stream",
+      "value": 77.07,
+      "unit": "tok/s",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; summarise filler, very long prompt (18544-token prompt)",
+      "range": [
+        73.6,
+        79.96
+      ]
+    },
+    {
+      "id": "box-2026-12-28-strataudq4kxl-06",
+      "metric": "ttft_ms",
+      "value": 1689,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; time to first streamed token on the 4673-token prompt",
+      "range": [
+        1673,
+        1754
+      ]
+    },
+    {
+      "id": "box-2026-12-28-strataudq4kxl-07",
+      "metric": "ttft_ms",
+      "value": 6133,
+      "unit": "ms",
+      "provenance": "box",
+      "date": "2026-12-28",
+      "stat": "median",
+      "n": 3,
+      "concurrency": 1,
+      "method": "wl_strata_ud6.sh on our DGX Spark (MSI EdgeXpert, GB10, 128 GB unified), 2026-12-28. Strata 0.2.44 (control 0.1.96, engine 0.1.94 cuda13 aarch64), MTP drafting on, thinking off. Bench = strata_house_bench.py: the site's standard tasks, streaming /v1/chat/completions, single stream, one warm-up discarded, fresh nonce at the start of every prompt, temperature 0.6 seed 1, token counts from the server's usage field, median of 3 runs. Raw rows: spark:~/lab/strata-run/udq4kxl-house-20261228/rows.jsonl; time to first streamed token on the 18544-token prompt",
+      "range": [
+        6117,
+        6138
+      ]
+    }
+  ],
+  "caveats": [
+    "104.4 tok/s is the code-writing speed; essays and summaries ran at 77 to 84 tok/s.",
+    "Against llama.cpp on the same file with drafting on, Strata was 19 to 24% faster on text and 9% faster on code.",
+    "Compared with llama.cpp on the same file, same prompts, same session (code / essay / 644 / 4.7K / 18.5K-token prompt, tok/s). With drafting on: Strata 104.4 / 80.6 / 84.1 / 82.0 / 77.1, llama.cpp 95.9 / 67.1 / 68.6 / 66.3 / 64.7. With drafting off: Strata 62.8 / 62.1 / 62.6 / 61.2 / 60.9, llama.cpp 55.2 / 55.6 / 57.2 / 55.1 / 53.7. llama.cpp = build 59b7165 with the Q8_0 MTP head and --spec-draft-n-max 3; a newer llama.cpp build was not tested.",
+    "First token on the 18.5K-token prompt: Strata 6.1 s, llama.cpp 8.6 s (both with drafting on).",
+    "One server start per engine, 3 runs per task: small gaps can move on another start. Answer quality, thinking mode, several users at once and contexts above 18.5K tokens were not tested in this run.",
+    "Strata used its int8 KV cache (its default); llama.cpp used its own default."
+  ],
+  "updated": "2026-12-28"
+}
