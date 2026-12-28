@@ -732,12 +732,6 @@
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-22"
   },
-  "kaitchup/qwen4-35b-a3b-dondon-gguf": {
-   "decision": "review",
-   "radar_date": "2026-12-12",
-   "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
-   "seen": "2026-12-28"
-  },
   "liquidai/lfm3-1.7b-dflash2": {
    "decision": "review",
    "radar_date": "2026-12-22",
@@ -785,12 +779,6 @@
    "radar_date": "2026-12-02",
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-12-02"
-  },
-  "migtissera/tess-4.5-26b-a3b-gguf": {
-   "decision": "review",
-   "radar_date": "2026-11-28",
-   "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
-   "seen": "2026-12-28"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -843,13 +831,13 @@
   "oracomputing/inkling-2-mini-ora-gguf": {
    "decision": "review",
    "radar_date": "2026-12-02",
-   "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-28"
   },
   "oracomputing/muse-glimmer-1.5-30b-ora-gguf": {
    "decision": "review",
    "radar_date": "2026-12-28",
-   "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
+   "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-28"
   },
   "oracomputing/qwen4-35b-a3b-ora-gguf": {
@@ -929,12 +917,6 @@
    "radar_date": "2026-12-24",
    "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
    "seen": "2026-12-24"
-  },
-  "unsloth/muse-glimmer-1.5-30b-gguf": {
-   "decision": "review",
-   "radar_date": "2026-12-27",
-   "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
-   "seen": "2026-12-28"
   }
  },
  "updated": "2026-12-28"

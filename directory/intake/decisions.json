@@ -1008,9 +1008,9 @@
   "seen": "2026-12-24"
  },
  "kaitchup/qwen4-35b-a3b-dondon-gguf": {
-  "decision": "review",
+  "decision": "add",
   "radar_date": "2026-12-12",
-  "reason": "file sizes look partial (2.01 GB for a 56.82B model)",
+  "reason": "recipe",
   "seen": "2026-12-28"
  },
  "kandinskylab/kandinsky-imagesr-2.0": {
@@ -1076,7 +1076,7 @@
  "llamaindex/ocria-nano": {
   "decision": "skip",
   "radar_date": "2026-11-25",
-  "reason": "no weights in the repo yet",
+  "reason": "no GGUF or safetensors weights in the repo: 0.08 GB of bin/onnx files (a custom layout, not a runnable GGUF/safetensors model)",
   "seen": "2026-12-28"
  },
  "llamaindex/ocria-nano-1": {
@@ -1284,9 +1284,9 @@
   "seen": "2026-11-28"
  },
  "migtissera/tess-4.5-26b-a3b-gguf": {
-  "decision": "review",
+  "decision": "add",
   "radar_date": "2026-11-28",
-  "reason": "file sizes look partial (0.75 GB for a 26.39B model)",
+  "reason": "recipe",
   "seen": "2026-12-28"
  },
  "migtissera/tess-4.5-594b-a17b": {
@@ -1610,13 +1610,13 @@
  "oracomputing/inkling-2-mini-ora-gguf": {
   "decision": "review",
   "radar_date": "2026-12-02",
-  "reason": "file sizes look partial (0.4 GB for a 26.39B model)",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-12-28"
  },
  "oracomputing/muse-glimmer-1.5-30b-ora-gguf": {
   "decision": "review",
   "radar_date": "2026-12-28",
-  "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
+  "reason": "GGUF files with no standard quant naming (custom layout / maker's own engine)",
   "seen": "2026-12-28"
  },
  "oracomputing/qwen4-35b-a3b-ora-gguf": {
@@ -2130,9 +2130,9 @@
   "seen": "2026-11-21"
  },
  "unsloth/muse-glimmer-1.5-30b-gguf": {
-  "decision": "review",
+  "decision": "add",
   "radar_date": "2026-12-27",
-  "reason": "file sizes look partial (1.88 GB for a 29.78B model)",
+  "reason": "recipe",
   "seen": "2026-12-28"
  },
  "unsloth/nemochonk-nano-95b-a7b-preview-gguf": {
