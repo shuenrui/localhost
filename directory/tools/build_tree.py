@@ -147,6 +147,58 @@ def node(name, children=None, **kw):
     return dict(name=name, children=children or [], **kw)
 
 
+# ------------------------------------------------------ front-page trim (hometrim)
+# plan-20261228-05, measured 28 Dec: the front page carried EVERY leaf TWICE
+# (the <script id="tree-data"> blob 185,437 B + the no-JS fallback 173,992 B =
+# 96 % of its 363,038 B), and each new recipe grew it ~6.4 KB/day, so the 11:30
+# intake hits the 400 KB build gate roughly weekly.
+#
+# The cap is ONE constant, applied by ONE function, and it bites ONLY on recipe
+# leaves (url "/recipes/..."), which is what grows daily and what is already
+# sorted most-useful-first (every recipe list sorts by -tok: the fastest
+# measured runs survive). Every non-recipe row stays: all 99 models, all 16
+# machines, all builds, all publishers, all articles, techniques and legend
+# rows. A folder that is cut carries `more = {n, url}` and the renderer turns
+# that into a LINK to the index page that holds the whole list.
+#
+# Nothing is deleted from the build: index.json (/index.json, agent-readable)
+# still carries the COMPLETE tree, /assets/data.json carries every record, and
+# the full list of any chapter is one tap away at /models/, /recipes/,
+# /hardware/ or /builds/. So "0 models lost" is true by construction, and the
+# front page stops growing every time a recipe is added to a full folder.
+HOME_LEAF_CAP = 4
+
+
+def home_root(root: dict) -> dict:
+    """Copy of the tree with each recipe-leaf list capped to HOME_LEAF_CAP.
+
+    `url` for the overflow link = the folder's own page, else the nearest
+    ancestor url (a chapter index), else None (the row stays plain text -- it
+    is never rendered as a dead link).
+    """
+    def walk(n, up_url):
+        out = {k: v for k, v in n.items() if k != "children"}
+        url = n.get("url") or up_url
+        kids = n.get("children") or []
+        if not kids:
+            return out
+        cuttable = [c for c in kids
+                    if not (c.get("children") or [])
+                    and str(c.get("url") or "").startswith("/recipes/")]
+        if len(cuttable) > HOME_LEAF_CAP:
+            # Only the EXCESS recipe leaves go. A folder that mixes recipe
+            # leaves with other rows (a model list, a folder) loses nothing
+            # else -- that would be a silent delete, not a trim.
+            drop = set(id(c) for c in cuttable[HOME_LEAF_CAP:])
+            out["children"] = [walk(c, url) for c in kids if id(c) not in drop]
+            out["more"] = {"n": len(cuttable) - HOME_LEAF_CAP, "url": url}
+        else:
+            out["children"] = [walk(c, url) for c in kids]
+        return out
+
+    return walk(root, None)
+
+
 def build_tree(data: dict) -> dict:
     models = dict(data["models"])
     setups = [dict(s) for s in data["setups"]]
@@ -349,7 +401,7 @@ def spa_tree(data: dict) -> dict:
     """build_tree() with every url rewritten to the single-file hash routes.
     Ids are checked against directory/data, so a leaf can never point at a
     record this build does not carry (that would land on the notFound view)."""
-    root = build_tree(data)
+    root = home_root(build_tree(data))
     ids = {
         "recipes": {s["id"] for s in data["setups"]},
         "models": set(data["models"]),
@@ -361,6 +413,12 @@ def spa_tree(data: dict) -> dict:
 
     def conv(n: dict) -> dict:
         out = {k: v for k, v in n.items() if k != "children"}
+        # hometrim: the overflow link must be a route the single file serves.
+        # No route -> url None, and tree.js renders the row as text, never a
+        # dead link (same rule as a leaf url above).
+        mo = out.get("more")
+        if mo:
+            out["more"] = {"n": mo["n"], "url": spa_url(mo.get("url") or "")}
         # Keep the reference's shape: recipe/record leaves carry no children
         # key at all, so the single-file blob stays the same size as the
         # multi-page one instead of growing an empty array per leaf.
@@ -401,7 +459,17 @@ def fallback_html(root: dict) -> str:
         if n.get("url"):
             label = '<a href="%s">%s</a>' % (esc(n["url"]), label)
         kids = n.get("children") or []
-        return "<li>%s%s</li>" % (label, "<ul>%s</ul>" % "".join(li(c) for c in kids) if kids else "")
+        mo = n.get("more") or {}
+        tail = ""
+        if mo.get("n"):
+            txt = "+ %d more recipes" % mo["n"]
+            tail = ('<p class="toctree-more">%s &mdash; <a href="%s">see the full list</a></p>'
+                    % (esc(txt), esc(mo["url"]))) if mo.get("url") else \
+                   ('<p class="toctree-more">%s</p>' % esc(txt))
+        return ("<li>%s%s%s</li>"
+                % (label,
+                   "<ul>%s</ul>" % "".join(li(c) for c in kids) if kids else "",
+                   tail))
 
     return (
         '<section id="agent-brief">\n'
@@ -421,7 +489,8 @@ def write_home(data: dict, out: str, shell: str) -> int:
     Returns the HTML byte size. The full dataset is NOT embedded here."""
     import build_pages as bp  # lazy: build_pages imports this module
 
-    root = build_tree(data)
+    full = build_tree(data)
+    root = home_root(full)
     desc = ("localhost wiki: a folder-tree table of contents for running open AI models on "
             "hardware you own — machines, builds, models, recipes, results and techniques, "
             "every number with its source.")
@@ -462,7 +531,7 @@ def write_home(data: dict, out: str, shell: str) -> int:
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(s)
     doc = {"title": "localhost wiki", "path": "/", "route": "home",
-           "canonical": SITE_ORIGIN + "/", "generated": data["generated"], "tree": root}
+           "canonical": SITE_ORIGIN + "/", "generated": data["generated"], "tree": full}
     with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     return size

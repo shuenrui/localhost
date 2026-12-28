@@ -133,6 +133,18 @@ function moreRow(extra, lvl) {
     .replace('data-l="' + lvl + '"', 'data-l="m' + lvl + '"')
     .replace(/<span class="n">..<\/span>/, "");
 }
+/* hometrim (plan-20261228-05): a recipe list capped in the DATA, not on screen.
+   The builder marks it with {n, url}; this row is a LINK to the index page that
+   holds the whole list, never an expander -- the rows it points at are not in
+   this page. No url (single-file build with no such route) renders as plain
+   text, so a dead link can never ship. */
+function moreLink(mo) {
+  if (!mo || !mo.n) return "";
+  var inner = PAGE(30, 30) + "<b>+" + mo.n + " more recipes</b>" +
+    (mo.url ? "<em>full list</em>" : "");
+  return '<li class="more"><' + (mo.url ? 'a class="row mo" href="' + esc(mo.url) + '"'
+    : 'span class="row mo"') + ">" + inner + "</" + (mo.url ? "a" : "span") + "></li>";
+}
 /* The reference's collapse rules: show MAX-1 plus a "+ N more" row, but keep
    the open folder visible even when it sits past the cut. */
 function collapse2(kids) {
@@ -234,7 +246,8 @@ function renderSlide() {
             var off = s3.indexOf(sel) * 42;
             li += '<div class="c4 fade-in" style="margin-top:' + Math.max(0, off) + 'px"><ul class="tr t4 scroll" style="--mh:' +
               Math.floor(Math.max(160, 470 - i * 48 - off) / 38) * 38 + 'px">' +
-              m.children.map(function (q, qi) { return "<li>" + rowHTML(q, qi, 4) + "</li>"; }).join("") + "</ul></div>";
+              m.children.map(function (q, qi) { return "<li>" + rowHTML(q, qi, 4) + "</li>"; }).join("") +
+              moreLink(m.more) + "</ul></div>";
           }
           return li + "</li>";
         }).join("") +
@@ -281,7 +294,8 @@ function renderOutline() {
             h += '<li class="' + (on3 ? "on" : "") + '">' + rowHTML(m, j, 3);
             if (on3 && m.children && m.children.length) {
               h += '<div class="c4"><ul class="tr t4">' +
-                m.children.map(function (q, qi) { return "<li>" + rowHTML(q, qi, 4) + "</li>"; }).join("") + "</ul></div>";
+                m.children.map(function (q, qi) { return "<li>" + rowHTML(q, qi, 4) + "</li>"; }).join("") +
+                moreLink(m.more) + "</ul></div>";
             }
             h += "</li>";
           });
