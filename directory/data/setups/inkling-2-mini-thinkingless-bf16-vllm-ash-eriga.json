@@ -52,7 +52,8 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-27, Model scout section). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-12-27, Model scout section). Nothing on this page is measured yet.",
+    "Our DGX Spark scout test, job \"general reasoning prompt -> final answer with ~35% fewer thinking tokens (zero-training rank-1 patch on 5 attention laye\": TRY: 10/12 auto-checks pass on the frozen glimctl set; 43.6 tok/s median, 7 s/answer. Both fails are mine-not-the-models: t2 used from=RM (prompt said RM, check demanded MYR) and c4 wrote an intersection merge - the only genuine defect (drops keys present in one dict). No thinking leak, n1 correctly did not call a tool. Evidence: spark:~/lab/scout/thinkless2m."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,6 +63,6 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "schema_version": 2
 }
