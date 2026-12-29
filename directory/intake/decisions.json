@@ -584,8 +584,8 @@
  "facebook/sam-3d-body-dinov3": {
   "decision": "skip",
   "radar_date": "2026-12-24",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "reason": "no GGUF or safetensors weights in the repo: 2.81 GB of ckpt/pt/yaml files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2026-12-29"
  },
  "facebook/sam3": {
   "decision": "skip",
@@ -601,9 +601,9 @@
  },
  "fermionresearch/neutrino-2": {
   "decision": "skip",
-  "radar_date": "2026-12-27",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "radar_date": "2026-12-28",
+  "reason": "no GGUF or safetensors weights in the repo: 9.64 GB of jinja/weights files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2026-12-29"
  },
  "firworks/ergo-iq2_s-gguf": {
   "decision": "skip",
@@ -944,14 +944,20 @@
  "jesdga/mistral-5-nano-basalt": {
   "decision": "skip",
   "radar_date": "2026-12-25",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "reason": "no GGUF or safetensors weights in the repo: 59.21 GB of basalt files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2026-12-29"
  },
  "jesdga/qwen4-35b-a3b-basalt": {
   "decision": "skip",
   "radar_date": "2026-12-16",
   "reason": "already in the directory",
   "seen": "2026-12-17"
+ },
+ "joshuaswarren/selfforge-12b-dense": {
+  "decision": "skip",
+  "radar_date": "2026-12-29",
+  "reason": "adapter/LoRA pack: 6 adapter weight files, largest single weight 0.015 GB - an add-on for a base model",
+  "seen": "2026-12-29"
  },
  "joshuaswarren/selfforge-30b-dense": {
   "decision": "skip",
@@ -1077,7 +1083,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no GGUF or safetensors weights in the repo: 0.08 GB of bin/onnx files (a custom layout, not a runnable GGUF/safetensors model)",
-  "seen": "2026-12-28"
+  "seen": "2026-12-29"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -1124,8 +1130,8 @@
  "loyalai/loyal-puli-30b": {
   "decision": "skip",
   "radar_date": "2026-12-24",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "reason": "no GGUF or safetensors weights in the repo: 6.97 GB of jinja/py/st files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2026-12-29"
  },
  "loyalai/pack-of-pups": {
   "decision": "add",
@@ -1571,6 +1577,12 @@
   "reason": "derived",
   "seen": "2026-12-02"
  },
+ "occ-ai/occ-4b-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-29",
+  "reason": "recipe",
+  "seen": "2026-12-29"
+ },
  "occ-ai/occ-rag-2b": {
   "decision": "add",
   "radar_date": "2026-12-13",
@@ -1859,6 +1871,12 @@
   "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
   "seen": "2026-11-19"
  },
+ "sand-ai/magi-2": {
+  "decision": "skip",
+  "radar_date": "2026-12-29",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-video)",
+  "seen": "2026-12-29"
+ },
  "sand-ai/magi-2-preview": {
   "decision": "skip",
   "radar_date": "2026-11-27",
@@ -1891,9 +1909,9 @@
  },
  "sauers/daughter-eim1": {
   "decision": "skip",
-  "radar_date": "2026-12-27",
+  "radar_date": "2026-12-28",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "seen": "2026-12-29"
  },
  "sc117/qwen4-35b-a3b-abliterated-ud-gguf": {
   "decision": "add",
@@ -1941,7 +1959,7 @@
   "decision": "review",
   "radar_date": "2026-12-16",
   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-  "seen": "2026-12-28"
+  "seen": "2026-12-29"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
@@ -1976,8 +1994,8 @@
  "strata-engine/inkling-2-mini-strata": {
   "decision": "skip",
   "radar_date": "2026-11-25",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "reason": "no GGUF or safetensors weights in the repo: 64.81 GB of jinja/strata files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2026-12-29"
  },
  "strata-engine/qwen4-35b-a3b-strata": {
   "decision": "add",
@@ -2192,8 +2210,8 @@
  "yasakani-dev/qwen3.8-27b-yasakani-quality": {
   "decision": "skip",
   "radar_date": "2026-11-15",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-28"
+  "reason": "no GGUF or safetensors weights in the repo: 14.94 GB of bin/jinja/shead/yskn files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2026-12-29"
  },
  "zai-org/glm-5.3": {
   "decision": "skip",

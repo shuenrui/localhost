@@ -1,8 +1,9 @@
 {
  "engines": {
   "Atomic Engine": {
-   "count": 2,
+   "count": 3,
    "examples": [
+    "https://x.com/analogalok/status/2137700672762159449",
     "https://x.com/atomic_chat_hq/status/2132887681277542902"
    ],
    "first_seen": "2026-12-16"
@@ -27,6 +28,13 @@
     "https://x.com/jayleaton/status/2137010469915476361"
    ],
    "first_seen": "2026-12-28"
+  },
+  "Inferrax": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2137503494919893254"
+   ],
+   "first_seen": "2026-12-29"
   },
   "MLX + HorizonKV NVMe L4": {
    "count": 1,
@@ -77,6 +85,13 @@
     "https://x.com/Makdok_/status/2136145802364178438"
    ],
    "first_seen": "2026-12-25"
+  },
+  "TensorFold Flash Next": {
+   "count": 2,
+   "examples": [
+    "https://x.com/ashxhart/status/2137590087332573506"
+   ],
+   "first_seen": "2026-12-29"
   },
   "Tessera": {
    "count": 1,
@@ -222,6 +237,13 @@
    ],
    "first_seen": "2026-12-19"
   },
+  "spark.cu": {
+   "count": 2,
+   "examples": [
+    "https://x.com/andginja/status/2137659576996745431"
+   ],
+   "first_seen": "2026-12-29"
+  },
   "tqLLM": {
    "count": 6,
    "examples": [
@@ -311,13 +333,6 @@
    ],
    "first_seen": "2026-12-28"
   },
-  "24GB Mac": {
-   "count": 1,
-   "examples": [
-    "https://x.com/machinestein/status/2131552554140221767"
-   ],
-   "first_seen": "2026-12-13"
-  },
   "32-core M5 Max": {
    "count": 1,
    "examples": [
@@ -352,6 +367,13 @@
     "https://x.com/RailseBuilds/status/2136817004392694238"
    ],
    "first_seen": "2026-12-27"
+  },
+  "Apple Neural Engine (Mac model not stated)": {
+   "count": 1,
+   "examples": [
+    "https://x.com/CerebralCoding_/status/2137471246719926575"
+   ],
+   "first_seen": "2026-12-29"
   },
   "GTX 1660 Super": {
    "count": 1,
@@ -389,11 +411,11 @@
    "first_seen": "2026-12-25"
   },
   "M5 Max": {
-   "count": 4,
+   "count": 6,
    "examples": [
+    "https://x.com/CerebralCoding_/status/2137532936412881398",
     "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
-    "https://x.com/jundotkim/status/2135688256977096774",
-    "https://x.com/Machinedelusion/status/2131896882926612553"
+    "https://x.com/jundotkim/status/2135688256977096774"
    ],
    "first_seen": "2026-12-14"
   },
@@ -434,13 +456,6 @@
    ],
    "first_seen": "2026-12-19"
   },
-  "Mac mini": {
-   "count": 2,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2131702457168458196"
-   ],
-   "first_seen": "2026-12-13"
-  },
   "Mac mini M5 Pro (48 GB)": {
    "count": 1,
    "examples": [
@@ -454,13 +469,6 @@
     "https://x.com/tomgreenwald/status/2134421993214955534"
    ],
    "first_seen": "2026-12-21"
-  },
-  "Mac mini M6 (32 GB)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/jtdavies/status/2131771226326474864"
-   ],
-   "first_seen": "2026-12-13"
   },
   "NVIDIA Surface RTX Spark N1X": {
    "count": 1,
@@ -576,6 +584,13 @@
    ],
    "first_seen": "2026-12-21"
   },
+  "Tesla P40 24GB": {
+   "count": 1,
+   "examples": [
+    "https://x.com/Cavemtech/status/2137689361655255123"
+   ],
+   "first_seen": "2026-12-29"
+  },
   "base 16 GB MacBook Air": {
    "count": 1,
    "examples": [
@@ -624,7 +639,7 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-27",
+   "first_seen": "2026-12-29",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -898,7 +913,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-28"
+   "seen": "2026-12-29"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -919,5 +934,5 @@
    "seen": "2026-12-24"
   }
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }

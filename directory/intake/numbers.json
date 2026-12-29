@@ -94,7 +94,7 @@
  },
  "07cc53cfe27166cb": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
   "why": "hardware '' matches no directory hardware class"
  },
@@ -818,6 +818,12 @@
   "src": "https://x.com/tomgreenwald/status/2125348896805175791",
   "why": "engine 'Magnitude' is not one the directory lists"
  },
+ "2ce367db3687c19a": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2137532936412881398",
+  "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
  "2d0e2da7b7a3c539": {
   "date": "2026-12-17",
   "done": true,
@@ -960,7 +966,7 @@
  },
  "34278b387af60a94": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/karminski3/status/2132316004365857169",
   "why": "hardware 'PG199 (A100 DRIVE) 32GB' matches no directory hardware class"
  },
@@ -1060,6 +1066,12 @@
   "date": "2026-11-26",
   "done": true,
   "setup": "inkling-2-mini-tensorfold-v3-miaai"
+ },
+ "3c241661019e6b2c": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2137532936412881398",
+  "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "3c77fd7a382c9814": {
   "date": "2026-12-09",
@@ -1239,7 +1251,7 @@
  },
  "4676719bb11f35f1": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132458253413937347",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2151,6 +2163,12 @@
   "done": true,
   "setup": "hy4-flash-spark-4bit-fast-llama-cpp-dgx-spark-angelslim"
  },
+ "7d8645cc9544a621": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/andginja/status/2137659576996745431",
+  "why": "engine 'spark.cu' is not one the directory lists"
+ },
  "7db898d8f9d7eb0f": {
   "date": "2026-11-26",
   "done": true,
@@ -2208,6 +2226,12 @@
   "done": false,
   "src": "https://x.com/TeksEdge/status/2136499716833923279",
   "why": "model not in the directory yet; retried next run"
+ },
+ "812ae0928ea24461": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/analogalok/status/2137700672762159449",
+  "why": "engine 'Atomic Engine' is not one the directory lists"
  },
  "813de79a47fb8df8": {
   "date": "2026-12-03",
@@ -2617,6 +2641,12 @@
   "src": "https://github.com/ml-explore/mlx/pull/5017",
   "why": "its model never got a directory page"
  },
+ "93da39ce19411d22": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2137471246719926575",
+  "why": "hardware 'Apple Neural Engine (Mac model not stated)' matches no directory hardware class"
+ },
  "945cb99c629e488d": {
   "date": "2026-12-19",
   "done": false,
@@ -2704,6 +2734,12 @@
   "done": true,
   "src": "https://x.com/_ARahim_/status/2124611718039150874",
   "why": "hardware 'M4 Pro' matches no directory hardware class (Mac memory not stated or not a listed size)"
+ },
+ "99ddbc554a9341e4": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/niklaslenz_ai/status/2137564355520561547",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "99e6f114e713ce9d": {
   "date": "2026-11-24",
@@ -3157,7 +3193,7 @@
  },
  "adf4ae8a4cd9e5d9": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
   "why": "hardware '' matches no directory hardware class"
  },
@@ -3225,6 +3261,12 @@
   "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2131022370387165501",
   "why": "hardware 'RTX 5060 Ti 16 GB' matches no directory hardware class"
+ },
+ "b1de3702fe16cd0d": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/ashxhart/status/2137590087332573506",
+  "why": "engine 'TensorFold Flash Next' is not one the directory lists"
  },
  "b2288651150d03ac": {
   "date": "2026-12-20",
@@ -3440,13 +3482,13 @@
  },
  "c30436a5324b4931": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2132513288650948903",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
  "c331b9ce9b3675df": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
   "why": "hardware '' matches no directory hardware class"
  },
@@ -3552,7 +3594,7 @@
  },
  "c757899c61faeaa4": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/0x0SojalSec/status/2132240587214745615",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -3734,6 +3776,12 @@
   "src": "https://x.com/atasrb/status/2136128985536819444",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
+ "d2f5da578d000079": {
+  "date": "2026-12-29",
+  "done": true,
+  "src": "https://x.com/niklaslenz_ai/status/2137564355520561547",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "d39cfa16c0ca35dd": {
   "date": "2026-12-16",
   "done": true,
@@ -3847,6 +3895,12 @@
   "src": "https://x.com/CerebralCoding_/status/2134647024641319013",
   "why": "hardware '32-core M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "db12a24dd8d2a02b": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/Cavemtech/status/2137689361655255123",
+  "why": "hardware 'Tesla P40 24GB' matches no directory hardware class"
+ },
  "db7288108f8f797a": {
   "date": "2026-12-27",
   "done": false,
@@ -3892,6 +3946,12 @@
   "done": true,
   "src": "https://x.com/ashxhart/status/2127142376078512459",
   "why": "engine 'vulkan_tf' is not one the directory lists"
+ },
+ "de8a4f9acd0f07ff": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/ashxhart/status/2137590087332573506",
+  "why": "engine 'TensorFold Flash Next' is not one the directory lists"
  },
  "df2b81ed64688354": {
   "date": "2026-12-16",
@@ -4163,6 +4223,12 @@
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
+ "ed93d03098b1dad3": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/andginja/status/2137659576996745431",
+  "why": "engine 'spark.cu' is not one the directory lists"
+ },
  "edfccba77dba1825": {
   "date": "2026-12-26",
   "done": false,
@@ -4313,6 +4379,12 @@
   "done": true,
   "setup": "qwen4-35b-a3b-iq3-xxs-llama-cpp-gpu-12gb-ista-daslab"
  },
+ "f61f0abc35b1d4e1": {
+  "date": "2026-12-29",
+  "done": false,
+  "src": "https://x.com/CerebralCoding_/status/2137503494919893254",
+  "why": "engine 'Inferrax' is not one the directory lists"
+ },
  "f6568a953646f43d": {
   "date": "2026-12-22",
   "done": false,
@@ -4402,7 +4474,7 @@
  },
  "fa118e338a834205": {
   "date": "2026-12-15",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2132585173674037528",
   "why": "hardware '' matches no directory hardware class"
  },
