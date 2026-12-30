@@ -8,13 +8,6 @@
    ],
    "first_seen": "2026-12-16"
   },
-  "Basalt-Ampere": {
-   "count": 1,
-   "examples": [
-    "https://x.com/TeksEdge/status/2131849071715381598"
-   ],
-   "first_seen": "2026-12-14"
-  },
   "Blood": {
    "count": 1,
    "examples": [
@@ -93,13 +86,6 @@
    ],
    "first_seen": "2026-12-29"
   },
-  "Tessera": {
-   "count": 1,
-   "examples": [
-    "https://x.com/CerebralCoding_/status/2132063339786150394"
-   ],
-   "first_seen": "2026-12-14"
-  },
   "Tundra": {
    "count": 3,
    "examples": [
@@ -108,8 +94,9 @@
    "first_seen": "2026-12-28"
   },
   "Unsloth Desktop": {
-   "count": 2,
+   "count": 3,
    "examples": [
+    "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
     "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
     "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
    ],
@@ -178,13 +165,6 @@
    ],
    "first_seen": "2026-12-26"
   },
-  "llm.asm (bare-metal UEFI)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/superalesha/status/2132171529647526190"
-   ],
-   "first_seen": "2026-12-14"
-  },
   "mlx-serve (botdevhq fork)": {
    "count": 4,
    "examples": [
@@ -208,11 +188,11 @@
    "first_seen": "2026-12-19"
   },
   "not stated": {
-   "count": 10,
+   "count": 13,
    "examples": [
-    "https://x.com/TernaryNet/status/2136817064023310611",
-    "https://x.com/atomic_chat_hq/status/2135226378765430830",
-    "https://x.com/thenakedself/status/2135289918771581065"
+    "https://x.com/ModelTestLab/status/2138034424633758054",
+    "https://x.com/lasse_ai/status/2138083397478302195",
+    "https://x.com/TernaryNet/status/2136817064023310611"
    ],
    "first_seen": "2026-12-22"
   },
@@ -396,13 +376,6 @@
    ],
    "first_seen": "2026-12-24"
   },
-  "M2 Max 96GB (96 GB stated in same reply)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/jundotkim/status/2132097105623928970"
-   ],
-   "first_seen": "2026-12-14"
-  },
   "M3 Ultra": {
    "count": 4,
    "examples": [
@@ -411,13 +384,20 @@
    "first_seen": "2026-12-25"
   },
   "M5 Max": {
-   "count": 6,
+   "count": 5,
    "examples": [
     "https://x.com/CerebralCoding_/status/2137532936412881398",
     "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
     "https://x.com/jundotkim/status/2135688256977096774"
    ],
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-24"
+  },
+  "M5 Pro 48GB": {
+   "count": 2,
+   "examples": [
+    "https://x.com/hotrice/status/2137974667424264583"
+   ],
+   "first_seen": "2026-12-30"
   },
   "M5 Pro MacBook Pro 48GB": {
    "count": 1,
@@ -584,6 +564,13 @@
    ],
    "first_seen": "2026-12-21"
   },
+  "Sipeed MaixStation (1x AX8860P, 128 GB LPDDR5X / 88 GB usable)": {
+   "count": 2,
+   "examples": [
+    "https://x.com/volatilemarkts/status/2137675094814298340"
+   ],
+   "first_seen": "2026-12-30"
+  },
   "Tesla P40 24GB": {
    "count": 1,
    "examples": [
@@ -735,6 +722,12 @@
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-26"
   },
+  "ista-daslab/hy4.1-flash-gsq-rco-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-30",
+   "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
+   "seen": "2026-12-30"
+  },
   "jamesarslan/sabi-noema-1.5-pi-agent-lora": {
    "decision": "review",
    "radar_date": "2026-12-20",
@@ -794,6 +787,12 @@
    "radar_date": "2026-12-02",
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-12-02"
+  },
+  "meta-llama/meta-llama-3-8b-instruct": {
+   "decision": "review",
+   "radar_date": "2026-12-30",
+   "reason": "gated repo: licence/access terms need a human read",
+   "seen": "2026-12-30"
   },
   "mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp": {
    "decision": "review",
@@ -913,7 +912,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-29"
+   "seen": "2026-12-30"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -934,5 +933,5 @@
    "seen": "2026-12-24"
   }
  },
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }

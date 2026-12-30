@@ -107,6 +107,12 @@
   "reason": "too big for any listed hardware class (~752.0 GB at 4-bit)",
   "seen": "2026-12-04"
  },
+ "amberhan12/casejudge-qwen4-35b-a3b-lora": {
+  "decision": "skip",
+  "radar_date": "2026-12-30",
+  "reason": "adapter/LoRA pack: 2 adapter weight files, largest single weight 0.057 GB - an add-on for a base model",
+  "seen": "2026-12-30"
+ },
  "ambreai/qwen4-35b-a3b-uncensored-gguf": {
   "decision": "add",
   "radar_date": "2026-12-17",
@@ -160,6 +166,12 @@
   "radar_date": "2026-12-27",
   "reason": "derived",
   "seen": "2026-12-28"
+ },
+ "ash-eriga/muse-glimmer-1.5-30b-thinkingless": {
+  "decision": "add",
+  "radar_date": "2026-12-30",
+  "reason": "derived",
+  "seen": "2026-12-30"
  },
  "ash-eriga/qwen4-35b-a3b-thinkingless": {
   "decision": "review",
@@ -286,6 +298,12 @@
   "radar_date": "2026-11-24",
   "reason": "out of scope for an LLM-hosting directory (pipeline image-to-image)",
   "seen": "2026-11-26"
+ },
+ "blackfrost-ai/cyber-frost-3.8-122726": {
+  "decision": "add",
+  "radar_date": "2026-12-30",
+  "reason": "derived",
+  "seen": "2026-12-30"
  },
  "blackfrost-ai/cyber-frost-35b": {
   "decision": "add",
@@ -893,6 +911,12 @@
   "reason": "quant of deepseek-ai/DeepSeek-V4.1-Flash-1214 (~763.21B): the base model is too big for any listed class",
   "seen": "2026-12-26"
  },
+ "ista-daslab/hy4.1-flash-gsq-rco-gguf": {
+  "decision": "review",
+  "radar_date": "2026-12-30",
+  "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
+  "seen": "2026-12-30"
+ },
  "ista-daslab/inkling-2-mini-gsq-rco-gguf": {
   "decision": "add",
   "radar_date": "2026-11-27",
@@ -1083,7 +1107,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no GGUF or safetensors weights in the repo: 0.08 GB of bin/onnx files (a custom layout, not a runnable GGUF/safetensors model)",
-  "seen": "2026-12-29"
+  "seen": "2026-12-30"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -1234,6 +1258,12 @@
   "radar_date": "2026-12-02",
   "reason": "gated repo: licence/access terms need a human read",
   "seen": "2026-12-02"
+ },
+ "meta-llama/meta-llama-3-8b-instruct": {
+  "decision": "review",
+  "radar_date": "2026-12-30",
+  "reason": "gated repo: licence/access terms need a human read",
+  "seen": "2026-12-30"
  },
  "meta-models/muse-glimmer-1.5-30b": {
   "decision": "add",
@@ -1595,6 +1625,18 @@
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-12-02"
  },
+ "openbmb/minicpm-o-5_5": {
+  "decision": "add",
+  "radar_date": "2026-12-30",
+  "reason": "model",
+  "seen": "2026-12-30"
+ },
+ "openbmb/minicpm-o-5_5-gguf": {
+  "decision": "add",
+  "radar_date": "2026-12-30",
+  "reason": "model+recipe",
+  "seen": "2026-12-30"
+ },
  "openbmb/minicpm5-15b-a2.5b": {
   "decision": "add",
   "radar_date": "2026-12-04",
@@ -1909,9 +1951,9 @@
  },
  "sauers/daughter-eim1": {
   "decision": "skip",
-  "radar_date": "2026-12-28",
+  "radar_date": "2026-12-29",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-29"
+  "seen": "2026-12-30"
  },
  "sc117/qwen4-35b-a3b-abliterated-ud-gguf": {
   "decision": "add",
@@ -1959,7 +2001,7 @@
   "decision": "review",
   "radar_date": "2026-12-16",
   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-  "seen": "2026-12-29"
+  "seen": "2026-12-30"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
@@ -2182,6 +2224,12 @@
   "radar_date": "2026-12-13",
   "reason": "out of scope for an LLM-hosting directory (pipeline other)",
   "seen": "2026-12-13"
+ },
+ "wiltodelta/raiw-text-rewriter-12b": {
+  "decision": "add",
+  "radar_date": "2026-12-30",
+  "reason": "derived",
+  "seen": "2026-12-30"
  },
  "wolfiesch/qwen4-35b-a3b-omp-v3-lora": {
   "decision": "skip",
