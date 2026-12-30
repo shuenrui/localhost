@@ -1254,6 +1254,12 @@
       "kind": "lab",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/Zyphra"
+    },
+    "wiltodelta": {
+      "name": "wiltodelta",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/wiltodelta"
     }
   }
 }

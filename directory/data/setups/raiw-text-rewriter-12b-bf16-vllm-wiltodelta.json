@@ -1,0 +1,76 @@
+{
+  "id": "raiw-text-rewriter-12b-bf16-vllm-wiltodelta",
+  "title": "raiw-text-rewriter-12b BF16 on Ollama (wiltodelta)",
+  "slug_note": "23.92 GB safetensors from wiltodelta/raiw-text-rewriter-12b; untested.",
+  "model": "raiw-text-rewriter-12b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 788,
+    "checkpoint": "wiltodelta/raiw-text-rewriter-12b",
+    "publisher": "wiltodelta",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 23.92 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 23.92,
+    "url": "https://huggingface.co/wiltodelta/raiw-text-rewriter-12b",
+    "revision": "98f7e2f09f660a73bff0185c8ee94ee83cea5313",
+    "revision_note": "HF main at intake (2026-12-30)"
+  },
+  "engine": {
+    "id": "ollama",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-64gb",
+    "rtx-5090"
+  ],
+  "requirements": {
+    "memory_gb": 28,
+    "disk_gb": 23.92,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/wiltodelta/raiw-text-rewriter-12b",
+    "command": "ollama run wiltodelta/ai-text-humanizer \"On May 6, 2025, Mina Park conducted a review of 40 applications. Of those, 25% required a second review.\"",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Ollama (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "ollama run wiltodelta/ai-text-humanizer \"On May 6, 2025, Mina Park conducted a review of 40 applications. Of those, 25% required a second review.\""
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-30, Model scout section). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/wiltodelta/raiw-text-rewriter-12b",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2026-12-30",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}
