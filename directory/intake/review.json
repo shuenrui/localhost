@@ -158,6 +158,13 @@
    ],
    "first_seen": "2026-12-23"
   },
+  "llama.cpp-omni": {
+   "count": 1,
+   "examples": [
+    "https://x.com/ItsmeAjayKV/status/2138225411545055627"
+   ],
+   "first_seen": "2026-12-31"
+  },
   "llm.asm": {
    "count": 1,
    "examples": [
@@ -216,6 +223,13 @@
     "https://x.com/lxd87257936/status/2133912359328731288"
    ],
    "first_seen": "2026-12-19"
+  },
+  "ora-vllm": {
+   "count": 2,
+   "examples": [
+    "https://x.com/oracomputing/status/2138338235952591140"
+   ],
+   "first_seen": "2026-12-31"
   },
   "spark.cu": {
    "count": 2,
@@ -299,6 +313,13 @@
    ],
    "first_seen": "2026-12-21"
   },
+  "1x 3090 with 64gb ram": {
+   "count": 2,
+   "examples": [
+    "https://x.com/casper_hansen_/status/2138223899888288247"
+   ],
+   "first_seen": "2026-12-31"
+  },
   "1x Intel GPU D270 (pre-production, 160GiB LPDDR5X, 350W)": {
    "count": 1,
    "examples": [
@@ -355,6 +376,13 @@
    ],
    "first_seen": "2026-12-29"
   },
+  "DGX/RTX Spark": {
+   "count": 1,
+   "examples": [
+    "https://x.com/MiaAI_lab/status/2138317901610262977"
+   ],
+   "first_seen": "2026-12-31"
+  },
   "GTX 1660 Super": {
    "count": 1,
    "examples": [
@@ -407,13 +435,12 @@
    "first_seen": "2026-12-21"
   },
   "M5 Ultra": {
-   "count": 6,
+   "count": 4,
    "examples": [
     "https://x.com/jundotkim/status/2133910274713522586",
-    "https://x.com/CerebralCoding_/status/2133554907257192816",
-    "https://x.com/CerebralCoding_/status/2132513288650948903"
+    "https://x.com/CerebralCoding_/status/2133554907257192816"
    ],
-   "first_seen": "2026-12-15"
+   "first_seen": "2026-12-18"
   },
   "M5 Ultra Studio": {
    "count": 1,
@@ -463,13 +490,6 @@
     "https://x.com/jundotkim/status/2135688256977096774"
    ],
    "first_seen": "2026-12-24"
-  },
-  "PG199 (A100 DRIVE) 32GB": {
-   "count": 1,
-   "examples": [
-    "https://x.com/karminski3/status/2132316004365857169"
-   ],
-   "first_seen": "2026-12-15"
   },
   "QwenCloud API": {
    "count": 1,
@@ -600,13 +620,12 @@
    "first_seen": "2026-12-22"
   },
   "not stated": {
-   "count": 7,
+   "count": 3,
    "examples": [
     "https://x.com/superalesha/status/2135770936939020522",
-    "https://x.com/TeksEdge/status/2135571101430210933",
-    "https://x.com/tomgreenwald/status/2132585173674037528"
+    "https://x.com/TeksEdge/status/2135571101430210933"
    ],
-   "first_seen": "2026-12-15"
+   "first_seen": "2026-12-24"
   },
   "not stated in post (Apple MLX run)": {
    "count": 2,
@@ -621,12 +640,19 @@
     "https://x.com/MiaAI_lab/status/2136755333791977883"
    ],
    "first_seen": "2026-12-27"
+  },
+  "one 96 GB card": {
+   "count": 1,
+   "examples": [
+    "https://x.com/oracomputing/status/2138338235952591140"
+   ],
+   "first_seen": "2026-12-31"
   }
  },
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-29",
+   "first_seen": "2026-12-30",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -721,12 +747,6 @@
    "radar_date": "2026-11-25",
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-26"
-  },
-  "ista-daslab/hy4.1-flash-gsq-rco-gguf": {
-   "decision": "review",
-   "radar_date": "2026-12-30",
-   "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
-   "seen": "2026-12-30"
   },
   "jamesarslan/sabi-noema-1.5-pi-agent-lora": {
    "decision": "review",
@@ -908,12 +928,6 @@
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-11-19"
   },
-  "shinmegamiboson/qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
-   "decision": "review",
-   "radar_date": "2026-12-16",
-   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2026-12-30"
-  },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
    "radar_date": "2026-12-07",
@@ -933,5 +947,5 @@
    "seen": "2026-12-24"
   }
  },
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }

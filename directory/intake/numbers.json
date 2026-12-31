@@ -41,6 +41,12 @@
   "src": "https://x.com/Haki0x/status/2134373637478048154",
   "why": "its model never got a directory page"
  },
+ "0341a81b3c10388d": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/casper_hansen_/status/2138223899888288247",
+  "why": "hardware '1x 3090 with 64gb ram' matches no directory hardware class"
+ },
  "05296a9045430d03": {
   "date": "2026-12-22",
   "done": true,
@@ -115,6 +121,12 @@
   "done": true,
   "setup": "inkling-2-mini-iq3-xxs-llama-cpp-gpu-8gb-redstapler-twit"
  },
+ "093224145be38597": {
+  "date": "2026-12-31",
+  "done": true,
+  "src": "https://x.com/RubenTorney/status/2138320504045830240",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "095b6a14b7ec0102": {
   "date": "2026-11-25",
   "done": true,
@@ -125,6 +137,12 @@
   "done": true,
   "src": "https://x.com/tobi/status/2127894467030253948",
   "why": "hardware 'DGX Station' matches no directory hardware class"
+ },
+ "09dbcf97872a633d": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/oracomputing/status/2138338235952591140",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "0a17205eaa0f8732": {
   "date": "2026-12-09",
@@ -226,6 +244,12 @@
   "src": "https://x.com/volatilemarkts/status/2137675094814298340",
   "why": "hardware 'Sipeed MaixStation (1x AX8860P, 128 GB LPDDR5X / 88 GB usable)' matches no directory hardware class"
  },
+ "0dcfd0beabb93b6d": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/casper_hansen_/status/2138223899888288247",
+  "why": "hardware '1x 3090 with 64gb ram' matches no directory hardware class"
+ },
  "0eae200663aade71": {
   "date": "2026-12-25",
   "done": true,
@@ -304,9 +328,9 @@
  },
  "120786258e86ee80": {
   "date": "2026-12-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/Makdok_/status/2136145802364178438",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "12231ea030d9c77d": {
   "date": "2026-12-06",
@@ -379,7 +403,7 @@
  },
  "18e5c72cac7077ca": {
   "date": "2026-12-17",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ItsmeAjayKV/status/2133324002626326770",
   "why": "engine 'Project Maya' is not one the directory lists"
  },
@@ -1006,6 +1030,12 @@
   "src": "https://x.com/karminski3/status/2132316004365857169",
   "why": "hardware 'PG199 (A100 DRIVE) 32GB' matches no directory hardware class"
  },
+ "34b677f222fa49a9": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/oracomputing/status/2138338235952591140",
+  "why": "engine 'ora-vllm' is not one the directory lists"
+ },
  "34c1f165dda177a0": {
   "date": "2026-11-28",
   "done": true,
@@ -1045,6 +1075,12 @@
   "date": "2026-12-10",
   "done": true,
   "setup": "nanbeige4-3-3b-q6-k-llama-cpp-gpu-12gb-nanbeige"
+ },
+ "378f89fe4521ed15": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/oracomputing/status/2138338235952591140",
+  "why": "engine 'ora-vllm' is not one the directory lists"
  },
  "37e06931c76d78ac": {
   "date": "2026-12-21",
@@ -1189,7 +1225,7 @@
  },
  "408e7459d93efce7": {
   "date": "2026-12-17",
-  "done": false,
+  "done": true,
   "src": "https://x.com/joyzhang_14/status/2132971454824362237",
   "why": "engine 'STBLarge' is not one the directory lists"
  },
@@ -1664,6 +1700,12 @@
   "src": "https://x.com/lotar_vk/status/2124987924370333786",
   "why": "engine 'not stated' is not one the directory lists"
  },
+ "5aa19064b75e15cd": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/MiaAI_lab/status/2138317901610262977",
+  "why": "hardware 'DGX/RTX Spark' matches no directory hardware class"
+ },
  "5b160e6cbec75196": {
   "date": "2026-12-16",
   "done": true,
@@ -1808,9 +1850,9 @@
  },
  "6381aa8d81bece1c": {
   "date": "2026-12-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/Makdok_/status/2136145802364178438",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "638cb0f7db29a254": {
   "date": "2026-12-09",
@@ -2149,6 +2191,12 @@
   "done": true,
   "setup": "inkling-2-mini-iq3-xxs-llama-cpp-gpu-8gb-redstapler-twit"
  },
+ "7880d1bf1687eeee": {
+  "date": "2026-12-31",
+  "done": true,
+  "src": "https://x.com/ItsmeAjayKV/status/2138225411545055627",
+  "why": "quote not found verbatim in the saved sources"
+ },
  "78ad09338aeda48d": {
   "date": "2026-11-30",
   "done": true,
@@ -2429,7 +2477,7 @@
  },
  "86cffb182f2bec90": {
   "date": "2026-12-17",
-  "done": false,
+  "done": true,
   "src": "https://x.com/atasrb/status/2133118107463877006",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2438,6 +2486,12 @@
   "done": false,
   "src": "https://ologan.com/blog/dory2-4b-blackwell-sleek/",
   "why": "hardware 'RTX 5070 Ti 16GB' matches no directory hardware class"
+ },
+ "87cc8277468f485d": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/oracomputing/status/2138338235952591140",
+  "why": "hardware 'one 96 GB card' matches no directory hardware class"
  },
  "88060c9e6c83db5b": {
   "date": "2026-11-30",
@@ -2498,6 +2552,12 @@
   "src": "https://x.com/kyzoroX/status/2131413865921393142",
   "why": "engine 'not stated' is not one the directory lists"
  },
+ "8af1c416152213ad": {
+  "date": "2026-12-31",
+  "done": false,
+  "src": "https://x.com/ItsmeAjayKV/status/2138225411545055627",
+  "why": "engine 'llama.cpp-omni' is not one the directory lists"
+ },
  "8b5de9e6914f0bda": {
   "date": "2026-12-06",
   "done": true,
@@ -2530,9 +2590,9 @@
  },
  "8c5fd2d9e1adf2b3": {
   "date": "2026-12-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2136251829847810465",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "8c932a42baeb37dc": {
   "date": "2026-12-16",
@@ -2645,9 +2705,9 @@
  },
  "8f42454ac0f6bff4": {
   "date": "2026-12-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2136251829847810465",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "8fb91822ccb32ac4": {
   "date": "2026-11-27",
@@ -3166,9 +3226,9 @@
  },
  "a881c4d47b4ed625": {
   "date": "2026-12-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2136251829847810465",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "a8e67224172a2765": {
   "date": "2026-11-26",
@@ -3554,7 +3614,7 @@
  },
  "c2e1e5ce1c91eea9": {
   "date": "2026-12-17",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ItsmeAjayKV/status/2133324002626326770",
   "why": "engine 'Project Maya' is not one the directory lists"
  },
@@ -3826,7 +3886,7 @@
  },
  "d11ffc6cb0a8730b": {
   "date": "2026-12-17",
-  "done": false,
+  "done": true,
   "src": "https://x.com/redStapler_twit/status/2133066216747250027",
   "why": "hardware 'RTX 5060 Ti 16GB' matches no directory hardware class"
  },
@@ -4091,9 +4151,9 @@
  },
  "e0bde29394c19055": {
   "date": "2026-12-25",
-  "done": false,
+  "done": true,
   "src": "https://x.com/superalesha/status/2136201163309719768",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "e0d2cdd81e507143": {
   "date": "2026-12-19",
@@ -4234,6 +4294,12 @@
   "done": true,
   "src": "https://x.com/niklaslenz_ai/status/2125255622346310086",
   "why": "quote not found verbatim in the saved sources"
+ },
+ "e92842b0e3b2f24e": {
+  "date": "2026-12-31",
+  "done": true,
+  "src": "https://x.com/RubenTorney/status/2138320504045830240",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "e939680f642531af": {
   "date": "2026-12-22",
