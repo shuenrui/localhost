@@ -1,0 +1,69 @@
+{
+  "id": "nemochonk-nano-35b-a7b-hetero-160-bf16-vllm-mkurman",
+  "title": "nemochonk-nano-35b-a7b-hetero-160 BF16 on llama.cpp (mkurman)",
+  "slug_note": "29.1 GB safetensors from mkurman/nemochonk-nano-35b-a7b-hetero-160; untested.",
+  "model": "nemochonk-nano-35b-a7b-hetero-160",
+  "status": "untested",
+  "variation": {
+    "license": "Other (custom licence)",
+    "downloads": 9,
+    "checkpoint": "mkurman/nemochonk-nano-35b-a7b-hetero-160",
+    "publisher": "mkurman",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 29.1 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 29.1,
+    "url": "https://huggingface.co/mkurman/nemochonk-nano-35b-a7b-hetero-160",
+    "revision": "971cb9779f7296c24210b05091e46367722479d8",
+    "revision_note": "HF main at intake (2027-01-01)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "mac-64gb",
+    "rtx-pro-6000"
+  ],
+  "requirements": {
+    "memory_gb": 34,
+    "disk_gb": 29.1,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/mkurman/nemochonk-nano-35b-a7b-hetero-160",
+    "command": "llama-server -hf mkurman/nemochonk-nano-35b-a7b-hetero-160-GGUF -ngl 99 -c 16384 --spec-type draft-mtp --spec-draft-n-max 1",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -hf mkurman/nemochonk-nano-35b-a7b-hetero-160-GGUF -ngl 99 -c 16384 --spec-type draft-mtp --spec-draft-n-max 1"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2027-01-01, story \"Radar raw signal: MODEL SCOUT (HF fine-tunes/adapters of popular bases + follo\"). Nothing on this page is measured yet.",
+    "Custom or missing licence tag on the HF repo: read the card's terms before commercial use."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/mkurman/nemochonk-nano-35b-a7b-hetero-160",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2027-01-01",
+  "schema_version": 2
+}

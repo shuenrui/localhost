@@ -1260,6 +1260,48 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/wiltodelta"
+    },
+    "simeronai": {
+      "name": "SimeronAI",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/SimeronAI"
+    },
+    "meepen": {
+      "name": "meepen",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/meepen"
+    },
+    "agnes-ai": {
+      "name": "Agnes-AI",
+      "kind": "lab",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Agnes-AI"
+    },
+    "zefancai": {
+      "name": "ZefanCai",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/ZefanCai"
+    },
+    "tiiny": {
+      "name": "Tiiny",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Tiiny"
+    },
+    "readyart": {
+      "name": "ReadyArt",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/ReadyArt"
+    },
+    "mkurman": {
+      "name": "mkurman",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/mkurman"
     }
   }
 }

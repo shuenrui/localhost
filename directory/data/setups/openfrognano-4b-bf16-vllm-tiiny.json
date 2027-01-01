@@ -1,0 +1,75 @@
+{
+  "id": "openfrognano-4b-bf16-vllm-tiiny",
+  "title": "OpenFrogNano-4B BF16 on vLLM (Tiiny)",
+  "slug_note": "9.08 GB safetensors from Tiiny/OpenFrogNano-4B; untested.",
+  "model": "openfrognano-4b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 2274,
+    "checkpoint": "Tiiny/OpenFrogNano-4B",
+    "publisher": "tiiny",
+    "quant": "bf16",
+    "quant_detail": "weights as published, 9.08 GB of safetensors",
+    "format": "safetensors",
+    "size_gb": 9.08,
+    "url": "https://huggingface.co/Tiiny/OpenFrogNano-4B",
+    "revision": "6d2660ad59487fbbef8dcf4d04ddcfb427e0f2af",
+    "revision_note": "HF main at intake (2027-01-01)"
+  },
+  "engine": {
+    "id": "vllm",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-24gb"
+  ],
+  "requirements": {
+    "memory_gb": 12,
+    "disk_gb": 9.08,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/Tiiny/OpenFrogNano-4B",
+    "command": "vllm serve Tiiny/OpenFrogNano-4B --dtype bfloat16 --max-model-len 131072",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install vLLM (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "vllm serve Tiiny/OpenFrogNano-4B --dtype bfloat16 --max-model-len 131072"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2027-01-01, Model scout section). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/Tiiny/OpenFrogNano-4B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2027-01-01",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}

@@ -52,7 +52,8 @@
   },
   "measurements": [],
   "caveats": [
-    "Untested: added from the Local Hosting Radar (2026-12-30, Model scout section). Nothing on this page is measured yet."
+    "Untested: added from the Local Hosting Radar (2026-12-30, Model scout section). Nothing on this page is measured yet.",
+    "Our DGX Spark scout test, job \"same coding/QA prompts in -> answer with about a third fewer reasoning tokens, same final answer\": TRY: 35/36 checks (same as plain base, same single fail), 27% fewer tokens, thinking 40% shorter, same tok/s so answers land ~1.5x faster (43 vs 64 s) Evidence: spark:~/lab/scout/plan04thl + ~/lab/queue/results/plan04-thinkingless.json."
   ],
   "provenance_tier": null,
   "sources": [
@@ -62,7 +63,7 @@
       "note": "model card (all facts on this page)"
     }
   ],
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "schema_version": 2,
   "capabilities": {
     "vision": true,

@@ -1,0 +1,37 @@
+{
+  "id": "nemochonk-nano-35b-a7b-hetero-160",
+  "name": "nemochonk-nano-35b-a7b-hetero-160",
+  "family": "nemochonk-nano-35b-a7b-hetero-160",
+  "generation": "derived",
+  "line": "Built on other models",
+  "publisher": "mkurman",
+  "released": "2026-12-30",
+  "released_note": "HF repo created 2026-12-30 (API createdAt).",
+  "license": "Other (custom licence)",
+  "architecture": {
+    "kind": "dense",
+    "params_total_b": 35.0,
+    "params_active_b": 35.0
+  },
+  "context": {
+    "native": null,
+    "max": null
+  },
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "url": "https://huggingface.co/mkurman/nemochonk-nano-35b-a7b-hetero-160",
+  "summary": "mkurman's nemochonk-nano-35b-a7b-hetero-160: about 35.0B parameters, licence Other (custom licence). About 8.7 GB at 4-bit. Added from the Local Hosting Radar of 2027-01-01; nothing measured on our hardware yet.",
+  "practical_baseline": {
+    "status": "not_verified",
+    "setup": null,
+    "reason": "Added from the Radar; no reported or measured run recorded yet.",
+    "reviewed": "2027-01-01"
+  },
+  "updated": "2027-01-01",
+  "based_on": {
+    "model": "NemoChonk-Nano-95B-A7B-Preview",
+    "note": "mkurman tuned mistralai/NemoChonk-Nano-95B-A7B-Preview and publishes it under its own name (HF base_model tag)."
+  }
+}

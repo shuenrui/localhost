@@ -1,0 +1,76 @@
+{
+  "id": "marlin-4b-q4-k-m-llama-cpp-simeronai",
+  "title": "Marlin-4B Q4_K_M on Ollama (SimeronAI)",
+  "slug_note": "2.74 GB GGUF from SimeronAI/Marlin-4B; untested.",
+  "model": "marlin-4b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 11173,
+    "checkpoint": "SimeronAI/Marlin-4B",
+    "publisher": "simeronai",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 2.74 GB (also published: IQ3_M)",
+    "format": "gguf",
+    "size_gb": 2.74,
+    "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+    "revision": "a55c62490c644ae59fd737abd2450cc3d2f48fa1",
+    "revision_note": "HF main at intake (2027-01-01)"
+  },
+  "engine": {
+    "id": "ollama",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-8gb",
+    "mac-8gb"
+  ],
+  "requirements": {
+    "memory_gb": 5,
+    "disk_gb": 2.74,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/SimeronAI/Marlin-4B",
+    "command": "ollama run hf.co/SimeronAI/Marlin-4B --hidethinking",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install Ollama (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "cmd",
+        "text": "ollama run hf.co/SimeronAI/Marlin-4B --hidethinking"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2026-12-31, Model scout section). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2027-01-01",
+  "schema_version": 2,
+  "capabilities": {
+    "vision": false,
+    "video": false,
+    "tools": false,
+    "thinking": false,
+    "long_context": 262144,
+    "max_context": 262144
+  }
+}
