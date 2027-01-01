@@ -23,6 +23,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-audio)",
   "seen": "2026-12-13"
  },
+ "agnes-ai/agnes-3.1-flash": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "model",
+  "seen": "2027-01-01"
+ },
  "ai-sage/gigachat4-708b-a41b": {
   "decision": "skip",
   "radar_date": "2026-11-28",
@@ -118,6 +124,12 @@
   "radar_date": "2026-12-17",
   "reason": "recipe",
   "seen": "2026-12-17"
+ },
+ "analogalok/agnes-3.1-flash-gguf": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "model+recipe",
+  "seen": "2027-01-01"
  },
  "angelslim/hy4-flash-gguf": {
   "decision": "skip",
@@ -575,6 +587,12 @@
   "reason": "LoRA adapter, not runnable weights on its own",
   "seen": "2026-12-17"
  },
+ "egzakta/kvark-sparkle-2.2-35b-a3b": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "derived",
+  "seen": "2027-01-01"
+ },
  "ekam/libra-tts": {
   "decision": "skip",
   "radar_date": "2026-12-02",
@@ -918,10 +936,10 @@
   "seen": "2026-12-26"
  },
  "ista-daslab/hy4.1-flash-gsq-rco-gguf": {
-  "decision": "skip",
+  "decision": "review",
   "radar_date": "2026-12-30",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-31"
+  "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
+  "seen": "2027-01-01"
  },
  "ista-daslab/inkling-2-mini-gsq-rco-gguf": {
   "decision": "add",
@@ -1112,8 +1130,8 @@
  "llamaindex/ocria-nano": {
   "decision": "skip",
   "radar_date": "2026-11-25",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-31"
+  "reason": "no GGUF or safetensors weights in the repo: 0.08 GB of bin/onnx files (a custom layout, not a runnable GGUF/safetensors model)",
+  "seen": "2027-01-01"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -1248,10 +1266,10 @@
   "seen": "2026-11-26"
  },
  "meepen/marrow-1.5-30b": {
-  "decision": "skip",
+  "decision": "add",
   "radar_date": "2026-12-31",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-31"
+  "reason": "derived",
+  "seen": "2027-01-01"
  },
  "meituan-longcat/longcat-video-avatar-1.6": {
   "decision": "add",
@@ -1384,6 +1402,12 @@
   "radar_date": "2026-12-18",
   "reason": "model",
   "seen": "2026-12-22"
+ },
+ "mkurman/nemochonk-nano-35b-a7b-hetero-160": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "derived",
+  "seen": "2027-01-01"
  },
  "ml-intern-lab/qwen3.5-0.8b-weight-space-programming": {
   "decision": "skip",
@@ -1871,6 +1895,12 @@
   "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
   "seen": "2026-11-23"
  },
+ "readyart/dark-craving-30b-v3.0": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "derived",
+  "seen": "2027-01-01"
+ },
  "recursivesi/flint-v1.1": {
   "decision": "add",
   "radar_date": "2026-12-04",
@@ -1894,6 +1924,12 @@
   "radar_date": "2026-11-23",
   "reason": "sub-2B edge model (0.87B), outside the directory's stated scope",
   "seen": "2026-11-23"
+ },
+ "riverai-org/river-1-base": {
+  "decision": "skip",
+  "radar_date": "2027-01-01",
+  "reason": "too big for any listed hardware class (~1756.6 GB at 4-bit)",
+  "seen": "2027-01-01"
  },
  "rumiii/qwen4-35b-a3b-fable-5-coder": {
   "decision": "add",
@@ -1963,9 +1999,9 @@
  },
  "sauers/daughter-eim1": {
   "decision": "skip",
-  "radar_date": "2026-12-30",
+  "radar_date": "2026-12-31",
   "reason": "no weights in the repo yet",
-  "seen": "2026-12-31"
+  "seen": "2027-01-01"
  },
  "sc117/qwen4-35b-a3b-abliterated-ud-gguf": {
   "decision": "add",
@@ -2010,16 +2046,16 @@
   "seen": "2026-12-13"
  },
  "shinmegamiboson/qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
-  "decision": "skip",
+  "decision": "review",
   "radar_date": "2026-12-16",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-31"
+  "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
+  "seen": "2027-01-01"
  },
  "simeronai/marlin-4b": {
-  "decision": "skip",
+  "decision": "add",
   "radar_date": "2026-12-31",
-  "reason": "no weights in the repo yet",
-  "seen": "2026-12-31"
+  "reason": "derived",
+  "seen": "2027-01-01"
  },
  "sliderforthewin/looped-qwen3.8-27b": {
   "decision": "add",
@@ -2171,6 +2207,12 @@
   "reason": "too big for any listed hardware class (~392.1 GB at 4-bit)",
   "seen": "2026-11-19"
  },
+ "tiiny/openfrognano-4b": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "derived",
+  "seen": "2027-01-01"
+ },
  "ukisai/swift-inkling-2-mini": {
   "decision": "add",
   "radar_date": "2026-12-03",
@@ -2230,6 +2272,12 @@
   "radar_date": "2026-12-04",
   "reason": "model+recipe",
   "seen": "2026-12-04"
+ },
+ "vllm-sr/mobius-1-flash": {
+  "decision": "skip",
+  "radar_date": "2027-01-01",
+  "reason": "out of scope for an LLM-hosting directory (pipeline zero-shot-classification)",
+  "seen": "2027-01-01"
  },
  "warcollarindustries/qwen4-35b-a3b-chiseled": {
   "decision": "add",
@@ -2296,6 +2344,12 @@
   "radar_date": "2026-12-24",
   "reason": "too big for any listed hardware class (~497.6 GB at 4-bit)",
   "seen": "2026-12-24"
+ },
+ "zefancai/lastkv-qwen4-preview": {
+  "decision": "add",
+  "radar_date": "2027-01-01",
+  "reason": "derived",
+  "seen": "2027-01-01"
  },
  "zyphra/zonos3-mini": {
   "decision": "skip",

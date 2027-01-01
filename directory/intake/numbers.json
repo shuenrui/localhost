@@ -662,7 +662,7 @@
  },
  "25477b392dfa1097": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/ItsmeAjayKV/status/2133324002626326770",
   "why": "engine 'Project Maya' is not one the directory lists"
  },
@@ -798,7 +798,7 @@
  },
  "2a01c9a66ccbf43e": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2133554907257192816",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -1042,6 +1042,12 @@
   "src": "https://x.com/tomgreenwald/status/2126387304541339827",
   "why": "engine 'magnitude' is not one the directory lists"
  },
+ "352f29436dcf444f": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/analogalok/status/2138579615904047513",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
  "353c71e9be145344": {
   "date": "2026-11-25",
   "done": true,
@@ -1117,6 +1123,12 @@
   "src": "https://x.com/PeasantSmith/status/2131414524641124544",
   "why": "hardware 'Intel Arc B580, WSL2' matches no directory hardware class"
  },
+ "3a06dfb09111918b": {
+  "date": "2027-01-01",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2138654152158843089",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
+ },
  "3a079ddec30f15d8": {
   "date": "2026-12-20",
   "done": false,
@@ -1127,6 +1139,12 @@
   "date": "2026-11-29",
   "done": true,
   "setup": "qwen3-8-27b-4-bit-not-stated-mlx-lm-mac-64gb-cerebralcoding"
+ },
+ "3a96ac50479147fa": {
+  "date": "2027-01-01",
+  "done": true,
+  "src": "https://x.com/MiaAI_lab/status/2138654152158843089",
+  "why": "2-GPU run; the directory's hardware classes are single boxes"
  },
  "3b91cddee015c2dd": {
   "date": "2026-12-30",
@@ -1378,6 +1396,18 @@
   "date": "2026-12-16",
   "done": true,
   "setup": "qwen4-35b-a3b-gsq-rco-iq2-s-strata-gpu-12gb-ista-daslab"
+ },
+ "47c7265ca293f25a": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/analogalok/status/2138579615904047513",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
+ },
+ "4803c4f6e899cff9": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/analogalok/status/2138579615904047513",
+  "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
  "4845e8663648abcd": {
   "date": "2026-12-08",
@@ -1732,9 +1762,9 @@
  },
  "5b965b191743c1cb": {
   "date": "2026-12-26",
-  "done": false,
+  "done": true,
   "src": "https://github.com/Niko1221/Strata/releases",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "5c0b05af27f1351d": {
   "date": "2026-12-21",
@@ -2042,6 +2072,12 @@
   "src": "https://x.com/fawnunwrap/status/2131388148773204276",
   "why": "hardware 'RTX 5070 Ti mobile + 32 GB RAM' matches no directory hardware class"
  },
+ "6f3687873c3cbf4d": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/MagNornsX/status/2138450315032600842",
+  "why": "hardware 'RTX A4000 16GB' matches no directory hardware class"
+ },
  "6f3bb61e350fc249": {
   "date": "2026-12-04",
   "done": true,
@@ -2277,6 +2313,12 @@
   "src": "https://x.com/andginja/status/2137659576996745431",
   "why": "engine 'spark.cu' is not one the directory lists"
  },
+ "7d9850ceaeb2c0e9": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/superalesha/status/2138691143361790267",
+  "why": "engine 'Tundra v0.3.0' is not one the directory lists"
+ },
  "7db898d8f9d7eb0f": {
   "date": "2026-11-26",
   "done": true,
@@ -2331,9 +2373,9 @@
  },
  "8097fc9804bc5145": {
   "date": "2026-12-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/TeksEdge/status/2136499716833923279",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "812ae0928ea24461": {
   "date": "2026-12-29",
@@ -2389,7 +2431,7 @@
  },
  "835e6caf3b0c0eeb": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2133656665161674873",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -2684,9 +2726,9 @@
  },
  "8ece5217a47035c1": {
   "date": "2026-12-26",
-  "done": false,
+  "done": true,
   "src": "https://x.com/plotarmordev/status/2136367087933100404",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "8ed818f95c842a23": {
   "date": "2026-12-06",
@@ -2857,7 +2899,7 @@
  },
  "999adfc949385696": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/CerebralCoding_/status/2133554907257192816",
   "why": "hardware 'M5 Ultra' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
@@ -2926,6 +2968,12 @@
   "done": false,
   "src": "https://x.com/crazyMLguy/status/2134118610813808929",
   "why": "engine 'chonk.cpp' is not one the directory lists"
+ },
+ "9c53063d576b8548": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/MagNornsX/status/2138450315032600842",
+  "why": "hardware 'RTX A4000 16GB' matches no directory hardware class"
  },
  "9c7fffed81138f96": {
   "date": "2026-12-06",
@@ -3582,6 +3630,12 @@
   "src": "https://x.com/mmastrac/status/2128323560284491838",
   "why": "4-GPU run; the directory's hardware classes are single boxes"
  },
+ "bf5f7cec563abb82": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/NFT_Chen/status/2138402305565483334",
+  "why": "hardware 'H100' matches no directory hardware class"
+ },
  "c0e12a974f57ae48": {
   "date": "2026-11-25",
   "done": true,
@@ -3620,7 +3674,7 @@
  },
  "c2e35ca1933bebbf": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2133656665161674873",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -3650,7 +3704,7 @@
  },
  "c4493729d8b7ad5b": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/analogalok/status/2133336602923638926",
   "why": "hardware 'Linux EPYC CPU + SSD, 8 GB RAM cap' matches no directory hardware class"
  },
@@ -3696,9 +3750,9 @@
  },
  "c578b55968b17f6b": {
   "date": "2026-12-26",
-  "done": false,
+  "done": true,
   "src": "https://github.com/Niko1221/Strata/releases",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "c57c3e5dfb665253": {
   "date": "2026-11-28",
@@ -3732,7 +3786,7 @@
  },
  "c6cb9ef109b1e86d": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/plotarmordev/status/2133597589102883196",
   "why": "engine 'unspecified' is not one the directory lists"
  },
@@ -4033,6 +4087,12 @@
   "src": "https://x.com/Haki0x/status/2134373637478048154",
   "why": "its model never got a directory page"
  },
+ "da10b6c191870a30": {
+  "date": "2027-01-01",
+  "done": false,
+  "src": "https://x.com/MagNornsX/status/2138450315032600842",
+  "why": "hardware 'RTX A4000 16GB' matches no directory hardware class"
+ },
  "da1aaabd3f6989c6": {
   "date": "2026-12-21",
   "done": false,
@@ -4220,6 +4280,12 @@
   "src": "https://x.com/bebuu_ai/status/2124743277144670297",
   "why": "hardware 'M5 Max' matches no directory hardware class (Mac memory not stated or not a listed size)"
  },
+ "e39fd338055a55b0": {
+  "date": "2027-01-01",
+  "done": true,
+  "src": "https://x.com/9hills/status/2138547133775282683",
+  "why": "8-GPU run; the directory's hardware classes are single boxes"
+ },
  "e4b30a04f25c50c6": {
   "date": "2026-12-07",
   "done": true,
@@ -4338,7 +4404,7 @@
  },
  "eb22af8b7594eb1b": {
   "date": "2026-12-18",
-  "done": false,
+  "done": true,
   "src": "https://x.com/tomgreenwald/status/2133656665161674873",
   "why": "no recipe with a run command for this file/engine/hardware, and a post-only number without a command is not recorded (SCHEMA social ladder rung 3; SR-491)"
  },
@@ -4439,9 +4505,9 @@
  },
  "f016d5d7b3374119": {
   "date": "2026-12-26",
-  "done": false,
+  "done": true,
   "src": "https://github.com/Niko1221/Strata/releases",
-  "why": "model not in the directory yet; retried next run"
+  "why": "its model never got a directory page"
  },
  "f051b5a8041d22eb": {
   "date": "2026-12-09",

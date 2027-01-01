@@ -1,12 +1,11 @@
 {
  "engines": {
   "Atomic Engine": {
-   "count": 3,
+   "count": 1,
    "examples": [
-    "https://x.com/analogalok/status/2137700672762159449",
-    "https://x.com/atomic_chat_hq/status/2132887681277542902"
+    "https://x.com/analogalok/status/2137700672762159449"
    ],
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-29"
   },
   "Blood": {
    "count": 1,
@@ -93,6 +92,13 @@
    ],
    "first_seen": "2026-12-28"
   },
+  "Tundra v0.3.0": {
+   "count": 1,
+   "examples": [
+    "https://x.com/superalesha/status/2138691143361790267"
+   ],
+   "first_seen": "2027-01-01"
+  },
   "Unsloth Desktop": {
    "count": 3,
    "examples": [
@@ -171,14 +177,6 @@
     "https://x.com/superalesha/status/2136513494153629927"
    ],
    "first_seen": "2026-12-26"
-  },
-  "mlx-serve (botdevhq fork)": {
-   "count": 4,
-   "examples": [
-    "https://x.com/plotarmordev/status/2132902760870006892",
-    "https://x.com/plotarmordev/status/2132902761658523649"
-   ],
-   "first_seen": "2026-12-16"
   },
   "nemochonk-engine": {
    "count": 4,
@@ -260,20 +258,6 @@
     "https://x.com/CerebralCoding_/status/2133853141112115254"
    ],
    "first_seen": "2026-12-19"
-  },
-  "unstated (Strata thread)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/Arbl0ck/status/2132857125906866473"
-   ],
-   "first_seen": "2026-12-16"
-  },
-  "unstated (prior setup)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/DogukanUrker/status/2132846894158078145"
-   ],
-   "first_seen": "2026-12-16"
   }
  },
  "file_size": {},
@@ -291,13 +275,6 @@
     "https://x.com/NFT_Chen/status/2134651827127984560"
    ],
    "first_seen": "2026-12-21"
-  },
-  "16GB Quadro RTX 5000": {
-   "count": 1,
-   "examples": [
-    "https://x.com/Drowlord101/status/2132905555056615898"
-   ],
-   "first_seen": "2026-12-16"
   },
   "16GB Snapdragon 8 Elite Gen 5 phone": {
    "count": 1,
@@ -390,6 +367,13 @@
    ],
    "first_seen": "2026-12-22"
   },
+  "H100": {
+   "count": 1,
+   "examples": [
+    "https://x.com/NFT_Chen/status/2138402305565483334"
+   ],
+   "first_seen": "2027-01-01"
+  },
   "Linux EPYC CPU + SSD, 8 GB RAM cap": {
    "count": 1,
    "examples": [
@@ -463,13 +447,6 @@
    ],
    "first_seen": "2026-12-19"
   },
-  "Mac mini M5 Pro (48 GB)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/tomgreenwald/status/2132585173674037528"
-   ],
-   "first_seen": "2026-12-16"
-  },
   "Mac mini M5 Pro 48GB": {
    "count": 1,
    "examples": [
@@ -498,26 +475,12 @@
    ],
    "first_seen": "2026-12-26"
   },
-  "RTX 4060 Ti (16 GB)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/atomic_chat_hq/status/2132887681277542902"
-   ],
-   "first_seen": "2026-12-16"
-  },
   "RTX 4070 (early user report, via Tom's Hardware / Hardware Busters)": {
    "count": 1,
    "examples": [
     "https://hwbusters.com/news/neutrino-2-fits-a-26b-reasoning-model-into-4-8gb-but-early-users-say-it-gets-stuck-in-loops/"
    ],
    "first_seen": "2026-12-28"
-  },
-  "RTX 4080 (16 GB)": {
-   "count": 1,
-   "examples": [
-    "https://x.com/atomic_chat_hq/status/2132887681277542902"
-   ],
-   "first_seen": "2026-12-16"
   },
   "RTX 5060 Ti 16GB": {
    "count": 2,
@@ -542,8 +505,9 @@
    "first_seen": "2026-12-28"
   },
   "RTX A4000 16GB": {
-   "count": 2,
+   "count": 5,
    "examples": [
+    "https://x.com/MagNornsX/status/2138450315032600842",
     "https://x.com/lemonDefi1/status/2134812649850327130",
     "https://x.com/bebuu_ai/status/2134246551430352929"
    ],
@@ -652,7 +616,7 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-30",
+   "first_seen": "2026-12-31",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -747,6 +711,12 @@
    "radar_date": "2026-11-25",
    "reason": "speculative-decoding helper: belongs on its base model's recipe as a draft_model, not a new entry",
    "seen": "2026-11-26"
+  },
+  "ista-daslab/hy4.1-flash-gsq-rco-gguf": {
+   "decision": "review",
+   "radar_date": "2026-12-30",
+   "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
+   "seen": "2027-01-01"
   },
   "jamesarslan/sabi-noema-1.5-pi-agent-lora": {
    "decision": "review",
@@ -928,6 +898,12 @@
    "reason": "gated repo: licence/access terms need a human read",
    "seen": "2026-11-19"
   },
+  "shinmegamiboson/qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
+   "decision": "review",
+   "radar_date": "2026-12-16",
+   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
+   "seen": "2027-01-01"
+  },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
    "radar_date": "2026-12-07",
@@ -947,5 +923,5 @@
    "seen": "2026-12-24"
   }
  },
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
