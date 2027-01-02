@@ -1,5 +1,6 @@
 {
   "recipes": [
+    "ajax-9b-q4-k-m-llama-cpp-pewdsiepie",
     "amuse-glummer-30b-v1-q4-k-m-llama-cpp-bartowski",
     "amuse-glummer-30b-v1-q4-k-m-llama-cpp-bartowski-spark",
     "arete-27b-q4-k-m-llama-cpp-bartowski",
@@ -88,6 +89,7 @@
     "occ-rag-2b-bf16-vllm-occ-ai",
     "openfrognano-4b-bf16-vllm-tiiny",
     "openfrognano-4b-q4-k-m-llama-cpp-bartowski",
+    "openfrognano-4b-q4-k-m-llama-cpp-bartowski-spark",
     "qwen-qwen3-6-35b-a3b-bf16-vllm-qwen",
     "qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth",
     "qwen-qwen3-6-35b-a3b-ud-q4-k-xl-llama-cpp-unsloth-spark",

@@ -1302,6 +1302,18 @@
       "kind": "builder",
       "role": "Added by the Radar intake from its Hugging Face org page.",
       "url": "https://huggingface.co/mkurman"
+    },
+    "pewdsiepie": {
+      "name": "pewdsiepie",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/pewdsiepie"
+    },
+    "accio-lab": {
+      "name": "Accio-Lab",
+      "kind": "builder",
+      "role": "Added by the Radar intake from its Hugging Face org page.",
+      "url": "https://huggingface.co/Accio-Lab"
     }
   }
 }

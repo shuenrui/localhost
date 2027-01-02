@@ -1,0 +1,72 @@
+{
+  "id": "ajax-9b-q4-k-m-llama-cpp-pewdsiepie",
+  "title": "Ajax-9B Q4_K_M on llama.cpp (pewdsiepie)",
+  "slug_note": "5.78 GB GGUF from pewdsiepie/Ajax-9B-GGUF; untested.",
+  "model": "ajax-9b",
+  "status": "untested",
+  "variation": {
+    "license": "Apache-2.0",
+    "downloads": 574,
+    "checkpoint": "pewdsiepie/Ajax-9B-GGUF",
+    "publisher": "pewdsiepie",
+    "quant": "gguf-q4",
+    "quant_detail": "Q4_K_M, 5.78 GB (also published: Q8_0)",
+    "format": "gguf",
+    "size_gb": 5.78,
+    "url": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+    "revision": "9b5d7f1e836ebf8c3d1061264aedfb482ced73ed",
+    "revision_note": "HF main at intake (2027-01-02)"
+  },
+  "engine": {
+    "id": "llama-cpp",
+    "config": "as written on the model card",
+    "image": null,
+    "requires_fork": false,
+    "draft_model": null,
+    "spec_decode": "none",
+    "flags": []
+  },
+  "hardware": [
+    "dgx-spark",
+    "gpu-12gb",
+    "mac-16gb"
+  ],
+  "requirements": {
+    "memory_gb": 8,
+    "disk_gb": 5.78,
+    "min_vram_gb": null,
+    "notes": "Estimate: file size x 1.1 plus 2 GB KV headroom. Not measured."
+  },
+  "run": {
+    "repo": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+    "command": "llama-server -m ajax-base-Q4_K_M.gguf --lora ajax-adapter-f32.gguf --mmproj mmproj-ajax-f16.gguf --jinja -ngl 99 -c 65536 --temp 1.0 --spec-type draft-mtp --spec-draft-n-max 3 --port 8080",
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install llama.cpp (see Step 0 in Quick start)."
+      },
+      {
+        "kind": "do",
+        "text": "Download ajax-base-Q4_K_M.gguf from this repo first (about 5.78 GB): the command below loads the file by name, so unlike the -hf form it does not fetch it for you."
+      },
+      {
+        "kind": "cmd",
+        "text": "llama-server -m ajax-base-Q4_K_M.gguf --lora ajax-adapter-f32.gguf --mmproj mmproj-ajax-f16.gguf --jinja -ngl 99 -c 65536 --temp 1.0 --spec-type draft-mtp --spec-draft-n-max 3 --port 8080"
+      }
+    ]
+  },
+  "measurements": [],
+  "caveats": [
+    "Untested: added from the Local Hosting Radar (2027-01-02, story \"Radar raw signal: HF TRENDING (top 30; age = days since repo created)\"). Nothing on this page is measured yet."
+  ],
+  "provenance_tier": null,
+  "sources": [
+    {
+      "url": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+      "kind": "model",
+      "note": "model card (all facts on this page)"
+    }
+  ],
+  "updated": "2027-01-02",
+  "schema_version": 2
+}
