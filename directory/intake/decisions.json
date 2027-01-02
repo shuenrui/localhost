@@ -17,6 +17,12 @@
   "reason": "out of scope for an LLM-hosting directory (pipeline text-to-image)",
   "seen": "2026-11-19"
  },
+ "accio-lab/skycua": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "derived",
+  "seen": "2027-01-02"
+ },
  "ace-music/ace-music-v1-flash": {
   "decision": "skip",
   "radar_date": "2026-12-13",
@@ -28,6 +34,12 @@
   "radar_date": "2027-01-01",
   "reason": "model",
   "seen": "2027-01-01"
+ },
+ "agnes-ai/agnes-3.1-pro": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "model",
+  "seen": "2027-01-02"
  },
  "ai-sage/gigachat4-708b-a41b": {
   "decision": "skip",
@@ -82,6 +94,18 @@
   "radar_date": "2026-12-02",
   "reason": "derived",
   "seen": "2026-12-02"
+ },
+ "alesha-pro/qwen4-35b-a3b-frost-uncensored-gguf": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "recipe",
+  "seen": "2027-01-02"
+ },
+ "alissonerdx/magi-2-comfyui": {
+  "decision": "skip",
+  "radar_date": "2027-01-02",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-video)",
+  "seen": "2027-01-02"
  },
  "allenai/dr-tulu2-4b": {
   "decision": "add",
@@ -166,6 +190,18 @@
   "radar_date": "2026-12-23",
   "reason": "derived",
   "seen": "2026-12-23"
+ },
+ "arcee-ai/neo-flash-base": {
+  "decision": "skip",
+  "radar_date": "2027-01-02",
+  "reason": "too big for any listed hardware class (~281.2 GB at 4-bit)",
+  "seen": "2027-01-02"
+ },
+ "arcee-ai/neo-lite-base": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "model",
+  "seen": "2027-01-02"
  },
  "arkheon/arkheon-verdict-0.8b": {
   "decision": "skip",
@@ -364,6 +400,12 @@
   "radar_date": "2026-12-10",
   "reason": "derived",
   "seen": "2026-12-10"
+ },
+ "bytedance/dreamlite2": {
+  "decision": "skip",
+  "radar_date": "2027-01-02",
+  "reason": "out of scope for an LLM-hosting directory (pipeline text-to-image)",
+  "seen": "2027-01-02"
  },
  "cactus-compute/mirage": {
   "decision": "add",
@@ -939,7 +981,7 @@
   "decision": "review",
   "radar_date": "2026-12-30",
   "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
-  "seen": "2027-01-01"
+  "seen": "2027-01-02"
  },
  "ista-daslab/inkling-2-mini-gsq-rco-gguf": {
   "decision": "add",
@@ -1131,7 +1173,7 @@
   "decision": "skip",
   "radar_date": "2026-11-25",
   "reason": "no GGUF or safetensors weights in the repo: 0.08 GB of bin/onnx files (a custom layout, not a runnable GGUF/safetensors model)",
-  "seen": "2027-01-01"
+  "seen": "2027-01-02"
  },
  "llamaindex/ocria-nano-1": {
   "decision": "skip",
@@ -1313,6 +1355,12 @@
   "reason": "recipe",
   "seen": "2026-12-24"
  },
+ "mia-ailab/deepseek-v4.1-flash-1214-one-dgx-spark": {
+  "decision": "skip",
+  "radar_date": "2027-01-02",
+  "reason": "quant of deepseek-ai/DeepSeek-V4.1-Flash-1214 (~763.21B): the base model is too big for any listed class",
+  "seen": "2027-01-02"
+ },
  "mia-ailab/inkling-2-small-exl3-2.55bpw": {
   "decision": "skip",
   "radar_date": "2026-12-03",
@@ -1403,6 +1451,12 @@
   "reason": "model",
   "seen": "2026-12-22"
  },
+ "mkurman/lfm3-1.7b-zorai": {
+  "decision": "skip",
+  "radar_date": "2027-01-02",
+  "reason": "sub-2B edge model (1.73B), outside the directory's stated scope",
+  "seen": "2027-01-02"
+ },
  "mkurman/nemochonk-nano-35b-a7b-hetero-160": {
   "decision": "add",
   "radar_date": "2027-01-01",
@@ -1444,6 +1498,12 @@
   "radar_date": "2026-11-10",
   "reason": "too big for any listed hardware class (~1834.9 GB at 4-bit)",
   "seen": "2026-11-19"
+ },
+ "mradermacher/ajax-9b-gguf": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "model+recipe",
+  "seen": "2027-01-02"
  },
  "n4ze3m/tiny-voca": {
   "decision": "skip",
@@ -1757,6 +1817,18 @@
   "reason": "model+recipe",
   "seen": "2026-11-26"
  },
+ "pewdsiepie/ajax-9b": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "derived",
+  "seen": "2027-01-02"
+ },
+ "pewdsiepie/ajax-9b-gguf": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "derived",
+  "seen": "2027-01-02"
+ },
  "poseljacob/inkling-2-mini-tweet-v5": {
   "decision": "add",
   "radar_date": "2026-12-02",
@@ -1841,6 +1913,12 @@
   "reason": "already in the directory",
   "seen": "2026-12-11"
  },
+ "qwen/qwen3.5-9b": {
+  "decision": "skip",
+  "radar_date": "2027-01-02",
+  "reason": "already in the directory",
+  "seen": "2027-01-02"
+ },
  "qwen/qwen3.6-35b-a3b": {
   "decision": "add",
   "radar_date": "2026-11-26",
@@ -1900,6 +1978,12 @@
   "radar_date": "2027-01-01",
   "reason": "derived",
   "seen": "2027-01-01"
+ },
+ "readyart/the-omega-collective-30b": {
+  "decision": "add",
+  "radar_date": "2027-01-02",
+  "reason": "derived",
+  "seen": "2027-01-02"
  },
  "recursivesi/flint-v1.1": {
   "decision": "add",
@@ -2001,7 +2085,7 @@
   "decision": "skip",
   "radar_date": "2026-12-31",
   "reason": "no weights in the repo yet",
-  "seen": "2027-01-01"
+  "seen": "2027-01-02"
  },
  "sc117/qwen4-35b-a3b-abliterated-ud-gguf": {
   "decision": "add",
@@ -2049,7 +2133,7 @@
   "decision": "review",
   "radar_date": "2026-12-16",
   "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-  "seen": "2027-01-01"
+  "seen": "2027-01-02"
  },
  "simeronai/marlin-4b": {
   "decision": "add",

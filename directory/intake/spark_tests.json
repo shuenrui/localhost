@@ -292,11 +292,13 @@
   "added": "2027-01-01",
   "command": "llama-server -hf bartowski/Tiiny_OpenFrogNano-4B-GGUF:Q4_K_M",
   "dispatched": "2027-01-01",
+  "measured_setup": "openfrognano-4b-q4-k-m-llama-cpp-bartowski-spark",
   "qid": "openfrognano-4b-q4-k-m-llama-cpp-bartowski-spark",
   "quant": "Q4_K_M",
   "repo": "bartowski/Tiiny_OpenFrogNano-4B-GGUF",
   "setup": "openfrognano-4b-q4-k-m-llama-cpp-bartowski",
   "size_gb": 2.74,
-  "status": "dispatched"
+  "status": "measured",
+  "tested": "2027-01-01"
  }
 ]

@@ -36,19 +36,12 @@
    "first_seen": "2026-12-27"
   },
   "Project Maya": {
-   "count": 5,
+   "count": 3,
    "examples": [
     "https://x.com/mayaengine/status/2135346614181003333",
     "https://x.com/ItsmeAjayKV/status/2133324002626326770"
    ],
-   "first_seen": "2026-12-17"
-  },
-  "STBLarge": {
-   "count": 1,
-   "examples": [
-    "https://x.com/joyzhang_14/status/2132971454824362237"
-   ],
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
   },
   "Sleek": {
    "count": 1,
@@ -86,8 +79,10 @@
    "first_seen": "2026-12-29"
   },
   "Tundra": {
-   "count": 3,
+   "count": 5,
    "examples": [
+    "https://x.com/superalesha/status/2138974325013458990",
+    "https://x.com/darthnugget/status/2139017448028586246",
     "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0"
    ],
    "first_seen": "2026-12-28"
@@ -135,6 +130,13 @@
     "https://x.com/andginja/status/2134410067822657833"
    ],
    "first_seen": "2026-12-21"
+  },
+  "exllamav3": {
+   "count": 3,
+   "examples": [
+    "https://x.com/MiaAI_lab/status/2139029656900661339"
+   ],
+   "first_seen": "2027-01-02"
   },
   "fermion (Fermion Collider runtime, not llama.cpp)": {
    "count": 1,
@@ -246,8 +248,9 @@
    "first_seen": "2026-12-26"
   },
   "unspecified": {
-   "count": 1,
+   "count": 2,
    "examples": [
+    "https://x.com/MiaAI_lab/status/2139029656900661339",
     "https://x.com/plotarmordev/status/2133597589102883196"
    ],
    "first_seen": "2026-12-18"
@@ -483,12 +486,11 @@
    "first_seen": "2026-12-28"
   },
   "RTX 5060 Ti 16GB": {
-   "count": 2,
+   "count": 1,
    "examples": [
-    "https://x.com/TeksEdge/status/2136251829847810465",
-    "https://x.com/redStapler_twit/status/2133066216747250027"
+    "https://x.com/TeksEdge/status/2136251829847810465"
    ],
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-26"
   },
   "RTX 5070 Ti": {
    "count": 1,
@@ -616,7 +618,7 @@
  "hold_days": 14,
  "not_on_hf": {
   "https://ollama.com/library/molmoweb2": {
-   "first_seen": "2026-12-31",
+   "first_seen": "2027-01-01",
    "section": "DIRECTORY STATUS (from the last Radar -> directory intake run; copy into 'From y",
    "site": "ollama"
   }
@@ -716,7 +718,7 @@
    "decision": "review",
    "radar_date": "2026-12-30",
    "reason": "file sizes look partial (0.91 GB for a 220.26B model)",
-   "seen": "2027-01-01"
+   "seen": "2027-01-02"
   },
   "jamesarslan/sabi-noema-1.5-pi-agent-lora": {
    "decision": "review",
@@ -902,7 +904,7 @@
    "decision": "review",
    "radar_date": "2026-12-16",
    "reason": "file sizes look partial (3.09 GB for a 56.82B model)",
-   "seen": "2027-01-01"
+   "seen": "2027-01-02"
   },
   "sypher760/qwen4-35b-a3b-antislop-lora": {
    "decision": "review",
@@ -923,5 +925,5 @@
    "seen": "2026-12-24"
   }
  },
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }
